@@ -5513,6 +5513,330 @@ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||
  else if(b.dataset.snoqr){s.qa[t]={};sv();if(window.shnR)shnR();var dz=E("snoqz");if(dz)dz.open=true}});
 window.SNOTEST={keys:K,ex:EX,th:function(t){var D=TH(t);return{t:D.T.length,q:D.Q.length,w:!!D.W}},grade:function(){var t=tool();if(!t)return null;var x=(E("sno")||{}).querySelector&&E("sno").querySelector(".sno");return x?grade(t,mode(),x):null},hn:HN};
 try{run()}catch(e){}})();</script>
+<style id="snl-css">
+#shn details.snlt{border:1px solid var(--line);border-radius:8px;margin:6px 0;padding:0 10px;background:var(--bg)}#shn details.snlt summary{min-height:42px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;padding:6px 0;font-weight:700;font-size:14.5px}
+#shn details.snlt summary small{flex-basis:100%;font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.35}#shn details.snlt>div{padding:0 0 10px;font-size:14px;line-height:1.55}#shn details.snlt p{margin:6px 0}
+#shn .snl{margin:10px auto 6px;max-width:440px;--snr:#e5484d;--snb:#3b82f6;--sny:#f5a524}
+#shn .snl .snlh{display:block;margin:0 0 4px;font-size:13.5px;font-weight:700}
+#shn .snl svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+#shn .snl text{font:600 12.5px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#shn .snl figcaption{font-size:12.5px;line-height:1.35;color:var(--mute);text-align:center;margin:4px 2px 0}
+#shn .snl .snlc{margin:6px 0 0;font-size:13.5px;line-height:1.45;min-height:2.9em}
+#shn .snl .snlb{display:flex;gap:6px;margin:6px 0 0}#shn .snl .snlb button{flex:1 1 0;min-width:0;min-height:42px;padding:6px 4px;font-size:13.5px;font-weight:700;white-space:normal;line-height:1.2}
+#shn .snl .snlb button:disabled{opacity:.45}
+</style>
+<script id="snl-js">/* Обучающие анимации в теории «📐 Секстана» (sxt) и «⭐ Звёзд» (str) в #shn (просьба Кости 30.11.2026: «почти нет картинок»). Префикс snl.
+ shn-js и sno-js не правятся: схемы встают в темы через window.SNOF[инструмент+номер темы] (заглушка .snlm, её наполняет этот блок), а две новые темы секстана
+ («🔭 Как устроен секстан» — перед «Поправкой индекса», «☀️ Как взять высоту Солнца» — после неё) вставляются в #snoth наблюдателем как details.snlt (не .nxth: номера тем и вопросов sno-js не меняются).
+ Уроки «▶ По шагам» (n шагов): подпись шага и кнопки «◀ Назад / Вперёд ▶ / ↺ Сначала» меняются сразу по нажатию, переход к шагу анимируется. Живые схемы (n = 0) крутятся по кругу.
+ Кадры — одна петля requestAnimationFrame ≈30 кадров/с только для схем на экране (IntersectionObserver); при открытии темы схема начинается заново; prefers-reduced-motion — сразу последний кадр.
+ Числа — из примеров «📋 Заполнить примером» (EX в sno-js), посчитаны shn-js и сверены вручную (см. комментарии у схем). Проверка: SNLTEST, тест «Уроки секстана и звёзд» в tests/e2e.js. */
+(function(){var el=document.getElementById("shn");if(!el||!window.MutationObserver)return;
+var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},Rd=Math.PI/180,NID=0,
+ C={i:"var(--ink)",m:"var(--mute)",a:"var(--acc)",g:"var(--ok)",r:"var(--snr)",b:"var(--snb)",y:"var(--sny)",l:"var(--line)",bg:"var(--bg)",n:"#0b1733",w:"#ffffff"},
+ RM=function(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}};
+function c(k){return C[k]||k}
+function f1(x){return(+x).toFixed(1)}
+function o2(x){return(+x).toFixed(2)}
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function lp(a,b,k){return a+(b-a)*k}
+function ea(x){x=cl(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function q(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function tx(x,y,s,k,a,z,o,b){return'<text x="'+f1(x)+'" y="'+f1(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+c(k||"i")+(z?';font-size:'+z+'px':'')+(b?';font-weight:800':'')+(o!=null?';opacity:'+o2(o):'')+'">'+s+'</text>'}
+function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function ci(x,y,r,f,s,w,o,da){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5):'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(sw||1.5):'')+'"/>'}
+function pa(d,s,w,f,o,da,so){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||2)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+(so!=null?';stroke-opacity:'+o2(so):'')+'"/>'}
+function pl(P,k,w,da,o){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function pt(x,y,r,a){return[x+r*Math.cos(a*Rd),y+r*Math.sin(a*Rd)]}
+function P2(p,r,a){return pt(p[0],p[1],r,a)}
+/* дуга окружности: углы в градусах, как в SVG (0 — вправо, 90 — вниз) */
+function ap(x,y,r,a1,a2){var p=function(a){var z=pt(x,y,r,a);return f1(z[0])+" "+f1(z[1])};return"M"+p(a1)+" A"+f1(r)+" "+f1(r)+" 0 "+(Math.abs(a2-a1)>180?1:0)+" "+(a2>a1?1:0)+" "+p(a2)}
+function ar(x1,y1,x2,y2,k,w,o){var a=Math.atan2(y2-y1,x2-x1),h=8,p=function(s){return f1(x2-h*Math.cos(a+s))+","+f1(y2-h*Math.sin(a+s))};
+ return ln(x1,y1,x2,y2,k,w,null,o)+'<polygon points="'+p(.45)+" "+f1(x2)+","+f1(y2)+" "+p(-.45)+'" style="fill:'+c(k)+(o!=null?';fill-opacity:'+o2(o):'')+'"/>'}
+/* часть ломаной P длиной fr (0…1) — луч «прорисовывается» */
+function part(P,fr){var S=[],T=0,j;for(j=1;j<P.length;j++){var d=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]);S.push(d);T+=d}
+ var lim=T*cl(fr,0,1),out=[P[0]];for(j=1;j<P.length;j++){if(lim>=S[j-1]){out.push(P[j]);lim-=S[j-1]}else{var k=S[j-1]?lim/S[j-1]:0;out.push([lp(P[j-1][0],P[j][0],k),lp(P[j-1][1],P[j][1],k)]);break}}return out}
+function clip(id,x,y,r,inner){return'<clipPath id="'+id+'"><circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(r)+'"/></clipPath><g clip-path="url(#'+id+')">'+inner+'</g>'}
+function sun(x,y,r,o){return ci(x,y,r,"y","y",1.5,o==null?1:o)}
+
+/* ================= 📐 Секстан ================= */
+/* 1. Как устроен секстан. Большое зеркало I на оси алидады, малое H перед трубой. Луч Солнца на высоте SUN приходит в I слева сверху (d = (cos h, sin h)),
+ отражается к H (u = H − I) и от H — в трубу к глазу. Нормаль большого зеркала при отсчёте g: N0 + g/2 (N0 — нормаль, при которой зеркала параллельны).
+ При g = SUN отражённый луч точно идёт по u — Солнце «садится» на горизонт; угол зеркал 15° даёт отсчёт 30° (двойное отражение). Алидада: угол 100° + g/2. */
+var I0=[150,75],H0=[70,150],EY=[190,150],SUN=30,AR=150,UX=H0[0]-I0[0],UY=H0[1]-I0[1],UL=Math.hypot(UX,UY);UX/=UL;UY/=UL;
+var N0=Math.atan2(UY,UX-1)/Rd,NH=Math.atan2(-UY,1-UX)/Rd;
+function devD(i,k,t,o){var g=[0,12*k,12,30,lp(12,30,k),30][i],h="",I=I0,H=H0,
+ lab=function(s,x,y,v,a){return s>i?"":tx(x,y,v,s==i?"a":"m",a)};
+ h+=rc(0,150,62,10,"b",.22)+ln(0,150,62,150,"b",1.6)+(i>=3?tx(4,174,L("горизонт","horizon","горизонт"),"m"):"")+ln(62,150,EY[0]-4,150,"m",1.2,"4 4",i>=3?.9:.35);
+ var hf=i==0,A1=P2(I,AR,95),A2=P2(I,AR,138);
+ h+=ln(I[0],I[1],A1[0],A1[1],hf?"a":"m",3)+ln(I[0],I[1],A2[0],A2[1],hf?"a":"m",3)+pa(ap(I[0],I[1],AR,95,138),hf?"a":"m",6);
+ for(var gg=0;gg<=70;gg+=10){var aa=100+gg/2,q1=P2(I,AR-8,aa),q2=P2(I,AR+3,aa);h+=ln(q1[0],q1[1],q2[0],q2[1],"i",1.2);if(gg%20==0){var q3=P2(I,AR+14,aa);h+=tx(q3[0],q3[1]+4,gg,"m","middle")}}
+ h+=lab(0,20,216,L("лимб","arc","лімб"))+lab(0,157,114,L("рама","frame","рама"));
+ var a=100+g/2,AE=P2(I,AR-3,a),AM=P2(I,112,a);h+=ln(I[0],I[1],AE[0],AE[1],i==1?"a":"i",3.5)+ci(AE[0],AE[1],7,"bg",i==1?"a":"i",2);
+ h+=lab(1,AM[0]+12,AM[1]+4,L("алидада","index arm","алідада"))+lab(1,AE[0]+12,AE[1]-8,L("барабан","drum","барабан"));
+ if(i==5){var AQ=P2(I,AR-24,a);h+=tx(AQ[0]+4,AQ[1],"30°","a","middle",14,null,1)}
+ var ht=i==2;h+=rc(96,143,82,14,"bg",1,ht?"a":"i",2,3)+ci(EY[0]+4,150,4,"i")+lab(2,137,137,L("труба","telescope","труба"),"middle")+lab(2,196,137,L("глаз","eye","око"),"middle");
+ var nI=N0+g/2,m1=P2(I,13,nI+90),m2=P2(I,-13,nI+90);
+ if(i==5){var z1=P2(I,28,N0+90),z2=P2(I,-28,N0+90),w1=P2(I,28,nI+90),w2=P2(I,-28,nI+90),zl=P2(I,38,N0+97.5);
+  h+=ln(z1[0],z1[1],z2[0],z2[1],"m",1.5,"3 3")+ln(w1[0],w1[1],w2[0],w2[1],"r",1.2,"3 3")+pa(ap(I[0],I[1],24,N0+90,nI+90),"r",2.5)+tx(zl[0],zl[1]+4,"15°","r","middle",14,null,1)}
+ h+=ln(m1[0],m1[1],m2[0],m2[1],i==1||i==5?"a":"i",5)+lab(1,166,72,L("большое зеркало","index mirror","велике дзеркало"));
+ var hd=NH+90,s1=P2(H,-12,hd),s2=P2(H,12,hd);h+=ln(H[0],H[1],s1[0],s1[1],ht?"a":"i",5)+ln(H[0],H[1],s2[0],s2[1],ht?"a":"i",1.6,"2 2")+lab(2,6,130,L("малое зеркало","horizon mirror","мале дзеркало"));
+ if(i>=3){var S=[I[0]-100*Math.cos(SUN*Rd),I[1]-100*Math.sin(SUN*Rd)];h+=sun(S[0],S[1],9);
+  if(i==3)h+=pl(part([S,I,H,[EY[0],150]],k),"y",2.5);
+  else{var d=[Math.cos(SUN*Rd),Math.sin(SUN*Rd)],n=[Math.cos(nI*Rd),Math.sin(nI*Rd)],dn=d[0]*n[0]+d[1]*n[1],ou=[d[0]-2*dn*n[0],d[1]-2*dn*n[1]];
+   h+=ln(S[0],S[1],I[0],I[1],"y",2.5)+(Math.abs(g-SUN)<.05?pl([I,H,[EY[0],150]],"y",2.5):ar(I[0],I[1],I[0]+ou[0]*UL,I[1]+ou[1]*UL,"y",2.5))}
+  var cx=252,cy=205,R=34,off=6+(SUN-g)*1.5;
+  h+=clip(o.id,cx,cy,R,rc(cx-R,cy,R,R,"b",.25)+ln(cx-R,cy,cx,cy,"b",2)+sun(cx+10,cy-off,6))+ln(cx,cy-R,cx,cy+R,"m",1)+ci(cx,cy,R,null,"i",2)+tx(cx,cy-R-6,L("вид в трубу","eyepiece view","вигляд у трубі"),"m","middle")}
+ if(i==5)h+=tx(292,24,"30° = 2 × 15°","a","end",15,null,1);
+ return h}
+
+/* 2. Поправка индекса по горизонту (пример sno-js EX.sxt.ie: 2.5′ на дуге → i = −2.5′; за дугой 1.8′ → i = +1.8′, как в «Проверь себя»). Шкала: на дуге — влево. */
+function ieD(i,k,t,o){var cx=150,cy=80,R=66,off=[16,16,lp(16,0,k),0,0][i],s=[0,0,lp(0,2.5,k),2.5,lp(2.5,-1.8,k)][i],h="";
+ h+=clip(o.id,cx,cy,R,rc(cx-R,cy,R,R,"b",.25)+ln(cx-R,cy,cx,cy,"i",2)+rc(cx,cy+off,R,R,"b",.25)+ln(cx,cy+off,cx+R,cy+off,"i",2))+ln(cx,cy-R,cx,cy+R,"m",1)+ci(cx,cy,R,null,"i",2);
+ h+=tx(117,36,L("прямо","direct","прямо"),"m","middle")+tx(184,36,L("отражение","reflected","відбиток"),"m","middle");
+ if(i==1)h+=ln(cx+6,cy,cx+6,cy+off,"r",3)+tx(cx-R-6,cy+14,L("ступенька","step","сходинка"),"r","end");
+ if(i>=3)h+=tx(cx-R-6,cy+6,"✓","g","end",18,null,1);
+ var x0=150,sc=22,y0=180;h+=ln(x0-5*sc,y0,x0+5*sc,y0,"i",1.5);
+ for(var v=-5;v<=5;v++){var xv=x0-v*sc;h+=ln(xv,y0-(v?4:8),xv,y0+(v?4:8),"i",1.2);if(v%2)h+=tx(xv,y0+19,Math.abs(v)+"′","m","middle")}
+ h+=tx(x0,y0+19,"0","m","middle")+tx(x0-5*sc,y0+34,"← "+L("на дуге","on the arc","на дузі"),"m")+tx(x0+5*sc,y0+34,L("за дугой","off the arc","за дугою")+" →","m","end");
+ var xp=x0-s*sc;if(i>=2)h+='<polygon points="'+f1(xp)+","+(y0-5)+" "+f1(xp-6)+","+(y0-15)+" "+f1(xp+6)+","+(y0-15)+'" style="fill:'+c("a")+'"/>'+tx(xp,y0-19,Math.abs(s).toFixed(1)+"′","a","middle");
+ if(i>=3){var on=s>0;h+=tx(292,30,L("отсчёт","reading","відлік")+" "+Math.abs(s).toFixed(1)+"′","i","end")+tx(292,48,on?L("на дуге","on the arc","на дузі"):L("за дугой","off the arc","за дугою"),"m","end")
+  +tx(292,74,"i = "+(on?"−":"+")+Math.abs(s).toFixed(1)+"′","a","end",15,null,1)}
+ return h}
+
+/* 2б. Поправка индекса по Солнцу (EX.sxt.ie: касание на дуге 34.0′, за дугой 30.0′): i = (за − на)/2 = (30.0 − 34.0)/2 = −2.0′; (34.0 + 30.0)/4 = 16.0′ = полудиаметр.
+ Отсчёт на дуге опускает отражение: отражённый диск касается прямого снизу; за дугой — сверху. Масштаб 1′ = 1 px, полудиаметр 16 px. */
+function suD(i,k,t,o){var A=[78,80],B=[222,80],R=56,r=16,da=i==0?lp(0,32,k):32,db=i==0?0:i==1?lp(0,32,k):32,h="";
+ function eye(P,dy,id,on){return clip(id,P[0],P[1],R,rc(P[0]-R,P[1]-R,2*R,2*R,"n",.08)+sun(P[0],P[1],r)+(on?ci(P[0],P[1]+dy,r,"y","i",1.3,.45,"3 2"):""))+ci(P[0],P[1],R,null,"i",2)}
+ h+=eye(A,da,o.id+"a",1)+eye(B,-db,o.id+"b",i>0);
+ h+=tx(A[0],158,L("на дуге 34.0′","on the arc 34.0′","на дузі 34.0′"),i==0?"a":"m","middle")+tx(B[0],158,L("за дугой 30.0′","off the arc 30.0′","за дугою 30.0′"),i==1?"a":"m","middle");
+ if(i==2)h+=tx(150,182,"i = (30.0 − 34.0) / 2 = −2.0′","a","middle",14,k,1)+tx(150,201,"(34.0 + 30.0) / 4 = 16.0′ ✓","g","middle",null,k);
+ return h}
+
+/* 3. Как взять высоту Солнца: фильтры, опустить к горизонту, барабан, покачивание (Солнце ходит дугой, нижняя точка — секстан вертикален), касание и время, отсчёт Hs = 35°20.0′ (EX.sxt.ho). */
+function hwD(i,k,t,o){var cx=150,cy=92,R=74,hz=110,sr=13,h="",sx=cx,sy,f=i==0?k:1;
+ if(i==5){var y0=66,sh=(1-k)*40,xs=function(d){return 150+(d-35+20/60)*40+sh};
+  h+=tx(150,22,L("лимб: градусы","arc: degrees","лімб: градуси"),"m","middle")+ln(16,y0,284,y0,"i",1.5);
+  for(var d=32;d<=38;d+=.5){var x=xs(d);if(x<16||x>284)continue;h+=ln(x,y0,x,y0-(d%1?5:10),"i",1.3);if(!(d%1))h+=tx(x,y0-14,d,"i","middle")}
+  h+='<polygon points="150,'+(y0+3)+" 143,"+(y0+15)+" 157,"+(y0+15)+'" style="fill:'+c("a")+'"/>'+tx(150,y0+31,"35°","a","middle",15,null,1);
+  var y1=150,xm=function(m){return 150+(m-20)*25-sh};h+=tx(150,y1-30,L("барабан: минуты","drum: minutes","барабан: хвилини"),"m","middle")+ln(16,y1,284,y1,"i",1.5);
+  for(var m=14;m<=26;m++){var xx=xm(m);if(xx<16||xx>284)continue;h+=ln(xx,y1,xx,y1-8,"i",1.3);if(!(m%2))h+=tx(xx,y1+17,m+"′","i","middle")}
+  h+=ln(150,y1-14,150,y1+4,"a",3)+tx(150,y1+34,"20.0′","a","middle",15,null,1)+tx(150,212,"Hs = 35°20.0′","a","middle",17,k,1);return h}
+ sy=i==0?40:i==1?lp(40,86,k):i==2?lp(86,hz-sr,k):hz-sr;
+ var ph=0;if(i==3){ph=t==null?.45:.8*Math.sin(2*Math.PI*t/2400);sx=cx+75*Math.sin(ph);sy=hz-sr-55*(1-Math.cos(ph))}
+ var inn=rc(cx-R,hz,2*R,R,"b",.25)+ln(cx-R,hz,cx+R,hz,"i",2);
+ if(i==3||i==4){var P=[];for(var u=-.9;u<=.91;u+=.1)P.push([cx+75*Math.sin(u),hz-sr-55*(1-Math.cos(u))]);inn+=pl(P,"m",1.3,"4 4")}
+ inn+=ci(sx,sy,sr+9,"y",null,0,.3*(1-f))+sun(sx,sy,sr)+rc(cx-R,cy-R,2*R,2*R,"n",.3*f);
+ if(i==4)inn+=ln(cx,hz-4,cx,hz+8,"g",3);
+ h+=clip(o.id,cx,cy,R,inn)+ci(cx,cy,R,null,"i",2);
+ var px=lp(44,0,f);h+=rc(240+px,34,32,24,"n",.75*Math.min(1,f+.2),"i",1.2,3)+rc(250+px,46,32,24,"n",.75*Math.min(1,f+.2),"i",1.2,3)+tx(296,22,L("светофильтры","shades","світлофільтри"),i==0?"a":"m","end");
+ if(i==3)h+=tx(cx,188,"↶ "+L("покачивай секстан","rock the sextant","погойдуй секстан")+" ↷","a","middle");
+ if(i==4)h+=tx(cx,188,L("касание — нижняя точка дуги","contact at the lowest point","дотик — нижня точка дуги"),"g","middle")+tx(262,140,"⏱","i","middle",22)+tx(262,162,L("время","time","час"),"a","middle")+tx(262,178,"UTC","a","middle");
+ if(i==1||i==2)h+=ar(250,96,250,128,"a",2.5)+tx(262,150,L("вниз","down","вниз"),"a","middle");
+ return h}
+
+/* 4. Поправки высоты (EX.sxt.ho: Hs 35°20.0′, i +1.0′, e 15 м, нижний край, ноябрь): 35°20.0′ + 1.0′ = 35°21.0′; dip 1.76·√15 = 6.8′ → 35°14.2′ (видимая);
+ рефракция −1.4′ → 35°12.8′; полудиаметр +16.2′ (23.11; shn-js берёт по дате, сегодня может быть 16.3′) → 35°29.0′; параллакс +0.1′ → Ho = 35°29.1′ (как в теме «Рефракция…»). */
+var CV=["35°20.0′","35°21.0′","35°14.2′","35°12.8′","35°29.0′","35°29.1′","35°29.1′"],CD=["","+1.0′","−6.8′","−1.4′","+16.2′","+0.1′",""],CN=["Hs","i","dip","R","SD","px","Ho"];
+function crD(i,k,t,o){var h="";
+ if(i==0){var E=[40,120],S=[E[0]+150*Math.cos(35*Rd),E[1]-150*Math.sin(35*Rd)];h+=rc(0,120,300,30,"b",.2)+ln(0,120,300,120,"i",2)+ci(E[0],E[1]-2,4,"i")+pl(part([E,S],k),"y",2.5)+sun(S[0],S[1],10)
+  +pa(ap(E[0],E[1],52,-35,0),"a",2)+tx(E[0]+60,E[1]-14,"Hs","a",null,14,null,1)+tx(292,140,L("видимый горизонт","visible horizon","видимий горизонт"),"m","end")}
+ else if(i==1){var x0=150,sc=26,y0=90,s=lp(0,-1,k);h+=ln(x0-4*sc,y0,x0+4*sc,y0,"i",1.5);for(var v=-4;v<=4;v++){var xv=x0-v*sc;h+=ln(xv,y0-(v?4:8),xv,y0+(v?4:8),"i",1.2);if(!(v%2))h+=tx(xv,y0+20,v?Math.abs(v)+"′":"0","m","middle")}
+  var xp=x0-s*sc;h+='<polygon points="'+f1(xp)+","+(y0-5)+" "+f1(xp-6)+","+(y0-15)+" "+f1(xp+6)+","+(y0-15)+'" style="fill:'+c("a")+'"/>'+tx(x0-4*sc,y0+38,"← "+L("на дуге","on the arc","на дузі"),"m")+tx(x0+4*sc,y0+38,L("за дугой","off the arc","за дугою")+" →","m","end")
+  +tx(150,40,L("1.0′ за дугой → i = +1.0′","1.0′ off the arc → i = +1.0′","1.0′ за дугою → i = +1.0′"),"a","middle",14,null,1)}
+ else if(i==2){var O=[150,420],RE=300,Ey=[40,70],dx=O[0]-Ey[0],dy=O[1]-Ey[1],dd=Math.hypot(dx,dy),al=Math.asin(RE/dd)/Rd,ta=Math.atan2(dy,dx)/Rd-al,tl=Math.sqrt(dd*dd-RE*RE),Tp=P2(Ey,tl,ta),Ts=P2(Ey,lp(0,tl,k),ta),sy=O[1]-Math.sqrt(RE*RE-110*110);
+  h+=pa(ap(O[0],O[1],RE,236,304)+" L300 150 L0 150 Z",null,0,"b",.2)+pa(ap(O[0],O[1],RE,236,304),"b",2)+pa("M26 "+f1(sy-6)+" L54 "+f1(sy-6)+" L50 "+f1(sy+3)+" L30 "+f1(sy+3)+" Z","i",1.5,"bg",1)+ln(40,sy-6,Ey[0],Ey[1],"i",2)+ci(Ey[0],Ey[1],4,"a")
+   +ln(Ey[0],Ey[1],290,Ey[1],"m",1.5,"5 4")+tx(290,Ey[1]-8,L("горизонталь глаза","eye level","горизонталь ока"),"m","end")+ln(Ey[0],Ey[1],Ts[0],Ts[1],"a",2.5)+tx(Tp[0]+6,Tp[1]+22,L("видимый горизонт","visible horizon","видимий горизонт"),"a","end")
+   +pa(ap(Ey[0],Ey[1],70,0,ta*k),"r",2.5)+tx(Ey[0]+78,Ey[1]+16,"dip","r",null,14,k,1)+tx(46,112,"e = 15 "+L("м","m","м"),"i")+tx(8,22,"dip = 1.76′·√15 = 6.8′","i")}
+ else if(i==3){var E3=[40,130],S0=[270,80],Cc=[150,85],ux=Cc[0]-E3[0],uy=Cc[1]-E3[1],ul=Math.hypot(ux,uy),dl=Math.hypot(S0[0]-E3[0],S0[1]-E3[1]),AS=[E3[0]+ux/ul*dl,E3[1]+uy/ul*dl];
+  h+=rc(0,132,300,20,"b",.2)+ln(0,132,300,132,"i",2);[96,108,120].forEach(function(y){h+=ln(0,y,300,y,"b",1,"2 5",.5)});
+  h+=tx(8,90,L("атмосфера","atmosphere","атмосфера"),"b")+ci(S0[0],S0[1],11,null,"y",2,null,"3 3")
+   +ln(E3[0],E3[1],AS[0],AS[1],"m",1.3,"5 4",k)+sun(AS[0],AS[1],11,k)+tx(AS[0]-16,AS[1]+5,L("видно здесь","seen here","видно тут"),"a","end",null,k)
+   +'<path d="M'+S0[0]+" "+S0[1]+" Q"+Cc[0]+" "+Cc[1]+" "+E3[0]+" "+E3[1]+'" pathLength="1" style="fill:none;stroke:'+c("y")+';stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:'+o2(1-k)+'"/>'
+   +ci(E3[0],E3[1]-2,4,"i")+tx(S0[0]+14,S0[1]+30,L("на самом деле","really here","насправді"),"m","end")+tx(8,22,L("рефракция −1.4′","refraction −1.4′","рефракція −1.4′"),"i")}
+ else if(i==4){h+=rc(0,130,300,20,"b",.2)+ln(0,130,300,130,"i",2)+ci(150,84,46,"y","y",1.5,.55)+ci(150,84,3,"i")+ar(150,130,150,lp(126,88,k),"a",2.5)
+  +tx(160,112,"+16.2′","a",null,14,null,1)+tx(204,90,L("центр","centre","центр"),"m")+tx(204,150,L("нижний край","lower limb","нижній край"),"m")+tx(8,22,L("нижний край → центр","lower limb → centre","нижній край → центр"),"i")}
+ else if(i==5){var Ce=[70,120],Ob=[70,75],Sn=[285,58];h+=ci(Ce[0],Ce[1],45,"b","b",1.5,.18)+ci(Ce[0],Ce[1],3,"i")+ci(Ob[0],Ob[1],4,"a")+tx(70,150,L("Земля","Earth","Земля"),"b","middle")
+  +ln(20,75,130,75,"m",1.2,"4 4")+ln(Ob[0],Ob[1],lp(Ob[0],Sn[0],k),lp(Ob[1],Sn[1],k),"a",2)+ln(Ce[0],Ce[1],lp(Ce[0],Sn[0],k),lp(Ce[1],Sn[1],k),"m",1.5,"5 4")+sun(Sn[0],Sn[1],10)
+  +tx(8,22,L("параллакс Солнца ≈ +0.1′","Sun’s parallax ≈ +0.1′","паралакс Сонця ≈ +0.1′"),"i")+tx(292,140,L("из центра Земли","from the Earth’s centre","з центру Землі"),"m","end")}
+ else{var R6=[["Hs","35°20.0′"],["i","+1.0′"],["dip","−6.8′"],["R","−1.4′"],["SD","+16.2′"],["px","+0.1′"]];
+  R6.forEach(function(r,j){var o3=cl(k*7-j,0,1);h+=tx(100,22+j*17,r[0],"m",null,null,o3)+tx(210,22+j*17,r[1],"i","end",null,o3)});h+=ln(96,116,214,116,"i",1.5)+tx(100,138,"Ho","a",null,15,null,1)+tx(210,138,"35°29.1′","a","end",15,k,1)}
+ var line=i==0?"Hs = "+CV[0]:i==6?"Ho = "+CV[6]:CV[i-1]+" "+CD[i].charAt(0)+" "+CD[i].slice(1)+" = "+CV[i];h+=tx(150,172,line,"a","middle",14,null,1);
+ for(var j=0;j<7;j++){var x=8+j*41;h+=rc(x,184,37,24,j<i?"a":"bg",j<i?.18:1,j==i?"a":"l",j==i?2.5:1,5)+tx(x+18.5,201,CN[j],j<=i?"i":"m","middle")}
+ return h}
+
+/* 5. Широта в полдень (EX.sxt.noon: 23.11.2026, 30°08′E → полдень 09:45:49 UTC, δ 20°22.6′S, Hs 28°29.6′ → Ho 28°37.3′):
+ z = 90° − 28°37.3′ = 61°22.7′; Солнце на юге: φ = z + δ = 61°22.7′ − 20°22.6′ = 41°00.1′ ≈ 41°00′N (shn-js: 41°00.0′, считает без округления).
+ Небесный меридиан: P на высоте φ = 41° над N, экватор Q на 90° − φ = 49° над S, Солнце на 49° − 20.4° = 28.6° над S. */
+function hy(u){return 150-110*(1-.75*u*u)}
+function noD(i,k){var h="";
+ if(i<3){var u=i==0?lp(-1,-.4,k):i==1?lp(-.4,0,k):lp(0,.7,k),P=[],G=[],uu;
+  h+=rc(8,150,134,14,"b",.22)+ln(8,150,142,150,"i",2)+tx(14,180,L("В","E","Сх"),"m","middle")+tx(75,180,L("Ю","S","Пд"),"m","middle")+tx(136,180,L("З","W","Зх"),"m","middle");
+  for(uu=-1;uu<=1.001;uu+=.1)P.push([75+60*uu,hy(uu)]);h+=pl(P,"m",1.3,"4 4");
+  for(uu=-1;uu<=u+.001;uu+=.05)G.push([165+62*(uu+1),hy(uu)]);G.push([165+62*(u+1),hy(u)]);
+  h+=ar(165,150,292,150,"i",1.5)+ar(165,150,165,26,"i",1.5)+tx(172,14,L("высота","altitude","висота"),"m")+pl(G,"a",2.5)+ci(165+62*(u+1),hy(u),4,"a")+sun(75+60*u,hy(u),8);
+  if(i>=1){var o1=i==1?k:1;h+=ln(165,40,292,40,"g",1.5,"5 4",o1)+tx(292,34,"Hs max = 28°29.6′","g","end",null,o1)+ln(227,146,227,156,"g",2,null,o1)+tx(227,172,"09:45:49 UTC","g","middle",null,o1)}
+  if(i==1)h+=tx(75,26,L("кульминация","culmination","кульмінація"),"g","middle",null,k);
+  if(i==2)h+=tx(228,200,"Ho = 28°37.3′","a","middle",15,k,1);
+  return h}
+ var O=[150,140],Rm=105,A=function(a,s){return[O[0]+s*Rm*Math.cos(a*Rd),O[1]-Rm*Math.sin(a*Rd)]},Sp=A(28.62,1),Q=A(49,1),P=A(41,-1),o4=i==4?k:1;
+ h+=pa(ap(150,140,Rm,180,360),"m",1.5)+rc(30,140,240,12,"b",.22)+ln(30,140,270,140,"i",2)+tx(24,145,"N","i","end",14,null,1)+tx(276,145,"S","i",null,14,null,1)
+  +ln(O[0],O[1],150,35,"m",1.3,"4 4")+tx(150,28,"Z","i","middle",14,null,1)+ln(O[0],O[1],Sp[0],Sp[1],"y",2.5)+sun(Sp[0],Sp[1],8)+ci(O[0],O[1],3,"i");
+ var zk=i==3?k:1;h+=pa(ap(150,140,40,-90,lp(-90,-28.62,zk)),"a",2.5)+tx(pt(150,140,54,-62)[0],pt(150,140,54,-62)[1]+4,"z","a","middle",15,null,1);
+ if(i==3)h+=tx(150,178,"z = 90° − 28°37.3′ = 61°22.7′","a","middle",14,k,1);
+ else{h+=ln(O[0],O[1],Q[0],Q[1],"b",2,null,o4)+tx(Q[0]+8,Q[1]-4,"Q","b",null,14,o4,1)+ln(O[0],O[1],P[0],P[1],"g",2,null,o4)+tx(P[0]-8,P[1]-4,"P","g","end",14,o4,1)
+  +pa(ap(150,140,76,-49,-28.62),"b",2.5,null,null,null,o4)+tx(pt(150,140,88,-39)[0]+2,pt(150,140,88,-39)[1]+4,"δ","b","middle",15,o4,1)
+  +pa(ap(150,140,32,180,221),"g",2.5,null,null,null,o4)+tx(pt(150,140,46,199)[0],pt(150,140,46,199)[1]+4,"φ","g","middle",15,o4,1)
+  +tx(150,174,"φ = z + δ = 61°22.7′ − 20°22.6′","i","middle",null,o4)+tx(150,196,"φ ≈ 41°00′ N","a","middle",16,o4,1)}
+ return h}
+
+/* ================= ⭐ Звёзды ================= */
+/* 6. Навигационные сумерки: Солнце опускается от 0° до −15° (живая схема, по кругу). 0…−6° гражданские, −6…−12° навигационные, ниже −12° горизонт пропадает.
+ Яркие звёзды видны примерно с −3° (так советует и приложение: 🟢 от −3° до −12°). Пример EX.str.pick: 23.11.2026 15:10 UTC — Солнце −6.8°. */
+var TWS=[[96,46,3],[78,52,3],[205,30,3],[262,64,5],[120,18,5],[160,58,5],[240,16,6],[20,70,7],[100,84,8],[188,86,8],[280,30,8],[58,34,9],[140,40,9]];
+function twD(i,k,t){var dep=t==null?8:15*ea(Math.min(1,(t%10000)/8000)),h="",nt=cl(dep/12,0,1),hz=dep<9?1:cl(1-(dep-9)/3.5,.12,1),Y=110,sy=Y+4.5*dep;
+ h+=rc(0,0,300,Y,"b",.35*(1-nt))+rc(0,0,300,Y,"n",.88*nt);
+ TWS.forEach(function(s){var o=cl((dep-s[2]+1)/2,0,1);if(o>0)h+=ci(s[0],s[1],s[2]<5?2.4:1.6,"w",null,0,o)});
+ h+=rc(0,Y,300,102,"b",.12)+ln(0,Y,300,Y,"i",2.2,null,hz)+tx(8,Y-8,L("горизонт","horizon","горизонт"),"i",null,null,hz);
+ var B=[[0,6,L("гражданские","civil","громадянські")],[6,12,L("навигационные","nautical","навігаційні")],[12,18,L("астрономические","astronomical","астрономічні")]];
+ B.forEach(function(b,j){var y1=Y+4.5*b[0],on=dep>=b[0]&&dep<b[1]||(j==2&&dep>=18);h+=rc(130,y1,166,27,j==1?"g":"m",on?.32:.1,j==1?"g":null,1)+tx(138,y1+18,b[2],on?"i":"m")+tx(124,y1+4,b[0]?"−"+b[0]+"°":"0°","m","end")});
+ h+=tx(124,Y+4.5*18+4,"−18°","m","end")+ln(70,sy,128,sy,"y",1.5,"3 3")+ci(70,sy,9,"y","y",1.5,.55,"3 2")+tx(8,22,L("Солнце","Sun","Сонце")+" −"+dep.toFixed(1)+"°","i");
+ var st=dep<3?[L("Светло: звёзд ещё нет","Light: no stars yet","Світло: зірок ще немає"),"m"]:dep<6?[L("Видны яркие звёзды — можно начинать","Bright stars appear — you may start","Видно яскраві зірки — можна починати"),"a"]
+  :dep<=11?[L("✓ Звёзды и горизонт — бери высоты","✓ Stars and horizon — take sights","✓ Зірки й горизонт — бери висоти"),"g"]:[L("Темно: горизонта не видно","Dark: no horizon to see","Темно: горизонту не видно"),"r"];
+ return h+tx(150,214,st[0],st[1],"middle",null,null,1)}
+
+/* 7. Высотная линия (EX.str.fix, счислимое 41°00′N 30°00′E). Альтаир: Ho 52°19.2′, Hc 52°26.8′ → p = −7.6′ (от светила), Zn 217.5°; Альферац +5.5 к, Zn 95.7°; Кохаб +2.7 к, Zn 340.1°.
+ Место 41°05.0′N 30°08.0′E: на север 5.0 мили, на восток 8.0′·cos41° = 6.04 мили; невязка √(5.0² + 6.04²) = 7.8 мили, atan2(6.04, 5.0) = 50.4° (shn-js 50.3°).
+ Проверка линий: 6.04·sin Zn + 5.0·cos Zn = p → Альтаир −7.64, Альферац 5.51, Кохаб 2.65. Масштаб 8 px на милю. */
+var LS=[[217.5,-7.6,"a"],[95.7,5.5,"g"],[340.1,2.7,"b"]];
+function lpD(i,k){var D=[130,135],M=function(x,y){return[D[0]+8*x,D[1]-8*y]},h="",Z=LS[0][0]*Rd,sz=Math.sin(Z),cz=Math.cos(Z);
+ function lop(z,p,col,o){var s=Math.sin(z*Rd),cc=Math.cos(z*Rd),A=M(p*s,p*cc),a=M(p*s-12*cc,p*cc+12*s),b=M(p*s+12*cc,p*cc-12*s);return ln(a[0],a[1],b[0],b[1],col,2.5,null,o)}
+ h+=ar(22,52,22,22,"i",2)+tx(22,66,"N","i","middle",14,null,1)+ln(250,222,290,222,"i",2)+ln(250,217,250,227,"i",1.5)+ln(290,217,290,227,"i",1.5)+tx(270,212,"5 "+L("миль","nm","миль"),"m","middle");
+ var Az=M(9*sz,9*cz);if(i>=1)h+=ar(D[0],D[1],lp(D[0],Az[0],i==1?k:1),lp(D[1],Az[1],i==1?k:1),"a",1.8)+tx(Az[0]-4,Az[1]+18,L("к Альтаиру 217.5°","to Altair 217.5°","до Альтаїра 217.5°"),"a","middle");
+ if(i>=2){var p=-7.6*(i==2?k:1),B=M(p*sz,p*cz);h+=ln(D[0],D[1],B[0],B[1],"r",2.5,"5 3")+ci(B[0],B[1],4,"r")+tx(B[0]-8,B[1]+2,"p = −7.6′","r","end",null,i==2?k:1)}
+ if(i>=3){h+=lop(217.5,-7.6,"a",i==3?k:1);var C3=M(-7.6*sz,-7.6*cz),e1=[-cz,sz],e2=[sz,cz],q1=[C3[0]+8*e1[0],C3[1]-8*e1[1]],q3=[C3[0]+8*e2[0],C3[1]-8*e2[1]];
+  h+=pl([q1,[q1[0]+q3[0]-C3[0],q1[1]+q3[1]-C3[1]],q3],"a",1.5)+tx(250,24,L("высотная линия","line of position","лінія положення"),"a","end",null,i==3?k:1)}
+ if(i>=4){h+=lop(95.7,5.5,"g",k)+lop(340.1,2.7,"b",k);var Fx=M(6.04,5.0);h+=ln(D[0],D[1],Fx[0],Fx[1],"i",1.5,"2 3",k)+ci(Fx[0],Fx[1],6,null,"r",2.5,null)+ci(Fx[0],Fx[1],2.5,"r")
+  +tx(Fx[0]+12,Fx[1]-10,L("место","fix","місце"),"r",null,14,k,1)+tx(180,60,L("Альферац","Alpheratz","Альферац"),"g",null,null,k)+tx(30,138,L("Кохаб","Kochab","Кохаб"),"b",null,null,k)
+  +tx(150,232,L("невязка 7.8 мили → 50.3°","DR to fix 7.8 nm → 50.3°","нев’язка 7.8 милі → 50.3°"),"i","middle",null,k)}
+ h+=rc(D[0]-5,D[1]-5,10,10,"i",1)+tx(D[0]-10,D[1]+4,L("счисл.","DR","счисл."),"m","end");
+ return h}
+
+/* 8. Широта по Полярной (EX.str.pol: Ho 41°08.1′, поправка −3.1′ → φ 41°05.0′N, азимут 0.8°). Высота полюса мира P = широта. Полярная в 2026 г. — склонение около 89°22′,
+ то есть в ~37′ (0.6°) от полюса; за звёздные сутки обходит его против часовой стрелки (если смотреть на север). Высота Полярной ≈ φ + 37′·sin θ, поправка ≈ −37′·sin θ.
+ В примере звезда на 3.1′ выше P и восточнее (азимут 0.8° ≈ 0.62°/cos41°): sin θ = 3.1/37.3. Последний кадр (reduced motion) — именно он. */
+var PD=37.3,TH0=Math.asin(3.1/37.3);
+function poD(i,k,t){var th=t==null?TH0:TH0+2*Math.PI*t/9000,h="",Ob=[40,172],ph=41.08,P=P2(Ob,130,-ph),v=PD*Math.sin(th),
+ Z=[245,82],r=34,Sz=[Z[0]+r*Math.cos(th),Z[1]-r*Math.sin(th)],Sm=[P[0]+9*Math.cos(th),P[1]-9*Math.sin(th)];
+ h+=rc(0,172,205,16,"b",.22)+ln(0,172,205,172,"i",2)+tx(200,203,L("на север →","looking north →","на північ →"),"m","end")+ci(Ob[0],Ob[1]-3,4,"a")
+  +ln(Ob[0],Ob[1]-3,P[0],P[1],"g",2)+pa(ap(Ob[0],Ob[1]-3,42,-ph,0),"g",2.5)+tx(Ob[0]+50,Ob[1]-16,"φ","g",null,15,null,1)
+  +ci(P[0],P[1],9,null,"m",1,null,"2 2")+ln(P[0]-4,P[1],P[0]+4,P[1],"i",1.5)+ln(P[0],P[1]-4,P[0],P[1]+4,"i",1.5)+ci(Sm[0],Sm[1],3,"y","y",1)+tx(P[0]-12,P[1]-12,"P","i","end",14,null,1)
+  +tx(8,22,L("высота полюса P = широта φ","altitude of the pole P = latitude","висота полюса P = широта φ"),"i");
+ h+=ci(Z[0],Z[1],46,"bg","i",1.5)+ci(Z[0],Z[1],r,null,"m",1,null,"3 3")+ln(Z[0]-44,Z[1],Z[0]+44,Z[1],"g",1.3,"5 3")+ln(Sz[0],Sz[1],Sz[0],Z[1],"r",2)
+  +ln(Z[0]-4,Z[1]-4,Z[0]+4,Z[1]+4,"i",1.5)+ln(Z[0]-4,Z[1]+4,Z[0]+4,Z[1]-4,"i",1.5)+ci(Sz[0],Sz[1],4.5,"y","y",1.2)+tx(Z[0],Z[1]-52,L("увеличено","zoomed in","збільшено"),"m","middle")
+  +tx(Z[0],Z[1]+66,(v>=0?L("выше P на ","above P by ","вище P на "):L("ниже P на ","below P by ","нижче P на "))+Math.abs(v).toFixed(1)+"′","i","middle")
+  +tx(Z[0],Z[1]+84,L("поправка ","correction ","поправка ")+(v>0.05?"−":v<-0.05?"+":"")+Math.abs(v).toFixed(1)+"′","a","middle",14,null,1);
+ return h}
+
+/* ---------- каталог схем: t заголовок, h высота viewBox, n шагов (0 — живая по кругу), s подписи шагов, cap подпись под схемой, d(шаг, k 0…1, t мс | null, {id}), ms длительность перехода ---------- */
+var F={
+ sxtDev:{h:250,n:6,ms:1500,d:devD,t:function(){return L("Как устроен секстан","How a sextant works","Як влаштований секстан")},
+  cap:function(){return L("Схема, не в масштабе. Отсчёт на лимбе = 2 × угол между зеркалами.","Not to scale. Arc reading = 2 × angle between the mirrors.","Схема, не в масштабі. Відлік на лімбі = 2 × кут між дзеркалами.")},
+  s:function(){return[L("Рама держит все части. Внизу — лимб, дуга с градусами. Цифры на нём «двойные» — почему, покажет последний шаг.","The frame holds all the parts. At the bottom is the arc with degrees. Its numbers are “doubled” — the last step shows why.","Рама тримає всі частини. Унизу — лімб, дуга з градусами. Цифри на ньому «подвійні» — чому, покаже останній крок."),
+   L("Алидада — подвижная линейка на оси вверху. На оси стоит большое зеркало, оно поворачивается вместе с алидадой. Внизу на алидаде — указатель градусов и барабан для минут.","The index arm swings on a pivot at the top. The index mirror sits on the pivot and turns with the arm. At the lower end are the pointer for degrees and the drum for minutes.","Алідада — рухома лінійка на осі вгорі. На осі стоїть велике дзеркало, воно повертається разом з алідадою. Унизу на алідаді — покажчик градусів і барабан для хвилин."),
+   L("Малое зеркало и труба закреплены неподвижно. Половина малого зеркала посеребрена, другая — прозрачное стекло: в трубе видно и горизонт напрямую, и то, что пришло от большого зеркала.","The horizon mirror and the telescope are fixed. Half of the horizon mirror is silvered, the other half is clear glass: in the telescope you see the horizon directly and what comes from the index mirror.","Мале дзеркало і труба закріплені нерухомо. Половина малого дзеркала посріблена, друга — прозоре скло: у трубі видно і горизонт напряму, і те, що прийшло від великого дзеркала."),
+   L("Путь луча: Солнце → большое зеркало → малое зеркало → глаз. Через прозрачную половину глаз прямо видит горизонт (пунктир). В трубе Солнце «сидит» на горизонте.","The light path: Sun → index mirror → horizon mirror → eye. Through the clear half the eye sees the horizon directly (dashed). In the telescope the Sun “sits” on the horizon.","Шлях променя: Сонце → велике дзеркало → мале дзеркало → око. Крізь прозору половину око прямо бачить горизонт (пунктир). У трубі Сонце «сидить» на горизонті."),
+   L("Алидада стоит на меньшем угле — отражённый луч идёт мимо, в трубе Солнце выше горизонта. Двигаешь алидаду: зеркало поворачивается, Солнце опускается и садится на горизонт. На лимбе — высота Солнца, здесь 30°.","The arm is set lower — the reflected ray misses, and in the telescope the Sun is above the horizon. Move the arm: the mirror turns, the Sun comes down and sits on the horizon. The arc shows the Sun’s altitude, here 30°.","Алідада стоїть на меншому куті — відбитий промінь іде повз, у трубі Сонце вище горизонту. Рухаєш алідаду: дзеркало повертається, Сонце опускається й сідає на горизонт. На лімбі — висота Сонця, тут 30°."),
+   L("Двойное отражение: большое зеркало повернулось от положения «параллельно малому» на 15°, а луч — на 30°. Отсчёт на лимбе = 2 × угол между зеркалами, поэтому каждый градус дуги подписан как два.","Double reflection: the index mirror turned 15° away from “parallel to the horizon mirror”, and the ray turned 30°. Arc reading = 2 × angle between the mirrors, so each degree of the arc is marked as two.","Подвійне відбиття: велике дзеркало повернулося від положення «паралельно малому» на 15°, а промінь — на 30°. Відлік на лімбі = 2 × кут між дзеркалами, тому кожен градус дуги підписаний як два.")]}},
+ sxtIe:{h:220,n:5,ms:1400,d:ieD,t:function(){return L("Поправка индекса по горизонту","Index error by the horizon","Поправка індексу за горизонтом")},
+  cap:function(){return L("Запомни: «on — off, off — on»: на дуге — отнимай, за дугой — прибавляй.","Remember: “on — off, off — on”: on the arc subtract, off the arc add.","Запам’ятай: «on — off, off — on»: на дузі — віднімай, за дугою — додавай.")},
+  s:function(){return[L("Поставь алидаду точно на 0°, барабан — на 0′. Посмотри в трубу на ровный горизонт.","Set the arm exactly to 0° and the drum to 0′. Look through the telescope at a clear horizon.","Постав алідаду точно на 0°, барабан — на 0′. Подивись у трубу на рівний горизонт."),
+   L("Горизонт «сломан»: прямая половина и отражённая стоят ступенькой. Значит, у секстана есть ошибка индекса.","The horizon is “broken”: the direct half and the reflected half form a step. So the sextant has an index error.","Горизонт «зламаний»: пряма половина й відбита стоять сходинкою. Отже, у секстана є похибка індексу."),
+   L("Медленно вращай барабан, пока половинки не сольются в одну ровную линию.","Turn the drum slowly until the two halves join into one straight line.","Повільно обертай барабан, поки половинки не зіллються в одну рівну лінію."),
+   L("Читай барабан: 2.5′, отсчёт на дуге (on the arc) — поправка с минусом: i = −2.5′. Это пример «Поправки индекса».","Read the drum: 2.5′, on the arc — so the correction is minus: i = −2.5′. This is the “Index error” example.","Читай барабан: 2.5′, відлік на дузі (on the arc) — поправка з мінусом: i = −2.5′. Це приклад «Поправки індексу»."),
+   L("Если линия сошлась за нулём (off the arc), например на 1.8′, поправка с плюсом: i = +1.8′. Её вписывают в «Исправить высоту» и прибавляют к каждому отсчёту.","If the line joins past zero (off the arc), say at 1.8′, the correction is plus: i = +1.8′. Enter it in “Correct the altitude” — it is applied to every sight.","Якщо лінія зійшлася за нулем (off the arc), наприклад на 1.8′, поправка з плюсом: i = +1.8′. Її вписують у «Виправити висоту», і вона додається до кожного відліку.")]}},
+ sxtSun:{h:208,n:3,ms:1300,d:suD,t:function(){return L("Поправка индекса по Солнцу","Index error by the Sun","Поправка індексу за Сонцем")},
+  cap:function(){return L("Только со светофильтрами. Пунктир — отражённое Солнце.","Shades only. Dashed — the reflected Sun.","Лише зі світлофільтрами. Пунктир — відбите Сонце.")},
+  s:function(){return[L("Наведи секстан со светофильтрами на Солнце. Вращай барабан, пока отражённый диск не коснётся прямого краем: отсчёт на дуге 34.0′.","Aim the sextant with shades at the Sun. Turn the drum until the reflected disc touches the direct one: 34.0′ on the arc.","Наведи секстан зі світлофільтрами на Сонце. Обертай барабан, поки відбитий диск не торкнеться прямого краєм: відлік на дузі 34.0′."),
+   L("Проведи отражение через прямой диск и поставь касание с другой стороны: отсчёт за дугой 30.0′.","Move the reflection across the direct disc and make it touch on the other side: 30.0′ off the arc.","Проведи відбиток крізь прямий диск і постав дотик з іншого боку: відлік за дугою 30.0′."),
+   L("Поправка: i = (за − на) / 2 = (30.0 − 34.0) / 2 = −2.0′. Проверка: (34.0 + 30.0) / 4 = 16.0′ — это полудиаметр Солнца, значит, касания поставлены верно.","Correction: i = (off − on) / 2 = (30.0 − 34.0) / 2 = −2.0′. Check: (34.0 + 30.0) / 4 = 16.0′ — the Sun’s semi-diameter, so the contacts are right.","Поправка: i = (за − на) / 2 = (30.0 − 34.0) / 2 = −2.0′. Перевірка: (34.0 + 30.0) / 4 = 16.0′ — це півдіаметр Сонця, отже, дотики поставлені правильно.")]}},
+ sxtHow:{h:220,n:6,ms:1400,d:hwD,lp:function(i){return i==3},t:function(){return L("Как взять высоту Солнца","How to take the Sun’s altitude","Як узяти висоту Сонця")},
+  cap:function(){return L("Вид в трубу. Мерим нижний край Солнца.","View in the telescope. We measure the Sun’s lower limb.","Вигляд у трубі. Міряємо нижній край Сонця.")},
+  s:function(){return[L("Опусти светофильтры перед большим и малым зеркалом. Без них на Солнце в секстан смотреть нельзя — можно повредить глаза.","Swing the shades in front of both mirrors. Never look at the Sun through a sextant without them — it can damage your eyes.","Опусти світлофільтри перед великим і малим дзеркалом. Без них на Сонце в секстан дивитися не можна — можна пошкодити очі."),
+   L("Наведи трубу на горизонт прямо под Солнцем и двигай алидаду: отражённое Солнце опускается к горизонту.","Point the telescope at the horizon right under the Sun and move the arm: the reflected Sun comes down to the horizon.","Наведи трубу на горизонт просто під Сонцем і рухай алідаду: відбите Сонце опускається до горизонту."),
+   L("Зажми алидаду и вращай барабан: подведи нижний край Солнца к самому горизонту.","Clamp the arm and turn the drum: bring the Sun’s lower limb right down to the horizon.","Затисни алідаду й обертай барабан: підведи нижній край Сонця до самого горизонту."),
+   L("Покачивай секстан вокруг оси трубы — Солнце ходит дугой. Секстан стоит вертикально, когда Солнце в самой нижней точке дуги.","Rock the sextant about the telescope axis — the Sun swings in an arc. The sextant is upright when the Sun is at the lowest point of the arc.","Погойдуй секстан навколо осі труби — Сонце ходить дугою. Секстан стоїть вертикально, коли Сонце в найнижчій точці дуги."),
+   L("Нижний край касается горизонта в нижней точке дуги — в этот миг засеки время UTC до секунды. Светило всё время движется: без точного времени высота бесполезна.","The lower limb touches the horizon at the lowest point of the arc — note the UTC time to the second. The body keeps moving: an altitude without the exact time is useless.","Нижній край торкається горизонту в нижній точці дуги — цієї миті засічи час UTC до секунди. Світило весь час рухається: без точного часу висота марна."),
+   L("Прочитай отсчёт: градусы — на лимбе против указателя алидады (35°), минуты — на барабане (20.0′). Hs = 35°20.0′ — отсчёт из примера «Исправить высоту».","Read the sextant: degrees on the arc at the arm’s pointer (35°), minutes on the drum (20.0′). Hs = 35°20.0′ — the sight from the “Correct the altitude” example.","Прочитай відлік: градуси — на лімбі проти покажчика алідади (35°), хвилини — на барабані (20.0′). Hs = 35°20.0′ — відлік із прикладу «Виправити висоту».")]}},
+ sxtCor:{h:214,n:7,ms:1400,d:crD,t:function(){return L("Поправки высоты: от Hs к Ho","Altitude corrections: from Hs to Ho","Поправки висоти: від Hs до Ho")},
+  cap:function(){return L("Пример «Исправить высоту». Углы на рисунках увеличены.","The “Correct the altitude” example. Angles in the drawings are exaggerated.","Приклад «Виправити висоту». Кути на малюнках збільшені.")},
+  s:function(){return[L("Отсчёт секстана Hs = 35°20.0′. Это ещё не истинная высота: дальше пять поправок.","The sextant reading Hs = 35°20.0′. It is not the true altitude yet: five corrections follow.","Відлік секстана Hs = 35°20.0′. Це ще не істинна висота: далі п’ять поправок."),
+   L("+ Поправка индекса i = +1.0′ — ошибка самого секстана (её находят в «Поправке индекса»). Получили 35°21.0′.","+ Index correction i = +1.0′ — the sextant’s own error (found in “Index error”). We get 35°21.0′.","+ Поправка індексу i = +1.0′ — похибка самого секстана (її знаходять у «Поправці індексу»). Маємо 35°21.0′."),
+   L("− Наклонение горизонта. Глаз на высоте 15 м, поэтому видимый горизонт ниже горизонтали глаза: dip = 1.76′·√15 = 6.8′. Видимая высота 35°14.2′.","− Dip. The eye is 15 m above the sea, so the visible horizon is below eye level: dip = 1.76′·√15 = 6.8′. Apparent altitude 35°14.2′.","− Нахил горизонту. Око на висоті 15 м, тому видимий горизонт нижче горизонталі ока: dip = 1.76′·√15 = 6.8′. Видима висота 35°14.2′."),
+   L("− Рефракция. Луч изгибается в атмосфере, и светило видно выше, чем оно есть: на высоте 35° это 1.4′ (у горизонта — до 35′). Остаётся 35°12.8′.","− Refraction. The ray bends in the atmosphere and the body looks higher than it is: at 35° that is 1.4′ (near the horizon up to 35′). We have 35°12.8′.","− Рефракція. Промінь вигинається в атмосфері, і світило видно вищим, ніж воно є: на висоті 35° це 1.4′ (біля горизонту — до 35′). Лишається 35°12.8′."),
+   L("+ Полудиаметр. Мерили нижний край, а нужна высота центра: +16.2′ (ноябрь; приложение берёт его по дате, поэтому в другой день может выйти на 0.1′ иначе). 35°29.0′.","+ Semi-diameter. We measured the lower limb, but we need the centre: +16.2′ (November; the app takes it by date, so on another day it may differ by 0.1′). 35°29.0′.","+ Півдіаметр. Міряли нижній край, а потрібна висота центру: +16.2′ (листопад; застосунок бере його за датою, тому іншого дня може вийти на 0.1′ інакше). 35°29.0′."),
+   L("+ Параллакс. Высоту считают из центра Земли; Солнце очень далеко, поэтому поправка всего +0.1′ (у Луны — до 1°). 35°29.1′.","+ Parallax. Altitudes are reckoned from the Earth’s centre; the Sun is very far, so this is only +0.1′ (for the Moon up to 1°). 35°29.1′.","+ Паралакс. Висоту рахують із центру Землі; Сонце дуже далеко, тому поправка лише +0.1′ (у Місяця — до 1°). 35°29.1′."),
+   L("Итог: Ho = 35°29.1′ — истинная высота центра Солнца. С ней считают широту и высотную линию.","Result: Ho = 35°29.1′ — the true altitude of the Sun’s centre. It is used for latitude and the line of position.","Підсумок: Ho = 35°29.1′ — істинна висота центру Сонця. З нею рахують широту й лінію положення.")]}},
+ sxtNoon:{h:206,n:5,ms:1600,d:noD,t:function(){return L("Широта в полдень","Noon latitude","Широта опівдні")},
+  cap:function(){return L("Пример «Широта в полдень»: 23.11.2026, 30°08′E.","The “Noon latitude” example: 23.11.2026, 30°08′E.","Приклад «Широта опівдні»: 23.11.2026, 30°08′E.")},
+  s:function(){return[L("Перед полднем выставь секстан на ожидаемую высоту (приложение её подсказывает) и меряй Солнце каждую минуту — высота растёт.","Before noon preset the sextant to the expected altitude (the app gives it) and measure the Sun every minute — the altitude grows.","Перед полуднем виставте секстан на очікувану висоту (застосунок її підказує) і мірай Сонце щохвилини — висота зростає."),
+   L("Солнце на меридиане, точно на юге — высота перестала расти: это и есть момент. В примере 09:45:49 UTC, наибольший отсчёт Hs = 28°29.6′.","The Sun is on the meridian, due south — the altitude stops growing: that is the moment. In the example 09:45:49 UTC, the highest reading Hs = 28°29.6′.","Сонце на меридіані, точно на півдні — висота перестала зростати: це і є момент. У прикладі 09:45:49 UTC, найбільший відлік Hs = 28°29.6′."),
+   L("После полудня высота падает. Берём наибольший отсчёт и исправляем: Ho = 28°37.3′.","After noon the altitude falls. Take the highest reading and correct it: Ho = 28°37.3′.","Після полудня висота падає. Беремо найбільший відлік і виправляємо: Ho = 28°37.3′."),
+   L("Зенитное расстояние — угол от зенита Z до Солнца: z = 90° − 28°37.3′ = 61°22.7′.","Zenith distance is the angle from the zenith Z to the Sun: z = 90° − 28°37.3′ = 61°22.7′.","Зенітна відстань — кут від зеніту Z до Сонця: z = 90° − 28°37.3′ = 61°22.7′."),
+   L("Склонение Солнца 20°22.6′ S — южное, со знаком минус. Солнце на юге, поэтому φ = z + δ = 61°22.7′ − 20°22.6′ ≈ 41°00′ N. Полюс P стоит над N на высоте φ.","The Sun’s declination is 20°22.6′ S — south, so minus. The Sun is to the south, so latitude = z + dec = 61°22.7′ − 20°22.6′ ≈ 41°00′ N. The pole P stands above N at the height of the latitude.","Схилення Сонця 20°22.6′ S — південне, зі знаком мінус. Сонце на півдні, тому φ = z + δ = 61°22.7′ − 20°22.6′ ≈ 41°00′ N. Полюс P стоїть над N на висоті φ.")]}},
+ strTw:{h:222,n:0,d:twD,t:function(){return L("Навигационные сумерки","Nautical twilight","Навігаційні сутінки")},
+  cap:function(){return L("Солнце опускается под горизонт. Пример «Какие звёзды видно»: 23.11.2026 15:10 UTC — Солнце −6.8°.","The Sun sinks below the horizon. The “Which stars” example: 23.11.2026 15:10 UTC — Sun −6.8°.","Сонце опускається під горизонт. Приклад «Які зірки видно»: 23.11.2026 15:10 UTC — Сонце −6.8°.")}},
+ strLop:{h:240,n:5,ms:1500,d:lpD,t:function(){return L("Высотная линия (метод Сент-Илера)","Line of position (St Hilaire)","Лінія положення (метод Сент-Ілера)")},
+  cap:function(){return L("Пример «Место по 2–3 светилам». 1′ высоты = 1 миля.","The “Fix by 2–3 bodies” example. 1′ of altitude = 1 mile.","Приклад «Місце за 2–3 світилами». 1′ висоти = 1 миля.")},
+  s:function(){return[L("Счислимое место 41°00′N 30°00′E. Для него приложение считает, какой была бы высота звезды (Hc) и её азимут (Zn).","DR position 41°00′N 30°00′E. For it the app computes what the star’s altitude would be (Hc) and its azimuth (Zn).","Счислене місце 41°00′N 30°00′E. Для нього застосунок рахує, якою була б висота зірки (Hc) і її азимут (Zn)."),
+   L("Альтаир: азимут Zn = 217.5°. Проводим от счислимого места линию в сторону звезды.","Altair: azimuth Zn = 217.5°. Draw a line from the DR toward the star.","Альтаїр: азимут Zn = 217.5°. Проводимо від счисленого місця лінію в бік зірки."),
+   L("Перенос p = Ho − Hc = 52°19.2′ − 52°26.8′ = −7.6′. Минус — мы дальше от звезды: откладываем 7.6 мили от светила, в обратную сторону (37.5°).","Intercept p = Ho − Hc = 52°19.2′ − 52°26.8′ = −7.6′. Minus means we are farther from the star: lay off 7.6 miles away from it (toward 37.5°).","Перенос p = Ho − Hc = 52°19.2′ − 52°26.8′ = −7.6′. Мінус — ми далі від зірки: відкладаємо 7.6 милі від світила, у зворотний бік (37.5°)."),
+   L("Через эту точку — перпендикуляр к азимуту. Это высотная линия: мы где-то на ней.","Through this point draw a line at right angles to the azimuth. This is the line of position: we are somewhere on it.","Через цю точку — перпендикуляр до азимута. Це лінія положення: ми десь на ній."),
+   L("Так же Альферац (5.5 мили к светилу, Zn 95.7°) и Кохаб (2.7 мили к, Zn 340.1°). Линии пересеклись: место 41°05.0′N 30°08.0′E.","The same for Alpheratz (5.5 miles toward, Zn 95.7°) and Kochab (2.7 miles toward, Zn 340.1°). The lines cross: fix 41°05.0′N 30°08.0′E.","Так само Альферац (5.5 милі до світила, Zn 95.7°) і Кохаб (2.7 милі до, Zn 340.1°). Лінії перетнулися: місце 41°05.0′N 30°08.0′E.")]}},
+ strPol:{h:210,n:0,d:poD,t:function(){return L("Полярная и широта","Polaris and latitude","Полярна і широта")},
+  cap:function(){return L("Полярная обходит полюс за звёздные сутки (23 ч 56 мин) по кругу радиусом около 0.6°. Пример: Ho 41°08.1′, поправка −3.1′ → φ 41°05.0′N.","Polaris circles the pole in a sidereal day (23 h 56 min), about 0.6° away. Example: Ho 41°08.1′, correction −3.1′ → latitude 41°05.0′N.","Полярна обходить полюс за зоряну добу (23 год 56 хв) по колу радіусом близько 0.6°. Приклад: Ho 41°08.1′, поправка −3.1′ → φ 41°05.0′N.")}}};
+/* в какие темы sno-js: SNOF[инструмент+номер темы] → заглушки; новые темы секстана — NT (перед темой с номером b) */
+var SF={sxt0:["sxtIe","sxtSun"],sxt2:["sxtCor"],sxt3:["sxtNoon"],str0:["strTw"],str2:["strLop"],str4:["strPol"]},SNOF=window.SNOF=window.SNOF||{};
+Object.keys(SF).forEach(function(k){SNOF[k]=function(){return SF[k].map(function(x){return'<div class="snlm" data-snlm="'+x+'"></div>'}).join("")}});
+var NT={sxt:[[0,"🔭",function(){return L("Как устроен секстан","How a sextant works","Як влаштований секстан")},function(){return L("Два зеркала и дуга с делениями","Two mirrors and a graduated arc","Два дзеркала й дуга з поділками")},
+  function(){return L("<p>Секстан меряет угол между двумя направлениями: на горизонт — напрямую, на светило — через два зеркала. Повернул алидаду — повернулось большое зеркало, и отражение светила поехало по полю зрения трубы. Когда светило «село» на горизонт, угол читают на лимбе.</p><p>Главное правило — двойное отражение: зеркало повернулось на угол α, отражённый луч — на 2α. Поэтому каждый градус дуги подписан как два.</p>",
+   "<p>A sextant measures the angle between two directions: to the horizon directly and to the body through two mirrors. Move the index arm — the index mirror turns and the body’s reflection slides across the field of view. When the body “sits” on the horizon, read the angle on the arc.</p><p>The key rule is double reflection: turn the mirror by α and the reflected ray turns by 2α. That is why each degree of the arc is marked as two.</p>",
+   "<p>Секстан міряє кут між двома напрямками: на горизонт — напряму, на світило — через два дзеркала. Повернув алідаду — повернулося велике дзеркало, і відбиток світила поїхав полем зору труби. Коли світило «сіло» на горизонт, кут читають на лімбі.</p><p>Головне правило — подвійне відбиття: дзеркало повернулося на кут α, відбитий промінь — на 2α. Тому кожен градус дуги підписаний як два.</p>")},["sxtDev"]],
+ [1,"☀️",function(){return L("Как взять высоту Солнца","How to take the Sun’s altitude","Як узяти висоту Сонця")},function(){return L("Фильтры, покачивание, касание, время","Shades, rocking, contact, time","Фільтри, погойдування, дотик, час")},
+  function(){return L("<p>Высоту Солнца обычно меряют по нижнему краю: подводят его к линии горизонта. Самое важное — держать секстан вертикально: его покачивают, Солнце ходит дугой, касание ловят в нижней точке дуги и в тот же миг засекают время UTC.</p><p>⚠ Без светофильтров на Солнце в секстан не смотреть.</p>",
+   "<p>The Sun’s altitude is usually measured by its lower limb, brought down to the horizon line. The most important thing is to hold the sextant upright: rock it, the Sun swings in an arc, catch the contact at the lowest point and note the UTC time at that moment.</p><p>⚠ Never look at the Sun through a sextant without shades.</p>",
+   "<p>Висоту Сонця зазвичай міряють за нижнім краєм: підводять його до лінії горизонту. Найважливіше — тримати секстан вертикально: його погойдують, Сонце ходить дугою, дотик ловлять у нижній точці дуги й тієї ж миті засікають час UTC.</p><p>⚠ Без світлофільтрів на Сонце в секстан не дивитися.</p>")},["sxtHow"]]]};
+/* ---------- анимация: одна петля на все схемы, только видимые ---------- */
+var AN=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){x.target._v=x.isIntersecting});kick()}):null;
+function kick(){if(raf||document.hidden)return;for(var j=0;j<AN.length;j++)if(AN[j].run&&AN[j].f._v&&AN[j].f.isConnected){raf=requestAnimationFrame(loop);return}}
+function draw(A){var D=A.D,t=A.run?A.t:null;try{A.g.innerHTML=D.d(A.i,t==null?1:ea(t/(D.ms||1200)),t,A.o)}catch(e){A.run=false}
+ if(t!=null&&D.n&&t>=(D.ms||1200)+40&&!(D.lp&&D.lp(A.i)))A.run=false}
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt;draw(A)});
+ AN=AN.filter(function(A){if(A.f.isConnected)return true;if(io)io.unobserve(A.f);return false});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
+function restart(A){A.t=0;A.last=0;A.run=!RM();draw(A);kick()}
+function capt(A){if(!A.D.n)return;A.p.innerHTML='<b>▶ '+L("Шаг","Step","Крок")+' '+(A.i+1)+' / '+A.D.n+'.</b> '+A.D.s()[A.i];var b=A.f.querySelectorAll("[data-snlb]");b[0].disabled=A.i==0;b[1].disabled=A.i>=A.D.n-1}
+function mount(m){var k=m.dataset.snlm,D=F[k];m.dataset.snld="1";if(!D)return;
+ m.innerHTML='<figure class="snl" data-snlk="'+k+'" translate="no"><b class="snlh">'+(D.n?"▶ "+L("По шагам","Step by step","Покроково")+": ":"🎞 ")+D.t()+'</b><svg viewBox="0 0 300 '+D.h+'" role="img" aria-label="'+q(D.t())+'"><g data-snlg="1"></g></svg>'
+  +(D.n?'<p class="snlc" aria-live="polite"></p><div class="snlb" role="group" aria-label="'+q(L("Шаги урока","Lesson steps","Кроки уроку"))+'"><button type="button" class="alt" data-snlb="p">◀ '+L("Назад","Back","Назад")+'</button><button type="button" data-snlb="n">'+L("Вперёд","Next","Далі")+' ▶</button><button type="button" class="alt" data-snlb="r">↺ '+L("Сначала","Restart","Спочатку")+'</button></div>':'')
+  +'<figcaption>'+D.cap()+'</figcaption></figure>';
+ var f=m.firstChild,A={k:k,D:D,f:f,g:f.querySelector("[data-snlg]"),p:f.querySelector(".snlc"),i:0,t:0,last:0,run:!RM(),o:{id:"snlk"+(++NID)}};f._snl=A;f._v=!io;AN.push(A);if(io)io.observe(f);capt(A);draw(A);kick()}
+/* новые темы секстана — details.snlt перед темой с номером b (номера тем sno-js не меняются) */
+function topics(th,t){var L0=NT[t];if(!L0||th.querySelector("[data-snlt]"))return;var T=th.querySelectorAll(":scope>details.nxth:not(#snoqz)");
+ L0.forEach(function(x,j){var d=document.createElement("details");d.className="snlt";d.dataset.snlt=t+j;d.setAttribute("translate","no");
+  d.innerHTML='<summary><span>'+x[1]+' '+x[2]()+'</span><small>'+x[3]()+'</small></summary><div>'+x[4]()+x[5].map(function(z){return'<div class="snlm" data-snlm="'+z+'"></div>'}).join("")+'</div>';
+  var ref=T[x[0]]||th.querySelector("#snoqz");if(ref)th.insertBefore(d,ref);else th.appendChild(d)})}
+function scan(){var th=document.getElementById("snoth");if(!th)return;var t=(st.shn||{}).t;if(NT[t]&&!th.querySelector("[data-snlt]"))topics(th,t);
+ var M=th.querySelectorAll(".snlm:not([data-snld])");for(var j=0;j<M.length;j++)mount(M[j])}
+var mo=new MutationObserver(function(){try{scan()}catch(e){}mo.takeRecords()});mo.observe(el,{childList:true,subtree:true});
+el.addEventListener("click",function(e){var b=e.target.closest("[data-snlb]");if(!b||!el.contains(b))return;var f=b.closest("figure.snl"),A=f&&f._snl;if(!A)return;var a=b.dataset.snlb;
+ if(a=="p"&&A.i>0)A.i--;else if(a=="n"&&A.i<A.D.n-1)A.i++;else if(a=="r")A.i=0;else return;capt(A);restart(A)});
+el.addEventListener("toggle",function(e){var d=e.target;if(!d||!d.open||!d.querySelectorAll)return;[].forEach.call(d.querySelectorAll("figure.snl"),function(f){if(f._snl)restart(f._snl)})},true);
+window.SNLTEST={keys:Object.keys(F),where:SF,topics:NT,
+ figs:function(){return[].map.call(el.querySelectorAll("figure.snl"),function(f){var A=f._snl;return{k:A.k,i:A.i,n:A.D.n,cap:A.p?A.p.textContent:"",svg:A.g.childNodes.length}})},
+ draw:function(k,i,kk,t){var D=F[k];return D?D.d(i||0,kk==null?1:kk,t==null?null:t,{id:"snlk"+(++NID)}):""}};
+try{scan()}catch(e){}})();</script>
 <style id="snf-css">
 #shn .snf{margin:8px auto 4px;max-width:440px;--snr:#e5484d;--snb:#3b82f6}
 #shn .snf svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px}

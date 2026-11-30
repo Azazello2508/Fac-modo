@@ -711,6 +711,27 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    ['psg','anc'].forEach(k=>{st[k]=JSON.parse(sv[k]);if(!st[k])delete st[k]});st.shn=JSON.parse(sh);save();shnR();
    return{R,empty,red,one,keys:SNFTEST.keys().length}});
   ok(Object.keys(snf.R).length===10&&Object.values(snf.R).every(n=>n>=8)&&snf.empty===0&&snf.red&&snf.one&&snf.keys>=16,'Схемы инструментов штурмана: у 10 инструментов есть svg, без данных схемы нет, опасное CPA — красным ('+JSON.stringify(snf)+')');
+  /* Уроки секстана и звёзд (snl-js): в теории «📐 Секстана» 6 схем (2 новые темы — details.snlt, номера тем sno-js не меняются), у «⭐ Звёзд» — 3.
+     Кнопки «Вперёд / Назад / Сначала» меняют подпись шага сразу (без ожидания кадра). Числа схем совпадают с примерами shn-js «Заполнить примером»:
+     поправка индекса −2.5′ (на дуге) и по Солнцу −2.0′, 16.0′; полдень Ho 28°37.3′, z 61°22.7′; Альтаир p 7.6 от, место 41°05.0′; Полярная −3.1′, 41°05.0′. */
+  const e0=errs.length,snl=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=n=>new Promise(r=>setTimeout(r,n||0)),sh=JSON.stringify(st.shn||{}),sn=JSON.stringify(st.sno||null),R={bad:[]};window.confirm=()=>true;
+   const run=async(t,m)=>{shnGo(t);const tb=q('#shn [data-snt='+t+']');if(tb)tb.click();await w();st.sno=st.sno||{};st.sno.p=st.sno.p||{};st.sno.p[t]='c';shnR();await w();if(m){q('#shn [data-snm='+m+']').click();await w()}q('#shn [data-snoex]').click();await w();return(q('#shn #sno')||{}).textContent||''};
+   const W={sxt:['sxtDev','sxtIe','sxtSun','sxtHow','sxtCor','sxtNoon'],str:['strTw','strLop','strPol']};
+   for(const t in W){shnGo(t);const b=q('#shn [data-snt='+t+']');if(b)b.click();await w();st.sno=st.sno||{};st.sno.p=st.sno.p||{};st.sno.p[t]='t';shnR();await w();
+    const F=SNLTEST.figs().map(x=>x.k),nT=document.querySelectorAll('#shn #snoth .nxth').length,nN=document.querySelectorAll('#shn #snoth details.snlt').length;
+    if(F.join()!==W[t].join()||nT!==SNOTEST.th(t).t+1||nN!==(t==='sxt'?2:0))R.bad.push(t+':figs '+F.join()+' '+nT+' '+nN);
+    for(const f of document.querySelectorAll('#shn figure.snl')){const A=f._snl,n=A.D.n;if(!f.querySelector('svg g').childNodes.length){R.bad.push(A.k+':svg');continue}if(!n)continue;
+     const cap=()=>f.querySelector('.snlc').textContent,nb=f.querySelector('[data-snlb=n]'),pb=f.querySelector('[data-snlb=p]'),c0=cap();
+     if(!pb.disabled||!/1 \/ /.test(c0))R.bad.push(A.k+':start');nb.click();const c1=cap();if(c1===c0||!/2 \/ /.test(c1)||pb.disabled)R.bad.push(A.k+':next');
+     pb.click();if(cap()!==c0)R.bad.push(A.k+':back');for(let i=1;i<n;i++)nb.click();if(!nb.disabled||!new RegExp(n+' / '+n).test(cap()))R.bad.push(A.k+':end');
+     R[A.k]=cap();f.querySelector('[data-snlb=r]').click();if(cap()!==c0)R.bad.push(A.k+':restart');
+     for(let i=0;i<n;i++)if(!SNLTEST.draw(A.k,i,1,null))R.bad.push(A.k+':draw'+i)}}
+   const ie=await run('sxt','ie'),no=await run('sxt','noon'),fx=await run('str','fix'),po=await run('str','pol');
+   R.ex=/−2\.5′/.test(ie)&&/−2\.0′/.test(ie)&&/16\.0′/.test(ie)&&/28°37\.3′/.test(no)&&/61°22\.7′/.test(no)&&/41°00\.0′/.test(no)&&/7\.6 от/.test(fx)&&/41°05\.0′/.test(fx)&&/−3\.1′/.test(po)&&/41°05\.0′/.test(po);
+   R.num=/35°29\.1′/.test(SNLTEST.draw('sxtCor',6))&&/41°00′ N/.test(SNLTEST.draw('sxtNoon',4))&&/−2\.5′/.test(SNLTEST.draw('sxtIe',3))&&/−2\.0′/.test(SNLTEST.draw('sxtSun',2))&&/поправка −3\.1′/.test(SNLTEST.draw('strPol',0))
+    &&/41°05\.0′N/.test(R.strLop||'')&&/41°00′ N/.test(R.sxtNoon||'');
+   st.shn=JSON.parse(sh);const o=JSON.parse(sn);if(o)st.sno=o;else delete st.sno;save();shnR();await w();return{bad:R.bad.join(','),ex:R.ex,num:R.num}});
+  ok(snl.bad===''&&snl.ex&&snl.num&&errs.length===e0,'Уроки секстана и звёзд: 9 обучающих схем, кнопки шагов меняют подпись сразу, числа совпадают с примерами, нет ошибок ('+JSON.stringify(snl)+(errs.length>e0?' '+errs.slice(e0,e0+3).join(' | '):'')+')');
   /* Группы #shn: 4 группы сверху, инструменты выбранной группы под ними; группа и инструмент запоминаются; старое st.shn.t открывается в своей группе;
      вкладка SNX с полем grp встаёт в свою группу; «⚓ Груз и остойчивость» (#cgo) — отдельный раздел на Мостике с остойчивостью и драфт-сюрвеем. */
   const grp=await p.evaluate(()=>{const sv=JSON.stringify(st.shn||{}),q=s=>document.querySelector(s),keys=()=>[...document.querySelectorAll('#shn .sngr+.sntb [data-snt]')].map(x=>x.dataset.snt).join(',');
