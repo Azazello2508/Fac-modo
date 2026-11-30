@@ -15,7 +15,7 @@ window.go=()=>{A.contentWindow.postMessage({fm:'net-ready',host:true},'*');B.con
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/__harness.html'){r.writeHead(200,{'Content-Type':'text/html'});return r.end(HARNESS)}
  if(u.endsWith('/'))u+='index.html';const f=path.join(ROOT,u);if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);return r.end()}
  r.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-(async()=>{await new Promise(r=>srv.listen(0,r));const URL='http://localhost:'+srv.address().port+'/';const b=await chromium.launch();
+(async()=>{await new Promise(r=>srv.listen(0,r));const URL='http://localhost:'+srv.address().port+'/';const b=await chromium.launch();{const nc=b.newContext.bind(b);b.newContext=async o=>{const c=await nc(o);await c.addInitScript(()=>{window.FM_LANG0='ru'});return c}}
  async function open(opts){const ctx=await b.newContext(opts||{}),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,200))});
   await p.goto(URL+'index.html');await p.waitForTimeout(2500);return {ctx,p,errs}}
  async function tabs(p){const t=await p.$$eval('[data-n]',x=>[...new Set(x.map(e=>e.dataset.n))]);for(const n of t){await p.evaluate(n=>{const x=document.querySelector('[data-n="'+n+'"]');x&&x.click()},n);await p.waitForTimeout(120)}return t.length}
@@ -716,6 +716,13 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   const sc=await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);ok(sc<=1,'Мобильный: нет горизонтальной прокрутки ('+sc+' px)');
   ok(errs.length===0,'Мобильный: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 3. Контракты игр по сети
+ // Язык по умолчанию: новая установка — английский, старые данные без st.lang — русский (ручная проверка: index.html, строка после чтения quest-v2)
+ {const ctx=await b.newContext();await ctx.addInitScript(()=>{delete window.FM_LANG0});const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL+'index.html');await p.waitForTimeout(2500);
+  const a=await p.evaluate(()=>[st.lang,document.documentElement.lang||'',/[А-Яа-яЁё]{4,}/.test((document.querySelector('.uxs')||{}).placeholder||'')]);
+  await p.evaluate(()=>{localStorage.setItem('quest-v2',JSON.stringify({name:'Old',_v:2}))});await p.reload();await p.waitForTimeout(2500);
+  const c=await p.evaluate(()=>st.lang||'ru');
+  ok(a[0]==='en'&&!a[2]&&c==='ru'&&!errs.length,'Язык по умолчанию: новая установка — английский, старые данные — русский ('+a.join(',')+' / '+c+(errs.length?' / '+errs[0]:'')+')');await ctx.close()}
  {const ctx=await b.newContext(),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
   const run=async(g,act)=>{await p.goto(URL+'__harness.html?g='+g);await p.waitForTimeout(800);await p.evaluate(()=>go());await p.waitForTimeout(400);const [A,B]=p.frames().slice(1);if(act)await act(A,B);await p.waitForTimeout(500);return p.evaluate(()=>LOG.filter(x=>x.m.fm==='net-send').map(x=>x.m.d))};
   let L=await run('chess',async A=>A.evaluate(()=>{const m=legal(S)[0];doMove(m)}));ok(L.some(d=>d.t==='mv'&&Number.isInteger(d.f)&&Number.isInteger(d.to)),'Контракт шахмат: ход {t:"mv", f, to}');

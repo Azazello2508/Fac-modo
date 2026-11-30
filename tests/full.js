@@ -18,7 +18,7 @@ const run = want.length ? want : ALL;
   const needBrowser = run.some(x => x !== 'static');
   if (needBrowser) {
     const { chromium } = require('playwright');
-    browser = await chromium.launch();
+    browser = await chromium.launch(); { const nc = browser.newContext.bind(browser); browser.newContext = async o => { const c = await nc(o); await c.addInitScript(() => { window.FM_LANG0 = 'ru'; }); return c; }; }
     server = await lib.startServer();
   }
   for (const name of run) {

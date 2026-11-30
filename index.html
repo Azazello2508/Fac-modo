@@ -748,6 +748,8 @@ function fmDayRoll(){var n=new Date(),t=iso(n);if(t===today)return false;var old
 document.addEventListener("visibilitychange",function(){if(!document.hidden)fmDayRoll()});
 /* Данные не читаются (испорчены) или это не объект — сырая строка сохраняется в fm_broken до того, как первое save() её перезапишет */
 try{var r=localStorage.getItem("quest-v2");if(r){var o0=JSON.parse(r);if(o0&&typeof o0=="object"&&!Array.isArray(o0))st=o0;else throw new Error("not an object")}}catch(e){try{if(r)localStorage.setItem("fm_broken",JSON.stringify({t:Date.now(),d:r}))}catch(x){}if(window.fmLog)fmLog("error","load",{msg:String(e&&e.message||e),kept:"fm_broken",len:r?r.length:0})}
+/* Новая установка (данных ещё нет) — интерфейс по умолчанию на английском; у кого данные уже есть, без st.lang остаётся русский. FM_LANG0 — только для автотестов */
+if(!r&&!st.lang)st.lang=window.FM_LANG0||"en";
 if(window.fmMigrate)st=fmMigrate(st);
 /* fmTx(fn): «транзакция» для localStorage — если внутри fn что-то сломалось, все ключи fm_* и quest-v2 и st возвращаются как были */
 function fmTx(fn){var snap={},oldSt=st,i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k=="quest-v2"||/^fm_/.test(k))snap[k]=localStorage.getItem(k)}
