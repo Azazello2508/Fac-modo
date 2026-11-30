@@ -15,7 +15,7 @@ window.go=()=>{A.contentWindow.postMessage({fm:'net-ready',host:true},'*');B.con
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u==='/__harness.html'){r.writeHead(200,{'Content-Type':'text/html'});return r.end(HARNESS)}
  if(u.endsWith('/'))u+='index.html';const f=path.join(ROOT,u);if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);return r.end()}
  r.writeHead(200,{'Content-Type':TYPES[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});
-(async()=>{await new Promise(r=>srv.listen(0,r));const URL='http://localhost:'+srv.address().port+'/';const b=await chromium.launch();
+(async()=>{await new Promise(r=>srv.listen(0,r));const URL='http://localhost:'+srv.address().port+'/';const b=await chromium.launch();{const nc=b.newContext.bind(b);b.newContext=async o=>{const c=await nc(o);await c.addInitScript(()=>{window.FM_LANG0='ru'});return c}}
  async function open(opts){const ctx=await b.newContext(opts||{}),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,200))});
   await p.goto(URL+'index.html');await p.waitForTimeout(2500);return {ctx,p,errs}}
  async function tabs(p){const t=await p.$$eval('[data-n]',x=>[...new Set(x.map(e=>e.dataset.n))]);for(const n of t){await p.evaluate(n=>{const x=document.querySelector('[data-n="'+n+'"]');x&&x.click()},n);await p.waitForTimeout(120)}return t.length}
@@ -104,7 +104,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const lv=s=>T.calc(s).lv,e1=cl(E);e1.r[0].z='310';const e2=cl(E);e2.r[0].tb='10 0\n100 50';e2.r[0].z='5';e2.r[0].x='';const e3=cl(E);e3.r[1].z='400';const e4=cl(E);e4.r[1].z='200';const e5=cl(E);e5.v.ro='1.040';
    r.lv=lv(cl(E))==='G'&&lv(e1)==='R'&&lv(e2)==='R'&&lv(e3)==='R'&&lv(e4)==='Y'&&T.tot(e4).dp>2&&lv(e5)==='Y'&&near(T.tot(e1).b,256.7625+161.4375);
    r.ro=near(T.tank({ro:'1.018'},{z:'182',tb:E.r[0].tb}).m,262.644)&&near(T.tank({},{z:'182',tb:E.r[0].tb}).m,264.45)&&near(T.tank({ro:'1.018'},{z:'182',ty:'f',tb:E.r[0].tb}).m,258);
-   r.tab=Object.keys(CGX).join(',')==='stb,dsv,tkb'&&fmPro.has('tkb')&&fmPro.pkg('tkb')==='tools';
+   r.tab=Object.keys(CGX).join(',')==='stb,dsv,tkb,dlc,imd,lsh,bwe'&&fmPro.has('tkb')&&fmPro.pkg('tkb')==='tools';
    q('#cgo [data-cgt=tkb]').click();await w(100);st.tkb.p='c';cgoR();await w(50);q('#cgo [data-mtex]').click();await w(150);
    r.ui=!!q('#cgo #tkbo .tkbs')&&!!q('#cgo #tkbo figure svg')&&/682\.65/.test(q('#tkbo').textContent)&&/документацией судна и правилами компании/.test((q('#cgo .mtnote')||{}).textContent||'')&&st.tkb.on===1&&!!q('#cgo [data-cgt=tkb].cur');
    /* перенос в вычеты: в начальном сюрвее уже есть числа → спрашивает; «нет» — ничего не меняется */
@@ -123,6 +123,48 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    st.tkb=JSON.parse(sv.t);if(!st.tkb)delete st.tkb;st.dsv=JSON.parse(sv.d);if(!st.dsv)delete st.dsv;st.cgo=JSON.parse(sv.c);if(!st.cgo)delete st.cgo;save();cgoR();
    return r});
   ok(Object.values(tkb).every(v=>v===true),'Танки и балласт: интерполяция, поправки на дифферент и крен, плотность, итоги по бортам, 🔴/🟡, перенос в вычеты драфт-сюрвея (DSVTEST считает с ними), теория и живая схема ('+JSON.stringify(tkb)+')');
+  /* Груз: осадка, IMDG, крепление, балласт (cgx2-js, четыре вкладки в «⚓ Груз и остойчивость»). Ручной счёт учебных примеров (CGX2TEST.ex):
+     dlc: LBP 190, Tн 8,20, Tк 8,90, TPC 50, MTC 620, LCF +2,0. Грузы 600 т (LCG −70), 900 (+5), 400 (+55), −150 (−88): Σw = 1750 т → погружение 1750/50 = 35,0 см.
+      Моменты от F: 600·(−72) = −43 200; 900·3 = 2700; 400·53 = 21 200; −150·(−90) = +13 500 → Σ = −5800 т·м → Δt = −5800/620 = −9,35484 см (на нос).
+      ΔTк = −9,35484·(95 − 2)/190 = −4,57895 см; ΔTн = +9,35484·(95 + 2)/190 = +4,77589 см. Tн = 8,20 + 0,35 + 0,0477589 = 8,597759; Tк = 8,90 + 0,35 − 0,0457895 = 9,204211; t = +0,606452 м.
+      Проверка: ΔTк − ΔTн = −9,35484 = Δt. 1750/40 000 = 4,4 % < 5 % — 🟢; макс. осадка 9,10 < 9,204 → 🔴; Δ = 30 000 → 5,8 % → 🟡; LCF 100 > LBP/2 → 🔴 (ошибка).
+     imd (таблица IMDG 7.2.4): 3 + 5.1 = 2; 4.3 + 8 = 1; 5.1 + 4.2 = 2; 6.2 + 2.1 = 4; 6.1 + 1.4 = X; 1.1 + 1.3 = *; таблица симметрична. Пара примера 3 + 5.1 → 🟡; 6.2 + 2.1 → 🔴; 4.3 + 8 → 🟢.
+     lsh: 20 т → нужно 20·9,81 = 196,2 кН с борта. ЛБ: цепь 160·0,5 = 80, цепь 80, веб-лента MSL 50 → 210 кН (+7,0 % → 🟡); ПБ: 80 + 80 + талреп 160·0,5 = 80 → 240 кН (+22,3 % → 🟢).
+      CS = MSL/1,5 = 53,33 кН у цепи. Без одной цепи ЛБ: 130 < 196,2 → 🔴. Трос одноразовый BS 100 → 80, многоразовый → 30, канат → 33,3. Угол 70° → 🟡.
+     bwe: WBT P 1200 м³, 600 м³/ч, последовательно, 100 %: (1200 + 1200)/600 = 4 ч → 08:00–12:00; WBT S так же → 12:00–16:00; FPT 800, 400 м³/ч, прокачка: 3·800/400 = 6 ч → 16:00–22:00;
+      APT 450, 80 %, 300 м³/ч, прокачка: (90 + 1350)/300 = 4,8 ч = 288 мин → 22:00–02:48 (+1). Всего 240 + 240 + 360 + 288 = 1128 мин = 18 ч 48 мин; откачано 1200 + 1200 + 2400 + 1350 = 6150 м³.
+      240 миль и 3800 м — 🟢; 120 миль — 🟡; 30 миль — 🔴; 30 миль с BWTS — 🟡. */
+  const cx2=await p.evaluate(async()=>{const T=CGX2TEST,near=(a,b,e)=>Math.abs(a-b)<=(e||1e-3),w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),cl=o=>JSON.parse(JSON.stringify(o)),r={},K=['dlc','imd','lsh','bwe'],
+    sv={};K.concat(['cgo','dsv']).forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+   const d=T.dlc(cl(T.ex.dlc));r.dlc=near(d.Sw,1750)&&near(d.sk,35)&&near(d.dt,-9.35484)&&near(d.dA,-4.57895)&&near(d.dF,4.77589)&&near(d.Tf,8.597759,1e-5)&&near(d.Ta,9.204211,1e-5)&&near(d.t,0.606452,1e-5)&&near(d.dA-d.dF,d.dt,1e-9);
+   const dl=s=>{st.dlc=s;return CGX.dlc.run().lv},e1=cl(T.ex.dlc);e1.v.tmx='9.10';const e2=cl(T.ex.dlc);e2.v.dsp='30000';const e3=cl(T.ex.dlc);e3.v.lcf='100';const e4=cl(T.ex.dlc);e4.v.tf='8.95';
+   r.dlv=[dl(cl(T.ex.dlc)),dl(e1),dl(e2),dl(e3),dl(e4)].join('')==='GRYRY';
+   const I=T.imd;r.imd=I.sym()&&I.sg.length===17&&I.seg('3','51')==='2'&&I.seg('51','3')==='2'&&I.seg('43','8')==='1'&&I.seg('51','42')==='2'&&I.seg('62','21')==='4'&&I.seg('61','1d')==='X'&&I.seg('1a','1c')==='*'&&I.seg('9','3')==='X';
+   const im=(a,b)=>{st.imd={v:{a,b},r:[]};return CGX.imd.run().lv};r.ilv=im('3','51')==='Y'&&im('62','21')==='R'&&im('43','8')==='G'&&im('9','8')==='Y';
+   const l=T.lsh(cl(T.ex.lsh));r.lsh=near(l.need,196.2)&&near(l.P.s,210)&&near(l.S.s,240)&&l.P.lv==='Y'&&l.S.lv==='G'&&near(l.min.msl,50)&&near(l.T[0].cs,53.3333,1e-3);
+   const l2=cl(T.ex.lsh);l2.r.splice(0,1);const l3=cl(T.ex.lsh);l3.r[3].a='70';const kk=k=>T.lsh({v:{m:'1'},r:[{k,sd:'p',bs:'100'}]}).P.s;
+   r.llv=T.lsh(l2).P.lv==='R'&&T.lsh(l3).lv.indexOf('Y')>=0&&near(kk('w1'),80)&&near(kk('wr'),30)&&near(kk('fr'),33.333)&&near(kk('sb'),70)&&near(kk('wb'),50);
+   const b=T.bwe(cl(T.ex.bwe));r.bwe=near(b.tm,1128)&&near(b.Vx,6150)&&b.loc==='G'&&b.T.map(x=>x.a+'-'+x.b).join(',')==='480-720,720-960,960-1320,1320-1608'&&/02:48 \(\+1/.test(T.bweTxt(cl(T.ex.bwe)));
+   const bw=(ds,bt)=>{const s=cl(T.ex.bwe);s.v.ds=ds;s.v.bt=bt;st.bwe=s;return CGX.bwe.run().lv};r.blv=bw('240','0')==='G'&&bw('120','0')==='Y'&&bw('30','0')==='R'&&bw('30','1')==='Y';
+   r.reg=Object.keys(CGX).join(',')==='stb,dsv,tkb,dlc,imd,lsh,bwe'&&K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools'&&DUTTL[k]&&DUTTL[k][2]==='cgo')&&K.every(k=>DUTDTL.co.some(g=>g[1].includes(k)))
+    &&(()=>{const o={dlc:[],imd:'x',lsh:{},bwe:1};fmHeal(o);return!o.dlc&&!o.imd&&!!o.lsh&&!o.bwe})()&&/IMDG/.test(window.uxKW?uxKW('cgo'):'')&&/балласт/i.test(window.gdDesc?gdDesc('cgo'):'');
+   /* интерфейс: пример → числа, схема, своя пометка; теория — 6 тем, 5 вопросов, урок по шагам */
+   uxP.cgo.b.click();await w(300);const ui={};
+   for(const k of K){q('#cgo [data-cgt='+k+']').click();await w(80);st[k].p='c';cgoR();await w(50);q('#cgo [data-mtex]').click();await w(150);
+    const o=q('#cgo #'+k+'o');ui[k]=!!o&&!!o.querySelector('figure.mtf svg')&&st[k].on===1&&!!q('#cgo [data-cgt='+k+'].cur')&&/Loading manual, Cargo Securing Manual, IMDG Code/.test((q('#cgo .mtnote')||{}).textContent||'');
+    ui[k+'t']=({dlc:/8\.60[\s\S]*9\.20/,imd:/2[\s\S]*(Отдельно от|Separated from|Окремо від)/,lsh:/196\.2[\s\S]*210\.0[\s\S]*240\.0/,bwe:/18 (ч|h|год) 48/})[k].test(o.textContent);
+    q('#cgo [data-mtp=t]').click();await w(50);const th=T.th(k),ds=[...document.querySelectorAll('#cgo details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(300);
+    const sp=q('#cgo .cxst'),nx=sp&&sp.querySelector('[data-cxs=n]');if(nx)nx.click();await w(50);
+    ui[k+'h']=th.t===6&&th.q===5&&th.w&&document.querySelectorAll('#cgo .mtlvf figure.mtf').length>=2&&!!sp&&/(Шаг|Step|Крок) 2 \//.test(sp.querySelector('.cxsc').textContent)&&sp.querySelectorAll('.cxsb button').length===3}
+   r.ui=Object.values(ui).every(Boolean)||JSON.stringify(ui);
+   /* таблица всех пар, «Скопировать», LBP из драфт-сюрвея */
+   q('#cgo [data-cgt=imd]').click();await w(50);st.imd=cl(T.ex.imd);st.imd.p='c';cgoR();await w(80);r.mx=document.querySelectorAll('#cgo .cxmx td').length===16&&!!q('#cgo .cxmx td.cxY');
+   q('#cgo [data-cgt=bwe]').click();await w(50);st.bwe=cl(T.ex.bwe);st.bwe.p='c';cgoR();await w(80);r.cp=!!q('#cgo [data-mtb="cp:1"]')&&/WBT P/.test(q('#cgo .cxbx pre').textContent);
+   st.dsv={c:{L:'180'}};q('#cgo [data-cgt=dlc]').click();await w(50);st.dlc={p:'c',v:{tf:'7',ta:'7.5',tpc:'30',mtc:'300'},r:[{w:'100',g:'10'}]};cgoR();await w(80);const lbb=q('#cgo [data-mtb="lb:1"]');if(lbb)lbb.click();await w(80);
+   r.lb=!!lbb&&st.dlc.v.lb==='180'&&/7\.0[0-9]/.test(q('#cgo #dlco').textContent);
+   if(window.fmClose)fmClose();await w(80);K.concat(['cgo','dsv']).forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();cgoR();
+   return r});
+  ok(Object.values(cx2).every(v=>v===true),'Груз: осадка, IMDG, крепление, балласт — числа сходятся с ручным счётом, таблица 7.2.4 симметрична, 🟢🟡🔴, вкладки в «⚓ Груз и остойчивость», теория с уроком по шагам ('+JSON.stringify(cx2)+')');
   /* Поправка компаса (cpc-js). Ручной счёт:
      створ: ИП 312,0 − КП 309,5 → ΔК = +2,5° E; d = +1,0° E → δ = ΔК − d = +1,5° E (КК 0,5° → строка таблицы КК 0°).
      амплитуда: φ = 40° N, δ⊙ = +15°: sin A = 0,258819/0,766044 = 0,337864 → A = 19,7468°; восход ИП = 90 − 19,7468 = 70,2532° (≈ 70,3°); заход ИП = 270 + 19,7468 = 289,7468°;
@@ -195,6 +237,26 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    st.stb=JSON.parse(sv.stb);if(!st.stb)delete st.stb;st.dsv=JSON.parse(sv.dsv);if(!st.dsv)delete st.dsv;st.cpc=JSON.parse(sv.cpc);if(!st.cpc)delete st.cpc;st.cgo=JSON.parse(sv.cgo);if(!st.cgo)delete st.cgo;
    if(sv.sh)st.shn.t=sv.sh;if(sv.g)st.shn.g=sv.g;save();cgoR();shnR();return o});
   ok(Object.values(dga).every(x=>x===true),'Живые схемы теории: остойчивость, драфт-сюрвей, поправка компаса — схемы есть, кнопки и ползунки работают, числа сходятся с ручным счётом ('+JSON.stringify(dga)+')');
+  /* Библиотека: схемы Механики и Навигации (lbx-js). У каждой из 20 статей тем me и na своя схема (не общая заставка ART), в en нет русских слов,
+     шаги «По шагам» переключаются сразу, живые схемы меняются со временем. Ручной счёт: рулевая машина 35° → 30° другого борта = 65° за 28 с (СОЛАС II-1/29), с 0 до 35° — 15,1 с;
+     САРП: относительная скорость 20 уз, CPA 0,4 мили, до CPA 5,4 мили → TCPA = 5,4/20·60 = 16,2 мин, через 10 мин — 6,2 ≈ 6 мин; огни: с 45° справа видны топовый и зелёный, с 180° — только кормовой. */
+  const lbx=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),T=LBXTEST,o={},cyr=/[А-Яа-яЁёІіЇїЄєҐґ]/,lg=st.lang,sv=[lb,lbo,lbq];
+   const ks=[];['me','na'].forEach(t=>{for(let i=0;i<10;i++)ks.push(t+i)});
+   o.all=ks.every(k=>IMGX[k]&&T.keys().includes(k));const mi=LB.findIndex(x=>x[0]=='me'),ni=LB.findIndex(x=>x[0]=='na');
+   o.notArt=ks.every(k=>{const h=libimg(k.slice(0,2),+k.slice(2));return h.indexOf('data-lbx="'+k+'"')>0&&h!==ART[k.slice(0,2)]});
+   o.order=LB[mi][4].length>=10&&LB[ni][4].length>=10;
+   const txt=k=>{const d=document.createElement('div');d.innerHTML=libimg(k.slice(0,2),+k.slice(2)).replace(/<p class="note"[\s\S]*$/,'');return d.textContent};
+   st.lang='en';o.en=ks.filter(k=>cyr.test(txt(k))||[...Array(T.steps(k)||1).keys()].some(s=>cyr.test(T.frame(k,1e9,s).replace(/<[^>]+>/g,''))));o.en=o.en.length?o.en.join():true;
+   st.lang='uk';o.uk=ks.every(k=>txt(k).length>20);st.lang=lg;
+   o.live=['me0','me1','me2','me4','me6','me8','me9','na1','na2','na4','na6','na8','na9'].every(k=>T.frame(k,0)!==T.frame(k,2700));
+   o.math=Math.abs(T.me9(2+15.1).a-35)<1e-9&&Math.abs(T.me9(2+15.1+3+28).a+30)<1e-9&&/TCPA 6 /.test(T.frame('na1',6000).replace(/<[^>]+>/g,' '))&&T.na4(45).m&&T.na4(45).g&&!T.na4(45).r&&T.na4(180).s&&!T.na4(180).m;
+   const lz=window.LZ_OFF;window.LZ_OFF=1;lb=mi;lbo=7;lbq='';lbr();await W(50);const el=document.querySelector('#lib .lbx[data-lbx="me7"]');
+   o.open=!!el&&!!el.querySelector('svg .lbxD')&&T.live()>0;
+   const cap=()=>el.querySelector('.lbxt').textContent,c0=cap();el.querySelector('[data-lbxa="n"]').click();const c1=cap();
+   o.step=c0!==c1&&/2 \/ 5/.test(c1)&&lbo===7&&!el.querySelector('[data-lbxa="p"]').disabled;el.querySelector('[data-lbxa="r"]').click();o.step=o.step&&/1 \/ 5/.test(cap());
+   lb=ni;lbo=0;lbr();await W(50);o.na=!!document.querySelector('#lib .lbx[data-lbx="na0"]')&&!document.querySelector('#lib .lbx[data-lbx="me7"]');
+   lb=sv[0];lbo=sv[1];lbq=sv[2];lbr();window.LZ_OFF=lz;return o});
+  ok(Object.values(lbx).every(x=>x===true),'Библиотека: схемы Механики и Навигации — у каждой из 20 статей своя схема, en без русских слов, шаги и живые схемы работают ('+JSON.stringify(lbx)+')');
   /* Новые инструменты штурмана (nvt-js). Ручной счёт:
      Запас под килем: 12,0 + 1,2 = 13,2; 13,2 − 10,5 = 2,70 без хода; squat = 0,80·10²/100 = 0,80 → UKC 1,90 ≥ 1,05 (10 % от 10,5) ✅;
        V max = √((2,70 − 1,05)·100/0,80) = √206,25 = 14,361 уз; канал: squat 0,80·100/50 = 1,60, UKC 1,10, V max = √103,125 = 10,155; на 8 уз squat 0,80·64/100 = 0,512;
@@ -274,7 +336,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    mtlGo('cyl');q('#mtl [data-mtp=t]').click();const d0=q('#mtl details[data-mti="0"]');d0.open=true;await w(80);const pvb=!!d0.querySelector('figure svg polyline')&&d0.querySelectorAll('[data-mtpv]').length===3;
    d0.querySelector('[data-mtpv=c]').click();const pvc=/105/.test(d0.querySelector('.mtpv').textContent);
    const all=!!q('#mtl [data-mtmcl]'),note=/Учебный расчёт|study calculation|Навчальний/.test(q('#mtl .mtnote').textContent),hs=document.documentElement.scrollWidth<=innerWidth+1;
-   const TH=[MTX.tnk.th(),MTX.cyl.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===7;
+   const TH=[MTX.tnk.th(),MTX.cyl.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===8;
    const kw=window.uxKW?uxKW('mtl'):'',srch=/бункеровк/.test(kw)&&/цилиндр/.test(kw);
    const o=JSON.parse(sv);['mtl','tnk','cyl'].forEach((k,i)=>{const v=[o.m,o.t,o.c][i];if(v)st[k]=v;else delete st[k]});save();mtlR();
    return{vc,ip,tnk,col,cyl,diag,room,gr,go,ui1,fpb,fu,ui2,add,del,thf,qa,pvb,pvc,all,note,hs,th,srch,free:['tnk','cyl','mtl'].every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools')}});
@@ -354,6 +416,26 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    if(bar){bar.querySelector('button').click();await w(500)}r.back=(document.querySelector('#fmc > section')||{}).id==='dut'&&!document.querySelector('.dutbk');
    if(window.fmClose)fmClose();await w(100);r.gone=!document.querySelector('.dutbk');const o=JSON.parse(sv);if(o.d)st.dut=o.d;else delete st.dut;if(o.m)st.mtl=o.m;save();return r});
   ok(Object.values(dug).every(v=>v===true),'Моя должность: ярлык «Анализ масла» ведёт в анализ масла, полоска «← Моя должность» возвращает назад ('+JSON.stringify(dug)+')');
+  /* 🎖️ Моя должность: уроки и ❓как (dul-js). У каждой из 8 должностей свои уроки (RL) на вкладке «Обязанности»; схемы всех 9 уроков рисуются без NaN на каждом шаге (кадры 0, 0.5, 1);
+     «Вперёд ▶» сразу меняет подпись на «Шаг 2 из 7», «↺ Сначала» возвращает к шагу 1; «❓» стоит только у пунктов своей должности; ❓ у «Принять вахту» (o3.d.0) открывает урок bw,
+     ❓ у «Поправка гирокомпаса» (o2.d.0) — «Поправку компаса» в #shn с полоской «← Моя должность»; у палубы в ярлыках «📋 Порядок действий» (por), а не машинные тренажёры (trs);
+     в игре «Порядок действий» — 4 палубных сценария (g:"deck") с полем r (должности). */
+  const dul=await p.evaluate(async()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=t=>new Promise(r=>setTimeout(r,t)),T=DULTEST,sv=JSON.stringify({d:st.dut||null,s:st.shn||null}),r={};
+   r.draw=T.all().length===0&&T.keys().length===9;r.rl=Object.values(T.rl).every(a=>a.length>=1&&a.length<=2);
+   if(window.fmClose)fmClose();await w(80);uxP.dut.b.click();await w(300);
+   r.own=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>{st.dut={r:k,t:'du'};dutR();const ls=qa('#dut details.dull').map(d=>d.dataset.dull);
+    st.dut.t='ck';dutR();const qs=qa('#dut [data-dulq]').map(b=>b.dataset.dulq);return ls.join()===T.rl[k].join()&&qs.length>=5&&qs.every(id=>id.indexOf(k+'.')===0&&!!T.how(id))});
+   st.dut={r:'o3',t:'du'};dutR();const f=q('#dut figure.dulf[data-dul=bw]');
+   r.step=!!f&&/(Шаг|Step|Крок) 1 (из|of|з) 7/.test(f.querySelector('.dulc').textContent)&&f.querySelector('[data-dulb="bw|-1"]').disabled&&!!f.querySelector('svg circle');
+   f.querySelector('[data-dulb="bw|1"]').click();r.next=/(Шаг|Step|Крок) 2 /.test(q('#dut figure.dulf[data-dul=bw] .dulc').textContent)&&T.st('bw')===1;
+   q('#dut [data-dulb="bw|0"]').click();r.re=T.st('bw')===0&&/(Шаг|Step|Крок) 1 /.test(q('#dut figure.dulf[data-dul=bw] .dulc').textContent);
+   st.dut.t='ck';dutR();q('#dut [data-dulq="o3.d.0"]').click();await w(50);r.les=st.dut.t==='du'&&!!q('#dut details.dull[data-dull=bw][open]');
+   st.dut={r:'o2',t:'ck'};dutR();q('#dut [data-dulq="o2.d.0"]').click();await w(700);r.tool=!!st.shn&&st.shn.t==='cpc'&&document.getElementById('fmc').contains(q('#shn'))&&!!q('#fmc .dutbk');
+   r.deck=['o3','o2','co'].every(k=>DUTTEST.mine(k).includes('por')&&!DUTTEST.mine(k).includes('trs'))&&DUTTEST.mine('e2').includes('trs')&&DUTTEST.mine('o2').includes('sfr')&&DUTTEST.mine('o2').includes('sfm');
+   const g=new TextDecoder().decode(Uint8Array.from(atob(q('#to-src').textContent.trim()),c=>c.charCodeAt(0)));
+   r.game=['pilot','anchor','moor','storm'].every(id=>new RegExp('\\{id:"'+id+'",[^\\n]*g:"deck",r:\\["(o3|o2|co)"').test(g))&&/\["all"\],\["deck"\],\["eng"\]/.test(g);
+   if(window.fmClose)fmClose();await w(100);const o=JSON.parse(sv);if(o.d)st.dut=o.d;else delete st.dut;if(o.s)st.shn=o.s;save();dutR();if(window.shnR)shnR();return r});
+  ok(Object.values(dul).every(v=>v===true),'Моя должность: уроки и ❓как — у каждой должности свои уроки и кнопки «❓», шаги «◀ / ▶ / ↺», ❓ ведёт в урок и в инструмент, у палубы «Порядок действий» с 4 палубными сценариями ('+JSON.stringify(dul)+')');
   /* 🔧 Инструменты механика, этап 2 (mtk2-js). Ручной счёт:
      slp: Vп = 5.2·95·60/1852 = 29640/1852 = 16.0043 уз; скольжение по GPS (16.0043 − 13.0)/16.0043 = 18.77 %, по лагу (16.0043 − 12.4)/16.0043 = 22.52 %; течение +0.6 уз;
       P = 9480·(95/105)³ = 9480·0.740633 = 7021.2 кВт; 7480 → (7480 − 7021.2)/7021.2 = +6.53 % 🟡; 7800 → +11.09 % 🔴; лаг 3.0 и 7100 кВт → скольжение 81.3 % 🟡, мощность +1.12 % 🟢.
@@ -432,7 +514,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     let thf=false;for(const d of ds){d.open=true;await w(80);const g=d.querySelector('.mtlvf svg');if(g){g.scrollIntoView({block:'center'});await w(120);const x1=g.innerHTML;await w(400);thf=thf||g.innerHTML!==x1}}
     ui.push(k+':'+(!!f&&f.innerHTML!==h1&&!!cls&&ds.length>=1&&thf&&document.querySelectorAll('#mtl details.mtth').length>=5?1:0));q('#mtl [data-mtp=c]').click()}
    r.ui=ui.join(',');r.hint=K.every(k=>{mtlGo(k);return document.querySelectorAll('#mtl .mth').length>=3});
-   const TH=K.map(k=>MTX[k].th());r.th=TH.every(x=>x.t>=4&&x.t<=6&&x.q>=4&&x.q<=5&&x.w);
+   const TH=K.map(k=>MTX[k].th());r.th=TH.every(x=>x.t>=4&&x.t<=7&&x.q>=4&&x.q<=5&&x.w);
    r.qa=(()=>{mtlGo('bw');q('#mtl [data-mtp=t]').click();q('#mtl [data-mtq="2:0"]').click();const ok1=st.bw.qa[2]===0;q('#mtl [data-mtp=c]').click();return ok1})();
    r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');
    const kw=window.uxKW?uxKW('mtl'):'';r.srch=/сепаратор/.test(kw)&&/котлов/.test(kw)&&/SFOC/.test(kw);
@@ -483,9 +565,9 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    q('#etl [data-mtp=t]').click();const th1=document.querySelectorAll('#etl details.mtth').length;const d3=q('#etl details[data-mti="3"]');d3.open=true;d3.scrollIntoView();await w(120);
    const v0=(d3.querySelector('[data-gv]')||{}).innerHTML;await w(300);const thv=!!d3.querySelector('figure svg line')&&d3.querySelector('[data-gv]').innerHTML!==v0&&d3.querySelectorAll('[data-gvd]').length===3;
    q('#etl [data-mtq="0:0"]').click();const qa=st.gpar.qa[0]===0&&/1 \//.test(q('#etl #etqn').textContent);
-   etlGo('gnd');q('#etl [data-mtp=t]').click();const d4=q('#etl details[data-mti="3"]');d4.open=true;await w(80);d4.querySelector('figure').scrollIntoView();await w(80);d4.querySelector('[data-gfd="3"]').click();await w(1000);const thb=/5\.0/.test(d4.querySelector('figure').textContent);
+   etlGo('gnd');q('#etl [data-mtp=t]').click();const d4=q('#etl details[data-mti="3"]');d4.open=true;await w(80);d4.querySelector('figure').scrollIntoView();await w(80);d4.querySelector('[data-gfd="3"]').click();await w(2500);const thb=/5\.0/.test(d4.querySelector('figure').textContent);
    const all=!!q('#etl [data-mtmcl]'),note=/Учебный расчёт|study calculation|Навчальний/.test(q('#etl .mtnote').textContent),hs=document.documentElement.scrollWidth<=innerWidth+1;
-   const TH=[ETX.gpar.th(),ETX.gnd.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===7;
+   const TH=[ETX.gpar.th(),ETX.gnd.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===8;
    const kw=window.uxKW?uxKW('etl'):'',srch=/синхрон/.test(kw)&&/замыкан/.test(kw);
    const mtl=Object.keys(MTX).length>=11&&!Object.keys(MTX).some(k=>ETX[k])&&!!q('#mtl .mtgr')&&!q('#mtl [data-mtt=gpar]');
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);[['etl','e'],['gpar','g'],['gnd','n']].forEach(([k,i])=>{if(o[i])st[k]=o[i];else delete st[k]});save();etlR();
@@ -528,15 +610,134 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     ui.push(k+':'+(go&&nh>=5&&!!o.querySelector('.mto.mtoY')&&fg.length===(k==='ebat'?1:2)&&g.innerHTML!==h0?1:0))}
    r.ui=ui.join(',');r.rows=st.ebat.r.length===5&&st.sel.r.length===3;
    etlGo('sel');const ks=q('#etl [data-mtv=km]');ks.value='g';ks.dispatchEvent(new Event('change',{bubbles:true}));await w(50);r.re=!!q('#etl [data-mtv=sg]')&&!q('#etl [data-mtv=ik]')&&/10\.9/.test(q('#etl #eto').textContent);
-   etlGo('mst');q('#etl [data-mtp=t]').click();r.th=document.querySelectorAll('#etl details.mtth').length===7;const d=q('#etl details[data-mti="2"]');d.open=true;d.scrollIntoView();await w(150);
+   etlGo('mst');q('#etl [data-mtp=t]').click();r.th=document.querySelectorAll('#etl details.mtth').length===8;const d=q('#etl details[data-mti="2"]');d.open=true;d.scrollIntoView();await w(150);
    const dg=d.querySelector('[data-mc]');const v0=dg&&dg.innerHTML;await w(500);r.thv=!!dg&&dg.innerHTML!==v0;
    q('#etl [data-mtq="0:0"]').click();r.qa=st.mst.qa[0]===0;
-   const THS=['mst','ebat','sel'].map(k=>ETX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=6&&x.q>=4&&x.q<=5&&x.w);
+   const THS=['mst','ebat','sel'].map(k=>ETX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=7&&x.q>=4&&x.q<=5&&x.w);
    etlGo('sel');q('#etl [data-mtp=t]').click();const d0=q('#etl details[data-mti="0"]');d0.open=true;await w(80);d0.querySelector('[data-slo="n"]').click();await w(50);r.slo=!!d0.querySelector('[data-slw]')&&d0.querySelector('[data-slo="n"]').classList.contains('cur');
    r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.note=/Учебный расчёт|study calculation|Навчальний/.test(q('#etl .mtnote').textContent);
    const kw=window.uxKW?uxKW('etl'):'';r.srch=/просадк/.test(kw)&&/селективн/.test(kw)&&/аккумулятор/.test(kw);
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();etlR();return r});
   ok(Object.entries(et2).every(([k,v])=>k==='gr'?v==='pwr,net,mot,bat':k==='ui'?v==='mst:1,ebat:1,sel:1':v===true),'Инструменты электромеханика, этап 2: пуск двигателя и просадка, аварийные аккумуляторы, селективность автоматов — ручной счёт, цвета, пример, теория, живые схемы, группы ('+JSON.stringify(et2)+')');
+  /* ▶ Машинное: уроки по шагам (mls-js на общем K.step из mtl-js): у каждого из 16 инструментов #mtl и #etl последняя тема теории — урок «▶ По шагам»;
+     «Вперёд ▶» сразу меняет подпись на «Шаг 2 / N», «◀ Назад» возвращает и на первом шаге неактивна, «↺ Сначала» — к шагу 1, «▶ По шагам» включает автопоказ (⏸), во всех кадрах нет NaN.
+     «📋 Порядок действий»: 5 сценариев машины с полем r (должности DRK), с FM_RANK="eto" первыми идут «⭐ Для твоей должности» — параллель ДГ, мегомметр, LOTO; fmGame передаёт FM_RANK. */
+  const mls=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),r={},sv=JSON.stringify({m:st.mtl||null,e:st.etl||null}),
+    M=['tnk','cyl','slp','hex','pmp','mix','sep','sfc','sta','oil','bw'],E=['gpar','gnd','mst','ebat','sel'],bad=[];
+   r.k=typeof MTK.K.step==='function'&&ETK.K.step===MTK.K.step&&MLSTEST.keys().length===16;
+   r.nan=M.concat(E).filter(k=>MLSTEST.bad(k).length).join(',');
+   for(const [id,go,ks,X] of [['mtl',mtlGo,M,MTX],['etl',etlGo,E,ETX]]){const el=document.getElementById(id);for(const k of ks){go(k);el.querySelector('[data-mtp=t]').click();await w(10);
+    const ds=[...el.querySelectorAll('details.mtth[data-mti]')],d=ds[ds.length-1];d.open=true;await w(30);const f=d.querySelector('.mtst'),m=d.querySelector('.mtlvf');
+    if(!f||!m._st||!/^▶/.test(d.querySelector('summary span').textContent)||X[k].th().t!==ds.length){bad.push(k+':0');continue}
+    const c=()=>f.querySelector('.mtsc').textContent,bs=f.querySelectorAll('.mtsb button'),c0=c(),N=m._st.n;bs[1].click();const c1=c();
+    const s1=c1!==c0&&new RegExp('^(Шаг|Step|Крок) 2 / '+N+'\\.').test(c1)&&f.getAttribute('data-mtsi')==='1';bs[0].click();const bk=c()===c0&&bs[0].disabled;
+    bs[1].click();bs[1].click();bs[2].click();const rs=c()===c0&&m._st.i()===0;bs[3].click();const au=m._st.auto()&&/⏸/.test(bs[3].textContent);bs[3].click();
+    const pa=!m._st.auto();m._st.go(N-1);const last=bs[1].disabled&&f.querySelector('svg g').innerHTML.length>40;
+    if(!(N>=5&&s1&&bk&&rs&&au&&pa&&last&&bs.length===4))bad.push(k+':'+[N>=5,s1,bk,rs,au,pa,last].map(Number).join(''))}}
+   r.bad=bad.join(',');const o=JSON.parse(sv);if(o.m)st.mtl=o.m;else delete st.mtl;if(o.e)st.etl=o.e;else delete st.etl;mtlR();etlR();
+   const g=new TextDecoder().decode(Uint8Array.from(atob(document.getElementById('to-src').textContent.trim()),c=>c.charCodeAt(0)));
+   r.sc=['dgpar','megger','loto','purif','mestart'].every(x=>new RegExp('id:"'+x+'",ic:"[^"]+",g:"eng",r:\\[').test(g));r.inj=String(window.fmGame).includes('FM_RANK');
+   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:360px;height:600px;opacity:0';fr.srcdoc=g.replace('<head>','<head><script>window.FM_RANK="eto";window.FM_LANG="en"<\/script>');document.body.appendChild(fr);
+   await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);const fd=fr.contentDocument,h4=fd.querySelector('#menu h4'),ids=[...fd.querySelectorAll('#menu .sc')].slice(0,3).map(b=>b.dataset.id).join();
+   r.rank=!!h4&&/⭐/.test(h4.textContent)&&/rank/.test(h4.textContent)&&ids==='dgpar,megger,loto'&&fd.querySelectorAll('#menu [data-id=megger]').length===1;
+   fr.srcdoc=g;await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);r.norank=!/⭐/.test(fr.contentDocument.querySelector('#menu h4').textContent)&&fr.contentDocument.querySelectorAll('#menu .sc').length===16;fr.remove();
+   return r});
+  ok(mls.k&&mls.nan===''&&mls.bad===''&&mls.sc&&mls.inj&&mls.rank&&mls.norank,'Машинное: уроки по шагам — у 16 инструментов #mtl и #etl урок K.step, кнопки листают, подпись меняется сразу; 5 сценариев машины в «Порядке действий» с должностями ('+JSON.stringify(mls)+')');
+  /* 🛟 Инструменты безопасности (#sft, sft-js на обвязке MTK.section). Ручной счёт (дата отсчёта 30.11.2026):
+     sfe: огнетушитель 10.12.2025 + 12 мес. = 10.12.2026 → 10 дн. 🟡; плот 15.03.2026 + 12 = 15.03.2027 → 31 + 31 + 28 + 15 = 105 🟢; одноразовый HRU 20.11.2024 + 24 = 20.11.2026 → −10 🔴;
+      EPIRB до 30.06.2028 → 578 🟢; ракеты 15.01.2024 + 36 = 15.01.2027 → 46 🟢; баллон 20.12.2021 + 60 = 20.12.2026 → 20 🟡; аптечка до 25.11.2026 → −5 🔴. Итог 🔴: 2 / 2 / 3.
+     sfd: оставление 08.11 + 1 мес. = 08.12 → 8 🟢; пожар 25.10 + 1 = 25.11 → −5 🔴; закрытые 05.10 + 2 = 05.12 → 5 🟡; рулевое 12.09 + 3 = 12.12 → 12 🟢; MOB 20.08 + 6 = 20.02.2027 → 82 🟢.
+      Экипаж: у четверых пожар 25.10 + 1 мес. < 30.11 🔴, Santos на пожаре не был 🔴, Lim прибыл 29.11 (1 день) — 🟡 по обоим; не были на пожаре за месяц 6 / 6 = 100 % > 25 % 🔴, на оставлении 1 / 6 = 16.7 %.
+     sfr: MAYDAY ×3, THIS IS SEA STAR ×3, позывной фонетикой, позиция «41 DEGREES 38.5 MINUTES NORTH, 041 DEGREES 38.0 MINUTES EAST», 22 PERSONS, OVER; без координат 🔴, без MMSI 🟡.
+     sfm: 12 уз = 370.4 м/мин, в повороте 70 % = 259.28; R = 300; дуги 2π·300 = 1884.96 м → 7.270 мин; прошли 370.4 м за 1 мин;
+      Вильямсон 7.270 + (600 + 370.4) / 370.4 = 9.890 мин 🟢; Шарнов не годится (370 < 600), разворот Андерсона не годится (370 > 300).
+      Квадрат S 0.5, 8 галсов: 0.5 + 0.5 + 1 + 1 + 1.5 + 1.5 + 2 + 2 = 10 миль, 12 уз → 50 мин, курсы 0 90 180 270…; сектора r 1: 9 галсов = 9 миль → 45 мин, курсы 0 120 240 240 0 120 120 240 0, конец — в datum. */
+  const sft=await p.evaluate(async()=>{const T=SFTTEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),K=['sft','sfe','sfd','sfr','sfm'],sv=JSON.stringify(Object.fromEntries(K.map(k=>[k,st[k]||null]))),q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),r={};
+   st.sfe=T.ex('sfe');const e1=T.run('sfe'),e=T.last('sfe');r.sfe=e.it.map(x=>x.i+':'+x.dl+x.c).join(' ')==='2:-10R 6:-5R 0:10Y 5:20Y 4:46G 1:105G 3:578G'&&e1.lv==='R'&&e.nR===2&&e.nY===2&&e.nG===3&&/<svg/.test(e1.fig);
+   st.sfe.r[2].dt='2025-11-20';st.sfe.r[6].dt='2027-01-01';r.sfeY=T.run('sfe').lv==='Y';st.sfe.r=[{k:'ext',dt:'2026-11-30',md:'e'}];r.sfe0=T.run('sfe').lv==='Y'&&T.last('sfe').it[0].dl===0;
+   r.date=T.addM(T.pd('2026-01-31'),1)===T.pd('2026-02-28')&&T.pd('31.12.2026')===T.pd('2026-12-31')&&isNaN(T.pd('2026-02-30'))&&T.fd(T.pd('2026-03-05'))==='05.03.2026';
+   st.sfd=T.ex('sfd');const d1=T.run('sfd'),d=T.last('sfd');r.sfd=d.K.map(g=>g.g+':'+g.dl+g.c).join(' ')==='ab:8G fr:-5R es:5Y st:12G mob:82G'&&d1.lv==='R'
+    &&d.C.map(c=>c.cab+c.cfr).join()==='GR,GR,GR,GR,GR,YY'&&near(d.p25.fr,100)&&near(d.p25.ab,16.667,0.001)&&/<svg/.test(d1.fig);
+   r.crew=T.crew('Petrov A.\nLim J.; 29.11.2026\n\nPetrov A.').length===2&&T.crew('Lim J.; 29.11.2026')[0].nm==='Lim J.';
+   st.sfr=T.ex('sfr');const m1=T.run('sfr'),m=T.last('sfr');r.sfr=m1.lv==='G'&&/^MAYDAY, MAYDAY, MAYDAY\.\nTHIS IS SEA STAR, SEA STAR, SEA STAR, CALL SIGN UBCD7 \(UNIFORM BRAVO CHARLIE DELTA SEVEN\), MMSI 273123456\./.test(m.txt)
+    &&m.txt.includes('MY POSITION 41 DEGREES 38.5 MINUTES NORTH, 041 DEGREES 38.0 MINUTES EAST.')&&m.txt.includes('I AM ON FIRE.')&&m.txt.includes('22 PERSONS ON BOARD.')&&/OVER\.$/.test(m.txt);
+   st.sfr.v.la_d='';r.sfrR=T.run('sfr').lv==='R';st.sfr=T.ex('sfr');st.sfr.v.mm='';r.sfrY=T.run('sfr').lv==='Y';st.sfr.v.mm='27312';r.sfr9=T.run('sfr').lv==='Y';
+   st.sfr=T.ex('sfr');st.sfr.v.kd='s';const s3=T.run('sfr');r.sec=s3.lv==='Y'&&/^SECURITE, SECURITE, SECURITE\.\nALL STATIONS/.test(T.last('sfr').txt)&&/OUT\.$/.test(T.last('sfr').txt);
+   st.sfm=T.ex('sfm');const o1=T.run('sfm'),o=T.last('sfm');r.sfm=o.rec==='W'&&near(o.T,9.890,0.001)&&near(o.A.t,7.270,0.001)&&!o.S.ok&&!o.A.ok&&o1.lv==='G'&&/<svg/.test(o1.fig);
+   st.sfm.v.sn='i';st.sfm.v.tf='0';T.run('sfm');r.and=T.last('sfm').rec==='A'&&near(T.last('sfm').T,7.270,0.001);st.sfm.v.sn='d';st.sfm.v.tf='5';T.run('sfm');r.sch=T.last('sfm').rec==='S'&&near(T.last('sfm').T,7.270+(5*370.4-600)/370.4,0.001);
+   st.sfm=T.ex('sfm');st.sfm.v.v='4';st.sfm.v.dt='900';r.slow=T.run('sfm').lv==='R';
+   st.sfm=T.ex('sfm');st.sfm.v.m='s';const q1=T.run('sfm'),Q=T.last('sfm');r.sq=near(Q.D,10)&&near(Q.T,50)&&Q.lg.map(g=>g.c+'/'+g.l).join(' ')==='0/0.5 90/0.5 180/1 270/1 0/1.5 90/1.5 180/2 270/2'&&q1.lv==='G';
+   st.sfm.v.pt='vs';st.sfm.v.s='1';T.run('sfm');const V=T.last('sfm');r.vs=near(V.D,9)&&near(V.T,45)&&V.lg.map(g=>g.c).join()==='0,120,240,240,0,120,120,240,0'&&near(V.lg[8].x1,0,1e-9)&&near(V.lg[8].y1,0,1e-9)&&near(V.lg[2].x1,0,1e-9);
+   st.sfm.v.pt='sq';st.sfm.v.s='1.5';r.sqY=T.run('sfm').lv==='Y';
+   /* раздел: группы, пример, цвета, схемы, теория, пошаговые схемы */
+   K.slice(1).forEach(k=>delete st[k]);st.sft={};if(window.uxP&&uxP.sft)uxP.sft.b.click();await w(300);sftR();
+   r.gr=[...document.querySelectorAll('#sft .mtgr [data-mtg]')].map(x=>x.dataset.mtg).join(',');
+   const ui=[];for(const k of ['sfe','sfd','sfr','sfm']){sftGo(k);const go=st.sft.t===k&&!!q('#sft [data-mtt='+k+'].cur');const nh=document.querySelectorAll('#sft .mth').length;q('#sft [data-mtex]').click();await w(60);
+    const o=q('#sft #sfo'),fg=o.querySelector('figure.mtf'),g=fg&&fg.querySelector('svg > g');fg&&fg.scrollIntoView();await w(80);const h0=g&&g.innerHTML;await w(500);
+    ui.push(k+':'+(go&&nh>=4&&!!o.querySelector('.mto.mto'+(k==='sfe'||k==='sfd'?'R':'G'))&&!!g&&g.innerHTML!==h0?1:0))}
+   r.ui=ui.join(',');r.rows=st.sfe.r.length===7&&st.sfd.r.length===5;
+   const st_=[];for(const k of ['sfe','sfd','sfr','sfm']){sftGo(k);q('#sft [data-mtp=t]').click();await w(150);const ds=[...document.querySelectorAll('#sft details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(400);
+    const fs=document.querySelectorAll('#sft .mtlvf figure').length,ss=[...document.querySelectorAll('#sft .mtlvf')].filter(m=>m._sf);let ok1=false;
+    if(ss[0]){const m=ss[0],b=m.querySelector('[data-sfp=next]');b.scrollIntoView();b.click();await w(150);const i1=m._sf.i();m.querySelector('[data-sfp=prev]').click();await w(150);const i0=m._sf.i();
+     m.querySelector('[data-sfp=play]').click();const c0=m.querySelector('.sfcap').textContent;const bt=[...m.querySelectorAll('[data-sfp]')].every(x=>x.offsetHeight>=40);ok1=i1===1&&i0===0&&/1 \/ \d/.test(c0)&&bt}
+    st_.push(k+':'+(ds.length>=5&&ds.length<=6&&fs>=2&&ss.length>=1&&ok1?1:0));q('#sft [data-mtp=c]').click();await w(80)}
+   r.th=st_.join(',');const THS=['sfe','sfd','sfr','sfm'].map(k=>SFX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=6&&x.q===5&&x.w);
+   sftGo('sfm');q('#sft [data-mtp=t]').click();await w(20);q('#sft [data-mtq="0:0"]').click();r.qa=st.sfm.qa[0]===0;q('#sft [data-mtp=c]').click();await w(20);
+   sftGo('sfm');const ms=q('#sft [data-mtv=m]');ms.value='s';ms.dispatchEvent(new Event('change',{bubbles:true}));await w(50);r.re=!!q('#sft [data-mtv=pt]')&&!q('#sft [data-mtv=dt]')&&/50/.test(q('#sft #sfo').textContent);
+   r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.note=/Учебный инструмент|A study tool|Навчальний інструмент/.test(q('#sft .mtnote').textContent);
+   const kw=window.uxKW?uxKW('sft'):'';r.srch=/гидростат/.test(kw)&&/MAYDAY/.test(kw)&&/Вильямсон/.test(kw);
+   r.dut=!!(window.DUTTL&&DUTTL.sfe&&DUTTL.sfm)&&DUTDTL.o3[0][1].join()==='sfe,sfd,sfr,sfm';
+   if(window.fmClose)try{fmClose()}catch(e){}const ob=JSON.parse(sv);K.forEach(k=>{if(ob[k])st[k]=ob[k];else delete st[k]});save();sftR();return r});
+  ok(Object.entries(sft).every(([k,v])=>k==='gr'?v==='lsa,drl,rad,sar':k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
+  /* 🗺️ Прокладка и погода (#pln, pln-js на общей обвязке MTK.section). Ручной счёт:
+     wov: 12 уз, Δ 60°, R 0.5 мили, 30 с, XTL 1.5 кбт: ROT = 0.955·12/0.5 = 22.92 °/мин; R·tg30° = 0.5·0.57735 = 0.28868; V·t = 12·30/3600 = 0.1 → WO за 0.38868 мили;
+      дуга 0.5·π/3 = 0.5236; Δ/ROT = 2.618 мин; запас τ = 0.15/(12·0.86603)·3600 = 51.96 с → 🟡. ROT 15 °/мин на 10 уз → R = 0.955·10/15 = 0.63667 🟢; Δ 120° → 🟡; 5 кбт, XTL 0.5 кбт → τ 17.3 с 🔴.
+     lrg: h 15 м, H 25 м, 22M: 2.08·√15 = 8.0558; 2.08·√25 = 10.4; D = 18.4558 < 22 → откроется из-за горизонта 🟢; высота глаза для 22 миль (22/2.08 − 5)² = 31.10 м.
+      Видимость 5 миль (Аллар: d²·T^−d = 22²·T10^−22, T = 0.05^(1/V)) → ≈ 12.81 мили 🟢; 2 мили → ≈ 6.11 🟡; h 1 м, H 0, без дальности → 2.08 мили 🔴.
+     pix: К 045°, П 090°, D 3: x = 3·sin45° = 2.1213 справа, вперёд 2.1213; сейчас П 095°, D 2.5: 2.5·sin50° = 1.9151 → e = +0.2062 (правее, подвернуть влево), XTL 3 кбт → > 0.15 🟡; шкала 6 миль.
+      К 000°, траверз 1.5 справа, сейчас П 030° D 3.6: 3.6·sin30° = 1.8 → e = −0.3 > 0.2 (без XTL) 🔴.
+     ntm (сегодня 30.11.2026, пример от сегодняшней даты): исправлено 🟢; T со сроком 5 дн. назад 🟡; не исправлено 10 дн. 🔴; P не исправлено 3 дн. 🟡; ENC загружено 🟢 →
+      не исправлено 2, больше недели 1, T&P просрочено 1; карты 2830 2/0 🟡, 2831 2/1 🔴, 1234 2/2 🔴, GB50283A 1/0 🟢. ISO-неделя 30.11.2026 — 49, 01.01.2027 — 53/2026.
+     tcy: N, ветер 090° по часовой, 4 гПа за 3 ч, r34 120: центр 090 + 112…135 = 202°–225°, опасный полукруг 🔴, курс 090 − 45…090 − 10 = 045°–080°; 1-2-3: 220/320/420.
+      S, ветер 090° против часовой: опасный, центр 315°–338°, курс 100°–135°; N back, 2 гПа → судоходный 🟡, курс 090 − 135 = 315°; N не меняется + 6 гПа → на пути 🔴, курс 090 − 160 = 290°; не меняется, 0 гПа → 🟢. */
+  const pln=await p.evaluate(async()=>{const T=PLNTEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),K=['pln','wov','lrg','pix','ntm','tcy'],sv=JSON.stringify(Object.fromEntries(K.concat('ux').map(k=>[k,st[k]||null]))),
+    q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),cp=x=>JSON.parse(JSON.stringify(x)),r={},run=(k,v,rr)=>{st[k]={v:cp(v),qa:{}};if(rr)st[k].r=cp(rr);return PLX[k].run()};let x,a;
+   T.now('2026-11-30');
+   x=run('wov',T.ex.wov.v);a=T.last('wov');r.wov=near(a.ROT,22.92)&&near(a.a,0.28868,0.0001)&&near(a.dd,0.1,1e-9)&&near(a.d,0.38868,0.0001)&&near(a.arc,0.5236,0.0001)&&near(a.tt,2.618,0.001)&&near(a.tau,51.96)&&x.lv==='Y'&&/<figure/.test(x.fig);
+   x=run('wov',{v:'10',dc:'60',rm:'o',rot:'15',dl:'0'});r.wov2=near(T.last('wov').R,0.63667,0.0001)&&x.lv==='G';
+   x=run('wov',{v:'12',dc:'120',r:'0.5',dl:'0'});r.wov3=x.lv==='Y';x=run('wov',{v:'12',dc:'60',r:'5',ru:'kb',dl:'30',xl:'0.5'});r.wov4=x.lv==='R'&&near(T.last('wov').R,0.5,1e-9)&&near(T.last('wov').tau,17.32);
+   x=run('lrg',T.ex.lrg.v);a=T.last('lrg');r.lrg=near(a.De,8.0558,0.0001)&&near(a.Dl,10.4,1e-9)&&near(a.Dg,18.4558,0.0001)&&a.geo&&near(a.need,31.10)&&x.lv==='G';
+   x=run('lrg',{he:'15',hl:'25',nr:'22',mv:'5'});r.lrg2=near(T.last('lrg').vis,12.81)&&!T.last('lrg').geo&&x.lv==='G'&&near(T.lum(22,10),22,1e-6);
+   x=run('lrg',{he:'15',hl:'25',nr:'22',mv:'2'});r.lrg3=near(T.last('lrg').vis,6.11)&&x.lv==='Y';x=run('lrg',{he:'1',hl:'0'});r.lrg4=near(T.last('lrg').vis,2.08,1e-9)&&x.lv==='R';
+   x=run('pix',T.ex.pix.v);a=T.last('pix');r.pix=near(a.x,2.1213,0.0001)&&near(a.a,2.1213,0.0001)&&near(a.xn,1.9151,0.0001)&&near(a.e,0.2062,0.0001)&&a.sc===6&&x.lv==='Y';
+   x=run('pix',{c:'0',m:'a',x:'1.5',sd:'s',rb:'30',rd:'3.6'});r.pix2=near(T.last('pix').e,-0.3,0.0001)&&x.lv==='R';
+   x=run('ntm',{},T.ex.ntm.r);a=T.last('ntm');r.ntm=a.n===5&&a.nd===2&&a.od===1&&a.xp===1&&a.rows.join('')==='GYRYG'&&a.charts.map(c=>c.k+':'+c.n+'/'+c.nd+c.c).join(',')==='2830:2/0Y,2831:2/1R,1234:2/2R,GB50283A:1/0G'&&x.lv==='R';
+   x=run('ntm',{},[{no:'1',ch:'A1',rc:'25.11.2026',dn:'0'}]);r.ntm2=x.lv==='Y'&&isNaN(T.pdt('2026-02-30'))&&T.isow(T.pdt('2026-11-30'))==='49/2026'&&T.isow(T.pdt('2027-01-01'))==='53/2026';
+   x=run('tcy',T.ex.tcy.v);a=T.last('tcy');r.tcy=a.B1===202&&a.B2===225&&a.sem==='d'&&a.c1===45&&a.c2===80&&x.lv==='R'&&/420/.test(x.h);
+   x=run('tcy',{hs:'s',wd:'90',wc:'b'});a=T.last('tcy');r.tcy2=a.sem==='d'&&a.B1===338&&a.B2===315&&a.c1===135&&a.c2===100&&x.lv==='R';
+   x=run('tcy',{hs:'n',wd:'90',wc:'b',dp:'2'});r.tcy3=T.last('tcy').sem==='n'&&T.last('tcy').crs===315&&x.lv==='Y';
+   x=run('tcy',{hs:'n',wd:'90',wc:'s',dp:'6'});r.tcy4=T.last('tcy').sem==='p'&&T.last('tcy').crs===290&&x.lv==='R';
+   x=run('tcy',{hs:'n',wd:'90',wc:'s',dp:'0'});r.tcy5=T.last('tcy').sem==='u'&&x.lv==='G';r.veer=T.wfrom(240,110,160,200,'n')<T.wfrom(240,110,160,20,'n');
+   r.room=q('#pln').dataset.t==='r-brg';r.vis=['na','me','el','rt','ot'].every(rl=>{st.ux=Object.assign({},st.ux||{},{r:rl,all:0});return uxShow('pln')});st.ux=JSON.parse(sv).ux||{};if(window.uxApply)uxApply();
+   K.forEach(k=>delete st[k]);st.pln={};if(window.uxP&&uxP.pln&&q('#pln').parentNode===q('#mn'))uxP.pln.b.click();await w(300);plnR();r.gr=[...document.querySelectorAll('#pln .mtgr [data-mtg]')].map(b=>b.dataset.mtg).join(',');
+   plnGo('pix');r.go=st.pln.t==='pix'&&st.pln.g==='rte'&&!!q('#pln [data-mtt=pix].cur');q('#pln [data-mtex]').click();await w(50);
+   r.ui1=!!q('#pln .mto.mtoY')&&q('#pln #plo').querySelectorAll('figure.mtf').length===1&&document.querySelectorAll('#pln .mth').length>=7;
+   const pf=q('#pln #plo [data-px]');pf.scrollIntoView();await w(80);const p0=pf.innerHTML;await w(450);r.anim=pf.innerHTML!==p0;
+   await w(500);r.note=/ECDIS/.test(q('#pln .mtnote').textContent);
+   q('#pln [data-mtp=t]').click();r.th1=document.querySelectorAll('#pln details.mtth').length===7;const d2=q('#pln details[data-mti="2"]');d2.open=true;d2.scrollIntoView();await w(150);
+   const st0=d2.querySelector('.plst').textContent,nb=d2.querySelector('[data-pss="n"]'),bb=d2.querySelector('[data-pss="b"]'),g0=d2.querySelector('[data-pls]').innerHTML;await w(400);const ga=d2.querySelector('[data-pls]').innerHTML!==g0;
+   nb.click();const st1=d2.querySelector('.plst').textContent;bb.click();const st2=d2.querySelector('.plst').textContent;nb.click();nb.click();d2.querySelector('[data-pss="r"]').click();const st3=d2.querySelector('.plst').textContent;
+   r.lesson=/1 \/ 5/.test(st0)&&/2 \/ 5/.test(st1)&&/1 \/ 5/.test(st2)&&/1 \/ 5/.test(st3)&&bb.disabled&&ga&&[...d2.querySelectorAll('[data-pss]')].every(b=>b.getBoundingClientRect().height>=40);
+   const d3=q('#pln details[data-mti="3"]');d3.open=true;await w(100);r.live2=d3.querySelectorAll('figure.mtf').length===1&&d3.querySelectorAll('[data-pcu]').length===3;
+   q('#pln [data-mtq="0:0"]').click();r.qa=st.pix.qa[0]===0&&/1 \//.test(q('#pln #plqn').textContent);
+   plnGo('ntm');q('#pln [data-mtp=c]').click();q('#pln [data-mtex]').click();await w(50);r.ntmui=document.querySelectorAll('#pln .mtrow').length===5&&!!q('#pln .mto.mtoR');
+   q('#pln [data-mtadd]').click();const ad=st.ntm.r.length===6;q('#pln [data-mtdel="5"]').click();r.rows=ad&&st.ntm.r.length===5;
+   r.th=['wov','lrg','pix','ntm','tcy'].every(k=>{const t=PLX[k].th();return t.t>=5&&t.q===5&&t.w});r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   const kw=window.uxKW?uxKW('pln'):'';r.srch=/циклон/.test(kw)&&/корректур/.test(kw)&&/wheel/i.test(kw);
+   const D=window.DUTDTL||{},fl=g=>(g||[]).reduce((a,x)=>a.concat(x[1]),[]);r.dut=!!window.DUTTL&&['wov','lrg','pix','ntm','tcy'].every(k=>DUTTL[k]&&DUTTL[k][2]==='pln'&&fl(D.o2).indexOf(k)>=0)&&fl(D.o3).indexOf('lrg')>=0&&fl(D.o3).indexOf('wov')>=0;
+   r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');r.etl=!Object.keys(PLX).some(k=>window.ETX&&ETX[k]||window.MTX&&MTX[k]);
+   T.now(null);if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();plnR();return r});
+  ok(Object.entries(pln).every(([k,v])=>k==='gr'?v==='rte,chr,wx':v===true),'Прокладка и погода: точка поворота, дальность огня, параллельный индекс, корректура карт, тропический циклон — ручной счёт, цвета, пример, теория, уроки по шагам, живые схемы ('+JSON.stringify(pln)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
@@ -574,6 +775,68 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    ['psg','anc'].forEach(k=>{st[k]=JSON.parse(sv[k]);if(!st[k])delete st[k]});st.shn=JSON.parse(sh);save();shnR();
    return{R,empty,red,one,keys:SNFTEST.keys().length}});
   ok(Object.keys(snf.R).length===10&&Object.values(snf.R).every(n=>n>=8)&&snf.empty===0&&snf.red&&snf.one&&snf.keys>=16,'Схемы инструментов штурмана: у 10 инструментов есть svg, без данных схемы нет, опасное CPA — красным ('+JSON.stringify(snf)+')');
+  /* Уроки секстана и звёзд (snl-js): в теории «📐 Секстана» 6 схем (2 новые темы — details.snlt, номера тем sno-js не меняются), у «⭐ Звёзд» — 3.
+     Кнопки «Вперёд / Назад / Сначала» меняют подпись шага сразу (без ожидания кадра). Числа схем совпадают с примерами shn-js «Заполнить примером»:
+     поправка индекса −2.5′ (на дуге) и по Солнцу −2.0′, 16.0′; полдень Ho 28°37.3′, z 61°22.7′; Альтаир p 7.6 от, место 41°05.0′; Полярная −3.1′, 41°05.0′. */
+  const e0=errs.length,snl=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=n=>new Promise(r=>setTimeout(r,n||0)),sh=JSON.stringify(st.shn||{}),sn=JSON.stringify(st.sno||null),R={bad:[]};window.confirm=()=>true;
+   const run=async(t,m)=>{shnGo(t);const tb=q('#shn [data-snt='+t+']');if(tb)tb.click();await w();st.sno=st.sno||{};st.sno.p=st.sno.p||{};st.sno.p[t]='c';shnR();await w();if(m){q('#shn [data-snm='+m+']').click();await w()}q('#shn [data-snoex]').click();await w();return(q('#shn #sno')||{}).textContent||''};
+   const W={sxt:['sxtDev','sxtIe','sxtSun','sxtHow','sxtCor','sxtNoon'],str:['strTw','strLop','strPol']};
+   for(const t in W){shnGo(t);const b=q('#shn [data-snt='+t+']');if(b)b.click();await w();st.sno=st.sno||{};st.sno.p=st.sno.p||{};st.sno.p[t]='t';shnR();await w();
+    const F=SNLTEST.figs().map(x=>x.k),nT=document.querySelectorAll('#shn #snoth .nxth').length,nN=document.querySelectorAll('#shn #snoth details.snlt').length;
+    if(F.join()!==W[t].join()||nT!==SNOTEST.th(t).t+1||nN!==(t==='sxt'?2:0))R.bad.push(t+':figs '+F.join()+' '+nT+' '+nN);
+    for(const f of document.querySelectorAll('#shn figure.snl')){const A=f._snl,n=A.D.n;if(!f.querySelector('svg g').childNodes.length){R.bad.push(A.k+':svg');continue}if(!n)continue;
+     const cap=()=>f.querySelector('.snlc').textContent,nb=f.querySelector('[data-snlb=n]'),pb=f.querySelector('[data-snlb=p]'),c0=cap();
+     if(!pb.disabled||!/1 \/ /.test(c0))R.bad.push(A.k+':start');nb.click();const c1=cap();if(c1===c0||!/2 \/ /.test(c1)||pb.disabled)R.bad.push(A.k+':next');
+     pb.click();if(cap()!==c0)R.bad.push(A.k+':back');for(let i=1;i<n;i++)nb.click();if(!nb.disabled||!new RegExp(n+' / '+n).test(cap()))R.bad.push(A.k+':end');
+     R[A.k]=cap();f.querySelector('[data-snlb=r]').click();if(cap()!==c0)R.bad.push(A.k+':restart');
+     for(let i=0;i<n;i++)if(!SNLTEST.draw(A.k,i,1,null))R.bad.push(A.k+':draw'+i)}}
+   const ie=await run('sxt','ie'),no=await run('sxt','noon'),fx=await run('str','fix'),po=await run('str','pol');
+   R.ex=/−2\.5′/.test(ie)&&/−2\.0′/.test(ie)&&/16\.0′/.test(ie)&&/28°37\.3′/.test(no)&&/61°22\.7′/.test(no)&&/41°00\.0′/.test(no)&&/7\.6 от/.test(fx)&&/41°05\.0′/.test(fx)&&/−3\.1′/.test(po)&&/41°05\.0′/.test(po);
+   R.num=/35°29\.1′/.test(SNLTEST.draw('sxtCor',6))&&/41°00′ N/.test(SNLTEST.draw('sxtNoon',4))&&/−2\.5′/.test(SNLTEST.draw('sxtIe',3))&&/−2\.0′/.test(SNLTEST.draw('sxtSun',2))&&/поправка −3\.1′/.test(SNLTEST.draw('strPol',0))
+    &&/41°05\.0′N/.test(R.strLop||'')&&/41°00′ N/.test(R.sxtNoon||'');
+   st.shn=JSON.parse(sh);const o=JSON.parse(sn);if(o)st.sno=o;else delete st.sno;save();shnR();await w();return{bad:R.bad.join(','),ex:R.ex,num:R.num}});
+  ok(snl.bad===''&&snl.ex&&snl.num&&errs.length===e0,'Уроки секстана и звёзд: 9 обучающих схем, кнопки шагов меняют подпись сразу, числа совпадают с примерами, нет ошибок ('+JSON.stringify(snl)+(errs.length>e0?' '+errs.slice(e0,e0+3).join(' | '):'')+')');
+  /* Штурман: исправления и уроки (snl2-js, правки stb-js, cpc-js, nvt-js, sno-js, snf-js). Ручной счёт:
+     CPA (пример sno-js): P1 = 8·(sin 40°, cos 40°) = (5.142, 6.128), P2 = 7·(sin 41.5°, cos 41.5°) = (4.638, 5.243); vr = (P2 − P1)/0.1 ч = (−5.04, −8.86) уз;
+       цель vr + (0, 12) = (−5.04, 3.14) → 302.0°, 5.9 уз; TCPA = −(P2·vr)/|vr|² = 69.8/103.8 = 0.672 ч = 40 мин; CPA = |P2 + vr·0.672| = |(1.25, −0.71)| = 1.44 мили (< 2 — опасно).
+     Течение: ПУ 090°, 12 уз, течение на 180° 2 уз: β = asin(−2/12) = −9.6°, ИК 080.4°, над грунтом 12·cos 9.6° = 11.8 уз.
+     Счисление: 60 миль курсом 045° от 41°00′N 29°00′E: Δφ = 42.4′, w = 42.4 мили, Δλ = 42.43/cos 41.35° = 56.5′ → 41°42.4′N 29°56.5′E.
+     Ветер: курс 090°, 12 уз, видимый 30° пр. борта 20 уз → откуда 120°; истинный (17.32 − 12, −10) = (5.32, −10) → 152.0°, 11.3 уз, 4 балла.
+     Прилив: МВ 06:10 0.6, ПВ 12:25 4.2; 09:00 → 0.6 + 3.6·(1 − cos(π·170/375))/2 = 2.14 м; нужно 9.0 + 0.5 − 8.0 = 1.5 м → окно с 06:10 + 375/3 = 08:15.
+     Squat: Cb 0.8, 10 уз → 0.8·100/100 = 0.80 м, UKC = 13.2 − 10.5 − 0.8 = 1.90 м, V max = √(1.65·100/0.8) = 14.4 уз.
+     Якорь: H = 15, ×4 = 60 м; смычка 27.5 → 3 смычки = 82.5 м; смычка 25 → 3 = 75 м.
+     Остойчивость, пример: Δ 5500, GM 1.045, GG′ 0.100, крен 5.5°, GM по качке 1.021 (как в тесте «Остойчивость»). Драфт-сюрвей — как в тесте «Драфт-сюрвей»: груз 38291.8 т. */
+  const e1=errs.length,sl2=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=n=>new Promise(r=>setTimeout(r,n||0)),near=(a,b,e)=>Math.abs(a-b)<=(e||1e-3),R={bad:[]};window.confirm=()=>true;
+   const sh=JSON.stringify(st.shn||{}),sv={};['sno','stb','dsv','cpc','anc','ukc','twd','cgo'].forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+   const lang=st.lang,cyr=/[А-Яа-яЁёЇїІіЄєҐґ]/;
+   // числа
+   const T=SL2TEST,c=T.cpa(T.cpaEx()),cu=T.cur({ck:180,cc:2}),d=T.dr(),tw=T.twd({c:90,vs:12,qa:30,va:20}),uk=T.ukc({V:10,cb:.8});
+   R.num=near(T.cpaEx().tc,302.0,.1)&&near(T.cpaEx().ts,5.94,.02)&&near(c.t*60,40.3,.2)&&near(c.cpa,1.44,.01)&&c.risk&&near(cu.ik,80.4,.05)&&near(cu.sog,11.83,.01)&&near(d.a2*60%60,42.43,.02)&&near(d.dl,56.5,.05)
+    &&near(tw.d,152.0,.05)&&near(tw.s,11.33,.01)&&tw.bf===4&&near(T.tide(170),2.137,.002)&&near(T.win().a,125,.01)&&near(uk.sq,.8)&&near(uk.u,1.9)&&near(uk.vm,14.36,.01);
+   const X=T.dsv();R.dsv=!!X&&near(X.cg.w,38291.796,.01)&&/38291\.8/.test(T.steps('dsvL')[9])&&/5\.503/.test(T.steps('dsvL')[3]);
+   const a1=NVTEST.anc({d:15,hc:0,Ls:180,w:'n',r:'k'}),a2=NVTEST.anc({d:15,hc:0,Ls:180,sl:25,w:'n',r:'k'});R.anc=a1.n===3&&near(a1.Lp,82.5)&&a2.n===3&&near(a2.Lp,75);
+   // уроки в теории: подписи шагов меняются сразу
+   const step=f=>{const A=f._sl2,n=A.D.n;if(!f.querySelector('svg g').childNodes.length)return A.k+':svg';if(!n)return'';const cap=()=>f.querySelector('.sl2c').textContent,nb=f.querySelector('[data-sl2b=n]'),pb=f.querySelector('[data-sl2b=p]'),c0=cap();
+    if(!pb.disabled||!/1 \/ /.test(c0))return A.k+':start';nb.click();if(cap()===c0||!/2 \/ /.test(cap()))return A.k+':next';pb.click();if(cap()!==c0)return A.k+':back';for(let i=1;i<n;i++)nb.click();
+    if(!nb.disabled||!new RegExp(n+' / '+n).test(cap()))return A.k+':end';f.querySelector('[data-sl2b=r]').click();return cap()===c0?'':A.k+':restart'};
+   const W={dr:'drL',cur:'curL',cpa:'cpaL',tide:'tideW',ukc:'ukcSq',twd:'twdL'};R.figs=[];
+   for(const t in W){shnGo(t);const b=q('#shn [data-snt='+t+']');if(b)b.click();await w();if(st.sno&&['dr','cur','cpa','tide'].includes(t)){st.sno.p=st.sno.p||{};st.sno.p[t]='t'}else{st.sno=st.sno||{p:{}};st.sno.p=st.sno.p||{};st.sno.p[t]='t'}if(st[t]&&!['dr','cur','cpa','tide'].includes(t))st[t].p='t';shnR();await w();
+    const f=q('#shn figure.sl2[data-sl2k='+W[t]+']');if(!f){R.bad.push(t+':nofig');continue}R.figs.push(W[t]);const e=step(f);if(e)R.bad.push(e);
+    const rg=f.querySelector('input[type=range]');if(rg){const g0=f.querySelector('svg g').innerHTML;rg.value=String(+rg.min+(+rg.max-+rg.min)*.73);rg.dispatchEvent(new Event('input',{bubbles:true}));if(f.querySelector('svg g').innerHTML===g0)R.bad.push(t+':range')}}
+   // кнопка «Заполнить примером» у stb и cpc
+   let b=q('#cgo [data-cgt=stb]');if(b)b.click();await w();st.stb.p='c';cgoR();await w();q('#cgo [data-sbex]').click();await w();R.stb=near(STBTEST.chain().GMf,.945455)&&/5\.5°/.test(STBTEST.run('hl'))&&/1\.021/.test(STBTEST.run('rp'));
+   shnGo('cpc');q('#shn [data-snt=cpc]').click();await w();st.cpc.p='c';st.cpc.m='rng';shnR();await w();q('#shn [data-cpex]').click();await w();const r1=(q('#shn #cpo')||{}).textContent||'';
+   st.cpc.m='gyr';shnR();await w();q('#shn [data-cpex]').click();await w();const r2=(q('#shn #cpo')||{}).textContent||'';R.cpc=/\+2\.5° E/.test(r1)&&/\+1\.5° E/.test(r1)&&/119\.0°/.test(r2)&&/−1\.5° W/.test(r2);
+   // драфт-сюрвей: урок в теории и схема под результатом
+   b=q('#cgo [data-cgt=dsv]');if(b)b.click();await w();st.dsv.p='t';cgoR();await w();const fl=q('#cgo figure.sl2[data-sl2k=dsvL]');if(!fl)R.bad.push('dsv:lesson');else{const e=step(fl);if(e)R.bad.push(e)}
+   st.dsv.p='c';cgoR();await w();q('#cgo [data-dvex]').click();await w();await w();R.dsvR=!!q('#cgo #dvo figure.sl2[data-sl2k=dsvR] svg g text');
+   // нет русских букв в схемах на английском
+   st.lang='en';for(const t of ['cmp','cpa','twd','ukc']){shnGo(t);const bb=q('#shn [data-snt='+t+']');if(bb)bb.click();await w();if(t==='cmp'||t==='cpa')st.sno.p[t]='t';else st[t].p='t';shnR();await w();document.querySelectorAll('#shn details').forEach(x=>x.open=true);await w()}
+   b=q('#cgo [data-cgt=stb]');if(b)b.click();await w();st.stb.p='t';cgoR();await w();document.querySelectorAll('#cgo details').forEach(x=>x.open=true);await w();
+   R.cyr=[...document.querySelectorAll('#shn svg text,#cgo svg text')].map(x=>x.textContent).filter(x=>cyr.test(x)).slice(0,3).join('|');
+   R.q=STBTEST&&(()=>{const D=STBT(window.fmL);return D.Q.every(x=>x[1].every(o=>!cyr.test(o)))})();st.lang=lang;
+   st.shn=JSON.parse(sh);for(const k in sv){const o=JSON.parse(sv[k]);if(o)st[k]=o;else delete st[k]}save();shnR();try{cgoR()}catch(e){}await w();return{bad:R.bad.join(','),num:R.num,dsv:R.dsv,anc:R.anc,figs:R.figs.length,stb:R.stb,cpc:R.cpc,dsvR:R.dsvR,cyr:R.cyr,q:R.q}});
+  ok(sl2.bad===''&&sl2.num&&sl2.dsv&&sl2.anc&&sl2.figs===6&&sl2.stb&&sl2.cpc&&sl2.dsvR&&sl2.cyr===''&&sl2.q&&errs.length===e1,'Штурман: исправления и уроки — уроки и живые схемы (CPA, течение, счисление, ветер, прилив, squat, драфт-сюрвей), примеры у остойчивости и поправки компаса, длина смычки, без русских букв в схемах на английском ('+JSON.stringify(sl2)+(errs.length>e1?' '+errs.slice(e1,e1+3).join(' | '):'')+')');
   /* Группы #shn: 4 группы сверху, инструменты выбранной группы под ними; группа и инструмент запоминаются; старое st.shn.t открывается в своей группе;
      вкладка SNX с полем grp встаёт в свою группу; «⚓ Груз и остойчивость» (#cgo) — отдельный раздел на Мостике с остойчивостью и драфт-сюрвеем. */
   const grp=await p.evaluate(()=>{const sv=JSON.stringify(st.shn||{}),q=s=>document.querySelector(s),keys=()=>[...document.querySelectorAll('#shn .sngr+.sntb [data-snt]')].map(x=>x.dataset.snt).join(',');
@@ -591,7 +854,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     room:!!c&&c.dataset.t==='r-brg',tile:!!(window.uxP&&uxP.cgo)&&/Груз|Cargo|Вантаж/.test(uxP.cgo.b.textContent),free:fmPro.has('cgo')&&fmPro.tier('cgo')==='free',
     kw:/осадк/.test(kw)&&/остойчив/.test(kw)&&!/остойчив/.test(kws)&&/поправка компаса/.test(kws)}});
   ok(grp.gb&&grp.G==='{"comp":"cmp,cpc|true","astro":"sxt,str|true","sail":"dr,cur,cpa,psg,twd|true","coast":"lmk,tide,ukc,air,anc|true"}'&&grp.mem&&grp.old==='{"lmk":"coast","tide":"coast","sxt":"astro","str":"astro","dr":"sail","cur":"sail","cpa":"sail","cmp":"comp","cpc":"comp","ukc":"coast","psg":"sail"}'
-   &&grp.moved&&grp.go&&grp.add&&grp.fl&&grp.cg==='stb,dsv,tkb'&&grp.room&&grp.tile&&grp.free&&grp.kw,'Инструменты штурмана: 4 группы, инструменты по группам, память группы, старые вкладки в своих группах; «⚓ Груз и остойчивость» на Мостике ('+JSON.stringify(grp)+')');
+   &&grp.moved&&grp.go&&grp.add&&grp.fl&&grp.cg==='stb,dsv,tkb,dlc,imd,lsh,bwe'&&grp.room&&grp.tile&&grp.free&&grp.kw,'Инструменты штурмана: 4 группы, инструменты по группам, память группы, старые вкладки в своих группах; «⚓ Груз и остойчивость» на Мостике ('+JSON.stringify(grp)+')');
   /* поиск «Все разделы»: остойчивость, драфт, осадка → «Груз и остойчивость»; поправка компаса → «Инструменты штурмана» */
   const srch=await p.evaluate(async()=>{const r={},sv=JSON.stringify(st.ux||{});st.ux=st.ux||{};st.ux.all=1;if(window.uxApply)uxApply();uxOpen();const Q=document.getElementById('uxq');
    for(const w of ['остойчивость','драфт','осадка','поправка компаса','stability','остійність','запас под килем','squat','проседание','ETA','переход','мост','air draft','якорь','смычки','истинный ветер']){Q.value=w;Q.dispatchEvent(new Event('input'));await new Promise(z=>setTimeout(z,30));r[w]=[...document.querySelectorAll('#uxl [data-k]')].map(x=>x.dataset.k).filter((x,i,a)=>a.indexOf(x)===i).join(',')}
@@ -618,6 +881,12 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const tk=await q.evaluate(()=>{const x=document.createElement('div'),sv=JSON.stringify(st.tkb||null),W=document.getElementById('fpw');W.classList.remove('on');const g=CGX.tkb.g(),wall=W.classList.contains('on');W.classList.remove('on');CGX.tkb.r(x);
     const r={has:fmPro.has('tkb'),g,wall,n:/🔒/.test(CGX.tkb.n())&&/🔒/.test((document.querySelector('#cgo [data-cgt=tkb]')||{}).textContent||''),lock:!!x.querySelector('[data-mtwl]')&&!x.querySelector('[data-mtv]')};st.tkb=JSON.parse(sv);if(!st.tkb)delete st.tkb;return r});
    ok(!tk.has&&tk.g===false&&tk.wall&&tk.n&&tk.lock,'Play-сборка: «Танки и балласт» закрыты (🔒, окно покупки) ('+JSON.stringify(tk)+')');
+   const cxp=await q.evaluate(()=>{const W=document.getElementById('fpw'),K=['dlc','imd','lsh','bwe'],r={},sv={};K.forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+    K.forEach(k=>{W.classList.remove('on');const x=document.createElement('div'),g=CGX[k].g(),wall=W.classList.contains('on');W.classList.remove('on');CGX[k].r(x);
+     r[k]=!fmPro.has(k)&&fmPro.pkg(k)==='tools'&&g===false&&wall&&/🔒/.test(CGX[k].n())&&!!x.querySelector('[data-mtwl]')&&!x.querySelector('[data-mtv]')});
+    cgoR();r.tab=K.every(k=>/🔒/.test((document.querySelector('#cgo [data-cgt='+k+']')||{}).textContent||''));
+    K.forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});cgoR();return r});
+   ok(Object.values(cxp).every(v=>v===true),'Play-сборка: «Осадка после погрузки», «Опасные грузы», «Крепление груза», «Замена балласта» закрыты (🔒, окно покупки) ('+JSON.stringify(cxp)+')');
    const cp=await q.evaluate(()=>{const x=document.createElement('div'),sv=JSON.stringify(st.cpc||null),W=document.getElementById('fpw');W.classList.remove('on');const g=SNX.cpc.g(),wall=W.classList.contains('on');W.classList.remove('on');
     SNX.cpc.r(x);shnGo('comp');const cm=document.querySelector('#shn [data-snt=cmp]');if(cm)cm.click();
     const r={has:fmPro.has('cpc'),shn:!fmPro.has('shn')&&fmPro.pkg('shn')==='tools',g,wall,n:/🔒/.test(SNX.cpc.n()),lock:!!x.querySelector('[data-cpwl]')&&!x.querySelector('[data-cpv]'),cmp:!!document.querySelector('#shn #sno')&&!document.querySelector('#shn #snxw')};st.cpc=JSON.parse(sv);if(!st.cpc)delete st.cpc;return r});
@@ -647,6 +916,20 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=['gpar','gnd','mst','ebat','sel'].every(k=>{const y=document.createElement('div');ETX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
     etlR();r.n=[...document.querySelectorAll('#etl [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#etl [data-mtt]');return r});
    ok(et.pkg&&et.has===''&&et.wall&&et.inbox&&et.g&&et.g2&&et.lock&&et.n,'Play-сборка: «⚡ Инструменты электромеханика» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(et)+')');
+   const sf=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['sft','sfe','sfd','sfr','sfm'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    uxP.sft.b.click();r.wall=W.classList.contains('on');r.inbox=g('sft').parentNode===g('mn');W.classList.remove('on');
+    r.g=['sfe','sfd','sfr','sfm'].every(k=>SFX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=['sfe','sfd','sfr','sfm'].every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    sftR();r.n=[...document.querySelectorAll('#sft [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#sft [data-mtt]');return r});
+   ok(sf.pkg&&sf.has===''&&sf.wall&&sf.inbox&&sf.g&&sf.lock&&sf.n,'Play-сборка: «🛟 Инструменты безопасности» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(sf)+')');
+   const pl=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['pln','wov','lrg','pix','ntm','tcy'],T=['wov','lrg','pix','ntm','tcy'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    uxP.pln.b.click();r.wall=W.classList.contains('on');r.inbox=g('pln').parentNode===g('mn');W.classList.remove('on');
+    r.g=T.every(k=>PLX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=T.every(k=>{const y=document.createElement('div');PLX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    plnR();r.n=[...document.querySelectorAll('#pln [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#pln [data-mtt]');return r});
+   ok(pl.pkg&&pl.has===''&&pl.wall&&pl.inbox&&pl.g&&pl.lock&&pl.n,'Play-сборка: «🗺️ Прокладка и погода» закрыта целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(pl)+')');
    const du=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),r={};W.classList.remove('on');
     r.pkg=fmPro.pkg('dut')==='tools'&&!fmPro.has('dut');uxP.dut.b.click();r.wall=W.classList.contains('on');r.inbox=g('dut').parentNode===g('mn');W.classList.remove('on');
     const sv=JSON.stringify(st.dut||null);st.dut={r:'co'};dutR();const b=[...document.querySelectorAll('#dut .dtb [data-dtk]')];
@@ -710,12 +993,38 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    ok(r2.wall==='wall'&&r2.free==='','Оценка: не во время окна покупки');
    ok(r1.rate&&r1.url===PLAY&&sh&&sh.url===PLAY,'Play-сборка: кнопка «⭐ Оценить в Google Play» есть, «Поделиться» даёт ссылку на Google Play');
    ok(qe.length===0,'Оценка (Play-сборка): нет ошибок'+(qe.length?' — '+qe.slice(0,3).join(' | '):''));await c3.close()}
+  /* МППСС: тренажёры (srt-js, тема «🎯 Тренажёры» в «📘 Справочнике моряка»). Ручная проверка:
+     «Кто уступает?» — 20 ситуаций; без манёвра суда приходят в точку встречи одновременно (CPA 0, пеленг не меняется), с манёвром из правильного ответа расходятся не ближе 25 px (корпус 24 px);
+     правила: встречные механические → оба вправо (14); судно справа → уступаю (15); слева → курс и скорость (17); парусник догоняет механическое → уступает парусник (13 выше 18); в тумане «сохраняю курс» не бывает верным (19).
+     Огни (21–30): с кормы у механического только белый кормовой; у буксировщика с кормы жёлтый над кормовым; с носа зелёный слева, красный справа; 50 м и длиннее — два топовых; на мели — два красных.
+     Варианты к картинке всегда различимы (разные наборы огней). Счёт: 3 верно + 1 неверно → 3/4; огни 4 шага верно → 4/4; буи 2 верно + 1 неверно → 2/3; весь раунд верно → лучший 20/20 в st.srt.b.ry. */
+  const srt=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),T=SRTTEST,sv=JSON.stringify(st.srt||null),sd=JSON.stringify(st.dut||null),r={};
+   r.n=T.RY.length===20;r.cpa=T.cpa().every(x=>x[0]<1&&x[1]>=25);
+   r.rules=T.RY[0].a==='bs'&&T.RY.some(s=>s.o==='s'&&s.x==='p'&&s.h===0&&s.a==='gw')&&T.RY.filter(s=>s.fog).every(s=>s.a!=='so'&&s.op.indexOf('so')<0)&&T.RY.filter(s=>s.o==='p'&&s.x==='p'&&s.h===90).every(s=>s.a==='so')&&T.RY.filter(s=>s.o==='p'&&s.x==='p'&&s.h===270).every(s=>s.a==='gw');
+   let dist=true;for(let i=0;i<30;i++){T.ltRound().forEach(x=>{const o=T.ltOpts(x.k,x.a),s=o.map(k=>T.sig(k,x.a));if(new Set(s).size!==s.length||o.length<4)dist=false});T.lrRound().forEach(x=>{const s=x.o.map(z=>T.sig(z[0],z[1]));if(new Set(s).size!==s.length||x.o.length<4)dist=false})}r.dist=dist&&T.ltRound().length>=15;
+   const Lg=(k,a)=>T.lights(k,a),hb=Lg('p1','b'),gL=hb.find(z=>z[2]==='g'),rL=hb.find(z=>z[2]==='r');
+   r.facts=Lg('p2','t').length===1&&Lg('p2','t')[0][2]==='w'&&Lg('tw','t').some(z=>z[2]==='y')&&gL[0]<rL[0]&&Lg('p2','s').filter(z=>z[2]==='w').length===2&&Lg('ag','s').filter(z=>z[2]==='r').length===2&&Lg('nu','b').every(z=>z[2]!=='w');
+   if(window.fmClose)fmClose();await w(80);uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();r.menu=document.querySelectorAll('#srtw [data-srtm]').length===4;
+   const play=(m,good,bad)=>{srtGo(m);for(let i=0;i<good+bad;i++){const bs=document.querySelectorAll('#srtw [data-srta]'),k=T.right();if(k<0)return 'нет ответа';bs[i<good?k:(k+1)%bs.length].click();if(!document.querySelector('#srtw .srtE'))return 'нет пояснения';document.querySelector('#srtw [data-srtn]').click()}const g=T.g();return g.sc+'/'+g.n};
+   r.ry=play('ry',3,1)==='3/4';r.lt=play('lt',4,0)==='4/4';r.by=play('by',2,1)==='2/3';r.lr=play('lr',1,1)==='1/2';
+   srtGo('ry');for(let i=0;i<T.RY.length;i++){document.querySelectorAll('#srtw [data-srta]')[T.right()].click();document.querySelector('#srtw [data-srtn]').click()}
+   r.best=!!(st.srt&&st.srt.b&&st.srt.b.ry&&st.srt.b.ry.s===20&&st.srt.b.ry.n===20)&&/20 \/ 20/.test(document.getElementById('srtw').textContent);
+   if(window.fmClose)fmClose();await w(80);st.dut=st.dut||{};st.dut.r='o3';dutR();uxP.dut.b.click();await w(150);const b=document.querySelector('#dut .dtb [data-dtk="byq"]');if(b){b.click();await w(700)}r.dut=!!b&&!!T.g()&&T.g().m==='by'&&!!document.querySelector('#fmc .dutbk');
+   if(window.fmClose)fmClose();st.srt=JSON.parse(sv);if(!st.srt)delete st.srt;st.dut=JSON.parse(sd);if(!st.dut)delete st.dut;save();return r});
+  ok(Object.values(srt).every(v=>v===true),'МППСС: тренажёры — «Кто уступает?» (20 ситуаций, суда расходятся по правилу), «Какие огни?» и наоборот, «Какой это буй?»; ответы проверяются, счёт растёт, лучший сохраняется, ярлык из «Моей должности» ('+JSON.stringify(srt)+')');
   ok(errs.length===0,'E2E: нет ошибок в консоли'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 2. Мобильный браузер
  {const {ctx,p,errs}=await open({...devices['iPhone 13'],defaultBrowserType:undefined});await tabs(p);
   const sc=await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);ok(sc<=1,'Мобильный: нет горизонтальной прокрутки ('+sc+' px)');
   ok(errs.length===0,'Мобильный: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 3. Контракты игр по сети
+ // Язык по умолчанию: новая установка — английский, старые данные без st.lang — русский (ручная проверка: index.html, строка после чтения quest-v2)
+ {const ctx=await b.newContext();await ctx.addInitScript(()=>{delete window.FM_LANG0});const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL+'index.html');await p.waitForTimeout(2500);
+  const a=await p.evaluate(()=>[st.lang,document.documentElement.lang||'',/[А-Яа-яЁё]{4,}/.test((document.querySelector('.uxs')||{}).placeholder||'')]);
+  await p.evaluate(()=>{localStorage.setItem('quest-v2',JSON.stringify({name:'Old',_v:2}))});await p.reload();await p.waitForTimeout(2500);
+  const c=await p.evaluate(()=>st.lang||'ru');
+  ok(a[0]==='en'&&!a[2]&&c==='ru'&&!errs.length,'Язык по умолчанию: новая установка — английский, старые данные — русский ('+a.join(',')+' / '+c+(errs.length?' / '+errs[0]:'')+')');await ctx.close()}
  {const ctx=await b.newContext(),p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
   const run=async(g,act)=>{await p.goto(URL+'__harness.html?g='+g);await p.waitForTimeout(800);await p.evaluate(()=>go());await p.waitForTimeout(400);const [A,B]=p.frames().slice(1);if(act)await act(A,B);await p.waitForTimeout(500);return p.evaluate(()=>LOG.filter(x=>x.m.fm==='net-send').map(x=>x.m.d))};
   let L=await run('chess',async A=>A.evaluate(()=>{const m=legal(S)[0];doMove(m)}));ok(L.some(d=>d.t==='mv'&&Number.isInteger(d.f)&&Number.isInteger(d.to)),'Контракт шахмат: ход {t:"mv", f, to}');
@@ -748,6 +1057,40 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   await Promise.all([p.waitForURL(/ota=1/,{timeout:15000}),p.evaluate(()=>fmOtaGo(location.href.split('?')[0]+'?ota=1'))]);
   ok(p.url().includes('ota=1'),'Обновление: без набора текста новая версия включается');
   ok(errs.length===0,'Обновление: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
+ // 3d. Новичок (nwb-js): мастер «Как это работает» (6 частей схемы, подпись меняется сразу), «Что сделать сейчас» в «Сегодня» (остальное свёрнуто), направление «Курса на берег» по должности,
+ //     пример резюме (100 из 100, на языке резюме), воронка откликов (A s0, B s2, C s3, D s4 → отправил 4, ответили 3, собеседование 2, оффер 1, отказ 1), правка записи журнала ремонтов, категории в редакторе, уведомление в окне вверху
+ {const {ctx,p,errs}=await open();await p.waitForTimeout(400);
+  const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),o={},W=q('#uxw');window.confirm=()=>true;
+   o.open=W.classList.contains('on');q('#uxw [data-k=na]').click();q('#uxw [data-uxw=next]').click();o.s2=/2\D+3/.test(q('#uxw .uxwt small').textContent)&&!!q('#uxw [data-uxw=how]');
+   q('#uxw [data-uxw=how]').click();o.how=!!q('#nwbfg svg')&&NWBTEST.steps()===6&&/3\D+3/.test(q('#uxw .uxwt small').textContent);
+   const c0=q('#nwbcp').textContent;q('#uxw [data-nwbs="1"]').click();o.step=NWBTEST.cur()===1&&q('#nwbcp').textContent!==c0&&/XP/.test(q('#nwbcp').textContent);
+   q('#uxw [data-nwbs="-1"]').click();o.back=NWBTEST.cur()===0&&q('#nwbcp').textContent===c0;
+   for(let i=0;i<9;i++)q('#uxw [data-nwbs="1"]').click();o.end=NWBTEST.cur()===5&&q('#uxw [data-nwbs="1"]').disabled&&W.classList.contains('on');
+   q('#uxw [data-nwbs="0"]').click();o.rst=NWBTEST.cur()===0;
+   q('#uxw [data-uxw=done]').click();o.done=!W.classList.contains('on')&&st.ux.ob===1&&st.ux.r==='na'&&st.prof==='na';
+   uxWizard();o.again=!q('#uxw [data-uxw=how]')&&/1\D+2$/.test(q('#uxw .uxwt small').textContent);q('#uxw [data-uxw=next]').click();q('#uxw [data-uxw=done]').click();
+   await w(50);const t=q('#tdy');o.now=t.classList.contains('nwbcl')&&!!q('#rtx .nwbn .nwbgo')&&getComputedStyle(q('#rtx .nwbn')).display!=='none';
+   o.hid=[...t.children].filter(e=>e.tagName!=='H3'&&e.id!=='rtx').every(e=>getComputedStyle(e).display==='none')&&[...q('#rtx').children].filter(e=>!e.classList.contains('nwbn')).every(e=>getComputedStyle(e).display==='none');
+   q('#rtx [data-nwb=tdy]').click();await w(30);o.exp=!t.classList.contains('nwbcl')&&!!q('#rtx .nwbn');q('#rtx [data-nwb=tdy]').click();await w(30);o.col=t.classList.contains('nwbcl');
+   st.ret=Object.assign(st.ret||{},{sh:1});rtCard();o.off=!t.classList.contains('nwbcl')&&!q('#rtx .nwbn');delete st.ret.sh;rtCard();
+   o.sh=shs().p===5;fmSetProf('me');o.sh2=shs().p===4;shs().u=1;shs().p=2;fmSetProf('na',1);o.sh3=shs().p===2;delete shs().u;shs().p=0;fmSetProf('na');o.sh4=shs().p===5;
+   uxP.rz.b.click();await w(150);q('#rz [data-nwb=rzex]').click();await w(100);let v=st.cv;
+   o.rz=v.exp[0].pos==='Второй помощник капитана'&&v.sk.length>=5&&v.cert.length>=3&&!/\[|\{/.test(v.sum+v.exp[0].b)&&/100/.test(q('#rzbq').textContent)&&!!q('#rz .nwbrz');
+   q('#rz [data-rb="lang:en"]').click();await w(50);q('#rz [data-nwb=rzex]').click();await w(100);v=st.cv;
+   o.rzen=v.exp[0].pos==='Second Officer'&&!/[А-Яа-яЁёІіЇїЄєҐґ]/.test(JSON.stringify([v.name,v.title,v.city,v.sum,v.exp,v.sk,v.edu,v.x,v.lng]))&&/100/.test(q('#rzbq').textContent);
+   fmClose();st.ap=[];save();uxP.ap.b.click();if(window.apr)apr();await w(80);o.ap0=!!q('#ap .nwbap .poel')&&q('#ap .nwbap').dataset.k==='12,5,2,1,3';
+   st.ap=[{c:'A',s:0,d:today},{c:'B',s:2,d:today},{c:'C',s:3,d:today},{c:'D',s:4,d:today}];save();apr();await w(80);
+   o.ap=NWBTEST.apF().k==='4,3,2,1,1'&&q('#ap .nwbap').dataset.k==='4,3,2,1,1'&&!q('#ap .nwbap .poel')&&[...q('#ap .nwbap').querySelectorAll('.nwbr b')].map(b=>b.textContent).join()==='4,3,2,1,1';
+   fmClose();st.rl=[{id:'r1',d:'2026-11-01',eq:'Pump 2',h:'3',pr:'Leak',cs:'Seal',fx:'Replaced'}];save();uxP.rlg.b.click();render();await w(50);
+   q('#rlg [data-rl=ed]').click();o.rle=q('#rle').value==='Pump 2'&&q('#rlh').value==='3'&&q('#rlx').value==='Replaced'&&!!q('#rlg [data-rl=cn]');
+   q('#rlg [data-rl=cn]').click();o.rlc=!q('#rlg [data-rl=cn]')&&q('#rle').value==='';
+   q('#rlg [data-rl=ed]').click();q('#rle').value='Pump 3';q('#rlh').value='4,5';q('#rlg [data-rl=add]').click();
+   o.rl=st.rl.length===1&&st.rl[0].id==='r1'&&st.rl[0].eq==='Pump 3'&&st.rl[0].h==='4.5'&&st.rl[0].fx==='Replaced'&&!q('#rlg [data-rl=cn]');
+   fmClose();uxP.ed.b.click();await w(50);const k=q('#ed .nwbk');o.ed=!!k&&k.querySelectorAll('li').length===Object.keys(CAT).length&&/\+60 XP/.test(k.textContent)&&k.querySelector('summary').offsetHeight>=40;
+   toast('t');await w(450);const tb=q('#toast').getBoundingClientRect();o.toast=tb.top<100&&tb.left<40;fmClose();
+   return o});
+  ok(Object.values(r).every(v=>v===true),'Новичок: мастер, Сегодня, берег, резюме, ремонты ('+JSON.stringify(r)+')');
+  ok(errs.length===0,'Новичок: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
