@@ -952,6 +952,40 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   await Promise.all([p.waitForURL(/ota=1/,{timeout:15000}),p.evaluate(()=>fmOtaGo(location.href.split('?')[0]+'?ota=1'))]);
   ok(p.url().includes('ota=1'),'Обновление: без набора текста новая версия включается');
   ok(errs.length===0,'Обновление: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
+ // 3d. Новичок (nwb-js): мастер «Как это работает» (6 частей схемы, подпись меняется сразу), «Что сделать сейчас» в «Сегодня» (остальное свёрнуто), направление «Курса на берег» по должности,
+ //     пример резюме (100 из 100, на языке резюме), воронка откликов (A s0, B s2, C s3, D s4 → отправил 4, ответили 3, собеседование 2, оффер 1, отказ 1), правка записи журнала ремонтов, категории в редакторе, уведомление в окне вверху
+ {const {ctx,p,errs}=await open();await p.waitForTimeout(400);
+  const r=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),o={},W=q('#uxw');window.confirm=()=>true;
+   o.open=W.classList.contains('on');q('#uxw [data-k=na]').click();q('#uxw [data-uxw=next]').click();o.s2=/2\D+3/.test(q('#uxw .uxwt small').textContent)&&!!q('#uxw [data-uxw=how]');
+   q('#uxw [data-uxw=how]').click();o.how=!!q('#nwbfg svg')&&NWBTEST.steps()===6&&/3\D+3/.test(q('#uxw .uxwt small').textContent);
+   const c0=q('#nwbcp').textContent;q('#uxw [data-nwbs="1"]').click();o.step=NWBTEST.cur()===1&&q('#nwbcp').textContent!==c0&&/XP/.test(q('#nwbcp').textContent);
+   q('#uxw [data-nwbs="-1"]').click();o.back=NWBTEST.cur()===0&&q('#nwbcp').textContent===c0;
+   for(let i=0;i<9;i++)q('#uxw [data-nwbs="1"]').click();o.end=NWBTEST.cur()===5&&q('#uxw [data-nwbs="1"]').disabled&&W.classList.contains('on');
+   q('#uxw [data-nwbs="0"]').click();o.rst=NWBTEST.cur()===0;
+   q('#uxw [data-uxw=done]').click();o.done=!W.classList.contains('on')&&st.ux.ob===1&&st.ux.r==='na'&&st.prof==='na';
+   uxWizard();o.again=!q('#uxw [data-uxw=how]')&&/1\D+2$/.test(q('#uxw .uxwt small').textContent);q('#uxw [data-uxw=next]').click();q('#uxw [data-uxw=done]').click();
+   await w(50);const t=q('#tdy');o.now=t.classList.contains('nwbcl')&&!!q('#rtx .nwbn .nwbgo')&&getComputedStyle(q('#rtx .nwbn')).display!=='none';
+   o.hid=[...t.children].filter(e=>e.tagName!=='H3'&&e.id!=='rtx').every(e=>getComputedStyle(e).display==='none')&&[...q('#rtx').children].filter(e=>!e.classList.contains('nwbn')).every(e=>getComputedStyle(e).display==='none');
+   q('#rtx [data-nwb=tdy]').click();await w(30);o.exp=!t.classList.contains('nwbcl')&&!!q('#rtx .nwbn');q('#rtx [data-nwb=tdy]').click();await w(30);o.col=t.classList.contains('nwbcl');
+   st.ret=Object.assign(st.ret||{},{sh:1});rtCard();o.off=!t.classList.contains('nwbcl')&&!q('#rtx .nwbn');delete st.ret.sh;rtCard();
+   o.sh=shs().p===5;fmSetProf('me');o.sh2=shs().p===4;shs().u=1;shs().p=2;fmSetProf('na',1);o.sh3=shs().p===2;delete shs().u;shs().p=0;fmSetProf('na');o.sh4=shs().p===5;
+   uxP.rz.b.click();await w(150);q('#rz [data-nwb=rzex]').click();await w(100);let v=st.cv;
+   o.rz=v.exp[0].pos==='Второй помощник капитана'&&v.sk.length>=5&&v.cert.length>=3&&!/\[|\{/.test(v.sum+v.exp[0].b)&&/100/.test(q('#rzbq').textContent)&&!!q('#rz .nwbrz');
+   q('#rz [data-rb="lang:en"]').click();await w(50);q('#rz [data-nwb=rzex]').click();await w(100);v=st.cv;
+   o.rzen=v.exp[0].pos==='Second Officer'&&!/[А-Яа-яЁёІіЇїЄєҐґ]/.test(JSON.stringify([v.name,v.title,v.city,v.sum,v.exp,v.sk,v.edu,v.x,v.lng]))&&/100/.test(q('#rzbq').textContent);
+   fmClose();st.ap=[];save();uxP.ap.b.click();if(window.apr)apr();await w(80);o.ap0=!!q('#ap .nwbap .poel')&&q('#ap .nwbap').dataset.k==='12,5,2,1,3';
+   st.ap=[{c:'A',s:0,d:today},{c:'B',s:2,d:today},{c:'C',s:3,d:today},{c:'D',s:4,d:today}];save();apr();await w(80);
+   o.ap=NWBTEST.apF().k==='4,3,2,1,1'&&q('#ap .nwbap').dataset.k==='4,3,2,1,1'&&!q('#ap .nwbap .poel')&&[...q('#ap .nwbap').querySelectorAll('.nwbr b')].map(b=>b.textContent).join()==='4,3,2,1,1';
+   fmClose();st.rl=[{id:'r1',d:'2026-11-01',eq:'Pump 2',h:'3',pr:'Leak',cs:'Seal',fx:'Replaced'}];save();uxP.rlg.b.click();render();await w(50);
+   q('#rlg [data-rl=ed]').click();o.rle=q('#rle').value==='Pump 2'&&q('#rlh').value==='3'&&q('#rlx').value==='Replaced'&&!!q('#rlg [data-rl=cn]');
+   q('#rlg [data-rl=cn]').click();o.rlc=!q('#rlg [data-rl=cn]')&&q('#rle').value==='';
+   q('#rlg [data-rl=ed]').click();q('#rle').value='Pump 3';q('#rlh').value='4,5';q('#rlg [data-rl=add]').click();
+   o.rl=st.rl.length===1&&st.rl[0].id==='r1'&&st.rl[0].eq==='Pump 3'&&st.rl[0].h==='4.5'&&st.rl[0].fx==='Replaced'&&!q('#rlg [data-rl=cn]');
+   fmClose();uxP.ed.b.click();await w(50);const k=q('#ed .nwbk');o.ed=!!k&&k.querySelectorAll('li').length===Object.keys(CAT).length&&/\+60 XP/.test(k.textContent)&&k.querySelector('summary').offsetHeight>=40;
+   toast('t');await w(450);const tb=q('#toast').getBoundingClientRect();o.toast=tb.top<100&&tb.left<40;fmClose();
+   return o});
+  ok(Object.values(r).every(v=>v===true),'Новичок: мастер, Сегодня, берег, резюме, ремонты ('+JSON.stringify(r)+')');
+  ok(errs.length===0,'Новичок: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
