@@ -640,7 +640,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:360px;height:600px;opacity:0';fr.srcdoc=g.replace('<head>','<head><script>window.FM_RANK="eto";window.FM_LANG="en"<\/script>');document.body.appendChild(fr);
    await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);const fd=fr.contentDocument,h4=fd.querySelector('#menu h4'),ids=[...fd.querySelectorAll('#menu .sc')].slice(0,3).map(b=>b.dataset.id).join();
    r.rank=!!h4&&/⭐/.test(h4.textContent)&&/rank/.test(h4.textContent)&&ids==='dgpar,megger,loto'&&fd.querySelectorAll('#menu [data-id=megger]').length===1;
-   fr.srcdoc=g;await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);r.norank=!/⭐/.test(fr.contentDocument.querySelector('#menu h4').textContent)&&fr.contentDocument.querySelectorAll('#menu .sc').length===12;fr.remove();
+   fr.srcdoc=g;await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);r.norank=!/⭐/.test(fr.contentDocument.querySelector('#menu h4').textContent)&&fr.contentDocument.querySelectorAll('#menu .sc').length===16;fr.remove();
    return r});
   ok(mls.k&&mls.nan===''&&mls.bad===''&&mls.sc&&mls.inj&&mls.rank&&mls.norank,'Машинное: уроки по шагам — у 16 инструментов #mtl и #etl урок K.step, кнопки листают, подпись меняется сразу; 5 сценариев машины в «Порядке действий» с должностями ('+JSON.stringify(mls)+')');
   /* 🛟 Инструменты безопасности (#sft, sft-js на обвязке MTK.section). Ручной счёт (дата отсчёта 30.11.2026):
