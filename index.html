@@ -3333,13 +3333,13 @@ var T=[
  "<p><b>Trim</b> is the difference between the aft and forward draughts. It depends on where the centre of gravity (<b>LCG</b>) and the centre of buoyancy (<b>LCB</b>) are along the length: with LCG aft of LCB the ship trims by the stern.</p><p><b>MCTC</b> is the moment to change trim by 1 cm (t·m/cm), taken from the hydrostatics. Change of trim = <b>w·d / MCTC</b> (cm), d being the lever of the weight from the centre of flotation (LCF).</p><p>The change of trim is shared between the bow and the stern in proportion to their distances from LCF; with LCF amidships — roughly half each. A weight loaded at LCF makes the ship sink bodily: <b>the draught grows by w/TPC</b> (cm).</p>",
  "<p><b>Диферент</b> — різниця осадок кормою і носом. Він залежить від того, де по довжині стоять центр ваги (<b>LCG</b>) і центр величини (<b>LCB</b>): якщо LCG у корму від LCB, судно сідає кормою.</p><p><b>MCTC</b> — момент, що змінює диферент на 1 см (т·м/см), беруть з гідростатики. Зміна диференту = <b>w·d / MCTC</b> (см), де d — плече вантажу по довжині від центру площі ватерлінії (LCF).</p><p>Зміна диференту ділиться між носом і кормою пропорційно до їхніх відстаней від LCF; при LCF на мідель-шпангоуті — приблизно навпіл. При прийомі вантажу в районі LCF судно сідає паралельно: <b>осадка росте на w/TPC</b> (см).</p>")]];
 var Q=[
-[L("KG = 6,0 м, KM = 6,8 м. Чему равна GM?","KG = 6.0 m, KM = 6.8 m. What is GM?","KG = 6,0 м, KM = 6,8 м. Чому дорівнює GM?"),["0,8 м","12,8 м","−0,8 м"],0,L("GM = KM − KG = 6,8 − 6,0 = 0,8 м.","GM = KM − KG = 6.8 − 6.0 = 0.8 m.","GM = KM − KG = 6,8 − 6,0 = 0,8 м.")],
+[L("KG = 6,0 м, KM = 6,8 м. Чему равна GM?","KG = 6.0 m, KM = 6.8 m. What is GM?","KG = 6,0 м, KM = 6,8 м. Чому дорівнює GM?"),[L("0,8 м","0.8 m","0,8 м"),L("12,8 м","12.8 m","12,8 м"),L("−0,8 м","−0.8 m","−0,8 м")],0,L("GM = KM − KG = 6,8 − 6,0 = 0,8 м.","GM = KM − KG = 6.8 − 6.0 = 0.8 m.","GM = KM − KG = 6,8 − 6,0 = 0,8 м.")],
 [L("Ширину неполной цистерны увеличили вдвое. Как изменится FSM?","A slack tank’s breadth is doubled. How does FSM change?","Ширину неповної цистерни збільшили вдвічі. Як зміниться FSM?"),[L("×2","×2","×2"),L("×4","×4","×4"),L("×8","×8","×8")],2,L("FSM = ρ·l·b³/12 — ширина в кубе: 2³ = 8.","FSM = ρ·l·b³/12 — breadth is cubed: 2³ = 8.","FSM = ρ·l·b³/12 — ширина в кубі: 2³ = 8.")],
 [L("Судно медленно перекидывается с борта на борт, период долгий и вялый. Что это вероятнее всего?","The ship slowly flops from side to side with a long, sluggish roll. What is it most likely?","Судно повільно перекидається з борту на борт, період довгий і млявий. Що це найімовірніше?"),[L("Отрицательная GM (угол заваливания)","Negative GM (loll)","Від’ємна GM (кут завалювання)"),L("Смещение груза при большой GM","A shifted cargo with large GM","Зсув вантажу при великій GM"),L("Дифферент на корму","Trim by the stern","Диферент на корму")],0,L("Loll: в прямом положении судно неостойчиво и ложится на любой борт.","Loll: the ship is unstable upright and lies on either side.","Loll: у прямому положенні судно нестійке і лягає на будь-який борт.")],
 [L("При угле заваливания что делать первым?","With an angle of loll, what comes first?","При куті завалювання що робити першим?"),[L("Перекачать балласт на опущенный борт","Transfer ballast to the low side","Перекачати баласт на опущений борт"),L("Снизить G: заполнить цистерну двойного дна, начиная с приподнятого борта или центральной","Lower G: fill a double-bottom tank, starting from the high side or a centre tank","Знизити G: заповнити цистерну подвійного дна, починаючи з піднятого борту або центральної"),L("Поднять груз на палубу","Lift cargo onto the deck","Підняти вантаж на палубу")],1,L("Сначала снизить G; перекачка на опущенный борт может резко перевалить судно на другой борт.","Lower G first; transferring to the low side can flop the ship over to the other side.","Спочатку знизити G; перекачування на опущений борт може різко перевалити судно на інший борт.")],
-[L("Груз 100 т переместили поперёк на 5 м, Δ = 10 000 т, GM = 0,5 м. Крен?","100 t shifted 5 m across, Δ = 10 000 t, GM = 0.5 m. Heel?","Вантаж 100 т перемістили поперек на 5 м, Δ = 10 000 т, GM = 0,5 м. Крен?"),["≈ 0,6°","≈ 5,7°","≈ 11°"],1,L("tanθ = 100·5/(10 000·0,5) = 0,1 → θ ≈ 5,7°.","tanθ = 100·5/(10 000·0.5) = 0.1 → θ ≈ 5.7°.","tanθ = 100·5/(10 000·0,5) = 0,1 → θ ≈ 5,7°.")],
+[L("Груз 100 т переместили поперёк на 5 м, Δ = 10 000 т, GM = 0,5 м. Крен?","100 t shifted 5 m across, Δ = 10 000 t, GM = 0.5 m. Heel?","Вантаж 100 т перемістили поперек на 5 м, Δ = 10 000 т, GM = 0,5 м. Крен?"),[L("≈ 0,6°","≈ 0.6°","≈ 0,6°"),L("≈ 5,7°","≈ 5.7°","≈ 5,7°"),"≈ 11°"],1,L("tanθ = 100·5/(10 000·0,5) = 0,1 → θ ≈ 5,7°.","tanθ = 100·5/(10 000·0.5) = 0.1 → θ ≈ 5.7°.","tanθ = 100·5/(10 000·0,5) = 0,1 → θ ≈ 5,7°.")],
 [L("Период качки стал вдвое больше. GM примерно…","The roll period doubled. GM is roughly…","Період хитавиці став удвічі більшим. GM приблизно…"),[L("вдвое больше","twice as large","удвічі більша"),L("вдвое меньше","half","удвічі менша"),L("в 4 раза меньше","4 times smaller","у 4 рази менша")],2,L("T = 2·C·B/√GM → GM ∼ 1/T²: 2² = 4.","T = 2·C·B/√GM → GM ∼ 1/T²: 2² = 4.","T = 2·C·B/√GM → GM ∼ 1/T²: 2² = 4.")],
-[L("Минимальная площадь под кривой GZ от 0 до 30° по IS Code 2008?","Minimum area under the GZ curve from 0 to 30° by IS Code 2008?","Мінімальна площа під кривою GZ від 0 до 30° за IS Code 2008?"),["0,030 м·рад","0,055 м·рад","0,090 м·рад"],1,L("0–30° ≥ 0,055; 0–40° ≥ 0,090; 30–40° ≥ 0,030 м·рад.","0–30° ≥ 0.055; 0–40° ≥ 0.090; 30–40° ≥ 0.030 m·rad.","0–30° ≥ 0,055; 0–40° ≥ 0,090; 30–40° ≥ 0,030 м·рад.")],
+[L("Минимальная площадь под кривой GZ от 0 до 30° по IS Code 2008?","Minimum area under the GZ curve from 0 to 30° by IS Code 2008?","Мінімальна площа під кривою GZ від 0 до 30° за IS Code 2008?"),[L("0,030 м·рад","0.030 m·rad","0,030 м·рад"),L("0,055 м·рад","0.055 m·rad","0,055 м·рад"),L("0,090 м·рад","0.090 m·rad","0,090 м·рад")],1,L("0–30° ≥ 0,055; 0–40° ≥ 0,090; 30–40° ≥ 0,030 м·рад.","0–30° ≥ 0.055; 0–40° ≥ 0.090; 30–40° ≥ 0.030 m·rad.","0–30° ≥ 0,055; 0–40° ≥ 0,090; 30–40° ≥ 0,030 м·рад.")],
 [L("Груз поднимают судовым краном. Где считать его вес?","A load is lifted by the ship’s crane. Where does its weight act?","Вантаж піднімають судновим краном. Де рахувати його вагу?"),[L("В трюме, где он лежал","In the hold where it was","У трюмі, де він лежав"),L("У топа (нока) стрелы","At the boom head","Біля топа (нока) стріли"),L("В центре тяжести судна","At the ship’s centre of gravity","У центрі ваги судна")],1,L("Подвешенный груз действует от точки подвеса — KG растёт сразу при отрыве.","A suspended load acts from the point of suspension — KG grows as soon as it is lifted.","Підвішений вантаж діє від точки підвісу — KG росте одразу при відриві.")],
 [L("Как GZ получают из пантокарен?","How is GZ found from the cross curves?","Як GZ отримують з пантокарен?"),["GZ = KN − KG·sinθ","GZ = KN + KG·cosθ","GZ = KM − KG"],0,L("KN — плечо от киля; вычитаем KG·sinθ, где KG — с поправкой на свободную поверхность.","KN is the lever from the keel; subtract KG·sinθ, with KG corrected for free surface.","KN — плече від кіля; віднімаємо KG·sinθ, де KG — з поправкою на вільну поверхню.")],
 [L("Что лучше всего уменьшает влияние свободной поверхности?","What reduces the free-surface effect best?","Що найкраще зменшує вплив вільної поверхні?"),[L("Держать много цистерн наполовину","Keep many tanks half full","Тримати багато цистерн наполовину"),L("Цистерны полные или пустые, перекачивать по одной","Tanks full or empty, transfer one at a time","Цистерни повні або порожні, перекачувати по одній"),L("Увеличить скорость","Increase speed","Збільшити швидкість")],1,L("Влияние даёт ширина зеркала, а не количество жидкости.","It is the breadth of the surface that matters, not the amount of liquid.","Вплив дає ширина дзеркала, а не кількість рідини.")]];
@@ -3483,7 +3483,14 @@ function render(b){box=b;var s=S();s.on=1;
  var pg=s.p=="t"?"t":"c",PG='<div class="sbpg add"><button type="button" class="alt'+(pg=="t"?" cur":"")+'" data-sbp="t">📖 '+L("Теория","Theory","Теорія")+'</button><button type="button" class="alt'+(pg=="c"?" cur":"")+'" data-sbp="c">🧮 '+L("Расчёты","Calculations","Розрахунки")+'</button></div>',NT='<p class="sbnote">⚠ '+L("Расчёт учебный и примерный. Официально — только по одобренной информации об остойчивости и грузовому компьютеру судна.","A study calculation and an approximate one. Officially — only the approved stability booklet and the ship's loading computer.","Розрахунок навчальний і приблизний. Офіційно — лише за схваленою інформацією про остійність і вантажним комп’ютером судна.")+'</p>';
  if(pg=="t"){b.innerHTML=PG+theory()+NT;return}
  var m=mode();b.innerHTML=PG+'<div class="sbsm" id="sbsm"></div><div class="sntb snmb add">'+MD.map(function(x){return'<button type="button" class="alt'+(x[0]==m?" cur":"")+'" data-sbm="'+x[0]+'">'+x[1]()+'</button>'}).join("")+'</div>'
-  +form(m)+'<div id="sbo"></div>'+NT;upd()}
+  +form(m)+'<button type="button" class="alt sbadd" data-sbex="1">📋 '+L("Заполнить примером","Fill in the example","Заповнити прикладом")+'</button><div id="sbo"></div>'+NT;upd()}
+/* учебный пример для всех 5 расчётов (тот же, что в tests/e2e.js, посчитан вручную): Δ 5500 т, KG 5.455, KM 6.5 → GM 1.045; ΣFSM 437.3 + 112.7 = 550 → GG′ 0.100, GM испр. 0.945;
+ 50 т на 10 м → крен 5.5°; T 15 с, B 20, d 8, L 120 → GM 1.021; KN 0/1.0/2.05/3.1/4.0/4.6/4.9 при KG испр. 5.555 — все 6 критериев выполнены */
+function fillEx(){var s=S(),has=s.ld.some(function(r){return String(r.m||"")!==""})||s.fs.length||Object.keys(s.v).some(function(k){return k!="kn"&&String(s.v[k]||"")!==""});
+ if(has&&!confirm(L("Заменить введённые числа учебным примером?","Replace your numbers with the study example?","Замінити введені числа навчальним прикладом?")))return;
+ s.ld=[{n:L("Судно порожнём","Lightship","Судно порожнем"),m:"2000",k:"7.0"},{n:L("Груз в трюмах","Cargo in holds","Вантаж у трюмах"),m:"3000",k:"5.0"},{n:L("Топливо и вода","Fuel and water","Паливо й вода"),m:"500",k:"2.0"}];
+ s.fs=[{n:L("Балластный танк 3","Ballast tank 3","Баластний танк 3"),l:"10",b:"8",r:"1.025",f:""},{n:L("Цистерна топлива","Fuel tank","Цистерна палива"),l:"",b:"",r:"",f:"112.67"}];
+ s.v={km:"6.5",kn:["0","1.0","2.05","3.1","4.0","4.6","4.9"],hw:"50",hd:"10",hD:"",hG:"",rT:"15",rB:"20",rd:"8",rL:"120",gK:"",gG:"",tf:""};s.p="c";render(box);try{save()}catch(e){}}
 function readIn(t){var s=S();if(t.dataset.sbv)s.v[t.dataset.sbv]=t.value;else if(t.dataset.sbkn!=null)s.v.kn[+t.dataset.sbkn]=t.value;else if(t.dataset.sbr){var a=t.dataset.sbr,L2=a.slice(0,2)=="ld"?s.ld:s.fs,r=L2[+a.slice(2)];if(r)r[t.dataset.sbk]=t.value}else return 0;return 1}
 el.addEventListener("input",function(e){if(box&&box.contains(e.target)&&readIn(e.target))upd()});
 el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!el.contains(b))return;var s=st.stb;
@@ -3493,6 +3500,7 @@ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||
  else if(b.dataset.sbq){var qq=b.dataset.sbq.split(":"),D=TH(),qi=+qq[0];s.qa=s.qa&&typeof s.qa=="object"?s.qa:{};if(s.qa[qi]==null&&D.Q[qi]){s.qa[qi]=+qq[1];var qe=box.querySelector("#sbq"+qi);if(qe)qe.innerHTML=qh(qi,D.Q);var nn=0;D.Q.forEach(function(x,k){if(s.qa[k]==x[2])nn++});var ne=box.querySelector("#sbqn");if(ne)ne.textContent=L("Верно","Correct","Правильно")+": "+nn+" / "+D.Q.length;try{save()}catch(x){}}}
  else if(b.dataset.sbqr){s.qa={};render(box);var dz=box.querySelector("#sbqz");if(dz)dz.open=true;try{save()}catch(x){}}
  else if(b.dataset.sbm){s.m=b.dataset.sbm;render(box)}
+ else if(b.dataset.sbex)fillEx();
  else if(b.dataset.sbadd){var a=b.dataset.sbadd;if(a=="ld"&&s.ld.length<40)s.ld.push({n:"",m:"",k:""});if(a=="fs"&&s.fs.length<30)s.fs.push({n:"",l:"",b:"",r:"",f:""});render(box);var ins=box.querySelectorAll('[data-sbr="'+a+((a=="ld"?s.ld:s.fs).length-1)+'"]');if(ins[0])try{ins[0].focus()}catch(x){}}
  else if(b.dataset.sbdel){var k=b.dataset.sbdel,arr=k.slice(0,2)=="ld"?s.ld:s.fs,i=+k.slice(2);if(arr[i]&&!(arr==s.ld&&i==0))arr.splice(i,1);render(box)}});
 window.CGX=window.CGX||{};
@@ -4598,7 +4606,7 @@ var NEED=L("Заполни поля выше — ответ появится з�
 function out(h,bad){return'<div class="sno'+(bad?" bad":"")+'">'+h+'</div>'}
 function wn(t){return'<br><span class="snw">'+t+'</span>'}
 function devPart(dk,kk){var d=vari();LAST=null;if(!isFinite(d))return'<br><small>'+L("Впиши склонение d ниже — получишь и девиацию δ = ΔК − d.","Enter the variation below to get the deviation too: Dev = CE − Var.","Впиши схилення d нижче — отримаєш і девіацію δ = ΔК − d.")+'</small>';
- var dv=dk-d,h='<br>d = '+fe(d)+' · '+L("девиация","deviation","девіація")+' δ = ΔК − d = <b>'+fe(dv)+'</b>';
+ var dv=dk-d,h='<br>d = '+fe(d)+' · '+L("девиация","deviation","девіація")+' δ = '+L("ΔК","CE","ΔК")+' − d = <b>'+fe(dv)+'</b>';
  if(isFinite(kk)){var i=Math.round(nr(kk)/45)%8,df=Math.abs(n180(kk-i*45));LAST={dv:dv,i:i};h+=' '+L("на КК","on CC","на КК")+' '+fc(kk)
   +'<br><button type="button" class="alt cpwr" data-cpw="1">📝 '+L("Записать δ в таблицу девиации","Write Dev into the deviation table","Записати δ у таблицю девіації")+' ('+L("КК","CC","КК")+' '+i*45+'°)</button>'
   +(df>7.5?wn(L("КК далеко от курса таблицы ("+(i*45)+"°) — δ на таких курсах лучше определять ближе к главным и четвертным курсам.","The heading is far from the table heading ("+(i*45)+"°) — better observe deviation close to the cardinal and intercardinal headings.","КК далеко від курсу таблиці ("+(i*45)+"°) — δ краще визначати ближче до головних і чвертних курсів.")):"")}
@@ -4657,7 +4665,18 @@ function render(b){box=b;var s=S();s.on=1;
  var pg=s.p=="t"?"t":"c",PG='<div class="cppg add"><button type="button" class="alt'+(pg=="t"?" cur":"")+'" data-cpp="t">📖 '+L("Теория","Theory","Теорія")+'</button><button type="button" class="alt'+(pg=="c"?" cur":"")+'" data-cpp="c">🧮 '+L("Расчёт","Calculation","Розрахунок")+'</button></div>',
   NT='<p class="cpnote">⚠ '+L("Учебный расчёт. Официально — по судовой таблице девиации и правилам компании.","A study calculation. Officially — by the ship’s deviation card and company rules.","Навчальний розрахунок. Офіційно — за судновою таблицею девіації та правилами компанії.")+'</p>';
  if(pg=="t"){b.innerHTML='<div class="cpbx">'+PG+theory()+NT+'</div>';return}
- var m=mode();b.innerHTML='<div class="cpbx">'+PG+'<div class="sntb snmb add">'+MD.map(function(x){return'<button type="button" class="alt'+(x[0]==m?" cur":"")+'" data-cpm="'+x[0]+'">'+x[1]()+'</button>'}).join("")+'</div><p class="cpwhy">'+(TH().W[m]||"")+'</p>'+form(m)+'<div id="cpo"></div>'+NT+'</div>';upd(1)}
+ var m=mode();b.innerHTML='<div class="cpbx">'+PG+'<div class="sntb snmb add">'+MD.map(function(x){return'<button type="button" class="alt'+(x[0]==m?" cur":"")+'" data-cpm="'+x[0]+'">'+x[1]()+'</button>'}).join("")+'</div><p class="cpwhy">'+(TH().W[m]||"")+'</p>'+form(m)+'<button type="button" class="alt cpwr" data-cpex="1">📋 '+L("Заполнить примером","Fill in the example","Заповнити прикладом")+'</button><div id="cpo"></div>'+NT+'</div>';upd(1)}
+/* «Заполнить примером» — числа из теории (cpct-js) и tests/e2e.js: створ ИП 312.0, КП 309.5, d +1.0° E → ΔК +2.5° E, δ +1.5° E; амплитуда φ 40° N, δ⊙ 15° N, КП 68.0 → ИП 70.3°, ΔК +2.3° E;
+ Полярная 20.11.2026 18:00 UTC, 40° N 30° E; гирокомпас ГКК 120.0, ΔГК −1.0, КК 117.5 → ΔК +1.5° E, при d +3.0° E δ −1.5° W; ΔГК: ИП 245.0 − ГКП 245.8 = −0.8° W; девиационные работы — 8 значений δ.
+ Склонение d общее с «🧭 Компасом»: если там уже вписано другое, спрашиваем, заменить ли. */
+var EXC={rng:{v:{ip:"312.0",kp:"309.5",kk:"0.5"},d:1},amp:{v:{ev:"r",la_d:"40",la_m:"0",la_h:"N",dm:"m",dc_d:"15",dc_m:"0",dc_h:"N",kpa:"68.0",kk:""},d:1},
+ str:{v:{bd:"pol",dt:"2026-11-20",tm:"18:00:00",tz:"0",la_d:"40",la_m:"0",la_h:"N",lo_d:"30",lo_m:"0",lo_h:"E",kps:"359.0",kk:""},d:1},gyr:{v:{gkk:"120.0",dgk:"-1.0",kk:"117.5"},d:3},
+ dgk:{v:{src:"ip",ipg:"245.0",gkp:"245.8"}},dev:{dw:["-0.2","1.7","2.2","2.1","1.8","0.3","-1.8","-2.1"]}};
+function fillEx(){var s=S(),m=mode(),E=EXC[m];if(!E)return;var g=SH().v,dv=vari();
+ if(E.dw){if(s.dw.some(function(x){return String(x==null?"":x)!==""})&&!confirm(L("Заменить введённые числа учебным примером?","Replace your numbers with the study example?","Замінити введені числа навчальним прикладом?")))return;s.dw=E.dw.slice()}
+ else Object.keys(E.v).forEach(function(k){s.v[k]=E.v[k]});
+ if(E.d!=null&&(!isFinite(dv)||Math.abs(dv-E.d)>1e-6)&&(!isFinite(dv)||confirm(L("В примере склонение d = +"+E.d+".0° E. Записать его и в «🧭 Компас»?","The example uses variation +"+E.d+".0° E. Write it into “🧭 Compass” too?","У прикладі схилення d = +"+E.d+".0° E. Записати його і в «🧭 Компас»?")))){g.sn_vd_d=String(E.d);g.sn_vd_m="0";g.sn_vd_h="E";g.sn_vy="";g.sn_va=""}
+ s.p="c";render(box);try{save()}catch(x){}}
 function upd(ns){if(!box)return;var o=box.querySelector("#cpo");if(o){try{o.innerHTML=res(mode())}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}}
  if(!ns){clearTimeout(tm);tm=setTimeout(function(){try{save()}catch(x){}},400)}}
 function readIn(t){var s=S(),k;if((k=t.dataset.cpv)!=null){if(!/^[a-z0-9_]{1,8}$/.test(k))return 0;s.v[k]=String(t.value).slice(0,40)}
@@ -4672,6 +4691,7 @@ el.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||
  if(b.dataset.cpwl||locked()){if(window.fmPro)fmPro.wall("cpc");return}s=S();
  if(b.dataset.cpp){s.p=b.dataset.cpp;render(box);try{save()}catch(x){}}
  else if(b.dataset.cpm){s.m=b.dataset.cpm;render(box);try{save()}catch(x){}}
+ else if(b.dataset.cpex)fillEx();
  else if(b.dataset.cpneg){var i=b.parentNode.querySelector("input");if(i){var v=String(i.value).trim();i.value=/^[-−]/.test(v)?v.slice(1):v?"-"+v:"-";if(readIn(i))upd()}}
  else if(b.dataset.cpnow){var u=utc();s.v.dt=u[0];s.v.tm=u[1];s.v.tz="0";render(box);try{save()}catch(x){}}
  else if(b.dataset.cpw){var w=LAST;if(!w)return;devSet(w.i,w.dv);try{save()}catch(x){}msg(L("δ записана в таблицу девиации: КК ","Dev written to the deviation table: CC ","δ записано в таблицю девіації: КК ")+w.i*45+"° = "+fe(w.dv));b.disabled=true;b.textContent="✅ "+L("Записано","Written","Записано")}
@@ -4740,10 +4760,10 @@ function dur(m){var dd=Math.floor(m/1440),hh=Math.floor(m%1440/60),mm=m%60;retur
 function air(o){var Hc=+o.Hc,h=+o.h,ad=+o.ad,hat=o.ref=="cd"?0:+o.hat,rq=isFinite(o.rq)?+o.rq:2,cl=o.ref=="cd"?Hc-h:Hc+(hat-h);if(!ok(cl,ad))return null;
  return{cl:cl,mg:cl-ad,rq:rq,ok:cl-ad>=rq,hm:Hc+hat-ad-rq}}
 /* 4. Якорь. H = глубина + высота клюза над водой. Кратность: обычная погода 4 глубины (3–4), свежая 5, шторм 7 (6–7) → L = k·H; формула L = 25·√H м (практика, H до ~50 м).
- Смычки n = ⌈L / 27,5⌉, вытравлено Lp = n·27,5 м; радиус круга R ≈ √(Lp² − H²) + длина судна (горизонтальная проекция цепи + корпус). */
+ Смычки n = ⌈L / sl⌉ (sl — длина смычки, поле «Длина смычки», по умолчанию 27,5 м; бывает 25 м), вытравлено Lp = n·sl; радиус круга R ≈ √(Lp² − H²) + длина судна (горизонтальная проекция цепи + корпус). */
 var KM={n:4,f:5,s:7};
-function anc(o){var H=(+o.d)+(isFinite(o.hc)?+o.hc:0);if(!(H>0))return null;var k=KM[o.w]||4,Lk=k*H,L25=25*Math.sqrt(H),Lr=o.r=="25"?L25:Lk,nn=Math.max(1,Math.ceil(Lr/SH-1e-9)),Lp=nn*SH,hz=Lp>H?Math.sqrt(Lp*Lp-H*H):0;
- return{H:H,k:k,Lk:Lk,L25:L25,L:Lr,n:nn,Lp:Lp,hz:hz,R:hz+(isFinite(o.Ls)?+o.Ls:0)}}
+function anc(o){var H=(+o.d)+(isFinite(o.hc)?+o.hc:0);if(!(H>0))return null;var k=KM[o.w]||4,Lk=k*H,L25=25*Math.sqrt(H),Lr=o.r=="25"?L25:Lk,sl=+o.sl>=10&&+o.sl<=40?+o.sl:SH,nn=Math.max(1,Math.ceil(Lr/sl-1e-9)),Lp=nn*sl,hz=Lp>H?Math.sqrt(Lp*Lp-H*H):0;
+ return{H:H,k:k,Lk:Lk,L25:L25,L:Lr,n:nn,Lp:Lp,hz:hz,R:hz+(isFinite(o.Ls)?+o.Ls:0),sl:sl}}
 /* 5. Истинный ветер. Векторы «откуда дует» в составляющих (E, N): w(d, s) = (s·sin d, s·cos d). Направление видимого = курс + курсовой угол (правый борт +, левый −).
  Истинный = видимый − скорость судна: T = w(Aвид, Vвид) − w(K, Vс); видимый = истинный + скорость судна. Направление «откуда» = atan2(E, N). Балл — шкала Бофорта ВМО (м/с). */
 function wv(d,s){return[s*sin(d),s*cos(d)]}
@@ -4785,7 +4805,7 @@ function figS(o){return svg(L("Якорная цепь: вид сбоку","Anch
   +pg("10,24 120,24 136,30 128,72 22,72 10,60","var(--card,var(--bg))","var(--ink)")+'<path d="M130 40 Q 178 168 232 170 L 296 170" style="fill:none;stroke:var(--ok);stroke-width:3"/>'
   +ln(296,152,296,170,"var(--ink)",2.4)+'<path d="M286 164 Q 296 176 306 164" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>'+ln(290,155,302,155,"var(--ink)",2)
   +ln(130,40,340,40,"var(--mute)",1,"3 3")+dim(340,40,170,"var(--ink)")+tx(334,108,"H = "+f(o.H,1)+" "+M(),"","end",11)+tx(134,34,L("клюз","hawse","клюз"),"var(--mute)","",11)
-  +tx(214,193,"L = "+f(o.Lp,1)+" "+M()+" = "+o.n+" × 27.5","var(--ok)","middle",11.5))}
+  +tx(214,193,"L = "+f(o.Lp,1)+" "+M()+" = "+o.n+" × "+f(o.sl||SH,1),"var(--ok)","middle",11.5))}
 /* якорь: круг на якоре */
 function figC(o){var Rr=Math.max(o.R,1),k=88/Rr,b=o.hz*k,cx=160,cy=108,a=-35*R,bx=cx+b*Math.cos(a),by=cy+b*Math.sin(a),sx=cx+88*Math.cos(a),sy=cy+88*Math.sin(a),nx=Math.sin(a)*7,ny=-Math.cos(a)*7;
  return svg(L("Круг на якоре","Swinging circle","Коло на якорі"),"0 0 320 220",'<circle cx="'+cx+'" cy="'+cy+'" r="88" style="fill:'+BLU+';fill-opacity:.12;stroke:'+BLU+';stroke-width:2;stroke-dasharray:6 4"/>'
@@ -4921,7 +4941,7 @@ function form(k){var h='<div class="sng">',s=S(k),m=mode(k),M_=M();
   h+=inp("h",L("Прилив сейчас над нулём глубин, м","Tide now above chart datum, m","Приплив зараз над нулем глибин, м"),"1.5",1)+sel("sm",L("Высота судна","Ship’s height","Висота судна"),[["k",L("от киля и осадка","from keel and draught","від кіля та осадка")],["a",L("air draft сразу","air draft directly","air draft одразу")]],1);
   h+=V("sm")=="a"?inp("ad",L("Надводная высота (air draft), м","Air draft, m","Надводна висота (air draft), м"),"35.0"):inp("kh",L("От киля до верхней точки, м","Keel to highest point, m","Від кіля до найвищої точки, м"),"44.0")+inp("T",L("Осадка сейчас, м","Draught now, m","Осадка зараз, м"),"9.0");
   h+=inp("rq",L("Требуемый запас, м","Required margin, m","Потрібний запас, м"),"2.0")}
- else if(k=="anc")h+=inp("d",L("Глубина, м","Depth, m","Глибина, м"),"15")+inp("hc",L("Высота клюза над водой, м","Hawse height above water, m","Висота клюза над водою, м"),"0")+inp("ls",L("Длина судна, м","Ship length, m","Довжина судна, м"),"180")
+ else if(k=="anc")h+=inp("d",L("Глубина, м","Depth, m","Глибина, м"),"15")+inp("hc",L("Высота клюза над водой, м","Hawse height above water, m","Висота клюза над водою, м"),"0")+inp("ls",L("Длина судна, м","Ship length, m","Довжина судна, м"),"180")+inp("sl",L("Длина смычки, м (обычно 27.5, бывает 25)","Shackle length, m (usually 27.5, sometimes 25)","Довжина смички, м (зазвичай 27.5, буває 25)"),"27.5")
   +sel("w",L("Погода","Weather","Погода"),[["n",L("обычная (×4)","normal (×4)","звичайна (×4)")],["f",L("свежая (×5)","fresh (×5)","свіжа (×5)")],["s",L("шторм (×7)","storm (×7)","шторм (×7)")]])
   +sel("r",L("Правило","Rule","Правило"),[["k",L("кратность глубины","multiple of depth","кратність глибини")],["25",L("формула 25√H","formula 25√H","формула 25√H")]]);
  else if(k=="twd"){h+=inp("C",L("Курс судна, °","Ship’s course, °","Курс судна, °"),"090")+inp("vs",L("Скорость судна, уз","Ship’s speed, kn","Швидкість судна, вуз"),"12");
@@ -4971,12 +4991,12 @@ function res(k){var v=S(k).v,M_=M();
   if(!bk&&!(kh>T))r+=wn(L("Высота от киля должна быть больше осадки.","Height from keel must exceed the draught.","Висота від кіля має бути більшою за осадку."));
   r+=sm(L("Волна, зыбь и дифферент уменьшают запас. У ЛЭП — свой безопасный габарит (карта, лоция).","Waves, swell and trim reduce the margin. Power lines have their own safe clearance (chart, pilot book).","Хвиля, брижі й диферент зменшують запас. У ЛЕП — свій безпечний габарит (карта, лоція)."));
   o.cl=a.cl;o.mg=a.mg;o.rq=a.rq;return out(r+figA(o),!a.ok)}
- if(k=="anc"){var o={d:n(v.d),hc:n(v.hc),Ls:n(v.ls),w:v.w||"n",r:v.r=="25"?"25":"k"},c=anc(o);if(!isFinite(o.d)||!c)return out(NEED());
+ if(k=="anc"){var o={d:n(v.d),hc:n(v.hc),Ls:n(v.ls),sl:n(v.sl),w:v.w||"n",r:v.r=="25"?"25":"k"},c=anc(o);if(!isFinite(o.d)||!c)return out(NEED());
   var wt={n:L("обычная погода","normal weather","звичайна погода"),f:L("свежая погода","fresh weather","свіжа погода"),s:L("шторм","storm","шторм")}[o.w]||"",
    r="H = "+L("глубина + клюз","depth + hawse","глибина + клюз")+" = "+f(o.d,1)+" + "+f(isFinite(o.hc)?o.hc:0,1)+" = "+f(c.H,1)+" "+M_
    +"<br>"+(o.r=="25"?L("Формула","Formula","Формула")+": L = 25·√"+f(c.H,1)+" = "+f(c.L25,1)+" "+M_:wt+": "+c.k+" "+L("глубины","depths","глибини")+", L = "+c.k+" × "+f(c.H,1)+" = "+f(c.Lk,1)+" "+M_)
-   +"<br>"+L("Вытравить","Pay out","Витравити")+": <b>"+c.n+" "+L(c.n==1?"смычку":c.n<5?"смычки":"смычек","shackle"+(c.n==1?"":"s"),c.n==1?"смичку":c.n<5?"смички":"смичок")+"</b> = "+f(c.Lp,1)+" "+M_+" ("+L("по 27,5 м, округлено вверх","27.5 m each, rounded up","по 27,5 м, округлено вгору")+")"
-   +sm(L("Для сравнения","For comparison","Для порівняння")+": "+(o.r=="25"?c.k+" "+L("глубины","depths","глибини")+" = "+f(c.Lk,1)+" "+M_+" ("+Math.ceil(c.Lk/SH-1e-9)+")":"25√H = "+f(c.L25,1)+" "+M_+" ("+Math.ceil(c.L25/SH-1e-9)+")"))
+   +"<br>"+L("Вытравить","Pay out","Витравити")+": <b>"+c.n+" "+L(c.n==1?"смычку":c.n<5?"смычки":"смычек","shackle"+(c.n==1?"":"s"),c.n==1?"смичку":c.n<5?"смички":"смичок")+"</b> = "+f(c.Lp,1)+" "+M_+" ("+L("по ","","по ")+f(c.sl,1)+" "+M_+L(", округлено вверх"," each, rounded up",", округлено вгору")+")"
+   +sm(L("Для сравнения","For comparison","Для порівняння")+": "+(o.r=="25"?c.k+" "+L("глубины","depths","глибини")+" = "+f(c.Lk,1)+" "+M_+" ("+Math.ceil(c.Lk/c.sl-1e-9)+")":"25√H = "+f(c.L25,1)+" "+M_+" ("+Math.ceil(c.L25/c.sl-1e-9)+")"))
    +"<br>"+L("Радиус круга","Swinging radius","Радіус кола")+" R ≈ √("+f(c.Lp,1)+"² − "+f(c.H,1)+"²)"+(isFinite(o.Ls)?" + "+f(o.Ls,0):"")+" = "+f(c.hz,1)+(isFinite(o.Ls)?" + "+f(o.Ls,0):"")+" = <b>"+f(c.R,1)+" "+M_+"</b> ("+f(c.R/1852,2)+" "+L("мили","nm","милі")+")";
   if(!isFinite(o.Ls))r+=sm(L("Впиши длину судна — она добавится к радиусу.","Enter the ship length — it is added to the radius.","Впиши довжину судна — вона додасться до радіуса."));
   if(o.d>60)r+=wn(L("Глубина больше 60 м: якорь не бросают с тормоза, а травят брашпилем до грунта (глубже 80 м — обязательно). Проверь, поднимет ли брашпиль якорь с цепью с этой глубины.","Depth over 60 m: don’t let go on the brake, walk the anchor out with the windlass to the bottom (deeper than 80 m — always). Check the windlass can heave anchor and cable from this depth.","Глибина понад 60 м: якір не кидають з гальма, а травлять брашпилем до ґрунту (глибше 80 м — обов’язково). Перевір, чи підніме брашпиль якір з ланцюгом з цієї глибини."));
@@ -5029,7 +5049,7 @@ function upd(ns){if(!box)return;var o=box.querySelector("#nxo");if(o){FGN=null;t
  if(!ns){clearTimeout(tm);tm=setTimeout(function(){try{save()}catch(x){}},400)}}
 function readIn(t){var s=S(CK),k;if((k=t.dataset.nxv)!=null){if(!/^[a-z0-9_]{1,8}$/.test(k))return 0;s.v[k]=String(t.value).slice(0,40);return 1}
  if((k=t.dataset.nxp)!=null&&CK=="psg"){var a=k.split(":"),i=+a[0];if(!(i>=0&&i<30)||!/^[ao]_[dmh]$/.test(a[1]||""))return 0;var p=s.pt[i];if(!p||typeof p!="object"||Array.isArray(p))p=s.pt[i]={};p[a[1]]=String(t.value).slice(0,12);return 1}return 0}
-var EX={ukc:{v:{D:"12.0",h:"1.2",T:"10.5",V:"10",cb:"0.80",ch:"o",rq:""}},air:{v:{Hc:"35.0",ref:"hat",hat:"4.2",h:"1.5",sm:"k",kh:"44.0",T:"9.0",rq:"2.0"}},anc:{v:{d:"15",hc:"0",ls:"180",w:"n",r:"k"}},
+var EX={ukc:{v:{D:"12.0",h:"1.2",T:"10.5",V:"10",cb:"0.80",ch:"o",rq:""}},air:{v:{Hc:"35.0",ref:"hat",hat:"4.2",h:"1.5",sm:"k",kh:"44.0",T:"9.0",rq:"2.0"}},anc:{v:{d:"15",hc:"0",ls:"180",sl:"27.5",w:"n",r:"k"}},
  twd:{m:"a",v:{C:"090",vs:"12",am:"r",qa:"30",sd:"s",va:"20",u:"kn"}},psg:{v:{V:"12",fr:"25",dt:"2026-11-21",tm:"08:00",tz:"3"},pt:[{a_d:"41",a_m:"39",a_h:"N",o_d:"41",o_m:"38",o_h:"E"},{a_d:"41",a_m:"01",a_h:"N",o_d:"28",o_m:"59",o_h:"E"}]}};
 function sv(){try{save()}catch(x){}}
 el.addEventListener("input",function(e){if(box&&box.contains(e.target)&&!locked(CK)&&readIn(e.target))upd()});
@@ -5084,7 +5104,7 @@ function tx(x,y,s,c,a){return'<text x="'+x+'" y="'+y+'"'+(c?' class="'+c+'"':'')
 var FG={
 cmp:function(){var c=[150,150],R=120,pt=function(a,r){return[(c[0]+r*Math.sin(a*Math.PI/180)).toFixed(1),(c[1]-r*Math.cos(a*Math.PI/180)).toFixed(1)]},A=function(a,r,k){var p=pt(a,r);return ar(c[0],c[1],p[0],p[1],k)};
  return svg('<path class="d" d="M30 150 A120 120 0 0 1 270 150"/>'+A(0,125,"l")+A(14,118,"o")+A(-8,112,"a")+A(62,118,"r")
-  +tx(150,18,L("Nи (истинный)","True N","Nі (істинний)"),"m","middle")+tx(186,40,"Nм","",null)+tx(104,48,"Nк","",null)+tx(240,88,L("курс","course","курс"),"","middle")
+  +tx(150,18,L("Nи (истинный)","True N","Nі (істинний)"),"m","middle")+tx(186,40,L("Nм","Nm","Nм"),"",null)+tx(104,48,L("Nк","Nc","Nк"),"",null)+tx(240,88,L("курс","course","курс"),"","middle")
   +tx(158,98,"d","",null)+tx(132,104,"δ","",null)+tx(12,166,L("ИК = КК + δ + d · E = +, W = −","TC = CC + dev + var · E = +, W = −","ІК = КК + δ + d · E = +, W = −"),"m",null),172)},
 sxt:function(){return svg('<line class="l" x1="10" y1="120" x2="290" y2="120"/><line class="d" x1="40" y1="100" x2="290" y2="100"/><circle class="p" cx="40" cy="100" r="4"/>'
   +ar(40,100,250,30,"a")+'<line class="o" x1="40" y1="100" x2="290" y2="118"/><circle cx="262" cy="26" r="11" class="o"/>'
@@ -5841,6 +5861,305 @@ window.SNLTEST={keys:Object.keys(F),where:SF,topics:NT,
  figs:function(){return[].map.call(el.querySelectorAll("figure.snl"),function(f){var A=f._snl;return{k:A.k,i:A.i,n:A.D.n,cap:A.p?A.p.textContent:"",svg:A.g.childNodes.length}})},
  draw:function(k,i,kk,t){var D=F[k];return D?D.d(i||0,kk==null?1:kk,t==null?null:t,{id:"snlk"+(++NID)}):""}};
 try{scan()}catch(e){}})();</script>
+<style id="snl2-css">
+#shn .sl2,#cgo .sl2{margin:10px auto 6px;max-width:440px;--snr:#e5484d;--snb:#3b82f6;--sny:#f5a524}
+#shn .sl2 .sl2h,#cgo .sl2 .sl2h{display:block;margin:0 0 4px;font-size:13.5px;font-weight:700}
+#shn .sl2 svg,#cgo .sl2 svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+#shn .sl2 text,#cgo .sl2 text{font:600 12.5px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#shn .sl2 figcaption,#cgo .sl2 figcaption{font-size:12.5px;line-height:1.35;color:var(--mute);text-align:center;margin:4px 2px 0}
+#shn .sl2 .sl2c,#cgo .sl2 .sl2c{margin:6px 0 0;font-size:13.5px;line-height:1.45;min-height:2.9em}
+#shn .sl2 .sl2b,#cgo .sl2 .sl2b{display:flex;gap:6px;margin:6px 0 0}
+#shn .sl2 .sl2b button,#cgo .sl2 .sl2b button{flex:1 1 0;min-width:0;min-height:42px;padding:6px 4px;font-size:13.5px;font-weight:700;white-space:normal;line-height:1.2}
+#shn .sl2 .sl2b button:disabled,#cgo .sl2 .sl2b button:disabled{opacity:.45}
+#shn .sl2 .sl2s,#cgo .sl2 .sl2s{display:block;margin:6px 0 0;font-size:13.5px;line-height:1.3}
+#shn .sl2 .sl2s b,#cgo .sl2 .sl2s b{font-variant-numeric:tabular-nums}
+#shn .sl2 .sl2s input,#cgo .sl2 .sl2s input{display:block;width:100%;min-height:40px;margin:2px 0 0;padding:0;border:0;background:none;box-shadow:none;accent-color:var(--acc)}
+</style>
+<script id="snl2-js">/* Исправления и уроки «🔭 Инструментов штурмана» и «⚓ Груза и остойчивости» (просьба Кости 30.11.2026). Префикс sl2. Секстан и звёзды — в snl-js, здесь не трогаются.
+ Уроки «▶ По шагам» (подпись шага и кнопки «◀ Назад / Вперёд ▶ / ↺ Сначала» меняются сразу по нажатию) и живые схемы с ползунками:
+  dsvL — «Сюрвей по шагам» (новая тема в теории «📏 Драфт-сюрвея» перед «Пример целиком», обёртка window.DSVT); числа — DSVTEST.survey по примеру EX драфт-сюрвея;
+  cpaL — треугольник относительного движения (тема «📡 Две засечки» в «Расхождении»), ползунки курса и скорости цели; curL — треугольник течения (тема «📐»/«🌊» «Течения»), ползунки течения;
+  drL — счисление по шагам (тема «✏️ Куда придём»); twdL — треугольник ветров (тема «🔺» «Истинного ветра»), ползунки курса, хода и видимого ветра;
+  tideW — кривая прилива по косинусу (как в shn-js) и правило двенадцатых, окно прохода, ползунок времени (тема «〰️» «Прилива»); ukcSq — squat по Barrass от скорости, ползунки V и Cb (тема «🧮» «Запаса под килем»).
+ Схемы встают в темы наблюдателем (MutationObserver за #shn и #cgo) по значку темы — номера тем sno-js и nvt-js не меняются. Под результатом драфт-сюрвея (#dvo, режимы «Начальный»/«Конечный») —
+ живая схема dsvR по числам расчёта (DSVTEST.survey): марки, осадки у перпендикуляров, прогиб/перегиб (увеличен), MMM, Δ → чистое.
+ Формулы не повторяются, где их можно взять: NVTEST.twd/bft/ukc (nvt-js), SNTEST.rhumb (shn-js), DSVTEST.survey (dsv-js). CPA, течение, прилив — те же формулы, что в shn-js.
+ Кадры — одна петля requestAnimationFrame только для схем на экране (IntersectionObserver), prefers-reduced-motion — сразу последний кадр. Проверка: window.SL2TEST, тест «Штурман: исправления и уроки» в tests/e2e.js. */
+(function(){var SH=document.getElementById("shn"),CG=document.getElementById("cgo");if(!SH&&!CG||!window.MutationObserver)return;
+var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},Rd=Math.PI/180,NID=0,
+ C={i:"var(--ink)",m:"var(--mute)",a:"var(--acc)",g:"var(--ok)",r:"var(--snr)",b:"var(--snb)",y:"var(--sny)",l:"var(--line)",bg:"var(--bg)"},
+ RM=function(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}};
+function c(k){return C[k]||k}
+function f1(x){return(+x).toFixed(1)}
+function o2(x){return(+x).toFixed(2)}
+function F(x,d){d=d==null?1:d;var p=Math.pow(10,d),r=Math.round(x*p)/p;if(r===0)r=0;return(r<0?"−":"")+Math.abs(r).toFixed(d)}
+function FS(x,d){return(Math.round(x*Math.pow(10,d==null?1:d))>0?"+":"")+F(x,d)}
+function nr(x){x%=360;return x<0?x+360:x}
+function FC(x){var r=Math.round(nr(x)*10)/10;if(r>=360)r-=360;return("00"+r.toFixed(1)).slice(-5)+"°"}
+function cl(x,a,b){return Math.max(a,Math.min(b,x))}
+function lp(a,b,k){return a+(b-a)*k}
+function ea(x){x=cl(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function seg(k,a,b){return cl((k-a)/(b-a),0,1)}
+function sn(a){return Math.sin(a*Rd)}function cs(a){return Math.cos(a*Rd)}
+function q(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function tx(x,y,s,k,a,z,o,b){return'<text x="'+f1(x)+'" y="'+f1(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+c(k||"i")+(z?';font-size:'+z+'px':'')+(b?';font-weight:800':'')+(o!=null?';opacity:'+o2(cl(o,0,1)):'')+'">'+s+'</text>'}
+function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function ci(x,y,r,f,s,w,o,da){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5):'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(sw||1.5):'')+'"/>'}
+function pa(d,s,w,f,o,da){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||2)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function pl(P,k,w,da,o){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function pg(P,f,o,s,w){return'<polygon points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:'+c(f)+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5)+';stroke-linejoin:round':'')+'"/>'}
+function ar(x1,y1,x2,y2,k,w,o){var a=Math.atan2(y2-y1,x2-x1),h=8,p=function(s){return f1(x2-h*Math.cos(a+s))+","+f1(y2-h*Math.sin(a+s))};if(Math.hypot(x2-x1,y2-y1)<1)return"";
+ return ln(x1,y1,x2,y2,k,w,null,o)+'<polygon points="'+p(.45)+" "+f1(x2)+","+f1(y2)+" "+p(-.45)+'" style="fill:'+c(k)+(o!=null?';fill-opacity:'+o2(o):'')+'"/>'}
+/* стрелка, которая «прорисовывается»: доля fr от начала */
+function arP(p,q2,k,w,fr){if(fr<=0)return"";return ar(p[0],p[1],lp(p[0],q2[0],fr),lp(p[1],q2[1],fr),k,w)}
+function part(P,fr){var S=[],T=0,j;for(j=1;j<P.length;j++){var d=Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]);S.push(d);T+=d}
+ var lim=T*cl(fr,0,1),out=[P[0]];for(j=1;j<P.length;j++){if(lim>=S[j-1]){out.push(P[j]);lim-=S[j-1]}else{var k=S[j-1]?lim/S[j-1]:0;out.push([lp(P[j-1][0],P[j][0],k),lp(P[j-1][1],P[j][1],k)]);break}}return out}
+/* дуга угла: центр, радиус, курсы (от севера по часовой) */
+function arcC(x,y,r,a1,a2,k,w){var p=function(a){return f1(x+r*sn(a))+" "+f1(y-r*cs(a))},d=((a2-a1)%360+540)%360-180;return pa("M"+p(a1)+" A"+f1(r)+" "+f1(r)+" 0 0 "+(d>0?1:0)+" "+p(a1+d),k,w||1.6)}
+function nArrow(x,y){return ar(x,y+18,x,y,"m",1.6)+tx(x,y-4,"N","m","middle")}
+var U={kn:function(){return L("уз","kn","вуз")},nm:function(){return L("мили","nm","милі")},m:function(){return L("м","m","м")},t:function(){return L("т","t","т")},mn:function(){return L("мин","min","хв")}};
+function dm(x,h){var a=Math.abs(x),d=Math.floor(a+1e-9),m=(a-d)*60;if(m>=59.95){d++;m=0}return d+"°"+(m<10?"0":"")+m.toFixed(1)+"′"+(h?(x<0?h[1]:h[0]):"")}
+function hm(mi){mi=Math.round(mi);mi=((mi%1440)+1440)%1440;return(mi<600?"0":"")+Math.floor(mi/60)+":"+(mi%60<10?"0":"")+mi%60}
+
+/* ================= ⚠️ CPA: треугольник относительного движения =================
+ Пример sno-js EX.cpa: мы 000°, 12 уз; засечки 40.0° 8.0 мили и через 6 мин 41.5° 7.0 мили; безопасная 2 мили. Как в shn-js: P = (D·sin П, D·cos П), vr = (P2 − P1)/t, vt = vr + vo,
+ TCPA = −(P2·vr)/|vr|², CPA = |P2 + vr·TCPA|. Ручной счёт: P1 (5.142, 6.128), P2 (4.637, 5.243), vr (−5.05, −8.85) уз, цель (−5.05, 3.15) → 301.9°, 5.95 уз;
+ TCPA = 69.8/103.8 = 0.673 ч ≈ 40 мин, CPA ≈ 1.43 мили < 2 — опасно. Ползунки меняют курс и скорость цели, вторая засечка остаётся на месте. */
+var CP={oc:0,ov:12,p1:40,d1:8,p2:41.5,d2:7,dt:6,cl:2};
+function cpaEx(){var P1=[CP.d1*sn(CP.p1),CP.d1*cs(CP.p1)],P2=[CP.d2*sn(CP.p2),CP.d2*cs(CP.p2)],h=CP.dt/60,vr=[(P2[0]-P1[0])/h,(P2[1]-P1[1])/h],vt=[vr[0]+CP.ov*sn(CP.oc),vr[1]+CP.ov*cs(CP.oc)];
+ return{tc:nr(Math.atan2(vt[0],vt[1])/Rd),ts:Math.hypot(vt[0],vt[1])}}
+function cpaC(v){var h=CP.dt/60,vo=[CP.ov*sn(CP.oc),CP.ov*cs(CP.oc)],vt=[v.ts*sn(v.tc),v.ts*cs(v.tc)],vr=[vt[0]-vo[0],vt[1]-vo[1]],P2=[CP.d2*sn(CP.p2),CP.d2*cs(CP.p2)],P1=[P2[0]-vr[0]*h,P2[1]-vr[1]*h],
+ v2=vr[0]*vr[0]+vr[1]*vr[1],t=v2>1e-6?-(P2[0]*vr[0]+P2[1]*vr[1])/v2:0,Cp=t>0?[P2[0]+vr[0]*t,P2[1]+vr[1]*t]:P2,cpa=Math.hypot(Cp[0],Cp[1]);
+ return{P1:P1,P2:P2,vo:vo,vt:vt,vr:vr,t:t,Cp:Cp,cpa:cpa,risk:t>0&&cpa<CP.cl,vrs:Math.sqrt(v2),rc:nr(Math.atan2(vr[0],vr[1])/Rd)}}
+function cpaD(i,k,t,o,v){var r=cpaC(v),O=[40,226],S=23,sv=5,P=function(p){return[O[0]+p[0]*S,O[1]-p[1]*S]},h="",p1=P(r.P1),p2=P(r.P2),bad=r.risk;
+ for(var R=2;R<=8;R+=2)h+=ci(O[0],O[1],R*S,null,"l",1,null,"3 4")+tx(O[0]+3,O[1]-R*S-3,R,"m");
+ h+=ln(O[0],O[1],O[0],12,"l",1)+tx(O[0]+6,22,"N","m");
+ var kk=i==0?k:1,ve=[O[0]+r.vo[0]*sv*kk,O[1]-r.vo[1]*sv*kk];h+=pg([[O[0],O[1]-9],[O[0]+5,O[1]+6],[O[0]-5,O[1]+6]],"b",1)+ar(O[0],O[1],ve[0],ve[1],"b",3)+tx(O[0]+8,O[1]-30,L("мы","own ship","ми"),"b");
+ if(i>=1){var k1=i==1?k:1,far=r.t>0?r.t*1.25:0.6,pe=P([r.P2[0]+r.vr[0]*far,r.P2[1]+r.vr[1]*far]);
+  h+=ci(p1[0],p1[1],4.5,"y")+tx(p1[0]+8,p1[1]-4,"1","y",null,null,null,1);if(k1>.3)h+=ci(p2[0],p2[1],4.5,"y",null,null,seg(k1,.3,.5))+tx(p2[0]+8,p2[1]+12,"2","y",null,null,seg(k1,.3,.5),1);
+  h+=pl(part([p1,pe],seg(k1,.4,1)),bad?"r":"y",2,"7 4");if(i==1&&k1>.9){var pm=[lp(p2[0],pe[0],.35),lp(p2[1],pe[1],.35)];h+=tx(pm[0]+8,pm[1]+4,L("ЛОД","RML","ЛВР"),bad?"r":"y",null,null,null,1)}}
+ if(i>=2){var k2=i==2?k:1,W=[p1[0]-r.vo[0]*sv,p1[1]+r.vo[1]*sv],Ap=[p1[0]+r.vr[0]*sv,p1[1]-r.vr[1]*sv];
+  h+=arP(W,p1,"b",2.5,seg(k2,0,.35))+arP(p1,Ap,"y",2.5,seg(k2,.35,.65))+arP(W,Ap,"r",3,seg(k2,.65,1));
+  if(k2>.95){var mx=(W[0]+Ap[0])/2,my=(W[1]+Ap[1])/2;h+=tx(mx-6,my+4,L("цель ","target ","ціль ")+FC(v.tc)+" · "+F(v.ts,1)+" "+U.kn(),"r","end")}}
+ if(i>=3){var k3=i==3?k:1,cp=P(r.Cp);h+=ci(O[0],O[1],CP.cl*S,null,"r",1.5,null,"6 4");
+  if(r.t>0){h+=pl(part([O,cp],k3),bad?"r":"g",2.5);if(k3>.9)h+=ci(cp[0],cp[1],4,bad?"r":"g")+tx(cl(cp[0]+8,0,230),Math.min(cp[1]+16,234),"CPA "+F(r.cpa,2),bad?"r":"g",null,null,null,1)}}
+ var top=i>=3?(r.t>0?"CPA "+F(r.cpa,2)+" "+U.nm()+" · TCPA "+F(r.t*60,0)+" "+U.mn():L("Цель расходится","Target opening","Ціль розходиться")):i==2?L("Цель: ","Target: ","Ціль: ")+FC(v.tc)+", "+F(v.ts,1)+" "+U.kn():"";
+ if(top)h+=tx(292,22,top,i>=3?(bad?"r":"g"):"r","end",14,null,1);
+ return h}
+function cpaS(v){var r=cpaC(v);return[L("Мы в центре кругов: курс 000°, 12 уз. Синяя стрелка — наш вектор скорости. Кольца — через 2 мили.","We are at the centre of the rings: course 000°, 12 kn. The blue arrow is our speed vector. Rings every 2 miles.","Ми в центрі кіл: курс 000°, 12 вуз. Синя стрілка — наш вектор швидкості. Кільця — через 2 милі."),
+ L("Две засечки цели по радару: 1 — пеленг 40.0°, 8.0 мили; 2 через 6 мин — 41.5°, 7.0 мили. Линия через них — линия относительного движения (ЛОД): так цель движется относительно нас.","Two radar plots of the target: 1 — bearing 40.0°, 8.0 miles; 2 six minutes later — 41.5°, 7.0 miles. The line through them is the relative motion line (RML): how the target moves relative to us.","Дві засічки цілі за радаром: 1 — пеленг 40.0°, 8.0 милі; 2 через 6 хв — 41.5°, 7.0 милі. Лінія через них — лінія відносного руху (ЛВР): так ціль рухається відносно нас."),
+ L("Треугольник скоростей у засечки 1: наш вектор (синий) + относительный (жёлтый, по ЛОД) = истинный вектор цели (красный): курс ","Speed triangle at plot 1: our vector (blue) + relative vector (yellow, along the RML) = the target’s true vector (red): course ","Трикутник швидкостей біля засічки 1: наш вектор (синій) + відносний (жовтий, по ЛВР) = істинний вектор цілі (червоний): курс ")+FC(v.tc)+", "+F(v.ts,1)+" "+U.kn()+".",
+ r.t>0?L("Перпендикуляр из центра на ЛОД — самая малая дистанция CPA = ","A perpendicular from the centre to the RML gives the closest distance CPA = ","Перпендикуляр із центру на ЛВР — найменша дистанція CPA = ")+F(r.cpa,2)+" "+U.nm()+", "+L("через","in","через")+" TCPA = "+F(r.t*60,0)+" "+U.mn()+". "+(r.risk?L("Это меньше безопасных 2 миль — опасно: действуй по МППСС-72.","That is inside the safe 2 miles — dangerous: act under COLREG.","Це менше безпечних 2 миль — небезпечно: дій за МППЗС-72."):L("Больше безопасных 2 миль — разойдёмся, но продолжай следить.","More than the safe 2 miles — we will pass clear, keep watching.","Більше безпечних 2 миль — розійдемося, але продовжуй стежити.")):L("Цель уже удаляется: дистанция растёт, CPA позади.","The target is already opening: the range grows, CPA is behind.","Ціль уже віддаляється: дистанція зростає, CPA позаду."),
+ L("Двигай ползунки: курс и скорость цели меняют треугольник, ЛОД и CPA. Красный — ближе безопасных 2 миль. Пеленг почти не меняется и дистанция падает — признак опасности.","Move the sliders: the target’s course and speed change the triangle, the RML and CPA. Red means closer than the safe 2 miles. A steady bearing with a closing range is the sign of danger.","Рухай повзунки: курс і швидкість цілі змінюють трикутник, ЛВР і CPA. Червоний — ближче безпечних 2 миль. Пеленг майже не змінюється, а дистанція падає — ознака небезпеки.")]}
+
+/* ================= 🌊 Течение: треугольник =================
+ Как в shn-js: cn = Vт·sin(Kт − ПУ), cu = Vт·cos(Kт − ПУ); β = asin(−cn/V), над грунтом = V·cos β + cu, ИК = ПУ + β (дрейф от ветра здесь не учтён).
+ Пример sno-js EX.cur: ПУ 090°, 12 уз, течение на 180° 2 уз → β = asin(−2/12) = −9.6°, ИК 080.4°, над грунтом 12·cos 9.6° = 11.8 уз. */
+var CU={tr:90,vs:12};
+function curC(v){var cn=v.cc*sn(v.ck-CU.tr),cu=v.cc*cs(v.ck-CU.tr);if(Math.abs(cn)>=CU.vs)return null;var be=Math.asin(-cn/CU.vs)/Rd;return{be:be,sog:CU.vs*cs(be)+cu,ik:nr(CU.tr+be)}}
+function curD(i,k,t,o,v){var r=curC(v),O=[26,118],S=14,h="";if(!r)return tx(150,110,L("Течение сильнее судна","The current is stronger than the ship","Течія сильніша за судно"),"r","middle");
+ var W=[O[0]+CU.vs*sn(r.ik)*S,O[1]-CU.vs*cs(r.ik)*S],G=[W[0]+v.cc*sn(v.ck)*S,W[1]-v.cc*cs(v.ck)*S];
+ h+=nArrow(14,22)+ln(O[0],O[1],292,O[1],"l",1.5,"6 5")+tx(292,O[1]+(v.ck>270||v.ck<90?18:-6),L("линия пути ","track ","лінія шляху ")+FC(CU.tr),"m","end",11.5);
+ h+=arP(O,W,"b",3,seg(k,0,.4))+arP(W,G,"y",3,seg(k,.4,.7))+arP(O,G,"g",3.5,seg(k,.7,1));
+ h+=tx(292,20,L("ИК ","TC ","ІК ")+FC(r.ik)+" · "+F(CU.vs,0)+" "+U.kn()+L(" по лагу"," by log"," за лагом"),"b","end",null,seg(k,.3,.45),1);
+ h+=tx(292,37,L("течение на ","current to ","течія на ")+FC(v.ck)+" · "+F(v.cc,1)+" "+U.kn(),"y","end",null,seg(k,.6,.75),1);
+ if(k>.95){h+=tx(292,54,L("над грунтом ","over ground ","над ґрунтом ")+F(r.sog,1)+" "+U.kn(),"g","end",null,null,1);
+  if(Math.abs(r.be)>.3)h+=arcC(O[0],O[1],44,CU.tr,r.ik,"a",2)+tx(O[0]+48,O[1]+(r.be<0?18:-8),"β "+FS(r.be,1)+"°","a",null,null,null,1)}
+ h+=tx(150,192,L("Править ","Steer ","Правити ")+FC(r.ik)+L(" — пойдём по линии пути"," — to stay on the track"," — підемо лінією шляху"),"i","middle",12.5,null,1);
+ return h}
+
+/* ================= ✏️ Счисление по шагам =================
+ Пример sno-js EX.dr «Куда придём»: 41°00′N 29°00′E, ИК 045°, 12 уз × 5 ч = 60 миль. Ручной счёт: Δφ = 60·cos 45° = 42.43′ → 41°42.4′N; отшествие w = 60·sin 45° = 42.43 мили;
+ φср = 41°21.2′, Δλ = w / cos φср = 42.43 / 0.7508 = 56.5′ E → 29°56.5′E (точно — по меридиональным частям, SNTEST.rhumb: та же точка с точностью 0.1′). */
+var DR={a:41,o:29,K:45,V:12,T:5};
+function drC(){var S=DR.V*DR.T,da=S*cs(DR.K)/60,a2=DR.a+da,w=S*sn(DR.K),am=(DR.a+a2)/2,e=window.SNTEST&&SNTEST.rhumb?SNTEST.rhumb({a:DR.a,o:DR.o},DR.K,S):null;
+ return{S:S,da:da*60,a2:e?e.a:a2,o2:e?e.o:DR.o+w/cs(am)/60,w:w,am:am,dl:((e?e.o:DR.o+w/cs(am)/60)-DR.o)*60}}
+function drD(i,k){var r=drC(),O=[58,204],py=2.5,px=py*cs(r.am),X=function(o){return O[0]+(o-DR.o)*60*px},Y=function(a){return O[1]-(a-DR.a)*60*py},h="",j;
+ for(j=0;j<4;j++){var xo=DR.o+j*.5;h+=ln(X(xo),24,X(xo),214,"l",1)+tx(X(xo),226,dm(xo).replace(".0′","′"),"m","middle",11.5)}
+ for(j=0;j<3;j++){var ya=DR.a+j*.5;h+=ln(20,Y(ya),296,Y(ya),"l",1)+tx(296,Y(ya)-4,dm(ya).replace(".0′","′"),"m","end",11.5)}
+ var E=[X(r.o2),Y(r.a2)],kk=i==0?k:1;h+=ci(O[0],O[1],5*kk,"b")+tx(O[0]-8,O[1]+4,L("выход","start","вихід"),"b","end");
+ if(i>=1){var k1=i==1?k:1,far=[O[0]+(E[0]-O[0])*1.35,O[1]+(E[1]-O[1])*1.35];h+=pl(part([O,far],k1),"a",2,"8 5")+arcC(O[0],O[1],40,0,DR.K*k1,"a",2)+tx(O[0]+20,O[1]-46,FC(DR.K*k1),"a",null,13,null,1)}
+ if(i>=2){var k2=i==2?k:1;h+=pl(part([O,E],k2),"b",3);for(j=1;j<=DR.T;j++){var fr=j/DR.T;if(fr<=k2+1e-6){var P=[lp(O[0],E[0],fr),lp(O[1],E[1],fr)];h+=ci(P[0],P[1],3.5,"b")+tx(P[0]+7,P[1]+12,"+"+j+L(" ч"," h"," год"),"m",null,11.5)}}
+  if(i==2){var sp=[lp(O[0],E[0],k2),lp(O[1],E[1],k2)];h+=ci(sp[0],sp[1],6,"y","i",1.5)}}
+ if(i>=3){var k3=i==3?k:1,Q=[O[0],E[1]];h+=pl(part([O,Q],seg(k3,0,.5)),"g",2.5)+pl(part([Q,E],seg(k3,.5,1)),"y",2.5);
+  h+=tx(O[0]+5,(O[1]+Q[1])/2+20,"Δφ "+F(r.da,1)+"′","g",null,null,null,1)+(k3>.5?tx((Q[0]+E[0])/2,Q[1]-6,"w "+F(r.w,1)+" "+U.nm(),"y","middle",null,seg(k3,.5,.7),1):"")}
+ if(i>=4){var k4=i==4?k:1;h+=ci(E[0],E[1],6*k4,"r","i",1.5)+tx(E[0]-12,E[1]-14,dm(r.a2,"NS")+" "+dm(r.o2,"EW"),"r",null,13,k4,1)}
+ return h}
+function drS(){var r=drC();return[L("Выход: 41°00′N 29°00′E. Это сетка морской карты: параллели (широта) и меридианы (долгота).","Start: 41°00′N 29°00′E. This is a chart grid: parallels (latitude) and meridians (longitude).","Вихід: 41°00′N 29°00′E. Це сітка морської карти: паралелі (широта) і меридіани (довгота)."),
+ L("Курс — угол от меридиана (север) по часовой стрелке. Ведём линию курса 045°.","The course is the angle from the meridian (north), clockwise. Draw the course line 045°.","Курс — кут від меридіана (північ) за годинниковою стрілкою. Ведемо лінію курсу 045°."),
+ L("Расстояние S = V·t = 12 уз × 5 ч = 60 миль. Каждый час судно проходит 12 миль — отмечаем часы на линии.","Distance S = V·t = 12 kn × 5 h = 60 miles. Every hour the ship covers 12 miles — mark the hours on the line.","Відстань S = V·t = 12 вуз × 5 год = 60 миль. Щогодини судно проходить 12 миль — позначаємо години на лінії."),
+ L("Разбиваем путь на треугольник: разность широт Δφ = S·cos K = ","Split the run into a triangle: difference of latitude = S·cos C = ","Розбиваємо шлях на трикутник: різниця широт Δφ = S·cos K = ")+F(r.da,1)+"′ "+L("к N, отшествие w = S·sin K = ","north, departure = S·sin C = ","до N, відшестя w = S·sin K = ")+F(r.w,1)+" "+U.nm()+" "+L("к E.","east.","до E."),
+ L("Отшествие в милях переводим в разность долгот: Δλ = w / cos φср = ","Turn the departure in miles into difference of longitude: d.long = dep / cos mean lat = ","Відшестя в милях переводимо в різницю довгот: Δλ = w / cos φср = ")+F(r.w,1)+" / "+F(cs(r.am),4)+" = "+F(r.dl,1)+"′. "+L("Придём в ","We arrive at ","Прийдемо в ")+dm(r.a2,"NS")+" "+dm(r.o2,"EW")+"."]}
+
+/* ================= 💨 Истинный ветер: треугольник ветров =================
+ Формулы nvt-js (NVTEST.twd): векторы «откуда» w(d, s) = (s·sin d, s·cos d), видимый «откуда» = курс + КУ; истинный = видимый − ветер от хода. Балл — NVTEST.bft (м/с).
+ Пример nvt-js EX.twd: курс 090°, 12 уз, видимый 30° правого борта, 20 уз → видимый откуда 120°; истинный (17.32 − 12, −10) = (5.32, −10) → 152.0°, 11.3 уз (5.8 м/с, 4 балла). */
+function twdC(v){var ad=nr(v.c+v.qa),T=window.NVTEST?NVTEST.twd(v.c,v.vs,ad,v.va):null;if(!T)return null;return{ad:ad,d:T.d,s:T.s,bf:NVTEST.bft(T.s*1852/3600)}}
+function twdD(i,k,t,o,v){var r=twdC(v),Cn=[150,124],h="";if(!r)return"";var m=Math.max(v.va,r.s,v.vs,1),S=Math.min(3.4,84/m),W=function(d,s){return[Cn[0]+s*sn(d)*S,Cn[1]-s*cs(d)*S]};
+ h+=ci(Cn[0],Cn[1],96,null,"l",1,null,"3 5")+nArrow(20,22);
+ var hu=[[0,-20],[7,-6],[7,16],[-7,16],[-7,-6]].map(function(p){return[Cn[0]+p[0]*cs(v.c)-p[1]*sn(v.c),Cn[1]+p[0]*sn(v.c)+p[1]*cs(v.c)]});h+=pg(hu,"bg",1,"i",2);
+ var Pt=isFinite(r.d)?W(r.d,r.s):Cn.slice(),Pa=W(r.ad,v.va);
+ h+=arP(Pt,Pa,"y",2.5,seg(k,0,.35))+arP(Pt,Cn,"g",3.5,seg(k,.35,.7))+arP(Pa,Cn,"b",3,seg(k,.7,1));
+ if(k>.3&&v.vs>0)h+=tx((Pt[0]+Pa[0])/2,(Pt[1]+Pa[1])/2-6,L("от хода ","ship’s wind ","від ходу ")+F(v.vs,0),"y","middle",null,seg(k,.3,.4));
+ if(k>.95){h+=tx(Pt[0]+(Pt[0]<Cn[0]?-4:4),Pt[1]+(Pt[1]<Cn[1]?-6:16),L("истинный","true","істинний"),"g",Pt[0]<Cn[0]?"end":null)+tx(Pa[0]+(Pa[0]<Cn[0]?-4:4),Pa[1]+(Pa[1]<Cn[1]?-6:16),L("видимый","apparent","видимий"),"b",Pa[0]<Cn[0]?"end":null)}
+ h+=tx(8,246,L("Истинный: ","True: ","Істинний: ")+(isFinite(r.d)?FC(r.d):"—")+" · "+F(r.s,1)+" "+U.kn()+" · "+r.bf+" "+L("балла","Bft","бали"),"g",null,13.5,null,1);
+ h+=tx(8,264,L("Видимый: ","Apparent: ","Видимий: ")+FC(r.ad)+" · "+F(v.va,0)+" "+U.kn(),"b",null,13.5,null,1);
+ return h}
+
+/* ================= 〰️ Прилив: кривая и окно прохода =================
+ Как в shn-js: h(t) = h0 + (h1 − h0)·(1 − cos(π·(t − t0)/T))/2 между малой и полной водой; правило двенадцатых (1-2-3-3-2-1) — для сравнения пунктиром.
+ Пример sno-js EX.tide: МВ 06:10 0.6 м, ПВ 12:25 4.2 м (T = 375 мин), глубина по карте 8.0, осадка 9.0. Нужно ≥ 0.5 м под килем → уровень ≥ 9.0 + 0.5 − 8.0 = 1.5 м:
+ (1 − cos πx)/2 ≥ 0.9/3.6 = 0.25 → x ≥ 1/3 → окно с 08:15. В 09:00: x = 170/375, уровень 2.14 м, запас 1.14 м. */
+var TD={t0:370,h0:.6,t1:745,h1:4.2,dp:8,dr:9,rq:.5};
+function tdH(m){var T=TD.t1-TD.t0;return TD.h0+(TD.h1-TD.h0)*(1-Math.cos(Math.PI*cl(m,0,T)/T))/2}
+function tdW(){var T=TD.t1-TD.t0,need=TD.dr+TD.rq-TD.dp,z=(need-TD.h0)/(TD.h1-TD.h0);if(z<=0)return{need:need,a:0};if(z>=1)return{need:need,a:NaN};return{need:need,a:Math.acos(1-2*z)/Math.PI*T}}
+function tideD(i,k,t,o,v){var T=TD.t1-TD.t0,x0=40,x1=286,y0=196,sy=30,X=function(m){return x0+m/T*(x1-x0)},Y=function(hh){return y0-hh*sy},h="",j,P=[],Q=[],w=tdW(),m=cl(v.tm,0,T),hq=tdH(m),uk=TD.dp+hq-TD.dr,ok=uk>=TD.rq;
+ for(j=0;j<=4;j++)h+=ln(x0,Y(j),x1,Y(j),"l",1)+tx(x0-5,Y(j)+4,j,"m","end",11.5);h+=tx(x0-5,Y(4.5)-2,U.m(),"m","end",11.5);
+ for(j=0;j<=6;j++){var xx=X(T*j/6);h+=ln(xx,y0,xx,y0+4,"m",1)+(j%2==0?tx(xx,y0+17,hm(TD.t0+T*j/6),"m","middle",11.5):"")}
+ if(isFinite(w.a))h+=rc(X(w.a),Y(4.5),x1-X(w.a),y0-Y(4.5),"g",.12)+tx((X(w.a)+x1)/2,Y(4.5)+14,L("окно с ","window from ","вікно з ")+hm(TD.t0+w.a),"g","middle",null,null,1);
+ h+=ln(x0,Y(w.need),x1,Y(w.need),"r",1.5,"6 4")+tx(x1-4,Y(w.need)+14,L("нужно ≥ ","need ≥ ","треба ≥ ")+F(w.need,1)+" "+U.m(),"r","end");
+ var tw=[0,1,3,6,9,11,12];for(j=0;j<=6;j++)Q.push([X(T*j/6),Y(TD.h0+(TD.h1-TD.h0)*tw[j]/12)]);h+=pl(Q,"m",1.5,"3 4");
+ for(j=0;j<=60;j++)P.push([X(T*j/60),Y(tdH(T*j/60))]);h+=pl(part(P,k),"b",3);
+ if(k>.95){var px=X(m),py=Y(hq);h+=ln(px,y0,px,py,ok?"g":"r",1.5,"3 3")+ci(px,py,6,ok?"g":"r","i",1.5)}
+ h+=tx(292,20,hm(TD.t0+m)+" · "+L("уровень ","height ","рівень ")+F(hq,2)+" "+U.m()+" · "+L("под килем ","UKC ","під кілем ")+F(uk,2),ok?"g":"r","end",13.5,null,1);
+ h+=tx(x1,y0+32,L("пунктир — правило двенадцатых","dotted — rule of twelfths","пунктир — правило дванадцятих"),"m","end",11.5);
+ return h}
+
+/* ================= 🚢 Squat по Barrass: запас от скорости =================
+ nvt-js (NVTEST.ukc): squat = Cb·V²/100 (открытая мелкая вода), UKC = глубина + прилив − осадка − squat, V max = √((запас без хода − требуемый)·100/Cb).
+ Пример nvt-js EX.ukc: глубина 12.0 + прилив 1.2, осадка 10.5, Cb 0.80, требуемый 10 % осадки = 1.05: без хода 2.70; при 10 уз squat 0.80, UKC 1.90; V max = √(1.65·100/0.8) = 14.4 уз. */
+var UK={D:12,h:1.2,T:10.5};
+function ukcC(v){return window.NVTEST?NVTEST.ukc({D:UK.D,h:UK.h,T:UK.T,V:v.V,cb:v.cb,ch:false}):null}
+function ukcD(i,k,t,o,v){var u=ukcC(v);if(!u)return"";var h="",ys=26,sp=110/(UK.D+UK.h),yb=ys+(UK.D+UK.h)*sp,bad=!u.ok,sq=u.sq*k,kb=ys+UK.T*sp,bow=v.cb>=.7,yB=kb+sq*sp*(bow?1:.55),yS=kb+sq*sp*(bow?.55:1);
+ h+=rc(0,ys,300,yb-ys,"b",.14)+ln(0,ys,300,ys,"b",1.6)+rc(0,yb,300,8,"m",.35)+ln(0,yb,300,yb,"m",2)+tx(296,yb-4,L("дно","seabed","дно"),"m","end",11.5);
+ h+=pg([[36,ys-16+(yS-kb)],[248,ys-16+(yB-kb)],[264,ys-12+(yB-kb)],[250,yB],[40,yS],[30,ys-8+(yS-kb)]],"bg",1,"i",2);
+ var xm=bow?250:40,ym=bow?yB:yS;h+=ln(xm,ym,xm,yb,bad?"r":"g",2)+tx(bow?244:48,(ym+yb)/2+5,"UKC "+F(u.s0-sq,2),bad?"r":"g",bow?"end":null,13,null,1);
+ h+=tx(150,ys-5+((yS+yB)/2-kb),"squat "+F(sq,2)+" "+U.m()+" "+(bow?L("(носом)","(by the bow)","(носом)"):L("(кормой)","(by the stern)","(кормою)")),"a","middle",null,null,1);
+ var gx0=40,gx1=284,gy0=262,gs=26,GX=function(V){return gx0+V/16*(gx1-gx0)},GY=function(x){return gy0-cl(x,-.3,3.1)*gs},P=[],j;
+ for(j=0;j<=3;j++)h+=ln(gx0,GY(j),gx1,GY(j),"l",1)+tx(gx0-5,GY(j)+4,j,"m","end",11.5);for(j=0;j<=16;j+=4)h+=tx(GX(j),gy0+14,j,"m","middle",11.5);
+ h+=tx(gx0-5,GY(3)-8,"UKC, "+U.m(),"m",null,11.5)+tx(gx1,gy0+28,L("скорость, уз","speed, kn","швидкість, вуз"),"m","end",11.5);
+ h+=ln(gx0,GY(u.rq),gx1,GY(u.rq),"r",1.5,"6 4")+tx(gx1,GY(u.rq)-5,L("требуемый ","required ","потрібний ")+F(u.rq,2),"r","end",11.5);
+ for(j=0;j<=32;j++){var V=j/2;P.push([GX(V),GY(u.s0-v.cb*V*V/u.K)])}h+=pl(P,"b",2.5);
+ if(isFinite(u.vm)&&u.vm<=16)h+=ln(GX(u.vm),GY(3),GX(u.vm),gy0,"r",1.2,"3 3")+tx(GX(u.vm)-3,GY(3)+10,"V max "+F(u.vm,1),"r","end",11.5);
+ h+=ci(GX(v.V),GY(u.s0-u.sq),6,bad?"r":"g","i",1.5);
+ return h}
+
+/* ================= 📏 Драфт-сюрвей: судно, марки, перпендикуляры, прогиб, MMM ================= */
+function dsvX(){var T=window.DSVTEST;if(!T)return null;var E=T.ex,a=T.survey(E.i,E.c),b=T.survey(E.f,E.c);return{E:E,a:a,b:b,cg:T.cargo(a.net,b.net)}}
+var KY=136,DS=7;
+/* судно сбоку: нос справа. Расстояния марок от перпендикуляров увеличены в 3 раза, прогиб/перегиб — в 150 раз (подписи — настоящие числа). st: 0 марки, 1 средние, 2 перпендикуляры, 3 прогиб и MMM */
+function hull(m,g,st,k,dr,lb){var LP=228,AP=36,FP=264,sx=LP/(g.L||180)*3,xF=cl(FP-g.dF*sx,200,FP),xA=cl(AP+g.dA*sx,AP,100),xM=cl(150-g.dM*sx,120,180),h="",dfl=st>=3?cl(m.dfl*150,-12,12):0,
+ Fd=dr?dr.F:m.F,Md=dr?dr.M:m.M,Ad=dr?dr.A:m.A,ww=k==null?1:k,yF=KY-Fd*DS*ww,yA=KY-Ad*DS*ww,wy=function(x){return yA+(yF-yA)*(x-xA)/(xF-xA)};
+ h+=pg([[0,wy(0)],[300,wy(300)],[300,154],[0,154]],"b",.16)+ln(0,wy(0),300,wy(300),"b",1.8);
+ h+=pa("M26 38 L274 38 L286 41 Q272 96 "+FP+" "+KY+" Q150 "+f1(KY+dfl*2)+" 44 "+KY+" Q28 120 24 96 Z","i",2,"bg",.9);
+ h+=ln(AP,30,AP,150,"m",1,"3 3")+ln(FP,30,FP,150,"m",1,"3 3")+tx(AP,160,"AP","m","middle",11.5)+tx(FP,160,"FP","m","middle",11.5);
+ [[xA,Ad,0,"A"],[xM,Md,0,"M"],[xF,Fd,0,"F"]].forEach(function(z,j){var x=z[0],y=KY-z[1]*DS*ww;for(var d=Math.floor(z[1]-1);d<=z[1]+1;d+=.2){var yy=KY-d*DS;if(yy<40||yy>KY)continue;h+=ln(x-3,yy,x+3,yy,"i",1)}
+  h+=ln(x,40,x,KY,"i",1)+ci(x,y,3.5,"y");
+  var lab=st==0&&lb?lb[j]:st<=1?z[3]+" "+F(z[1],3):"";if(lab)h+=tx(cl(x,46,254),24,lab,"y","middle",12.5,null,1)});
+ if(st>=2){var P=[[AP,m.Ap,"Ap"],[150,m.Mp,"Mp"],[FP,m.Fp,"Fp"]];P.forEach(function(z,j){var y=KY-z[1]*DS*ww;h+=ci(z[0],y,4,"g")+tx(j==0?AP+4:j==2?FP-4:150,24,z[2]+" "+F(z[1],3),"g",j==0?"start":j==2?"end":"middle",12.5,null,1)})}
+ if(st>=3){var mm=KY-m.MMM*DS*ww;h+=ln(60,mm,240,mm,"a",2,"7 4")+tx(150,mm-6,"MMM "+F(m.MMM,3),"a","middle",13,null,1)+
+  tx(150,KY+14,(m.dfl<0?L("перегиб ","hogging ","перегин "):L("прогиб ","sagging ","прогин "))+F(m.dfl,3)+" "+U.m()+L(" (увеличено)"," (exaggerated)"," (збільшено)"),"m","middle",11.5)}
+ return h}
+function F2(x){return F(x,2)}
+function rows(R,k,y){var h="";R.forEach(function(r,j){var o=k==null?1:seg(k,j/(R.length+1),(j+1.5)/(R.length+1)),yy=y+j*16;h+=tx(10,yy,r[0],r[2]||"i",null,12.5,o,r[3])+(r[1]!=null?tx(290,yy,r[1],r[2]||"i","end",12.5,o,1):"")});return h}
+function dsvD(i,k){var X=dsvX();if(!X||!X.a.m||X.a.m.miss)return tx(150,120,"—","m","middle");var a=X.a,m=a.m,g=a.g,b=X.b,mb=b.m,T=U.t(),M=U.m(),h="",y0=180;
+ var E=X.E.i,lb=[F2(+E.ap)+" | "+F2(+E.as),F2(+E.mp)+" | "+F2(+E.ms),F2(+E.fp)+" | "+F2(+E.fs)];
+ if(i<=3)h+=hull(m,g,i,i==0?k:1,null,lb);else if(i<8)h+=hull(m,g,3,1);else{var kk=i==8?k:1;h+=kk<1?hull(mb,g,1,1,{F:lp(m.F,mb.F,kk),M:lp(m.M,mb.M,kk),A:lp(m.A,mb.A,kk)}):hull(mb,g,3,1)}
+ var R=[];
+ if(i==0)R=[[L("Нос F (ЛБ | ПБ)","Forward F (P | S)","Ніс F (ЛБ | ПБ)"),F2(+X.E.i.fp)+" | "+F2(+X.E.i.fs)],[L("Мидель M","Midships M","Мідель M"),F2(+X.E.i.mp)+" | "+F2(+X.E.i.ms)],[L("Корма A","Aft A","Корма A"),F2(+X.E.i.ap)+" | "+F2(+X.E.i.as)]];
+ else if(i==1)R=[["F = ("+F2(+X.E.i.fp)+" + "+F2(+X.E.i.fs)+")/2",F(m.F,3)],["M",F(m.M,3)],["A",F(m.A,3)],[L("дифферент по маркам A − F","trim at the marks A − F","диферент за марками A − F"),FS(m.ta,3)+" "+M,"a"]];
+ else if(i==2)R=[["LBM = "+F(g.L,0)+" − "+F(g.dF,2)+" − "+F(g.dA,2),F(g.LBM,2)+" "+M],["Fp = F "+FS(m.cF,3),F(m.Fp,3),"g"],["Mp = M "+FS(m.cM,3),F(m.Mp,3),"g"],["Ap = A "+FS(m.cA,3),F(m.Ap,3),"g"]];
+ else if(i==3)R=[["Mp − (Fp + Ap)/2",F(m.dfl,3)+" "+M],["MMM = (Fp + Ap + 6·Mp)/8",F(m.MMM,3)+" "+M,"a",1],[L("t испр. = Ap − Fp","corrected trim Ap − Fp","t випр. = Ap − Fp"),FS(m.t,3)+" "+M]];
+ else if(i==4)R=[[L("таблица ","table ","таблиця ")+F2(+X.E.i.h1)+" "+M,F(+X.E.i.D1,0)+" "+T],[L("таблица ","table ","таблиця ")+F2(+X.E.i.h2)+" "+M,F(+X.E.i.D2,0)+" "+T],["Δ "+L("при ","at ","при ")+F(a.dT,3)+" "+M,F(a.h.D,1)+" "+T,"a",1],["TPC · LCF",F(a.h.T,2)+" · "+F(a.h.C,3)]];
+ else if(i==5)R=[[L("Δ по таблице","Δ from the table","Δ за таблицею"),F(a.h.D,1)],[L("+ 1-я поправка","+ 1st correction","+ 1-ша поправка"),FS(a.c1,1)],[L("+ 2-я поправка","+ 2nd correction","+ 2-га поправка"),FS(a.c2,1)],["= Δ "+L("испр.","corr.","випр."),F(a.Dc,1)+" "+T,"a",1]];
+ else if(i==6)R=[["Δ "+L("испр.","corr.","випр."),F(a.Dc,1)],["× "+F(a.ro,4)+" / 1.025",""],["= Δρ",F(a.Dr,1)+" "+T,"a",1]];
+ else if(i==7)R=[["Δρ",F(a.Dr,1)],[L("− вычеты","− deductibles","− вирахування"),"−"+F(a.S,1)],["= "+L("чистое","net","чисте"),F(a.net,1)+" "+T,"a",1],[L("константа = чистое − порожнее","constant = net − lightship","константа = чисте − порожнє"),F(a.cst,1)+" "+T]];
+ else if(i==8)R=[[L("конечный: MMM","final: MMM","кінцевий: MMM"),F(mb.MMM,3)+" "+M],["Δ → Δ "+L("испр.","corr.","випр.")+" → Δρ",F(b.h.D,1)+" → "+F(b.Dr,1)],[L("− вычеты","− deductibles","− вирахування"),"−"+F(b.S,1)],["= "+L("чистое","net","чисте"),F(b.net,1)+" "+T,"a",1]];
+ if(i<9)return h+rows(R,k,y0);
+ var bx=10,bw=230,mx=Math.max(a.net,b.net,1),ka=k,wa=bw*a.net/mx*seg(ka,0,.4),wb=bw*b.net/mx*seg(ka,.3,.7);
+ h+=rc(bx,186,wa,14,"b",.5)+tx(bx+wa+4,198,F(a.net,1),"b",null,12.5)+tx(bx,182,L("начальное чистое","initial net","початкове чисте"),"m",null,11.5);
+ h+=rc(bx,224,wb,14,"g",.5)+tx(bx+wb+4,236,F(b.net,1),"g",null,12.5)+tx(bx,220,L("конечное чистое","final net","кінцеве чисте"),"m",null,11.5);
+ if(ka>.75&&X.cg){var xa=bx+bw*a.net/mx,xb=bx+bw*b.net/mx;h+=ln(xa,208,xb,208,"a",2.5)+ln(xa,204,xa,212,"a",2)+ln(xb,204,xb,212,"a",2)+tx(290,256,L("груз ","cargo ","вантаж ")+F(X.cg.w,1)+" "+T+(X.cg.k=="ld"?L(" — погружено"," — loaded"," — завантажено"):L(" — выгружено"," — discharged"," — вивантажено")),"a","end",13.5,seg(ka,.75,.9),1)}
+ return h}
+function dsvS(){var X=dsvX();if(!X||!X.a.m||X.a.m.miss)return["—","—","—","—","—","—","—","—","—","—"];var a=X.a,m=a.m,g=a.g,b=X.b,T=" "+U.t(),M=" "+U.m(),cg=X.cg||{w:NaN,k:"ld"};
+ return[L("Читаем 6 марок: нос, мидель и корма с обоих бортов — по нижней кромке цифр (цифра 10 см высотой). Волна — берём среднее между гребнем и подошвой.","Read 6 marks: forward, midships and aft on both sides — at the lower edge of the figures (10 cm high). In a swell take the mean of crest and trough.","Читаємо 6 марок: ніс, мідель і корма з обох бортів — по нижньому краю цифр (цифра 10 см заввишки). Хвиля — беремо середнє між гребенем і підошвою."),
+ L("Средние по бортам убирают крен: F = ","The mean of both sides removes the list: F = ","Середні по бортах прибирають крен: F = ")+F(m.F,3)+", M = "+F(m.M,3)+", A = "+F(m.A,3)+M+". "+L("Дифферент по маркам ","Trim at the marks ","Диферент за марками ")+FS(m.ta,3)+M+L(" — на корму."," — by the stern."," — на корму."),
+ L("Марки стоят не на перпендикулярах. Переносим осадки: LBM = ","The marks are not on the perpendiculars. Correct the draughts: LBM = ","Марки стоять не на перпендикулярах. Переносимо осадки: LBM = ")+F(g.LBM,2)+M+", Fp = "+F(m.Fp,3)+", Mp = "+F(m.Mp,3)+", Ap = "+F(m.Ap,3)+M+" "+L("(расстояния на схеме увеличены).","(distances exaggerated on the drawing).","(відстані на схемі збільшено)."),
+ L("Корпус гнётся: Mp − (Fp + Ap)/2 = ","The hull bends: Mp − (Fp + Ap)/2 = ","Корпус гнеться: Mp − (Fp + Ap)/2 = ")+F(m.dfl,3)+M+(m.dfl<0?L(" — перегиб (середина выше)."," — hogging (middle higher)."," — перегин (середина вище)."):L(" — прогиб (середина ниже)."," — sagging (middle lower)."," — прогин (середина нижче)."))+" "+L("Средняя осадка «три четверти»: MMM = (Fp + Ap + 6·Mp)/8 = ","The “mean of means”: MMM = (Fp + Ap + 6·Mp)/8 = ","Середня осадка «три чверті»: MMM = (Fp + Ap + 6·Mp)/8 = ")+F(m.MMM,3)+M+".",
+ L("По гидростатическим таблицам между строками ","From the hydrostatic tables between the rows ","За гідростатичними таблицями між рядками ")+F2(+X.E.i.h1)+L(" и "," and "," і ")+F2(+X.E.i.h2)+M+L(" находим Δ = ",": Δ = "," знаходимо Δ = ")+F(a.h.D,1)+T+", TPC = "+F(a.h.T,2)+", LCF = "+F(a.h.C,3)+M+L(" (в корму от миделя)."," (aft of midships)."," (у корму від міделя)."),
+ L("Таблица дана для судна на ровном киле. Поправки на дифферент: 1-я = t·LCF·TPC·100/LBP = ","The table is for an even keel. Trim corrections: 1st = t·LCF·TPC·100/LBP = ","Таблиця дана для судна на рівному кілі. Поправки на диферент: 1-ша = t·LCF·TPC·100/LBP = ")+FS(a.c1,1)+T+L(", 2-я = 50·t²·(MTC₁ − MTC₂)/LBP = ",", 2nd = 50·t²·(MTC₁ − MTC₂)/LBP = ",", 2-га = 50·t²·(MTC₁ − MTC₂)/LBP = ")+FS(a.c2,1)+T+". Δ "+L("испр.","corr.","випр.")+" = "+F(a.Dc,1)+T+".",
+ L("Таблица — для морской воды 1.025. За бортом ","The table is for sea water 1.025. Outside it is ","Таблиця — для морської води 1.025. За бортом ")+F(a.ro,4)+": Δρ = Δ·ρ/1.025 = "+F(a.Dr,1)+T+".",
+ L("Вычитаем всё, что не груз: балласт, пресную воду, топливо, масло, прочее — ","Subtract everything that is not cargo: ballast, fresh water, fuel, oil, other — ","Віднімаємо все, що не вантаж: баласт, прісну воду, паливо, мастило, інше — ")+F(a.S,1)+T+L(". Чистое = ",". Net = ",". Чисте = ")+F(a.net,1)+T+L("; константа судна ","; ship’s constant ","; константа судна ")+F(a.cst,1)+T+".",
+ L("После погрузки — тот же путь для конечного сюрвея: MMM = ","After loading — the same way for the final survey: MMM = ","Після завантаження — той самий шлях для кінцевого сюрвею: MMM = ")+F(b.m.MMM,3)+M+", Δρ = "+F(b.Dr,1)+L(", вычеты ",", deductibles ",", вирахування ")+F(b.S,1)+L(" → чистое "," → net "," → чисте ")+F(b.net,1)+T+".",
+ L("Груз = конечное чистое − начальное = ","Cargo = final net − initial net = ","Вантаж = кінцеве чисте − початкове = ")+F(b.net,1)+" − "+F(a.net,1)+" = "+F(cg.w,1)+T+(cg.k=="ld"?L(" (погружено)."," (loaded)."," (завантажено)."):L(" (выгружено)."," (discharged)."," (вивантажено)."))]}
+/* под результатом: по числам расчёта (A.data = DSVTEST.survey) */
+function dsvRD(i,k,t,o,v,A){var r=A&&A.data;if(!r||!r.m||r.m.miss||r.m.err)return"";var m=r.m,T=U.t(),M=U.m(),h=hull(m,r.g,3,k),R=[["MMM",F(m.MMM,3)+" "+M,"a",1]];
+ if(isFinite(r.Dc))R.push(["Δ "+F(r.h.D,1)+" "+FS(r.c1,1)+" "+FS(r.c2,1),F(r.Dc,1)+" "+T]);if(isFinite(r.Dr))R.push(["Δρ",F(r.Dr,1)+" "+T]);if(isFinite(r.net))R.push([L("чистое","net","чисте"),F(r.net,1)+" "+T,"g",1]);
+ if(isFinite(r.cst))R.push([L("константа","constant","константа"),F(r.cst,1)+" "+T,r.cst<0?"r":"i"]);if(R.length==1)R.push([L("впиши данные таблиц и плотность","enter the table data and density","впиши дані таблиць і густину"),null,"m"]);
+ return h+rows(R,k,180)}
+
+/* ================= реестр схем ================= */
+var Fg={
+ dsvL:{h:262,n:10,ms:1500,d:dsvD,s:dsvS,t:function(){return L("Сюрвей по шагам","Survey step by step","Сюрвей покроково")},cap:function(){return L("Учебный пример «📋 Заполнить примером». Расстояния марок и прогиб на схеме увеличены.","The “📋 Fill in the example” study example. Mark distances and hull bending are exaggerated.","Навчальний приклад «📋 Заповнити прикладом». Відстані марок і прогин на схемі збільшено.")}},
+ dsvR:{h:262,n:0,ms:1200,d:dsvRD,t:function(){return L("Осадки и MMM по твоим числам","Draughts and MMM from your numbers","Осадки й MMM за твоїми числами")},cap:function(){return L("Жёлтым — марки, зелёным — осадки у перпендикуляров. Расстояния марок и прогиб увеличены.","Yellow — the marks, green — draughts at the perpendiculars. Mark distances and bending are exaggerated.","Жовтим — марки, зеленим — осадки біля перпендикулярів. Відстані марок і прогин збільшено.")}},
+ cpaL:{h:240,n:5,ms:1400,d:cpaD,s:cpaS,t:function(){return L("Треугольник относительного движения","Relative motion triangle","Трикутник відносного руху")},
+  r:[["tc",function(){return L("Курс цели","Target course","Курс цілі")},0,359,1,function(){return cpaEx().tc},function(x){return FC(x)}],["ts",function(){return L("Скорость цели","Target speed","Швидкість цілі")},0,25,.5,function(){return cpaEx().ts},function(x){return F(x,1)+" "+U.kn()}]],
+  cap:function(){return L("Пример «📋 Заполнить примером». Масштаб скоростей у треугольника свой.","The “📋 Fill in the example” example. The speed triangle has its own scale.","Приклад «📋 Заповнити прикладом». Масштаб швидкостей у трикутника свій.")}},
+ curL:{h:200,n:0,ms:1500,d:curD,t:function(){return L("Треугольник течения","Current triangle","Трикутник течії")},
+  r:[["ck",function(){return L("Течение — куда","Current — set","Течія — куди")},0,355,5,function(){return 180},function(x){return FC(x)}],["cc",function(){return L("Скорость течения","Current rate","Швидкість течії")},0,4,.1,function(){return 2},function(x){return F(x,1)+" "+U.kn()}]],
+  cap:function(){return L("Синий — как правим (ИК и ход по лагу), жёлтый — течение, зелёный — путь над грунтом. Ход 12 уз, линия пути 090°. Дрейф от ветра — отдельной поправкой, как в расчёте.","Blue — what we steer (TC and log speed), yellow — the current, green — the track over ground. Speed 12 kn, track 090°. Leeway is a separate correction, as in the calculation.","Синій — як правимо (ІК і хід за лагом), жовтий — течія, зелений — шлях над ґрунтом. Хід 12 вуз, лінія шляху 090°. Дрейф від вітру — окремою поправкою, як у розрахунку.")}},
+ drL:{h:232,n:5,ms:1500,d:drD,s:drS,t:function(){return L("Счисление","Dead reckoning","Счислення")},cap:function(){return L("Пример «Куда придём» из «📋 Заполнить примером».","The “Arrival position” example from “📋 Fill in the example”.","Приклад «Куди прийдемо» з «📋 Заповнити прикладом».")}},
+ twdL:{h:272,n:0,ms:1500,d:twdD,t:function(){return L("Треугольник ветров","Wind triangle","Трикутник вітрів")},
+  r:[["c",function(){return L("Курс судна","Ship’s course","Курс судна")},0,355,5,function(){return 90},function(x){return FC(x)}],["vs",function(){return L("Ход","Speed","Хід")},0,25,1,function(){return 12},function(x){return F(x,0)+" "+U.kn()}],
+   ["qa",function(){return L("Видимый ветер: курсовой угол (+ правый борт)","Apparent wind: relative bearing (+ starboard)","Видимий вітер: курсовий кут (+ правий борт)")},-180,180,5,function(){return 30},function(x){return(x>0?"+":"")+F(x,0)+"°"}],["va",function(){return L("Видимый ветер: скорость","Apparent wind: speed","Видимий вітер: швидкість")},0,50,1,function(){return 20},function(x){return F(x,0)+" "+U.kn()}]],
+  cap:function(){return L("Стрелки — куда дует ветер. Жёлтый — встречный ветер от хода судна, зелёный — истинный, синий — видимый (его чувствуешь на палубе).","Arrows show where the wind blows. Yellow — the headwind from the ship’s speed, green — true wind, blue — apparent wind (what you feel on deck).","Стрілки — куди дме вітер. Жовтий — зустрічний вітер від ходу судна, зелений — істинний, синій — видимий (його відчуваєш на палубі).")}},
+ tideW:{h:236,n:0,ms:1500,d:tideD,t:function(){return L("Кривая прилива и окно прохода","Tide curve and passage window","Крива припливу і вікно проходу")},
+  r:[["tm",function(){return L("Время","Time","Час")},0,375,5,function(){return 170},function(x){return hm(TD.t0+x)}]],
+  cap:function(){return L("Пример: МВ 06:10 0.6 м, ПВ 12:25 4.2 м, глубина 8.0 м, осадка 9.0 м, запас не меньше 0.5 м. Зелёная полоса — когда можно пройти.","Example: LW 06:10 0.6 m, HW 12:25 4.2 m, charted depth 8.0 m, draught 9.0 m, at least 0.5 m under the keel. The green band is when we can pass.","Приклад: МВ 06:10 0.6 м, ПВ 12:25 4.2 м, глибина 8.0 м, осадка 9.0 м, запас не менше 0.5 м. Зелена смуга — коли можна пройти.")}},
+ ukcSq:{h:296,n:0,ms:1200,d:ukcD,t:function(){return L("Squat от скорости (Barrass)","Squat vs speed (Barrass)","Squat від швидкості (Barrass)")},
+  r:[["V",function(){return L("Скорость","Speed","Швидкість")},0,16,.5,function(){return 10},function(x){return F(x,1)+" "+U.kn()}],["cb",function(){return L("Коэффициент полноты Cb","Block coefficient Cb","Коефіцієнт повноти Cb")},.55,.85,.01,function(){return .8},function(x){return F(x,2)}]],
+  cap:function(){return L("Пример: глубина 12.0 + прилив 1.2 м, осадка 10.5 м, открытая мелкая вода. Быстрее — судно садится глубже, запас тает как V². Сбавь ход — вернёшь запас.","Example: depth 12.0 + tide 1.2 m, draught 10.5 m, open shallow water. Faster — the ship sinks deeper, the clearance melts as V². Slow down to get it back.","Приклад: глибина 12.0 + приплив 1.2 м, осадка 10.5 м, відкрита мілка вода. Швидше — судно сідає глибше, запас тане як V². Зменш хід — повернеш запас.")}}};
+
+/* ================= движок: монтирование, шаги, ползунки, кадры ================= */
+var AN=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){x.target._v=x.isIntersecting});kick()}):null;
+function kick(){if(raf||document.hidden)return;for(var j=0;j<AN.length;j++)if(AN[j].run&&AN[j].f._v&&AN[j].f.isConnected){raf=requestAnimationFrame(loop);return}}
+function draw(A){var D=A.D,t=A.run?A.t:null,ms=D.ms||1200;try{A.g.innerHTML=D.d(A.i,t==null?1:ea(t/ms),t,A.o,A.v,A)}catch(e){A.run=false}if(t!=null&&t>=ms+40)A.run=false}
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt;draw(A)});
+ AN=AN.filter(function(A){if(A.f.isConnected)return true;if(io)io.unobserve(A.f);return false});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
+function restart(A){A.t=0;A.last=0;A.run=!RM();draw(A);kick()}
+function capt(A){if(!A.D.n)return;A.p.innerHTML='<b>▶ '+L("Шаг","Step","Крок")+' '+(A.i+1)+' / '+A.D.n+'.</b> '+A.D.s(A.v)[A.i];var b=A.f.querySelectorAll("[data-sl2b]");b[0].disabled=A.i==0;b[1].disabled=A.i>=A.D.n-1}
+function mount(m,cont){var k=m.dataset.sl2m,D=Fg[k];m.dataset.sl2d="1";if(!D)return;var v={},S="";
+ (D.r||[]).forEach(function(r){var x=r[5]();v[r[0]]=x;S+='<label class="sl2s">'+r[1]()+': <b data-sl2o="'+r[0]+'">'+r[6](x)+'</b><input type="range" data-sl2r="'+r[0]+'" min="'+r[2]+'" max="'+r[3]+'" step="'+r[4]+'" value="'+x+'"></label>'});
+ m.innerHTML='<figure class="sl2" data-sl2k="'+k+'" translate="no"><b class="sl2h">'+(D.n?"▶ "+L("По шагам","Step by step","Покроково")+": ":"🎞 ")+D.t()+'</b><svg viewBox="0 0 300 '+D.h+'" role="img" aria-label="'+q(D.t())+'"><g data-sl2g="1"></g></svg>'
+  +(D.n?'<p class="sl2c" aria-live="polite"></p><div class="sl2b" role="group" aria-label="'+q(L("Шаги урока","Lesson steps","Кроки уроку"))+'"><button type="button" class="alt" data-sl2b="p">◀ '+L("Назад","Back","Назад")+'</button><button type="button" data-sl2b="n">'+L("Вперёд","Next","Далі")+' ▶</button><button type="button" class="alt" data-sl2b="r">↺ '+L("Сначала","Restart","Спочатку")+'</button></div>':'')
+  +S+'<figcaption>'+D.cap()+'</figcaption></figure>';
+ var f=m.firstChild,A={k:k,D:D,f:f,g:f.querySelector("[data-sl2g]"),p:f.querySelector(".sl2c"),i:0,t:0,last:0,v:v,data:m._data,run:!RM()&&!m._still,o:{id:"sl2k"+(++NID)}};f._sl2=A;f._v=!io;AN.push(A);if(io)io.observe(f);capt(A);draw(A);kick()}
+/* куда вставлять: инструмент → [[значки темы по порядку предпочтения], схема] */
+var INJ={dr:[[["✏️"],"drL"]],cur:[[["📐","🌊"],"curL"]],cpa:[[["📡","🎯"],"cpaL"]],tide:[[["〰️","🌗"],"tideW"]],ukc:[[["🧮"],"ukcSq"]],twd:[[["🔺"],"twdL"]]};
+function inj(){var t=(st.shn||{}).t,I=INJ[t];if(!I||!SH)return;var D=[].slice.call(SH.querySelectorAll("details.nxth:not(#snoqz):not(#nxqz)"));if(!D.length)return;
+ I.forEach(function(x){if(SH.querySelector('[data-sl2m="'+x[1]+'"]'))return;for(var a=0;a<x[0].length;a++){var d=D.filter(function(z){var s=z.querySelector("summary");return s&&s.textContent.trim().indexOf(x[0][a])==0})[0];
+  if(d){var box=d.querySelector(":scope>div")||d,ph=document.createElement("div");ph.className="sl2m";ph.dataset.sl2m=x[1];box.appendChild(ph);return}}})}
+var lastR="";
+function dsvRes(){if(!CG||!window.DSVTEST)return;var o=CG.querySelector("#dvo");if(!o||o.querySelector(".sl2m"))return;var s=st.dsv||{},m=s.m=="f"?"f":s.m=="s"?"s":"i";if(m=="s"||((st.cgo||{}).t&&st.cgo.t!="dsv"))return;
+ var r;try{r=DSVTEST.survey(s[m],s.c)}catch(e){return}if(!r||!r.m||r.m.miss||r.m.err)return;var ph=document.createElement("div"),key=JSON.stringify([m,r.m.MMM,r.net]);ph.className="sl2m";ph.dataset.sl2m="dsvR";ph._data=r;ph._still=key==lastR;lastR=key;o.appendChild(ph)}
+function scan(){try{inj()}catch(e){}try{dsvRes()}catch(e){}[SH,CG].forEach(function(R){if(!R)return;var M=R.querySelectorAll(".sl2m:not([data-sl2d])");for(var j=0;j<M.length;j++)mount(M[j])})}
+var mo=new MutationObserver(function(){scan();mo.takeRecords()});[SH,CG].forEach(function(R){if(R)mo.observe(R,{childList:true,subtree:true})});
+function onClick(e){var b=e.target.closest("[data-sl2b]");if(!b)return;var f=b.closest("figure.sl2"),A=f&&f._sl2;if(!A)return;var a=b.dataset.sl2b;
+ if(a=="p"&&A.i>0)A.i--;else if(a=="n"&&A.i<A.D.n-1)A.i++;else if(a=="r")A.i=0;else return;capt(A);restart(A)}
+function onInput(e){var r=e.target;if(!r.dataset||r.dataset.sl2r==null)return;var f=r.closest("figure.sl2"),A=f&&f._sl2;if(!A)return;var id=r.dataset.sl2r,x=+r.value;if(!isFinite(x))return;A.v[id]=x;
+ var R=(A.D.r||[]).filter(function(z){return z[0]==id})[0],o=f.querySelector('[data-sl2o="'+id+'"]');if(o&&R)o.textContent=R[6](x);A.run=false;draw(A);capt(A)}
+function onToggle(e){var d=e.target;if(!d||!d.open||!d.querySelectorAll)return;[].forEach.call(d.querySelectorAll("figure.sl2"),function(f){if(f._sl2)restart(f._sl2)})}
+[SH,CG].forEach(function(R){if(!R)return;R.addEventListener("click",onClick);R.addEventListener("input",onInput);R.addEventListener("toggle",onToggle,true)});
+/* «📏 Драфт-сюрвей»: тема «Сюрвей по шагам» перед «🧮 Пример целиком» (обёртка поверх dg-js и dga-js; номера тем внутри них не меняются) */
+var oD=window.DSVT;if(oD)window.DSVT=function(L2){var o=oD(L2);try{if(o&&o.T&&!o.T.some(function(x){return x&&x[5]=="sl2"})){var j=o.T.length;for(var a=0;a<o.T.length;a++)if(o.T[a]&&String(o.T[a][3]).indexOf("{EX}")>=0){j=a;break}
+ o.T.splice(j,0,["▶️",L("Сюрвей по шагам","Survey step by step","Сюрвей покроково"),L("10 шагов: от марок до веса груза, с числами примера","10 steps: from the marks to the cargo weight, with the example numbers","10 кроків: від марок до ваги вантажу, з числами прикладу"),
+  '<p>'+L("Весь драфт-сюрвей на одном примере (тот же, что «📋 Заполнить примером»): нажимай «Вперёд» — схема и числа меняются по шагам.","The whole draught survey on one example (the same as “📋 Fill in the example”): press “Next” — the drawing and numbers change step by step.","Увесь драфт-сюрвей на одному прикладі (той самий, що «📋 Заповнити прикладом»): натискай «Далі» — схема й числа змінюються покроково.")+'</p><div class="sl2m" data-sl2m="dsvL"></div>',"","sl2"])}}catch(e){}return o};
+window.SL2TEST={keys:Object.keys(Fg),inj:INJ,cpa:cpaC,cpaEx:cpaEx,cur:curC,dr:drC,twd:twdC,tide:tdH,win:tdW,ukc:ukcC,dsv:dsvX,steps:function(k,v){var D=Fg[k];return D&&D.s?D.s(v||{}):[]},
+ figs:function(){return[].map.call(document.querySelectorAll("#shn figure.sl2,#cgo figure.sl2"),function(f){var A=f._sl2;return{k:A.k,i:A.i,n:A.D.n,cap:A.p?A.p.textContent:"",svg:A.g.childNodes.length,r:(A.D.r||[]).length}})},
+ draw:function(k,i,v,data){var D=Fg[k];if(!D)return"";var V={};(D.r||[]).forEach(function(r){V[r[0]]=r[5]()});if(v)for(var x in v)V[x]=v[x];return D.d(i||0,1,null,{id:"sl2k"+(++NID)},V,{data:data})}};
+scan()})();</script>
 <style id="snf-css">
 #shn .snf{margin:8px auto 4px;max-width:440px;--snr:#e5484d;--snb:#3b82f6}
 #shn .snf svg{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--line);border-radius:8px}
@@ -5941,7 +6260,7 @@ F["cmp/conv"]=function(d){if(!ok(d.ik,d.d,d.de))return;var cx=150,cy=136,r=78,H=
  if(ok(d.g)){h+=Ray(cx,cy,d.g,r+6,"m",1.6,{da:"4 3"})+rlab(cx,cy,d.g,r-14,L("Nг","Ng","Nг"),"m",210)}
  var pd=Pt(cx,cy,48,mN/2),pe=Pt(cx,cy,64,(mN+kN)/2);h+=Arc(cx,cy,38,0,mN,"b",2.4)+(mN?Tx(pd[0],pd[1]+5,"d","b","middle",{cl:"l"}):"")+Arc(cx,cy,54,mN,kN,"y",2.4)+(kN!=mN?Tx(pe[0],pe[1]+5,"δ","y","middle",{cl:"l"}):"");
  var pc=Pt(cx,cy,r-26,d.ik+12);h+=ArRay(cx,cy,d.ik,r-4,"g",3.2)+Tx(pc[0],pc[1]+4,L("ИК","TC","ІК"),"g","middle",{cl:"l"})+Ci(cx,cy,4,null,"i");
- h+=Tx(150,H-30,L("ИК ","TC ","ІК ")+fc(d.ik)+" · "+L("МК ","MC ","МК ")+fc(d.ik-d.d)+" · "+L("КК ","CC ","КК ")+fc(d.kk),"i","middle")+Tx(150,H-11,"d "+fs(d.d)+" · δ "+fs(d.de)+" · ΔК "+fs(d.d+d.de),"m","middle");
+ h+=Tx(150,H-30,L("ИК ","TC ","ІК ")+fc(d.ik)+" · "+L("МК ","MC ","МК ")+fc(d.ik-d.d)+" · "+L("КК ","CC ","КК ")+fc(d.kk),"i","middle")+Tx(150,H-11,"d "+fs(d.d)+" · δ "+fs(d.de)+" · "+L("ΔК","CE","ΔК")+" "+fs(d.d+d.de),"m","middle");
  return{H:H,h:h,lab:L("Три севера и курс","Three norths and the course","Три півночі й курс"),cap:L("Nи — истинный север, Nм — магнитный (на склонение d), Nк — компасный (ещё на девиацию δ). Зелёная стрелка — курс.","Nt — true north, Nm — magnetic (by variation d), Nc — compass (plus deviation δ). The green arrow is the course.","Nі — істинна північ, Nм — магнітна (на схилення d), Nк — компасна (ще на девіацію δ). Зелена стрілка — курс.")+(ex?" "+L("Малые углы на схеме показаны крупнее.","Small angles are drawn larger.","Малі кути на схемі показано більшими."):"")}};
 /* Компас: поправка по пеленгу и по Солнцу */
 F["cmp/brg"]=F["cmp/sun"]=function(d){if(!ok(d.tp,d.cp,d.dk))return;var cx=150,cy=136,r=78,H=278,h=rose(cx,cy,r),po=Pt(cx,cy,r+16,d.tp),vk=d.dk*vsc([d.dk]);
@@ -5949,8 +6268,8 @@ F["cmp/brg"]=F["cmp/sun"]=function(d){if(!ok(d.tp,d.cp,d.dk))return;var cx=150,c
  h+=ArRay(cx,cy,d.tp,r+2,"g",3)+(d.m=="sun"?sun(po[0],po[1],8):house(po[0],po[1]+4));
  var a1=Pt(cx,cy,58,d.tp/2),a2=Pt(cx,cy,72,vk+nr(d.tp-vk)/2),a3=Pt(cx,cy,42,vk/2+(vk>=0?14:-14));
  h+=Arc(cx,cy,48,0,d.tp,"i",1.6,null,1)+Tx(a1[0],a1[1]+4,L("ИП","TB","ІП"),"i","middle")+Arc(cx,cy,62,vk,d.tp,"y",1.6,null,1)+Tx(a2[0],a2[1]+4,L("КП","CB","КП"),"y","middle")
-  +Arc(cx,cy,30,0,vk,"r",2.4)+Tx(a3[0],a3[1]+4,"ΔК","r","middle")+Ci(cx,cy,4,null,"i");
- h+=Tx(150,H-30,L("ИП ","TB ","ІП ")+fc(d.tp)+" · "+L("КП ","CB ","КП ")+fc(d.cp)+" · ΔК "+fs(d.dk),"i","middle")+(ok(d.d,d.dv)?Tx(150,H-11,"d "+fs(d.d)+" · δ = ΔК − d = "+fs(d.dv),"m","middle"):"");
+  +Arc(cx,cy,30,0,vk,"r",2.4)+Tx(a3[0],a3[1]+4,L("ΔК","CE","ΔК"),"r","middle")+Ci(cx,cy,4,null,"i");
+ h+=Tx(150,H-30,L("ИП ","TB ","ІП ")+fc(d.tp)+" · "+L("КП ","CB ","КП ")+fc(d.cp)+" · "+L("ΔК","CE","ΔК")+" "+fs(d.dk),"i","middle")+(ok(d.d,d.dv)?Tx(150,H-11,"d "+fs(d.d)+" · δ = "+L("ΔК","CE","ΔК")+" − d = "+fs(d.dv),"m","middle"):"");
  return{H:H,h:h,lab:L("Поправка компаса по пеленгу","Compass error by bearing","Поправка компаса за пеленгом"),cap:L("Один и тот же предмет: ИП — от истинного севера, КП — от компасного. Разница между ними — ΔК.","The same object: TB from true north, CB from compass north. The difference is the compass error.","Той самий предмет: ІП — від істинної півночі, КП — від компасної. Різниця між ними — ΔК.")+(vsc([d.dk])>1?" "+L("Малые углы на схеме показаны крупнее.","Small angles are drawn larger.","Малі кути на схемі показано більшими."):"")}};
 /* Компас: таблица девиации — кривая */
 F["cmp/tab"]=function(d){if(!d.n||typeof d.devAt!="function")return;var H=210,x0=40,x1=286,yc=98,mx=1,i,v,pts=[];for(i=0;i<=360;i+=5){v=d.devAt(i);if(ok(v)){pts.push([i,v]);mx=Math.max(mx,Math.abs(v))}}
@@ -6134,7 +6453,7 @@ F.anc=function(d){var c=d.c,o=d.o||{};if(!c||!ok(c.R,c.hz,c.Lp,c.H))return;var H
  h+=Ci(cx,cy,rr,"b","b",2,{fo:0.1,da:"6 4"});var rp=Pt(cx,cy,rr,225),rl=Pt(cx,cy,rr*0.55,225);h+=Ln(cx,cy,rp[0],rp[1],"y",1.8,{da:"5 4"})+Tx(rl[0]-6,rl[1]+16,"R "+f(c.R,0)+" "+MM(),"y","end",{cl:"l"});
  h+='<g data-a="sw" transform="rotate(20 '+cx+' '+cy+')">'+Ln(cx,cy,bx,cy,"g",3,{an:0})+'<path d="M'+r1(bx)+" "+cy+"L"+r1(bx+sl*0.2)+" "+(cy-6)+"L"+r1(cx+rr)+" "+(cy-6)+"L"+r1(cx+rr)+" "+(cy+6)+"L"+r1(bx+sl*0.2)+" "+(cy+6)+'Z" style="fill:var(--bg);stroke:var(--ink);stroke-width:2"/></g>';
  h+=Ci(cx,cy,5,null,"i")+Tx(cx,cy-12,"⚓","i","middle")+'<g data-a="wd" transform="rotate(20 30 34)">'+Ar(14,34,46,34,"m",2,{an:0})+'</g>'+Tx(30,64,L("ветер","wind","вітер"),"m","middle");
- h+=Tx(150,H-30,"R ≈ "+f(c.R,1)+" "+MM()+" ("+f(c.R/1852,2)+" "+MI()+")","b","middle",{cl:"l"})+Tx(150,H-10,L("цепь ","cable ","ланцюг ")+c.n+" × 27.5 = "+f(c.Lp,1)+" "+MM()+" · H "+f(c.H,1)+" "+MM(),"g","middle");
+ h+=Tx(150,H-30,"R ≈ "+f(c.R,1)+" "+MM()+" ("+f(c.R/1852,2)+" "+MI()+")","b","middle",{cl:"l"})+Tx(150,H-10,L("цепь ","cable ","ланцюг ")+c.n+" × "+f(c.sl||27.5,1)+" = "+f(c.Lp,1)+" "+MM()+" · H "+f(c.H,1)+" "+MM(),"g","middle");
  return{H:H,h:h,lab:L("Круг якорной стоянки","Swinging circle","Коло якірної стоянки"),cap:L("Ветер меняется — судно ходит вокруг якоря на цепи. Круг радиусом R не должен задевать мели и другие суда.","As the wind shifts the ship swings round the anchor. The circle of radius R must stay clear of shoals and other ships.","Вітер змінюється — судно ходить навколо якоря на ланцюзі. Коло радіусом R не повинне зачіпати мілини й інші судна."),
   an:function(sv,t){var a=t==null?20:20+110*Math.sin(t*2*Math.PI/18);var e=sv.querySelector('[data-a="sw"]'),w=sv.querySelector('[data-a="wd"]');if(e)e.setAttribute("transform","rotate("+r1(a)+" "+cx+" "+cy+")");if(w)w.setAttribute("transform","rotate("+r1(a)+" 30 34)")}}};
 /* вход: контейнер результата и данные расчёта (FG из shn-js или FGN из nvt-js) */

@@ -732,6 +732,47 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     &&/41°05\.0′N/.test(R.strLop||'')&&/41°00′ N/.test(R.sxtNoon||'');
    st.shn=JSON.parse(sh);const o=JSON.parse(sn);if(o)st.sno=o;else delete st.sno;save();shnR();await w();return{bad:R.bad.join(','),ex:R.ex,num:R.num}});
   ok(snl.bad===''&&snl.ex&&snl.num&&errs.length===e0,'Уроки секстана и звёзд: 9 обучающих схем, кнопки шагов меняют подпись сразу, числа совпадают с примерами, нет ошибок ('+JSON.stringify(snl)+(errs.length>e0?' '+errs.slice(e0,e0+3).join(' | '):'')+')');
+  /* Штурман: исправления и уроки (snl2-js, правки stb-js, cpc-js, nvt-js, sno-js, snf-js). Ручной счёт:
+     CPA (пример sno-js): P1 = 8·(sin 40°, cos 40°) = (5.142, 6.128), P2 = 7·(sin 41.5°, cos 41.5°) = (4.638, 5.243); vr = (P2 − P1)/0.1 ч = (−5.04, −8.86) уз;
+       цель vr + (0, 12) = (−5.04, 3.14) → 302.0°, 5.9 уз; TCPA = −(P2·vr)/|vr|² = 69.8/103.8 = 0.672 ч = 40 мин; CPA = |P2 + vr·0.672| = |(1.25, −0.71)| = 1.44 мили (< 2 — опасно).
+     Течение: ПУ 090°, 12 уз, течение на 180° 2 уз: β = asin(−2/12) = −9.6°, ИК 080.4°, над грунтом 12·cos 9.6° = 11.8 уз.
+     Счисление: 60 миль курсом 045° от 41°00′N 29°00′E: Δφ = 42.4′, w = 42.4 мили, Δλ = 42.43/cos 41.35° = 56.5′ → 41°42.4′N 29°56.5′E.
+     Ветер: курс 090°, 12 уз, видимый 30° пр. борта 20 уз → откуда 120°; истинный (17.32 − 12, −10) = (5.32, −10) → 152.0°, 11.3 уз, 4 балла.
+     Прилив: МВ 06:10 0.6, ПВ 12:25 4.2; 09:00 → 0.6 + 3.6·(1 − cos(π·170/375))/2 = 2.14 м; нужно 9.0 + 0.5 − 8.0 = 1.5 м → окно с 06:10 + 375/3 = 08:15.
+     Squat: Cb 0.8, 10 уз → 0.8·100/100 = 0.80 м, UKC = 13.2 − 10.5 − 0.8 = 1.90 м, V max = √(1.65·100/0.8) = 14.4 уз.
+     Якорь: H = 15, ×4 = 60 м; смычка 27.5 → 3 смычки = 82.5 м; смычка 25 → 3 = 75 м.
+     Остойчивость, пример: Δ 5500, GM 1.045, GG′ 0.100, крен 5.5°, GM по качке 1.021 (как в тесте «Остойчивость»). Драфт-сюрвей — как в тесте «Драфт-сюрвей»: груз 38291.8 т. */
+  const e1=errs.length,sl2=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=n=>new Promise(r=>setTimeout(r,n||0)),near=(a,b,e)=>Math.abs(a-b)<=(e||1e-3),R={bad:[]};window.confirm=()=>true;
+   const sh=JSON.stringify(st.shn||{}),sv={};['sno','stb','dsv','cpc','anc','ukc','twd','cgo'].forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+   const lang=st.lang,cyr=/[А-Яа-яЁёЇїІіЄєҐґ]/;
+   // числа
+   const T=SL2TEST,c=T.cpa(T.cpaEx()),cu=T.cur({ck:180,cc:2}),d=T.dr(),tw=T.twd({c:90,vs:12,qa:30,va:20}),uk=T.ukc({V:10,cb:.8});
+   R.num=near(T.cpaEx().tc,302.0,.1)&&near(T.cpaEx().ts,5.94,.02)&&near(c.t*60,40.3,.2)&&near(c.cpa,1.44,.01)&&c.risk&&near(cu.ik,80.4,.05)&&near(cu.sog,11.83,.01)&&near(d.a2*60%60,42.43,.02)&&near(d.dl,56.5,.05)
+    &&near(tw.d,152.0,.05)&&near(tw.s,11.33,.01)&&tw.bf===4&&near(T.tide(170),2.137,.002)&&near(T.win().a,125,.01)&&near(uk.sq,.8)&&near(uk.u,1.9)&&near(uk.vm,14.36,.01);
+   const X=T.dsv();R.dsv=!!X&&near(X.cg.w,38291.796,.01)&&/38291\.8/.test(T.steps('dsvL')[9])&&/5\.503/.test(T.steps('dsvL')[3]);
+   const a1=NVTEST.anc({d:15,hc:0,Ls:180,w:'n',r:'k'}),a2=NVTEST.anc({d:15,hc:0,Ls:180,sl:25,w:'n',r:'k'});R.anc=a1.n===3&&near(a1.Lp,82.5)&&a2.n===3&&near(a2.Lp,75);
+   // уроки в теории: подписи шагов меняются сразу
+   const step=f=>{const A=f._sl2,n=A.D.n;if(!f.querySelector('svg g').childNodes.length)return A.k+':svg';if(!n)return'';const cap=()=>f.querySelector('.sl2c').textContent,nb=f.querySelector('[data-sl2b=n]'),pb=f.querySelector('[data-sl2b=p]'),c0=cap();
+    if(!pb.disabled||!/1 \/ /.test(c0))return A.k+':start';nb.click();if(cap()===c0||!/2 \/ /.test(cap()))return A.k+':next';pb.click();if(cap()!==c0)return A.k+':back';for(let i=1;i<n;i++)nb.click();
+    if(!nb.disabled||!new RegExp(n+' / '+n).test(cap()))return A.k+':end';f.querySelector('[data-sl2b=r]').click();return cap()===c0?'':A.k+':restart'};
+   const W={dr:'drL',cur:'curL',cpa:'cpaL',tide:'tideW',ukc:'ukcSq',twd:'twdL'};R.figs=[];
+   for(const t in W){shnGo(t);const b=q('#shn [data-snt='+t+']');if(b)b.click();await w();if(st.sno&&['dr','cur','cpa','tide'].includes(t)){st.sno.p=st.sno.p||{};st.sno.p[t]='t'}else{st.sno=st.sno||{p:{}};st.sno.p=st.sno.p||{};st.sno.p[t]='t'}if(st[t]&&!['dr','cur','cpa','tide'].includes(t))st[t].p='t';shnR();await w();
+    const f=q('#shn figure.sl2[data-sl2k='+W[t]+']');if(!f){R.bad.push(t+':nofig');continue}R.figs.push(W[t]);const e=step(f);if(e)R.bad.push(e);
+    const rg=f.querySelector('input[type=range]');if(rg){const g0=f.querySelector('svg g').innerHTML;rg.value=String(+rg.min+(+rg.max-+rg.min)*.73);rg.dispatchEvent(new Event('input',{bubbles:true}));if(f.querySelector('svg g').innerHTML===g0)R.bad.push(t+':range')}}
+   // кнопка «Заполнить примером» у stb и cpc
+   let b=q('#cgo [data-cgt=stb]');if(b)b.click();await w();st.stb.p='c';cgoR();await w();q('#cgo [data-sbex]').click();await w();R.stb=near(STBTEST.chain().GMf,.945455)&&/5\.5°/.test(STBTEST.run('hl'))&&/1\.021/.test(STBTEST.run('rp'));
+   shnGo('cpc');q('#shn [data-snt=cpc]').click();await w();st.cpc.p='c';st.cpc.m='rng';shnR();await w();q('#shn [data-cpex]').click();await w();const r1=(q('#shn #cpo')||{}).textContent||'';
+   st.cpc.m='gyr';shnR();await w();q('#shn [data-cpex]').click();await w();const r2=(q('#shn #cpo')||{}).textContent||'';R.cpc=/\+2\.5° E/.test(r1)&&/\+1\.5° E/.test(r1)&&/119\.0°/.test(r2)&&/−1\.5° W/.test(r2);
+   // драфт-сюрвей: урок в теории и схема под результатом
+   b=q('#cgo [data-cgt=dsv]');if(b)b.click();await w();st.dsv.p='t';cgoR();await w();const fl=q('#cgo figure.sl2[data-sl2k=dsvL]');if(!fl)R.bad.push('dsv:lesson');else{const e=step(fl);if(e)R.bad.push(e)}
+   st.dsv.p='c';cgoR();await w();q('#cgo [data-dvex]').click();await w();await w();R.dsvR=!!q('#cgo #dvo figure.sl2[data-sl2k=dsvR] svg g text');
+   // нет русских букв в схемах на английском
+   st.lang='en';for(const t of ['cmp','cpa','twd','ukc']){shnGo(t);const bb=q('#shn [data-snt='+t+']');if(bb)bb.click();await w();if(t==='cmp'||t==='cpa')st.sno.p[t]='t';else st[t].p='t';shnR();await w();document.querySelectorAll('#shn details').forEach(x=>x.open=true);await w()}
+   b=q('#cgo [data-cgt=stb]');if(b)b.click();await w();st.stb.p='t';cgoR();await w();document.querySelectorAll('#cgo details').forEach(x=>x.open=true);await w();
+   R.cyr=[...document.querySelectorAll('#shn svg text,#cgo svg text')].map(x=>x.textContent).filter(x=>cyr.test(x)).slice(0,3).join('|');
+   R.q=STBTEST&&(()=>{const D=STBT(window.fmL);return D.Q.every(x=>x[1].every(o=>!cyr.test(o)))})();st.lang=lang;
+   st.shn=JSON.parse(sh);for(const k in sv){const o=JSON.parse(sv[k]);if(o)st[k]=o;else delete st[k]}save();shnR();try{cgoR()}catch(e){}await w();return{bad:R.bad.join(','),num:R.num,dsv:R.dsv,anc:R.anc,figs:R.figs.length,stb:R.stb,cpc:R.cpc,dsvR:R.dsvR,cyr:R.cyr,q:R.q}});
+  ok(sl2.bad===''&&sl2.num&&sl2.dsv&&sl2.anc&&sl2.figs===6&&sl2.stb&&sl2.cpc&&sl2.dsvR&&sl2.cyr===''&&sl2.q&&errs.length===e1,'Штурман: исправления и уроки — уроки и живые схемы (CPA, течение, счисление, ветер, прилив, squat, драфт-сюрвей), примеры у остойчивости и поправки компаса, длина смычки, без русских букв в схемах на английском ('+JSON.stringify(sl2)+(errs.length>e1?' '+errs.slice(e1,e1+3).join(' | '):'')+')');
   /* Группы #shn: 4 группы сверху, инструменты выбранной группы под ними; группа и инструмент запоминаются; старое st.shn.t открывается в своей группе;
      вкладка SNX с полем grp встаёт в свою группу; «⚓ Груз и остойчивость» (#cgo) — отдельный раздел на Мостике с остойчивостью и драфт-сюрвеем. */
   const grp=await p.evaluate(()=>{const sv=JSON.stringify(st.shn||{}),q=s=>document.querySelector(s),keys=()=>[...document.querySelectorAll('#shn .sngr+.sntb [data-snt]')].map(x=>x.dataset.snt).join(',');
