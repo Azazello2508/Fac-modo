@@ -625,6 +625,55 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    r.dut=!!(window.DUTTL&&DUTTL.sfe&&DUTTL.sfm)&&DUTDTL.o3[0][1].join()==='sfe,sfd,sfr,sfm';
    if(window.fmClose)try{fmClose()}catch(e){}const ob=JSON.parse(sv);K.forEach(k=>{if(ob[k])st[k]=ob[k];else delete st[k]});save();sftR();return r});
   ok(Object.entries(sft).every(([k,v])=>k==='gr'?v==='lsa,drl,rad,sar':k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
+  /* 🗺️ Прокладка и погода (#pln, pln-js на общей обвязке MTK.section). Ручной счёт:
+     wov: 12 уз, Δ 60°, R 0.5 мили, 30 с, XTL 1.5 кбт: ROT = 0.955·12/0.5 = 22.92 °/мин; R·tg30° = 0.5·0.57735 = 0.28868; V·t = 12·30/3600 = 0.1 → WO за 0.38868 мили;
+      дуга 0.5·π/3 = 0.5236; Δ/ROT = 2.618 мин; запас τ = 0.15/(12·0.86603)·3600 = 51.96 с → 🟡. ROT 15 °/мин на 10 уз → R = 0.955·10/15 = 0.63667 🟢; Δ 120° → 🟡; 5 кбт, XTL 0.5 кбт → τ 17.3 с 🔴.
+     lrg: h 15 м, H 25 м, 22M: 2.08·√15 = 8.0558; 2.08·√25 = 10.4; D = 18.4558 < 22 → откроется из-за горизонта 🟢; высота глаза для 22 миль (22/2.08 − 5)² = 31.10 м.
+      Видимость 5 миль (Аллар: d²·T^−d = 22²·T10^−22, T = 0.05^(1/V)) → ≈ 12.81 мили 🟢; 2 мили → ≈ 6.11 🟡; h 1 м, H 0, без дальности → 2.08 мили 🔴.
+     pix: К 045°, П 090°, D 3: x = 3·sin45° = 2.1213 справа, вперёд 2.1213; сейчас П 095°, D 2.5: 2.5·sin50° = 1.9151 → e = +0.2062 (правее, подвернуть влево), XTL 3 кбт → > 0.15 🟡; шкала 6 миль.
+      К 000°, траверз 1.5 справа, сейчас П 030° D 3.6: 3.6·sin30° = 1.8 → e = −0.3 > 0.2 (без XTL) 🔴.
+     ntm (сегодня 30.11.2026, пример от сегодняшней даты): исправлено 🟢; T со сроком 5 дн. назад 🟡; не исправлено 10 дн. 🔴; P не исправлено 3 дн. 🟡; ENC загружено 🟢 →
+      не исправлено 2, больше недели 1, T&P просрочено 1; карты 2830 2/0 🟡, 2831 2/1 🔴, 1234 2/2 🔴, GB50283A 1/0 🟢. ISO-неделя 30.11.2026 — 49, 01.01.2027 — 53/2026.
+     tcy: N, ветер 090° по часовой, 4 гПа за 3 ч, r34 120: центр 090 + 112…135 = 202°–225°, опасный полукруг 🔴, курс 090 − 45…090 − 10 = 045°–080°; 1-2-3: 220/320/420.
+      S, ветер 090° против часовой: опасный, центр 315°–338°, курс 100°–135°; N back, 2 гПа → судоходный 🟡, курс 090 − 135 = 315°; N не меняется + 6 гПа → на пути 🔴, курс 090 − 160 = 290°; не меняется, 0 гПа → 🟢. */
+  const pln=await p.evaluate(async()=>{const T=PLNTEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),K=['pln','wov','lrg','pix','ntm','tcy'],sv=JSON.stringify(Object.fromEntries(K.concat('ux').map(k=>[k,st[k]||null]))),
+    q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),cp=x=>JSON.parse(JSON.stringify(x)),r={},run=(k,v,rr)=>{st[k]={v:cp(v),qa:{}};if(rr)st[k].r=cp(rr);return PLX[k].run()};let x,a;
+   T.now('2026-11-30');
+   x=run('wov',T.ex.wov.v);a=T.last('wov');r.wov=near(a.ROT,22.92)&&near(a.a,0.28868,0.0001)&&near(a.dd,0.1,1e-9)&&near(a.d,0.38868,0.0001)&&near(a.arc,0.5236,0.0001)&&near(a.tt,2.618,0.001)&&near(a.tau,51.96)&&x.lv==='Y'&&/<figure/.test(x.fig);
+   x=run('wov',{v:'10',dc:'60',rm:'o',rot:'15',dl:'0'});r.wov2=near(T.last('wov').R,0.63667,0.0001)&&x.lv==='G';
+   x=run('wov',{v:'12',dc:'120',r:'0.5',dl:'0'});r.wov3=x.lv==='Y';x=run('wov',{v:'12',dc:'60',r:'5',ru:'kb',dl:'30',xl:'0.5'});r.wov4=x.lv==='R'&&near(T.last('wov').R,0.5,1e-9)&&near(T.last('wov').tau,17.32);
+   x=run('lrg',T.ex.lrg.v);a=T.last('lrg');r.lrg=near(a.De,8.0558,0.0001)&&near(a.Dl,10.4,1e-9)&&near(a.Dg,18.4558,0.0001)&&a.geo&&near(a.need,31.10)&&x.lv==='G';
+   x=run('lrg',{he:'15',hl:'25',nr:'22',mv:'5'});r.lrg2=near(T.last('lrg').vis,12.81)&&!T.last('lrg').geo&&x.lv==='G'&&near(T.lum(22,10),22,1e-6);
+   x=run('lrg',{he:'15',hl:'25',nr:'22',mv:'2'});r.lrg3=near(T.last('lrg').vis,6.11)&&x.lv==='Y';x=run('lrg',{he:'1',hl:'0'});r.lrg4=near(T.last('lrg').vis,2.08,1e-9)&&x.lv==='R';
+   x=run('pix',T.ex.pix.v);a=T.last('pix');r.pix=near(a.x,2.1213,0.0001)&&near(a.a,2.1213,0.0001)&&near(a.xn,1.9151,0.0001)&&near(a.e,0.2062,0.0001)&&a.sc===6&&x.lv==='Y';
+   x=run('pix',{c:'0',m:'a',x:'1.5',sd:'s',rb:'30',rd:'3.6'});r.pix2=near(T.last('pix').e,-0.3,0.0001)&&x.lv==='R';
+   x=run('ntm',{},T.ex.ntm.r);a=T.last('ntm');r.ntm=a.n===5&&a.nd===2&&a.od===1&&a.xp===1&&a.rows.join('')==='GYRYG'&&a.charts.map(c=>c.k+':'+c.n+'/'+c.nd+c.c).join(',')==='2830:2/0Y,2831:2/1R,1234:2/2R,GB50283A:1/0G'&&x.lv==='R';
+   x=run('ntm',{},[{no:'1',ch:'A1',rc:'25.11.2026',dn:'0'}]);r.ntm2=x.lv==='Y'&&isNaN(T.pdt('2026-02-30'))&&T.isow(T.pdt('2026-11-30'))==='49/2026'&&T.isow(T.pdt('2027-01-01'))==='53/2026';
+   x=run('tcy',T.ex.tcy.v);a=T.last('tcy');r.tcy=a.B1===202&&a.B2===225&&a.sem==='d'&&a.c1===45&&a.c2===80&&x.lv==='R'&&/420/.test(x.h);
+   x=run('tcy',{hs:'s',wd:'90',wc:'b'});a=T.last('tcy');r.tcy2=a.sem==='d'&&a.B1===338&&a.B2===315&&a.c1===135&&a.c2===100&&x.lv==='R';
+   x=run('tcy',{hs:'n',wd:'90',wc:'b',dp:'2'});r.tcy3=T.last('tcy').sem==='n'&&T.last('tcy').crs===315&&x.lv==='Y';
+   x=run('tcy',{hs:'n',wd:'90',wc:'s',dp:'6'});r.tcy4=T.last('tcy').sem==='p'&&T.last('tcy').crs===290&&x.lv==='R';
+   x=run('tcy',{hs:'n',wd:'90',wc:'s',dp:'0'});r.tcy5=T.last('tcy').sem==='u'&&x.lv==='G';r.veer=T.wfrom(240,110,160,200,'n')<T.wfrom(240,110,160,20,'n');
+   r.room=q('#pln').dataset.t==='r-brg';r.vis=['na','me','el','rt','ot'].every(rl=>{st.ux=Object.assign({},st.ux||{},{r:rl,all:0});return uxShow('pln')});st.ux=JSON.parse(sv).ux||{};if(window.uxApply)uxApply();
+   K.forEach(k=>delete st[k]);st.pln={};if(window.uxP&&uxP.pln&&q('#pln').parentNode===q('#mn'))uxP.pln.b.click();await w(300);plnR();r.gr=[...document.querySelectorAll('#pln .mtgr [data-mtg]')].map(b=>b.dataset.mtg).join(',');
+   plnGo('pix');r.go=st.pln.t==='pix'&&st.pln.g==='rte'&&!!q('#pln [data-mtt=pix].cur');q('#pln [data-mtex]').click();await w(50);
+   r.ui1=!!q('#pln .mto.mtoY')&&q('#pln #plo').querySelectorAll('figure.mtf').length===1&&document.querySelectorAll('#pln .mth').length>=7;
+   const pf=q('#pln #plo [data-px]');pf.scrollIntoView();await w(80);const p0=pf.innerHTML;await w(450);r.anim=pf.innerHTML!==p0;
+   await w(500);r.note=/ECDIS/.test(q('#pln .mtnote').textContent);
+   q('#pln [data-mtp=t]').click();r.th1=document.querySelectorAll('#pln details.mtth').length===7;const d2=q('#pln details[data-mti="2"]');d2.open=true;d2.scrollIntoView();await w(150);
+   const st0=d2.querySelector('.plst').textContent,nb=d2.querySelector('[data-pss="n"]'),bb=d2.querySelector('[data-pss="b"]'),g0=d2.querySelector('[data-pls]').innerHTML;await w(400);const ga=d2.querySelector('[data-pls]').innerHTML!==g0;
+   nb.click();const st1=d2.querySelector('.plst').textContent;bb.click();const st2=d2.querySelector('.plst').textContent;nb.click();nb.click();d2.querySelector('[data-pss="r"]').click();const st3=d2.querySelector('.plst').textContent;
+   r.lesson=/1 \/ 5/.test(st0)&&/2 \/ 5/.test(st1)&&/1 \/ 5/.test(st2)&&/1 \/ 5/.test(st3)&&bb.disabled&&ga&&[...d2.querySelectorAll('[data-pss]')].every(b=>b.getBoundingClientRect().height>=40);
+   const d3=q('#pln details[data-mti="3"]');d3.open=true;await w(100);r.live2=d3.querySelectorAll('figure.mtf').length===1&&d3.querySelectorAll('[data-pcu]').length===3;
+   q('#pln [data-mtq="0:0"]').click();r.qa=st.pix.qa[0]===0&&/1 \//.test(q('#pln #plqn').textContent);
+   plnGo('ntm');q('#pln [data-mtp=c]').click();q('#pln [data-mtex]').click();await w(50);r.ntmui=document.querySelectorAll('#pln .mtrow').length===5&&!!q('#pln .mto.mtoR');
+   q('#pln [data-mtadd]').click();const ad=st.ntm.r.length===6;q('#pln [data-mtdel="5"]').click();r.rows=ad&&st.ntm.r.length===5;
+   r.th=['wov','lrg','pix','ntm','tcy'].every(k=>{const t=PLX[k].th();return t.t>=5&&t.q===5&&t.w});r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   const kw=window.uxKW?uxKW('pln'):'';r.srch=/циклон/.test(kw)&&/корректур/.test(kw)&&/wheel/i.test(kw);
+   const D=window.DUTDTL||{},fl=g=>(g||[]).reduce((a,x)=>a.concat(x[1]),[]);r.dut=!!window.DUTTL&&['wov','lrg','pix','ntm','tcy'].every(k=>DUTTL[k]&&DUTTL[k][2]==='pln'&&fl(D.o2).indexOf(k)>=0)&&fl(D.o3).indexOf('lrg')>=0&&fl(D.o3).indexOf('wov')>=0;
+   r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');r.etl=!Object.keys(PLX).some(k=>window.ETX&&ETX[k]||window.MTX&&MTX[k]);
+   T.now(null);if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();plnR();return r});
+  ok(Object.entries(pln).every(([k,v])=>k==='gr'?v==='rte,chr,wx':v===true),'Прокладка и погода: точка поворота, дальность огня, параллельный индекс, корректура карт, тропический циклон — ручной счёт, цвета, пример, теория, уроки по шагам, живые схемы ('+JSON.stringify(pln)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
@@ -748,6 +797,13 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=['sfe','sfd','sfr','sfm'].every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
     sftR();r.n=[...document.querySelectorAll('#sft [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#sft [data-mtt]');return r});
    ok(sf.pkg&&sf.has===''&&sf.wall&&sf.inbox&&sf.g&&sf.lock&&sf.n,'Play-сборка: «🛟 Инструменты безопасности» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(sf)+')');
+   const pl=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['pln','wov','lrg','pix','ntm','tcy'],T=['wov','lrg','pix','ntm','tcy'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    uxP.pln.b.click();r.wall=W.classList.contains('on');r.inbox=g('pln').parentNode===g('mn');W.classList.remove('on');
+    r.g=T.every(k=>PLX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=T.every(k=>{const y=document.createElement('div');PLX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    plnR();r.n=[...document.querySelectorAll('#pln [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#pln [data-mtt]');return r});
+   ok(pl.pkg&&pl.has===''&&pl.wall&&pl.inbox&&pl.g&&pl.lock&&pl.n,'Play-сборка: «🗺️ Прокладка и погода» закрыта целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(pl)+')');
    const du=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),r={};W.classList.remove('on');
     r.pkg=fmPro.pkg('dut')==='tools'&&!fmPro.has('dut');uxP.dut.b.click();r.wall=W.classList.contains('on');r.inbox=g('dut').parentNode===g('mn');W.classList.remove('on');
     const sv=JSON.stringify(st.dut||null);st.dut={r:'co'};dutR();const b=[...document.querySelectorAll('#dut .dtb [data-dtk]')];
