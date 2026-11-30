@@ -888,6 +888,25 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    ok(r2.wall==='wall'&&r2.free==='','Оценка: не во время окна покупки');
    ok(r1.rate&&r1.url===PLAY&&sh&&sh.url===PLAY,'Play-сборка: кнопка «⭐ Оценить в Google Play» есть, «Поделиться» даёт ссылку на Google Play');
    ok(qe.length===0,'Оценка (Play-сборка): нет ошибок'+(qe.length?' — '+qe.slice(0,3).join(' | '):''));await c3.close()}
+  /* МППСС: тренажёры (srt-js, тема «🎯 Тренажёры» в «📘 Справочнике моряка»). Ручная проверка:
+     «Кто уступает?» — 20 ситуаций; без манёвра суда приходят в точку встречи одновременно (CPA 0, пеленг не меняется), с манёвром из правильного ответа расходятся не ближе 25 px (корпус 24 px);
+     правила: встречные механические → оба вправо (14); судно справа → уступаю (15); слева → курс и скорость (17); парусник догоняет механическое → уступает парусник (13 выше 18); в тумане «сохраняю курс» не бывает верным (19).
+     Огни (21–30): с кормы у механического только белый кормовой; у буксировщика с кормы жёлтый над кормовым; с носа зелёный слева, красный справа; 50 м и длиннее — два топовых; на мели — два красных.
+     Варианты к картинке всегда различимы (разные наборы огней). Счёт: 3 верно + 1 неверно → 3/4; огни 4 шага верно → 4/4; буи 2 верно + 1 неверно → 2/3; весь раунд верно → лучший 20/20 в st.srt.b.ry. */
+  const srt=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),T=SRTTEST,sv=JSON.stringify(st.srt||null),sd=JSON.stringify(st.dut||null),r={};
+   r.n=T.RY.length===20;r.cpa=T.cpa().every(x=>x[0]<1&&x[1]>=25);
+   r.rules=T.RY[0].a==='bs'&&T.RY.some(s=>s.o==='s'&&s.x==='p'&&s.h===0&&s.a==='gw')&&T.RY.filter(s=>s.fog).every(s=>s.a!=='so'&&s.op.indexOf('so')<0)&&T.RY.filter(s=>s.o==='p'&&s.x==='p'&&s.h===90).every(s=>s.a==='so')&&T.RY.filter(s=>s.o==='p'&&s.x==='p'&&s.h===270).every(s=>s.a==='gw');
+   let dist=true;for(let i=0;i<30;i++){T.ltRound().forEach(x=>{const o=T.ltOpts(x.k,x.a),s=o.map(k=>T.sig(k,x.a));if(new Set(s).size!==s.length||o.length<4)dist=false});T.lrRound().forEach(x=>{const s=x.o.map(z=>T.sig(z[0],z[1]));if(new Set(s).size!==s.length||x.o.length<4)dist=false})}r.dist=dist&&T.ltRound().length>=15;
+   const Lg=(k,a)=>T.lights(k,a),hb=Lg('p1','b'),gL=hb.find(z=>z[2]==='g'),rL=hb.find(z=>z[2]==='r');
+   r.facts=Lg('p2','t').length===1&&Lg('p2','t')[0][2]==='w'&&Lg('tw','t').some(z=>z[2]==='y')&&gL[0]<rL[0]&&Lg('p2','s').filter(z=>z[2]==='w').length===2&&Lg('ag','s').filter(z=>z[2]==='r').length===2&&Lg('nu','b').every(z=>z[2]!=='w');
+   if(window.fmClose)fmClose();await w(80);uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();r.menu=document.querySelectorAll('#srtw [data-srtm]').length===4;
+   const play=(m,good,bad)=>{srtGo(m);for(let i=0;i<good+bad;i++){const bs=document.querySelectorAll('#srtw [data-srta]'),k=T.right();if(k<0)return 'нет ответа';bs[i<good?k:(k+1)%bs.length].click();if(!document.querySelector('#srtw .srtE'))return 'нет пояснения';document.querySelector('#srtw [data-srtn]').click()}const g=T.g();return g.sc+'/'+g.n};
+   r.ry=play('ry',3,1)==='3/4';r.lt=play('lt',4,0)==='4/4';r.by=play('by',2,1)==='2/3';r.lr=play('lr',1,1)==='1/2';
+   srtGo('ry');for(let i=0;i<T.RY.length;i++){document.querySelectorAll('#srtw [data-srta]')[T.right()].click();document.querySelector('#srtw [data-srtn]').click()}
+   r.best=!!(st.srt&&st.srt.b&&st.srt.b.ry&&st.srt.b.ry.s===20&&st.srt.b.ry.n===20)&&/20 \/ 20/.test(document.getElementById('srtw').textContent);
+   if(window.fmClose)fmClose();await w(80);st.dut=st.dut||{};st.dut.r='o3';dutR();uxP.dut.b.click();await w(150);const b=document.querySelector('#dut .dtb [data-dtk="byq"]');if(b){b.click();await w(700)}r.dut=!!b&&!!T.g()&&T.g().m==='by'&&!!document.querySelector('#fmc .dutbk');
+   if(window.fmClose)fmClose();st.srt=JSON.parse(sv);if(!st.srt)delete st.srt;st.dut=JSON.parse(sd);if(!st.dut)delete st.dut;save();return r});
+  ok(Object.values(srt).every(v=>v===true),'МППСС: тренажёры — «Кто уступает?» (20 ситуаций, суда расходятся по правилу), «Какие огни?» и наоборот, «Какой это буй?»; ответы проверяются, счёт растёт, лучший сохраняется, ярлык из «Моей должности» ('+JSON.stringify(srt)+')');
   ok(errs.length===0,'E2E: нет ошибок в консоли'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 2. Мобильный браузер
  {const {ctx,p,errs}=await open({...devices['iPhone 13'],defaultBrowserType:undefined});await tabs(p);
