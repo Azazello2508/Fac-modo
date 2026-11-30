@@ -12897,7 +12897,8 @@ function ryDraw(svg,sc,T,man){var p=ryPos(sc,T,man),w=svg.querySelector.bind(svg
 var LTY={p1:{n:["Механическое на ходу, меньше 50 м","Power-driven underway, under 50 m","Механічне на ходу, менше 50 м"],m:1,sd:1,sl:1,li:0},
  p2:{n:["Механическое на ходу, 50 м и длиннее","Power-driven underway, 50 m or more","Механічне на ходу, 50 м і довше"],m:2,sd:1,sl:1,lg:1,li:0},
  tw:{n:["Буксировщик, буксир до 200 м","Towing vessel, tow up to 200 m","Буксирувальник, буксир до 200 м"],tw:1,sd:1,sl:1,yl:1,li:1},
- tr:{n:["Траулер на ходу (тралит)","Trawler making way","Траулер на ходу (тралить)"],ar:"gw",sd:1,sl:1,li:5},
+ tr:{n:["Траулер на ходу (тралит), меньше 50 м","Trawler making way, under 50 m","Траулер на ходу (тралить), менше 50 м"],ar:"gw",sd:1,sl:1,li:5},
+ t2:{n:["Траулер на ходу (тралит), 50 м и длиннее","Trawler making way, 50 m or more","Траулер на ходу (тралить), 50 м і довше"],ar:"gw",mh:1,sd:1,sl:1,lg:1,li:5},
  fi:{n:["Рыболовное (не трал) на ходу","Fishing (not trawling) making way","Рибальське (не трал) на ходу"],ar:"rw",sd:1,sl:1,li:6},
  nu:{n:["Лишённое возможности управляться, имеет ход","Not under command, making way","Позбавлене можливості керуватися, має хід"],ar:"rr",sd:1,sl:1,li:2},
  ra:{n:["Ограниченное в возможности маневрировать, имеет ход","Restricted in ability to manoeuvre, making way","Обмежене в можливості маневрувати, має хід"],ar:"rwr",m:1,sd:1,sl:1,li:3},
@@ -12905,14 +12906,16 @@ var LTY={p1:{n:["Механическое на ходу, меньше 50 м","Po
  pi:{n:["Лоцманское судно при исполнении, на ходу","Pilot vessel on duty, underway","Лоцманське судно під час роботи, на ходу"],ar:"wr",sd:1,sl:1,li:8},
  sa:{n:["Парусное на ходу (с огнями на топе мачты)","Sailing vessel underway (masthead red over green)","Вітрильне на ходу (з вогнями на топі щогли)"],ar:"rg",sd:1,sl:1,sail:1,li:7},
  an:{n:["На якоре, 50 м и длиннее","At anchor, 50 m or more","На якорі, 50 м і довше"],an:1,lg:1,li:9},
+ a1:{n:["На якоре, меньше 50 м","At anchor, under 50 m","На якорі, менше 50 м"],an:1,one:1,li:9},
  ag:{n:["На мели","Aground","На мілині"],an:1,ar:"rr",lg:1,li:10}};
 var LK=Object.keys(LTY),ASP={b:["с носа (идёт на тебя)","from ahead (coming at you)","з носа (іде на тебе)"],s:["виден правый борт","starboard side","видно правий борт"],p:["виден левый борт","port side","видно лівий борт"],t:["с кормы (уходит от тебя)","from astern (going away)","з корми (віддаляється)"]};
 var LC={w:"#ffffff",r:"#ff3b30",g:"#2ecc71",y:"#ffcc00"};
 function lights(k,a){var c=LTY[k],o=[],side=a=="s"||a=="p",mir=a=="p"?function(x){return 300-x}:function(x){return x};
- if(c.an){if(side){o.push([mir(c.lg?232:200),76,"w"],[mir(c.lg?70:100),96,"w"])}else o.push([150,76,"w"],[150,96,"w"])}
+ if(c.an&&c.one){o.push([side?mir(176):150,76,"w"])}else if(c.an){if(side){o.push([mir(c.lg?232:200),76,"w"],[mir(c.lg?70:100),96,"w"])}else o.push([150,76,"w"],[150,96,"w"])}
  if(side){var fx=c.lg?192:174;if(c.m)o.push([mir(fx),78,"w"]);if(c.m==2)o.push([mir(118),58,"w"]);if(c.tw)o.push([mir(fx),78,"w"],[mir(fx),62,"w"]);if(c.sd)o.push([mir(c.lg?206:186),101,a=="s"?"g":"r"])}
  else if(a=="b"){if(c.m)o.push([150,80,"w"]);if(c.m==2)o.push([150,60,"w"]);if(c.tw)o.push([150,80,"w"],[150,64,"w"]);if(c.sd)o.push([150-(c.lg?22:15),101,"g"],[150+(c.lg?22:15),101,"r"])}
  else if(a=="t"){if(c.sl)o.push([150,104,"w"]);if(c.yl)o.push([150,90,"y"])}
+ if(c.mh){if(side)o.push([mir(112),10,"w"]);else if(a=="b")o.push([150,8,"w"])}
  if(c.ar){var x0=side?mir(150):150,y0=(c.an&&!side)?18:c.m==2&&side?26:20;c.ar.split("").forEach(function(z,i){o.push([x0,y0+i*14,z])})}
  return o}
 function lsig(k,a){return lights(k,a).map(function(z){return z.join(":")}).sort().join("|")}
@@ -12921,8 +12924,9 @@ function hull(k,a){var c=LTY[k],lg=c.lg,col="#1a2840",s="";
   s+='<polygon points="'+[[x0,108],[x1,104],[x1-12,124],[x0+4,124]].map(function(z){return m(z[0])+","+z[1]}).join(" ")+'" fill="'+col+'"/>';
   s+='<rect x="'+Math.min(m(x0+8),m(x0+44))+'" y="88" width="36" height="20" fill="'+col+'"/>';
   s+='<line x1="'+m(150)+'" y1="'+(c.ar?18:60)+'" x2="'+m(150)+'" y2="106" stroke="'+col+'" stroke-width="2"/>';
+  if(c.mh)s+='<line x1="'+m(112)+'" y1="10" x2="'+m(112)+'" y2="106" stroke="'+col+'" stroke-width="2"/>';
   if(c.sail)s+='<polygon points="'+m(152)+',24 '+m(152)+',100 '+m(196)+',100" fill="#16233a"/>'}
- else{var w=lg?30:20;s+='<polygon points="'+(150-w)+',104 '+(150+w)+',104 '+(150+w*.6)+',124 '+(150-w*.6)+',124" fill="'+col+'"/><rect x="'+(150-w*.7)+'" y="84" width="'+(w*1.4)+'" height="20" fill="'+col+'"/><line x1="150" y1="'+(c.ar?16:56)+'" x2="150" y2="84" stroke="'+col+'" stroke-width="2"/>'}
+ else{var w=lg?30:20;s+='<polygon points="'+(150-w)+',104 '+(150+w)+',104 '+(150+w*.6)+',124 '+(150-w*.6)+',124" fill="'+col+'"/><rect x="'+(150-w*.7)+'" y="84" width="'+(w*1.4)+'" height="20" fill="'+col+'"/><line x1="150" y1="'+(c.mh?8:c.ar?16:56)+'" x2="150" y2="84" stroke="'+col+'" stroke-width="2"/>'}
  return s}
 var lN=0;function ltSvg(k,a,sm){var id="srtg"+(++lN),h='<svg viewBox="0 0 300 140" role="img" aria-label="'+q(L("Огни судна ночью","Vessel lights at night","Вогні судна вночі"))+'"><defs><radialGradient id="'+id+'"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
  h+='<rect width="300" height="140" fill="#070d1a"/><rect y="118" width="300" height="22" fill="#0b1830"/><line x1="0" y1="118" x2="300" y2="118" stroke="#1d2c44"/>';
@@ -13043,6 +13047,8 @@ function expl(){var m=G.m,Q=G.qs[G.i];if(m=="ry")return q(X(RY[Q].e));
    cb:L("Правило 28: огни механического судна и, кроме них, три красных круговых по вертикали.","Rule 28: power-driven vessel lights plus three all-round reds in a vertical line.","Правило 28: вогні механічного судна і, крім них, три червоні кругові по вертикалі."),
    pi:L("Правило 29: белый над красным на топе мачты; на ходу — бортовые и кормовой.","Rule 29: white over red at the masthead; underway also sidelights and sternlight.","Правило 29: білий над червоним на топі щогли; на ходу — бортові й кормовий."),
    sa:L("Правило 25: бортовые и кормовой; красный над зелёным на топе мачты — по желанию (здесь они есть, поэтому видно, что это парусник).","Rule 25: sidelights and sternlight; red over green at the masthead is optional (shown here, so you can tell it is a sailing vessel).","Правило 25: бортові й кормовий; червоний над зеленим на топі щогли — за бажанням (тут вони є, тому видно, що це вітрильник)."),
+   t2:L("Правило 26(b): зелёный над белым и, у судна 50 м и длиннее, топовый огонь позади и выше зелёного; на ходу — ещё бортовые и кормовой.","Rule 26(b): green over white and, for a vessel of 50 m or more, a masthead light abaft of and higher than the green; when making way also sidelights and sternlight.","Правило 26(b): зелений над білим і, у судна 50 м і довше, топовий вогонь позаду й вище зеленого; на ходу — ще бортові й кормовий."),
+   a1:L("Правило 30(b): судно меньше 50 м на якоре может показывать один белый круговой огонь там, где его лучше видно.","Rule 30(b): a vessel under 50 m at anchor may show one all-round white light where it can best be seen.","Правило 30(b): судно менше 50 м на якорі може показувати один білий круговий вогонь там, де його найкраще видно."),
    an:L("Правило 30: белый круговой в носу и ниже него белый в корме (судно меньше 50 м — один огонь).","Rule 30: an all-round white forward and a lower white aft (under 50 m — one light).","Правило 30: білий круговий у носі й нижче від нього білий у кормі (судно менше 50 м — один вогонь)."),
    ag:L("Правило 30(d): якорные огни и два красных круговых по вертикали.","Rule 30(d): anchor lights plus two all-round reds in a vertical line.","Правило 30(d): якірні вогні й два червоні кругові по вертикалі.")}[Q.k];
   return v+' '+q(add)+(lt?'<div class="srtLt"><span class="pic">'+lt.p+'</span><span>'+lt.s+'</span></div>':'')}
