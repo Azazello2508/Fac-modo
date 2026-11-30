@@ -11462,7 +11462,7 @@ App Store (IOS=1): та же покупка fm_full через платформ�
 Плагин оплаты — cordova-plugin-purchase (глобальный CdvPurchase), ставится ТОЛЬКО в сборку AAB (android.yml) и в сборку для App Store (ios-store.yml). Без него (или без интернета) окно покупки пишет, что покупка недоступна; уже купленное остаётся (own=1), отзыв покупки не отнимает доступ.
 Проверка логики: PROTEST.decide(...), PROTEST.force(on) (только для тестов). */
 (function(){var K="fm_pro",PID="fm_full",TRIAL=3,ACC_PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8FoFzac0aEsAuJ8t6IdVqWI9U64r5xir7f0w5/eZauK59okrj2pSMBtiAqTxPfORtaSfrSqMwmm+x6iwfGdr7w==",L=localStorage,GP=(window.FM_PLAY||L.getItem("fm_play")=="1")?1:0,IOS=!GP&&(window.FM_STORE||L.getItem("fm_store")=="1")?1:0,ON=(GP||IOS)?1:0,ACC_IOS=0;
-var PKG={coast:["sh1","sh2","sh3","sh5","rz","ap","iv"],exams:["lib","gl"],tools:["ecl","mcl","trs","shn","mtl","tnk","cyl","slp","hex","pmp","mix","sep","sfc","sta","oil","bw","etl","gpar","gnd","mst","ebat","sel","pln","wov","lrg","pix","ntm","tcy","sft","sfe","sfd","sfr","sfm","stb","dsv","tkb","dlc","imd","lsh","bwe","cpc","ukc","psg","air","anc","twd","dut"]},PAID={};
+var PKG={coast:["sh1","sh2","sh3","sh5","rz","ap","iv"],exams:["lib","gl"],tools:["ecl","mcl","trs","shn","mtl","tnk","cyl","slp","hex","pmp","mix","sep","sfc","sta","oil","bw","etl","gpar","gnd","mst","ebat","sel","pln","wov","lrg","pix","ntm","tcy","sft","sfe","sfd","sfr","sfm","stb","dsv","tkb","dlc","imd","lsh","bwe","cpc","ukc","psg","air","anc","twd","dut","srt"]},PAID={};
 Object.keys(PKG).forEach(function(k){PKG[k].forEach(function(i){PAID[i]=k})});
 var T=function(r,e,u){return window.fmL?fmL(r,e,u):r},SN=function(){return IOS?"App Store":"Google Play"},PLN=function(){return IOS?"APPLE_APPSTORE":"GOOGLE_PLAY"},ACC=function(){return!IOS||!!ACC_IOS};
 function rd(){try{var o=JSON.parse(L.getItem(K)||"null");if(o&&typeof o=="object"&&o.t0>0)return o}catch(e){}return null}
@@ -13057,19 +13057,22 @@ function expl(){var m=G.m,Q=G.qs[G.i];if(m=="ry")return q(X(RY[Q].e));
  else if(b)t+=b.s+" "+(it.n?q(L("Огонь","Light","Вогонь")+": "+it.ft+". "):"")+b.d;
  if(G.st)t+=" "+q(X(BP[BPA[it.t]]))+".";
  return t+(b&&!G.st?'<div class="srtLt"><span class="pic">'+bPic(it)+'</span></div>':'')}
+function lk(){return!!(window.fmPro&&!fmPro.has("srt"))}
 function draw(){var w=document.getElementById("srtw");if(!w)return;AN=null;BL=null;
+ if(lk()){G=null;w.innerHTML='<div class="srtL" style="text-align:center;padding:14px 8px"><p style="font-size:1.05em"><b>🔒 '+q(L("Тренажёры МППСС и буи — в «Полном доступе»","COLREG and buoy trainers are part of Full access","Тренажери МППЗС і буї — у «Повному доступі»"))+'</b></p><p class="note">'+q(L("«Кто уступает?», «Какие огни?», «Какой это буй?». Сам справочник остаётся бесплатным.","Who gives way?, Which lights?, Which buoy? The handbook itself stays free.","«Хто поступається?», «Які вогні?», «Який це буй?». Сам довідник лишається безкоштовним."))+'</p><button type="button" data-srtl="1">💎 '+q(L("Открыть","Unlock","Відкрити"))+'</button></div>';return}
  if(!G){w.innerHTML=menu();return}if(G.i>=total()){w.innerHTML=fin();return}
  w.innerHTML=hdr()+body();var fig=w.querySelector("#srtFig svg");
  if(G.m=="ry"&&fig){var sc=RY[G.qs[G.i]];if(G.ans!=null)anim(fig,4200,function(f){ryDraw(fig,sc,f*1.6,1)});else ryDraw(fig,sc,0,0)}
  if(G.m=="by"&&fig){var it=BQ[G.qs[G.i]];if(G.ans!=null&&G.st)anim(fig,3500,function(f){byDraw(fig,it,f)});else if(it.n)blink(fig,it.fr)}}
 function answer(i){if(!G||G.ans!=null)return;var v=G.o[i];if(v==null)return;if(G.m=="lr")v=v[0]+":"+v[1];G.ans=v;G.n++;if(v==right())G.sc++;draw()}
 function next(){if(!G||G.ans==null)return;var Q=G.qs[G.i];if((G.m=="lt"&&!G.st&&hasAsp(Q.k))||(G.m=="by"&&!G.st)){G.st=1}else{G.st=0;G.i++}if(G.i<total())prep();draw();var w=document.getElementById("srtw"),m=el.closest("#fmc");try{if(m)m.scrollTop=Math.max(0,w.offsetTop-60)}catch(e){}}
-el.addEventListener("click",function(e){var b=e.target.closest("[data-srtm],[data-srta],[data-srtn],[data-srtb],[data-srtr],[data-srtp]");if(!b||!el.contains(b))return;
+el.addEventListener("click",function(e){var b=e.target.closest("[data-srtm],[data-srta],[data-srtn],[data-srtb],[data-srtr],[data-srtp],[data-srtl]");if(!b||!el.contains(b))return;
+ if(lk()){if(window.fmPro)fmPro.wall("srt");draw();return}
  if(b.hasAttribute("data-srtm"))start(b.getAttribute("data-srtm"));else if(b.hasAttribute("data-srta"))answer(+b.getAttribute("data-srta"));else if(b.hasAttribute("data-srtn"))next();
  else if(b.hasAttribute("data-srtb")){G=null;draw()}else if(b.hasAttribute("data-srtr"))start(G?G.m:"ry");else if(b.hasAttribute("data-srtp"))draw()});
 window.srtR=draw;
 /* открыть тренажёр сразу (ярлык из «🎖️ Моей должности»: srf → тема «tr» → srtGo(режим)) */
-window.srtGo=function(m){if(!MD[m])m=null;if(m)start(m);else{G=null;draw()}};
+window.srtGo=function(m){if(lk()){G=null;draw();fmPro.wall("srt");return}if(!MD[m])m=null;if(m)start(m);else{G=null;draw()}};
 window.SRTTEST={RY:RY,LTY:LTY,BQ:BQ,pos:ryPos,sig:lsig,lights:lights,ltRound:ltRound,lrRound:lrRound,ltOpts:ltOpts,
  cpa:function(){return RY.map(function(s){return[f1(ryPos(s,1.6,0).md),f1(ryPos(s,1.6,1).md)]})},
  g:function(){return G},right:function(){return G?G.o.map(function(v){return G.m=="lr"?v[0]+":"+v[1]:v}).indexOf(right()):-1}};
