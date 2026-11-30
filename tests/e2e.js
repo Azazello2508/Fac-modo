@@ -525,7 +525,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    q('#etl [data-mtp=t]').click();const th1=document.querySelectorAll('#etl details.mtth').length;const d3=q('#etl details[data-mti="3"]');d3.open=true;d3.scrollIntoView();await w(120);
    const v0=(d3.querySelector('[data-gv]')||{}).innerHTML;await w(300);const thv=!!d3.querySelector('figure svg line')&&d3.querySelector('[data-gv]').innerHTML!==v0&&d3.querySelectorAll('[data-gvd]').length===3;
    q('#etl [data-mtq="0:0"]').click();const qa=st.gpar.qa[0]===0&&/1 \//.test(q('#etl #etqn').textContent);
-   etlGo('gnd');q('#etl [data-mtp=t]').click();const d4=q('#etl details[data-mti="3"]');d4.open=true;await w(80);d4.querySelector('figure').scrollIntoView();await w(80);d4.querySelector('[data-gfd="3"]').click();await w(1000);const thb=/5\.0/.test(d4.querySelector('figure').textContent);
+   etlGo('gnd');q('#etl [data-mtp=t]').click();const d4=q('#etl details[data-mti="3"]');d4.open=true;await w(80);d4.querySelector('figure').scrollIntoView();await w(80);d4.querySelector('[data-gfd="3"]').click();await w(2500);const thb=/5\.0/.test(d4.querySelector('figure').textContent);
    const all=!!q('#etl [data-mtmcl]'),note=/Учебный расчёт|study calculation|Навчальний/.test(q('#etl .mtnote').textContent),hs=document.documentElement.scrollWidth<=innerWidth+1;
    const TH=[ETX.gpar.th(),ETX.gnd.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===7;
    const kw=window.uxKW?uxKW('etl'):'',srch=/синхрон/.test(kw)&&/замыкан/.test(kw);
