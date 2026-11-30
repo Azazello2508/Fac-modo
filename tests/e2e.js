@@ -336,7 +336,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    mtlGo('cyl');q('#mtl [data-mtp=t]').click();const d0=q('#mtl details[data-mti="0"]');d0.open=true;await w(80);const pvb=!!d0.querySelector('figure svg polyline')&&d0.querySelectorAll('[data-mtpv]').length===3;
    d0.querySelector('[data-mtpv=c]').click();const pvc=/105/.test(d0.querySelector('.mtpv').textContent);
    const all=!!q('#mtl [data-mtmcl]'),note=/Учебный расчёт|study calculation|Навчальний/.test(q('#mtl .mtnote').textContent),hs=document.documentElement.scrollWidth<=innerWidth+1;
-   const TH=[MTX.tnk.th(),MTX.cyl.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===7;
+   const TH=[MTX.tnk.th(),MTX.cyl.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===8;
    const kw=window.uxKW?uxKW('mtl'):'',srch=/бункеровк/.test(kw)&&/цилиндр/.test(kw);
    const o=JSON.parse(sv);['mtl','tnk','cyl'].forEach((k,i)=>{const v=[o.m,o.t,o.c][i];if(v)st[k]=v;else delete st[k]});save();mtlR();
    return{vc,ip,tnk,col,cyl,diag,room,gr,go,ui1,fpb,fu,ui2,add,del,thf,qa,pvb,pvc,all,note,hs,th,srch,free:['tnk','cyl','mtl'].every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools')}});
@@ -494,7 +494,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     let thf=false;for(const d of ds){d.open=true;await w(80);const g=d.querySelector('.mtlvf svg');if(g){g.scrollIntoView({block:'center'});await w(120);const x1=g.innerHTML;await w(400);thf=thf||g.innerHTML!==x1}}
     ui.push(k+':'+(!!f&&f.innerHTML!==h1&&!!cls&&ds.length>=1&&thf&&document.querySelectorAll('#mtl details.mtth').length>=5?1:0));q('#mtl [data-mtp=c]').click()}
    r.ui=ui.join(',');r.hint=K.every(k=>{mtlGo(k);return document.querySelectorAll('#mtl .mth').length>=3});
-   const TH=K.map(k=>MTX[k].th());r.th=TH.every(x=>x.t>=4&&x.t<=6&&x.q>=4&&x.q<=5&&x.w);
+   const TH=K.map(k=>MTX[k].th());r.th=TH.every(x=>x.t>=4&&x.t<=7&&x.q>=4&&x.q<=5&&x.w);
    r.qa=(()=>{mtlGo('bw');q('#mtl [data-mtp=t]').click();q('#mtl [data-mtq="2:0"]').click();const ok1=st.bw.qa[2]===0;q('#mtl [data-mtp=c]').click();return ok1})();
    r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');
    const kw=window.uxKW?uxKW('mtl'):'';r.srch=/сепаратор/.test(kw)&&/котлов/.test(kw)&&/SFOC/.test(kw);
@@ -547,7 +547,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    q('#etl [data-mtq="0:0"]').click();const qa=st.gpar.qa[0]===0&&/1 \//.test(q('#etl #etqn').textContent);
    etlGo('gnd');q('#etl [data-mtp=t]').click();const d4=q('#etl details[data-mti="3"]');d4.open=true;await w(80);d4.querySelector('figure').scrollIntoView();await w(80);d4.querySelector('[data-gfd="3"]').click();await w(2500);const thb=/5\.0/.test(d4.querySelector('figure').textContent);
    const all=!!q('#etl [data-mtmcl]'),note=/Учебный расчёт|study calculation|Навчальний/.test(q('#etl .mtnote').textContent),hs=document.documentElement.scrollWidth<=innerWidth+1;
-   const TH=[ETX.gpar.th(),ETX.gnd.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===7;
+   const TH=[ETX.gpar.th(),ETX.gnd.th()],th=TH.every(x=>x.t>=5&&x.q>=4&&x.w)&&th1===8;
    const kw=window.uxKW?uxKW('etl'):'',srch=/синхрон/.test(kw)&&/замыкан/.test(kw);
    const mtl=Object.keys(MTX).length>=11&&!Object.keys(MTX).some(k=>ETX[k])&&!!q('#mtl .mtgr')&&!q('#mtl [data-mtt=gpar]');
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);[['etl','e'],['gpar','g'],['gnd','n']].forEach(([k,i])=>{if(o[i])st[k]=o[i];else delete st[k]});save();etlR();
@@ -590,15 +590,39 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     ui.push(k+':'+(go&&nh>=5&&!!o.querySelector('.mto.mtoY')&&fg.length===(k==='ebat'?1:2)&&g.innerHTML!==h0?1:0))}
    r.ui=ui.join(',');r.rows=st.ebat.r.length===5&&st.sel.r.length===3;
    etlGo('sel');const ks=q('#etl [data-mtv=km]');ks.value='g';ks.dispatchEvent(new Event('change',{bubbles:true}));await w(50);r.re=!!q('#etl [data-mtv=sg]')&&!q('#etl [data-mtv=ik]')&&/10\.9/.test(q('#etl #eto').textContent);
-   etlGo('mst');q('#etl [data-mtp=t]').click();r.th=document.querySelectorAll('#etl details.mtth').length===7;const d=q('#etl details[data-mti="2"]');d.open=true;d.scrollIntoView();await w(150);
+   etlGo('mst');q('#etl [data-mtp=t]').click();r.th=document.querySelectorAll('#etl details.mtth').length===8;const d=q('#etl details[data-mti="2"]');d.open=true;d.scrollIntoView();await w(150);
    const dg=d.querySelector('[data-mc]');const v0=dg&&dg.innerHTML;await w(500);r.thv=!!dg&&dg.innerHTML!==v0;
    q('#etl [data-mtq="0:0"]').click();r.qa=st.mst.qa[0]===0;
-   const THS=['mst','ebat','sel'].map(k=>ETX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=6&&x.q>=4&&x.q<=5&&x.w);
+   const THS=['mst','ebat','sel'].map(k=>ETX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=7&&x.q>=4&&x.q<=5&&x.w);
    etlGo('sel');q('#etl [data-mtp=t]').click();const d0=q('#etl details[data-mti="0"]');d0.open=true;await w(80);d0.querySelector('[data-slo="n"]').click();await w(50);r.slo=!!d0.querySelector('[data-slw]')&&d0.querySelector('[data-slo="n"]').classList.contains('cur');
    r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.note=/Учебный расчёт|study calculation|Навчальний/.test(q('#etl .mtnote').textContent);
    const kw=window.uxKW?uxKW('etl'):'';r.srch=/просадк/.test(kw)&&/селективн/.test(kw)&&/аккумулятор/.test(kw);
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();etlR();return r});
   ok(Object.entries(et2).every(([k,v])=>k==='gr'?v==='pwr,net,mot,bat':k==='ui'?v==='mst:1,ebat:1,sel:1':v===true),'Инструменты электромеханика, этап 2: пуск двигателя и просадка, аварийные аккумуляторы, селективность автоматов — ручной счёт, цвета, пример, теория, живые схемы, группы ('+JSON.stringify(et2)+')');
+  /* ▶ Машинное: уроки по шагам (mls-js на общем K.step из mtl-js): у каждого из 16 инструментов #mtl и #etl последняя тема теории — урок «▶ По шагам»;
+     «Вперёд ▶» сразу меняет подпись на «Шаг 2 / N», «◀ Назад» возвращает и на первом шаге неактивна, «↺ Сначала» — к шагу 1, «▶ По шагам» включает автопоказ (⏸), во всех кадрах нет NaN.
+     «📋 Порядок действий»: 5 сценариев машины с полем r (должности DRK), с FM_RANK="eto" первыми идут «⭐ Для твоей должности» — параллель ДГ, мегомметр, LOTO; fmGame передаёт FM_RANK. */
+  const mls=await p.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),r={},sv=JSON.stringify({m:st.mtl||null,e:st.etl||null}),
+    M=['tnk','cyl','slp','hex','pmp','mix','sep','sfc','sta','oil','bw'],E=['gpar','gnd','mst','ebat','sel'],bad=[];
+   r.k=typeof MTK.K.step==='function'&&ETK.K.step===MTK.K.step&&MLSTEST.keys().length===16;
+   r.nan=M.concat(E).filter(k=>MLSTEST.bad(k).length).join(',');
+   for(const [id,go,ks,X] of [['mtl',mtlGo,M,MTX],['etl',etlGo,E,ETX]]){const el=document.getElementById(id);for(const k of ks){go(k);el.querySelector('[data-mtp=t]').click();await w(10);
+    const ds=[...el.querySelectorAll('details.mtth[data-mti]')],d=ds[ds.length-1];d.open=true;await w(30);const f=d.querySelector('.mtst'),m=d.querySelector('.mtlvf');
+    if(!f||!m._st||!/^▶/.test(d.querySelector('summary span').textContent)||X[k].th().t!==ds.length){bad.push(k+':0');continue}
+    const c=()=>f.querySelector('.mtsc').textContent,bs=f.querySelectorAll('.mtsb button'),c0=c(),N=m._st.n;bs[1].click();const c1=c();
+    const s1=c1!==c0&&new RegExp('^(Шаг|Step|Крок) 2 / '+N+'\\.').test(c1)&&f.getAttribute('data-mtsi')==='1';bs[0].click();const bk=c()===c0&&bs[0].disabled;
+    bs[1].click();bs[1].click();bs[2].click();const rs=c()===c0&&m._st.i()===0;bs[3].click();const au=m._st.auto()&&/⏸/.test(bs[3].textContent);bs[3].click();
+    const pa=!m._st.auto();m._st.go(N-1);const last=bs[1].disabled&&f.querySelector('svg g').innerHTML.length>40;
+    if(!(N>=5&&s1&&bk&&rs&&au&&pa&&last&&bs.length===4))bad.push(k+':'+[N>=5,s1,bk,rs,au,pa,last].map(Number).join(''))}}
+   r.bad=bad.join(',');const o=JSON.parse(sv);if(o.m)st.mtl=o.m;else delete st.mtl;if(o.e)st.etl=o.e;else delete st.etl;mtlR();etlR();
+   const g=new TextDecoder().decode(Uint8Array.from(atob(document.getElementById('to-src').textContent.trim()),c=>c.charCodeAt(0)));
+   r.sc=['dgpar','megger','loto','purif','mestart'].every(x=>new RegExp('id:"'+x+'",ic:"[^"]+",g:"eng",r:\\[').test(g));r.inj=String(window.fmGame).includes('FM_RANK');
+   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:360px;height:600px;opacity:0';fr.srcdoc=g.replace('<head>','<head><script>window.FM_RANK="eto";window.FM_LANG="en"<\/script>');document.body.appendChild(fr);
+   await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);const fd=fr.contentDocument,h4=fd.querySelector('#menu h4'),ids=[...fd.querySelectorAll('#menu .sc')].slice(0,3).map(b=>b.dataset.id).join();
+   r.rank=!!h4&&/⭐/.test(h4.textContent)&&/rank/.test(h4.textContent)&&ids==='dgpar,megger,loto'&&fd.querySelectorAll('#menu [data-id=megger]').length===1;
+   fr.srcdoc=g;await new Promise(z=>{fr.onload=z;setTimeout(z,3000)});await w(100);r.norank=!/⭐/.test(fr.contentDocument.querySelector('#menu h4').textContent)&&fr.contentDocument.querySelectorAll('#menu .sc').length===12;fr.remove();
+   return r});
+  ok(mls.k&&mls.nan===''&&mls.bad===''&&mls.sc&&mls.inj&&mls.rank&&mls.norank,'Машинное: уроки по шагам — у 16 инструментов #mtl и #etl урок K.step, кнопки листают, подпись меняется сразу; 5 сценариев машины в «Порядке действий» с должностями ('+JSON.stringify(mls)+')');
   /* 🛟 Инструменты безопасности (#sft, sft-js на обвязке MTK.section). Ручной счёт (дата отсчёта 30.11.2026):
      sfe: огнетушитель 10.12.2025 + 12 мес. = 10.12.2026 → 10 дн. 🟡; плот 15.03.2026 + 12 = 15.03.2027 → 31 + 31 + 28 + 15 = 105 🟢; одноразовый HRU 20.11.2024 + 24 = 20.11.2026 → −10 🔴;
       EPIRB до 30.06.2028 → 578 🟢; ракеты 15.01.2024 + 36 = 15.01.2027 → 46 🟢; баллон 20.12.2021 + 60 = 20.12.2026 → 20 🟡; аптечка до 25.11.2026 → −5 🔴. Итог 🔴: 2 / 2 / 3.
