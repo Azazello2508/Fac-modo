@@ -2072,24 +2072,28 @@ document.addEventListener("input",function(e){if(e.target.closest&&e.target.clos
 document.addEventListener("change",function(e){if(e.target.closest&&e.target.closest("#clc"))clCalc()});
 
 /* ---------- Журнал ремонтов ---------- */
-var rlPh="",rlQ="",rlN=10;
+var rlPh="",rlQ="",rlN=10,rlEd="";/* rlEd — id записи, которую правят (✏️) */
 function RL(){return st.rl=st.rl||[]}
 function rlr(){var el=$("rlg");if(!el)return;if(document.activeElement&&el.contains(document.activeElement)&&el.innerHTML)return;
 var q=rlQ.toLowerCase(),list=RL().filter(function(x){return!q||[x.eq,x.pr,x.cs,x.fx].join(" ").toLowerCase().indexOf(q)>=0}),h=L('<h3>🛠️ Журнал ремонтов</h3>','<h3>🛠️ Repair log</h3>','<h3>🛠️ Журнал ремонтів</h3>')+'<p class="note" style="margin:0 0 8px">'+L("Записывай, что сломалось, как нашёл причину и как починил. Пригодится в следующий раз и на собеседовании на берегу.","Write down what broke, how you found the cause and how you fixed it. Useful next time and at a shore job interview.","Записуй, що зламалося, як знайшов причину і як полагодив. Знадобиться наступного разу і на співбесіді на березі.")+'</p>';
 h+='<div class="rlf"><label>'+L("Дата","Date","Дата")+'<input type="date" id="rld" value="'+today+'"></label><label>'+L("Оборудование","Equipment","Обладнання")+'<input id="rle" maxlength="60" placeholder="'+L("Например: насос охлаждения №2","For example: cooling pump No. 2","Наприклад: насос охолодження №2")+'"></label><label>'+L("Часов на ремонт","Hours spent","Годин на ремонт")+'<input id="rlh" inputmode="decimal" maxlength="5"></label></div>';
 h+='<label>'+L("Что случилось","What happened","Що сталося")+'<textarea id="rlp" maxlength="400"></textarea></label><label>'+L("Причина","Cause","Причина")+'<textarea id="rlc" maxlength="400"></textarea></label><label>'+L("Что сделал","What I did","Що зробив")+'<textarea id="rlx" maxlength="600"></textarea></label>';
-h+='<div class="add"><button type="button" class="alt" data-rl="ph">📷 '+(rlPh?L("Фото добавлено","Photo added","Фото додано"):L("Добавить фото","Add photo","Додати фото"))+'</button><button type="button" data-rl="add">'+L("Сохранить запись","Save entry","Зберегти запис")+'</button></div><input type="file" id="rlf" accept="image/*" hidden>';
+var rE=rlEd?RL().filter(function(x){return x.id==rlEd})[0]:null;if(!rE)rlEd="";
+h+='<div class="add"><button type="button" class="alt" data-rl="ph">📷 '+(rlPh?L("Фото добавлено","Photo added","Фото додано"):L("Добавить фото","Add photo","Додати фото"))+'</button><button type="button" data-rl="add">'+(rE?L("Сохранить изменения","Save changes","Зберегти зміни"):L("Сохранить запись","Save entry","Зберегти запис"))+'</button>'+(rE?'<button type="button" class="alt" data-rl="cn">'+L("Отмена","Cancel","Скасувати")+'</button>':'')+'</div><input type="file" id="rlf" accept="image/*" hidden>';
 var tot=RL().reduce(function(a,x){return a+(+x.h||0)},0);
 h+='<h4 style="margin:14px 0 4px">'+L("Записей: ","Entries: ","Записів: ")+RL().length+(tot?L(" · часов ремонта: "," · repair hours: "," · годин ремонту: ")+f(tot,1):"")+'</h4>';
 if(RL().length>3)h+='<div class="add"><input id="rlq" type="search" value="'+esc(rlQ)+'" placeholder="'+L("Поиск по журналу","Search the log","Пошук у журналі")+'"></div>';
-h+=list.slice(0,rlN).map(function(x){return'<div class="rli"><div class="rlh"><div><h4 translate="no">'+esc(x.eq||"—")+'</h4><small>'+esc(String(x.d||"").split("-").reverse().join("."))+(x.h?' · '+f(+x.h,1)+L(" ч"," h"," год"):"")+'</small></div><button type="button" class="alt" data-rl="del" data-v="'+esc(String(x.id))+'" aria-label="'+L("Удалить","Delete","Видалити")+'">×</button></div>'+(x.pr?'<p translate="no"><b>'+L("Что: ","What: ","Що: ")+'</b>'+esc(x.pr)+'</p>':'')+(x.cs?'<p translate="no"><b>'+L("Причина: ","Cause: ","Причина: ")+'</b>'+esc(x.cs)+'</p>':'')+(x.fx?'<p translate="no"><b>'+L("Сделал: ","Done: ","Зробив: ")+'</b>'+esc(x.fx)+'</p>':'')+(x.ph&&okImg(x.ph)?'<img alt="" src="'+x.ph+'">':'')+'</div>'}).join("");
+h+=list.slice(0,rlN).map(function(x){return'<div class="rli"><div class="rlh"><div><h4 translate="no">'+esc(x.eq||"—")+'</h4><small>'+esc(String(x.d||"").split("-").reverse().join("."))+(x.h?' · '+f(+x.h,1)+L(" ч"," h"," год"):"")+'</small></div><span><button type="button" class="alt" data-rl="ed" data-v="'+esc(String(x.id))+'" aria-label="'+L("Изменить","Edit","Змінити")+'">✏️</button> <button type="button" class="alt" data-rl="del" data-v="'+esc(String(x.id))+'" aria-label="'+L("Удалить","Delete","Видалити")+'">×</button></span></div>'+(x.pr?'<p translate="no"><b>'+L("Что: ","What: ","Що: ")+'</b>'+esc(x.pr)+'</p>':'')+(x.cs?'<p translate="no"><b>'+L("Причина: ","Cause: ","Причина: ")+'</b>'+esc(x.cs)+'</p>':'')+(x.fx?'<p translate="no"><b>'+L("Сделал: ","Done: ","Зробив: ")+'</b>'+esc(x.fx)+'</p>':'')+(x.ph&&okImg(x.ph)?'<img alt="" src="'+x.ph+'">':'')+'</div>'}).join("");
 if(list.length>rlN)h+='<div class="add"><button type="button" class="alt" data-rl="more">'+L("Показать ещё","Show more","Показати ще")+'</button></div>';
 if(RL().length)h+='<div class="add"><button type="button" class="alt" data-rl="csv">'+L("Сохранить журнал (Excel)","Save log (Excel)","Зберегти журнал (Excel)")+'</button></div>';
-el.innerHTML=h}
+el.innerHTML=h;if(rE){$("rld").value=rE.d||today;$("rle").value=rE.eq||"";$("rlh").value=rE.h||"";$("rlp").value=rE.pr||"";$("rlc").value=rE.cs||"";$("rlx").value=rE.fx||"";var rf=el.querySelector(".rlf");if(rf){var nt=document.createElement("p");nt.className="note";nt.setAttribute("translate","no");nt.textContent="✏️ "+L("Правка записи — поменяй и нажми «Сохранить изменения».","Editing the entry — change it and tap “Save changes”.","Редагування запису — зміни й натисни «Зберегти зміни».");rf.parentNode.insertBefore(nt,rf)}}}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-rl]");if(!b)return;var a=b.dataset.rl;
+if(a=="ed"){var y=RL().filter(function(x){return x.id==b.dataset.v})[0];if(!y)return;rlEd=y.id;rlPh=y.ph||"";if(document.activeElement)document.activeElement.blur();rlr();var fe=$("rle");if(fe){fe.scrollIntoView({block:"center"});try{fe.focus({preventScroll:true})}catch(x){}}return}
+if(a=="cn"){rlEd="";rlPh="";if(document.activeElement)document.activeElement.blur();rlr();return}
 if(a=="ph"){$("rlf").click();return}
 if(a=="add"){var x={id:"r"+Date.now().toString(36),d:$("rld").value||today,eq:$("rle").value.trim(),h:$("rlh").value.replace(",",".").trim(),pr:$("rlp").value.trim(),cs:$("rlc").value.trim(),fx:$("rlx").value.trim()};
 if(!x.eq&&!x.pr){toast(L("Впиши хотя бы оборудование или что случилось","Enter at least the equipment or what happened","Впиши хоча б обладнання або що сталося"));return}if(!/^\d+(\.\d+)?$/.test(x.h))x.h="";if(rlPh)x.ph=rlPh;
+var oE=rlEd&&RL().filter(function(z){return z.id==rlEd})[0];rlEd="";if(oE){x.id=oE.id;["d","eq","h","pr","cs","fx"].forEach(function(k){oE[k]=x[k]});if(x.ph)oE.ph=x.ph;else delete oE.ph;RL().sort(function(p,q){return p.d<q.d?1:p.d>q.d?-1:0});rlPh="";save();document.activeElement.blur();rlr();toast(L("Изменения сохранены","Changes saved","Зміни збережено"));return}
 RL().unshift(x);RL().sort(function(p,q){return p.d<q.d?1:p.d>q.d?-1:0});rlPh="";save();document.activeElement.blur();rlr();toast(L("Запись сохранена","Entry saved","Запис збережено"));return}
 if(a=="del"){if(!confirm(L("Удалить эту запись?","Delete this entry?","Видалити цей запис?")))return;st.rl=RL().filter(function(x){return x.id!=b.dataset.v});save();rlr();return}
 if(a=="more"){rlN+=10;rlr();return}
@@ -10563,27 +10567,28 @@ function apply(){var cnt={},vis={};Object.keys(P).forEach(function(k){var b=P[k]
 mn.addEventListener("click",function(e){var b=e.target.closest('[data-uxw="all"]');if(!b)return;var u=U();u.all=1;try{save()}catch(x){}apply()});
 /* первый запуск */
 var O=document.createElement("div");O.id="uxw";O.setAttribute("role","dialog");O.setAttribute("aria-modal","true");O.setAttribute("aria-label","Fac Modo");O.setAttribute("translate","no");document.body.appendChild(O);
-var step=1,selR=null,selI=null,nm="";
+var step=1,selR=null,selI=null,nm="",hw=false;/* hw — третий шаг «Как это работает» (nwb-js), только при первом запуске */
 function opt(a,on,cls){return'<button type="button" class="uxo" data-k="'+a[0]+'" data-g="'+cls+'" aria-pressed="'+on+'"><i aria-hidden="true">'+a[1]+'</i><span><b>'+a[2]+'</b><small>'+a[3]+'</small></span></button>'}
 function wr(){var u=U(),lg=(st.lang||"ru"),h='<div class="uxwi">';
- if(step==1){h+='<div class="uxwt"><small>'+L("ШАГ 1 ИЗ 2","STEP 1 OF 2","КРОК 1 З 2")+'</small><div class="uxwl">'+[["ru","RU"],["en","EN"],["uk","UA"]].map(function(x){return'<button type="button" data-lang="'+x[0]+'"'+(lg==x[0]?' class="cur"':'')+'>'+x[1]+'</button>'}).join("")+'</div></div>';
+ if(step==1){h+='<div class="uxwt"><small>'+L("ШАГ 1 ИЗ ","STEP 1 OF ","КРОК 1 З ")+(hw?3:2)+'</small><div class="uxwl">'+[["ru","RU"],["en","EN"],["uk","UA"]].map(function(x){return'<button type="button" data-lang="'+x[0]+'"'+(lg==x[0]?' class="cur"':'')+'>'+x[1]+'</button>'}).join("")+'</div></div>';
   if(!st.name)h+='<h2>'+L("Добро пожаловать в Fac Modo!","Welcome to Fac Modo!","Ласкаво просимо до Fac Modo!")+'</h2><p class="uxwn">'+L("Помощник моряка: вахта и отдых, документы, знания и досуг — всё работает без интернета.","A seafarer’s helper: watch and rest, documents, knowledge and leisure — all of it works offline.","Помічник моряка: вахта й відпочинок, документи, знання та дозвілля — усе працює без інтернету.")+'</p><input type="text" class="uxwnm" id="uxwnm" maxlength="30" autocomplete="given-name" placeholder="'+L("Как тебя зовут? (можно пропустить)","Your name (optional)","Як тебе звати? (можна пропустити)")+'" value="'+String(nm).replace(/[&"<]/g,function(c){return{"&":"&amp;",'"':"&quot;","<":"&lt;"}[c]})+'">';
   h+='<h2 class="uxwh">'+L("Кто ты на судне?","What is your job on board?","Хто ти на судні?")+'</h2><p class="uxwn">'+L("Покажем то, что нужно именно тебе. Остальное никуда не денется — оно в «Все разделы».","We will show what you need. Nothing disappears — everything else is in “All sections”.","Покажемо те, що потрібно саме тобі. Решта нікуди не зникне — вона в «Усі розділи».")+'</p>';
   h+='<div class="uxwr">'+ROLES.map(function(a){return opt(a,selR==a[0],"r")}).join("")+'</div>';
   h+='<div class="uxwf"><button type="button" class="uxwgo" data-uxw="next">'+L("Дальше","Next","Далі")+'</button><button type="button" class="uxwsk" data-uxw="skip">'+L("Пропустить — показать всё","Skip — show everything","Пропустити — показати все")+'</button></div>'}
- else{h+='<div class="uxwt"><button type="button" class="uxwb" data-uxw="back">‹ '+L("Назад","Back","Назад")+'</button><small>'+L("ШАГ 2 ИЗ 2","STEP 2 OF 2","КРОК 2 З 2")+'</small></div>';
+ else if(step==3&&hw){h+='<div class="uxwt"><button type="button" class="uxwb" data-uxw="back">‹ '+L("Назад","Back","Назад")+'</button><small>'+L("ШАГ 3 ИЗ 3","STEP 3 OF 3","КРОК 3 З 3")+'</small></div>'+window.nwbHow()+'<div class="uxwf"><button type="button" class="uxwgo" data-uxw="done">'+L("Понятно","Got it","Зрозуміло")+'</button></div>'}
+ else{h+='<div class="uxwt"><button type="button" class="uxwb" data-uxw="back">‹ '+L("Назад","Back","Назад")+'</button><small>'+L("ШАГ 2 ИЗ ","STEP 2 OF ","КРОК 2 З ")+(hw?3:2)+'</small></div>';
   h+='<h2>'+L("Что тебе интересно?","What are you interested in?","Що тобі цікаво?")+'</h2><p class="uxwn">'+L("Выбери сколько угодно. Поменять можно в любой момент: «Моя каюта» → «🎛️ Что показывать».","Pick as many as you like. You can change it any time: My cabin → “🎛️ What to show”.","Обери скільки завгодно. Змінити можна будь-коли: «Моя каюта» → «🎛️ Що показувати».")+'</p>';
   h+='<div class="uxwg">'+INT.map(function(a){return opt(a,has(selI,a[0]),"i")}).join("")+'</div>';
   h+='<p class="uxwc">'+L("Квесты дня, вахта и сон, часы отдыха, документы и профиль видны всегда — это основа приложения.","Daily quests, watch and sleep, rest hours, documents and your profile are always shown — they are the core of the app.","Квести дня, вахта й сон, години відпочинку, документи й профіль видно завжди — це основа застосунку.")+'</p>';
-  h+='<div class="uxwf"><button type="button" class="uxwgo" data-uxw="done">'+L("Готово","Done","Готово")+'</button></div>'}
+  h+='<div class="uxwf"><button type="button" class="uxwgo" data-uxw="'+(hw?"how":"done")+'">'+(hw?L("Дальше","Next","Далі"):L("Готово","Done","Готово"))+'</button></div>'}
  O.innerHTML=h+'</div>'}
-function wOpen(){var u=U();step=1;selR=u.r||null;selI=(u.i||["work","home","rest"]).slice();wr();O.classList.add("on");document.documentElement.classList.add("uxwo");O.scrollTop=0}
+function wOpen(){var u=U();step=1;hw=!u.ob&&typeof window.nwbHow=="function";selR=u.r||null;selI=(u.i||["work","home","rest"]).slice();wr();O.classList.add("on");document.documentElement.classList.add("uxwo");O.scrollTop=0}
 function wClose(){O.classList.remove("on");document.documentElement.classList.remove("uxwo")}
 O.addEventListener("input",function(e){if(e.target.id=="uxwnm")nm=e.target.value});
 function setName(){var n=String(nm||"").trim();if(n)st.name=n;else if(!st.name)st.skipOb=1;try{if(typeof hud=="function"&&typeof calc=="function")hud(calc())}catch(x){}}
 O.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.dataset.lang)return;var u=U();
  if(b.dataset.g=="r"){selR=b.dataset.k;wr()}else if(b.dataset.g=="i"){var i=selI.indexOf(b.dataset.k);if(i>=0)selI.splice(i,1);else selI.push(b.dataset.k);wr()}
- else if(b.dataset.uxw=="next"){step=2;wr();O.scrollTop=0}else if(b.dataset.uxw=="back"){step=1;wr()}
+ else if(b.dataset.uxw=="next"){step=2;wr();O.scrollTop=0}else if(b.dataset.uxw=="how"){step=3;wr();O.scrollTop=0}else if(b.dataset.uxw=="back"){step=step==3?2:1;wr()}
  else if(b.dataset.uxw=="skip"){u.ob=1;u.all=1;if(!u.r)u.r="ot";setName();try{save()}catch(x){}wClose();apply();if(window.rtCard)rtCard()}
  else if(b.dataset.uxw=="done"){var nr=selR||"ot",ch=u.r!=nr;u.r=nr;u.i=selI.slice();u.ob=1;u.all=0;if(ch&&!u.pu)delete u.p;setName();try{save()}catch(x){}if(window.fmProfFromRole)try{fmProfFromRole(nr)}catch(x){}wClose();apply();if(window.rtCard)rtCard();var n=document.querySelector('#nav [data-n="today"]');if(n)n.click();scrollTo(0,0)}});
 window.uxWizard=wOpen;window.uxApply=apply;window.uxShow=show;
@@ -10907,7 +10912,7 @@ function nat(){return typeof dcNP=="function"&&dcNP()}
 /* --- визиты: «с возвращением» и итоги недели --- */
 var seen=localStorage.getItem("fm_seen")||"",gap=seen?days(seen,today):0;if(gap>=3)W("fm_back",today);var back=localStorage.getItem("fm_back")==today;W("fm_seen",today);document.addEventListener("fmday",function(){back=localStorage.getItem("fm_back")==today});
 /* --- первые шаги --- */
-window.rtCard=function(){card()};
+window.rtCard=function(){card()};window.rtSteps=function(){return steps()};
 function steps(){var c=calc(),w=st.wch||{},o=[
  ["wch","⚓",L("Выбери график вахты","Choose your watch rota","Обери графік вахти"),!!w.p],
  ["hfm","🏠",L("Укажи дату возвращения домой","Set your date home","Вкажи дату повернення додому"),!!(st.fam&&/^\d{4}-\d\d-\d\d$/.test(st.fam.d||""))],
@@ -13990,6 +13995,147 @@ function gvwr(){var q=window.gvProg?gvProg():[0,10],n=q[0]||0,m=q[1]||10,x;
  x=Math.round(Math.min(n,m)/m*100)+"%";if(f.style.width!=x)f.style.width=x}
 window.gvwr=gvwr;gvwr();
 if(typeof save=="function"){var o=save;save=function(){var r=o.apply(this,arguments);try{gvwr()}catch(e){}return r}}});
+</script>
+<style id="nwb-css">/* Новичку понятнее (блок nwb-js): шаг мастера «Как это работает», «Что сделать сейчас» в «Сегодня», пример резюме, воронка откликов, категории в редакторе расписания, уведомление в окне вверху */
+#uxw .nwbh h2{margin:0}#uxw .nwbf{margin:0;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+#uxw .nwbf svg{display:block;width:100%;height:auto}
+#uxw .nwbc{min-height:4.4em;margin:2px 2px 0;font-size:15px;line-height:1.45}
+#uxw .nwbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px}#uxw .nwbs small{flex:1 0 100%;color:var(--mute);font-weight:700;letter-spacing:.04em}
+#uxw .nwbs button{min-height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+#uxw .nwbs button:disabled{opacity:.4;cursor:default}#uxw .nwbs button[data-nwbs="1"]{border-color:var(--acc);color:var(--acc)}
+.nwbfg{--nwr:#e5484d}.nwbfg .t{fill:var(--ink);font-size:13.5px;font-weight:700}.nwbfg .m{fill:var(--mute);font-size:12.5px}.nwbfg .x{fill:var(--xp);font-weight:800}.nwbfg .r{fill:var(--nwr);font-weight:800}.nwbfg .o{fill:var(--ok);font-weight:800}
+.nwbfg .bx{fill:var(--bg);stroke:var(--line)}.nwbfg .ck{fill:none;stroke:var(--line);stroke-width:2}.nwbfg .ln{stroke:var(--line);stroke-width:2;fill:none}
+.nwbfg .a{animation:nwbIn .55s ease both;transform-box:fill-box;transform-origin:center}.nwbfg .up{animation:nwbUp 1.1s ease both;transform-box:fill-box}
+.nwbfg .w{animation:nwbW 1.4s ease both;transform-box:fill-box;transform-origin:left center}
+@keyframes nwbIn{from{opacity:0;transform:translateY(8px) scale(.92)}}@keyframes nwbUp{from{opacity:0;transform:translateY(26px)}}@keyframes nwbW{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.nwbfg .a,.nwbfg .up,.nwbfg .w{animation:none}}
+/* «Что сделать сейчас»: пока не пройдены «Первые шаги», остальное в «Сегодня» свёрнуто */
+#tdy.nwbcl>:not(h3):not(#rtx){display:none!important}#tdy.nwbcl #rtx>:not(.nwbn){display:none!important}
+#rtx .nwbn .nwbgo{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;margin:8px 0 0;padding:8px 12px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc,#0e1424);font:inherit;font-size:16px;font-weight:800;text-align:left;cursor:pointer}
+#rtx .nwbn .nwbgo i{font-style:normal;font-size:22px}#rtx .nwbn small{display:block;color:var(--mute);font-size:13px}
+#rtx .nwbn .nwbtg{display:block;width:100%;min-height:42px;margin:8px 0 0;border-radius:12px;border:1px dashed var(--line);background:transparent;color:var(--acc);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+/* резюме: кнопка примера; отклики: воронка */
+#rz .nwbrz{margin:6px 0}
+#ap .nwbap{margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+#ap .nwbap b.h{display:block;margin-bottom:6px;font-size:14.5px}#ap .nwbap .poel{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:99px;background:var(--acc);color:#0e1424;font-size:12px;font-weight:800}
+#ap .nwbr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 2.2em;align-items:center;gap:8px;margin:5px 0;font-size:13.5px}
+#ap .nwbr div{height:14px;border-radius:7px;background:var(--line);overflow:hidden}#ap .nwbr i{display:block;height:100%;width:0;border-radius:7px;transition:width .7s ease}
+#ap .nwbr span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ap .nwbr b{text-align:right}#ap .nwbap p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){#ap .nwbr i{transition:none}}
+/* редактор расписания: что значат категории */
+#ed .nwbk{margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg)}
+#ed .nwbk>summary{display:flex;align-items:center;gap:8px;min-height:42px;cursor:pointer;font-weight:700;color:var(--acc);list-style:none}#ed .nwbk>summary::-webkit-details-marker{display:none}
+#ed .nwbk>summary b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--onacc,#0e1424);font-size:15px}
+#ed .nwbk ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}#ed .nwbk li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:start;font-size:13.5px;line-height:1.4;padding:0;border:0;background:none}
+#ed .nwbk li i{width:12px;height:12px;margin-top:4px;border-radius:50%}#ed .nwbk li small{color:var(--xp);font-weight:800;white-space:nowrap}#ed .nwbk p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+/* уведомление «Новый раздел: +5 XP» в открытом окне — вверху слева, не закрывает кнопки внизу и «Закрыть» справа */
+html:has(#fmm.on) #toast{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;left:12px;right:auto;max-width:calc(100vw - 150px);white-space:normal;text-align:left;transform:translate(0,-30px)}
+html:has(#fmm.on) #toast.show{transform:translate(0,0)}
+</style>
+<script id="nwb-js">/* Новичку понятнее (решение Кости 30.11.2026: без новых функций, только понятнее). Тексты — fmL(ru,en,uk), translate="no".
+ 1) Мастер #uxw (ux2-js): третий шаг «Как это работает» только при первом запуске — window.nwbHow() даёт разметку, живая схема по шагам (S: квест → XP → уровень → штраф −50 % в полночь → тяжёлый день → штрафы с завтра), кнопки data-nwbs.
+ 2) «Сегодня»: пока не пройдены «Первые шаги» (window.rtSteps из ret-js, st.ret.f/sh), первой карточкой в #rtx (window.RTX) — «👉 Что сделать сейчас» (одно действие), остальное свёрнуто (#tdy.nwbcl), «Показать всё» — fm_nwbt.
+ 3) «Курс на берег»: пока человек сам не выбрал направление (st.shore.u), направление идёт за должностью: na → «Порт и VTS», me → «Сервис-инженер», el → «Умный дом» (обёртка fmSetProf).
+ 4) Резюме #rz: «📋 Заполнить примером» (EXR — пример анкеты по должности pf() на языке резюме); отклики #ap: воронка «отправил → ответили → собеседование → оффер · отказ» с подсчётом, пустой — пример.
+ 5) Редактор расписания #ed: «?» — что значат категории (CAT: навык и XP). 6) Уведомление в открытом окне — вверху слева (nwb-css). Правка записей журнала ремонтов — в fm4-js (rlEd). */
+(function(){var L=function(r,e,u){return window.fmL?fmL(r,e,u):r};
+/* ---------- 1. «Как это работает» ---------- */
+var S=[
+ [L("Квест — дело из распорядка дня: время, название, категория.","A quest is a task from your daily routine: time, name, category.","Квест — справа з розпорядку дня: час, назва, категорія."),
+  function(){return q(14,L("07:00 Зарядка","07:00 Exercise","07:00 Зарядка"),L("Сила","Strength","Сила"),0,0)+q(52,L("12:00 Английский","12:00 English","12:00 Англійська"),L("Язык","Language","Мова"),0,.25)+q(90,L("20:00 Чтение","20:00 Reading","20:00 Читання"),L("Кругозор","Outlook","Кругозір"),0,.5)}],
+ [L("Сделал — отметь галочку и получи XP. Сколько — зависит от категории квеста.","Done it — tick it off and get XP. How much depends on the quest’s category.","Зробив — відміть галочку й отримай XP. Скільки — залежить від категорії квесту."),
+  function(){return q(20,L("07:00 Зарядка","07:00 Exercise","07:00 Зарядка"),L("Сила","Strength","Сила"),1,0)+'<text class="t x up" x="150" y="98" text-anchor="middle" style="animation-delay:.5s;font-size:22px">+60 XP</text>'}],
+ [L("XP копятся — растёт уровень, звание и награды.","XP adds up — your level, rank and rewards grow.","XP накопичуються — росте рівень, звання й нагороди."),
+  function(){return'<text class="t" x="20" y="44">'+L("Ур. 1","Lv 1","Рів. 1")+'</text><text class="t" x="280" y="44" text-anchor="end">'+L("Ур. 2","Lv 2","Рів. 2")+'</text><rect class="bx" x="20" y="54" width="260" height="18" rx="9"/><rect class="w" x="20" y="54" width="260" height="18" rx="9" style="fill:var(--xp)"/>'+
+   '<text class="t o a" x="150" y="104" text-anchor="middle" style="animation-delay:1.3s;font-size:17px">🎉 '+L("Новый уровень!","New level!","Новий рівень!")+'</text>'}],
+ [L("Не отметил квест до полуночи — штраф: минус половина его XP. Квест на 60 XP → −30 XP.","Didn’t tick a quest by midnight — a penalty: minus half its XP. A 60 XP quest → −30 XP.","Не відмітив квест до півночі — штраф: мінус половина його XP. Квест на 60 XP → −30 XP."),
+  function(){return q(14,L("07:00 Зарядка","07:00 Exercise","07:00 Зарядка"),L("Сила","Strength","Сила"),0,0)+'<text class="t a" x="76" y="96" text-anchor="middle" style="animation-delay:.3s;font-size:20px">🕛 00:00</text><text class="t r up" x="214" y="98" text-anchor="middle" style="animation-delay:.8s;font-size:22px">−30 XP</text>'}],
+ [L("Тяжёлый день — кнопка в «Квестах дня»: сегодня без штрафов. Не больше 2 раз в неделю (Пн–Вс).","Hard day — a button in “Daily quests”: no penalties today. At most twice a week (Mon–Sun).","Важкий день — кнопка в «Квестах дня»: сьогодні без штрафів. Не більше 2 разів на тиждень (Пн–Нд)."),
+  function(){var D=[L("Пн","Mo","Пн"),L("Вт","Tu","Вт"),L("Ср","We","Ср"),L("Чт","Th","Чт"),L("Пт","Fr","Пт"),L("Сб","Sa","Сб"),L("Вс","Su","Нд")],h="";
+   D.forEach(function(d,i){var x=30+i*40,on=i==2||i==5;h+='<circle class="'+(on?"a":"")+'" cx="'+x+'" cy="58" r="16" style="fill:'+(on?"var(--acc)":"var(--bg)")+';stroke:var(--line);animation-delay:'+(on?(i==2?.3:.8):0)+'s"/>'+(on?'<text class="a" x="'+x+'" y="64" text-anchor="middle" style="font-size:16px;animation-delay:'+(i==2?.3:.8)+'s">🛡</text>':'')+'<text class="m" x="'+x+'" y="96" text-anchor="middle">'+d+'</text>'});
+   return h+'<text class="t" x="150" y="24" text-anchor="middle">'+L("2 тяжёлых дня в неделю","2 hard days a week","2 важкі дні на тиждень")+'</text>'}],
+ [L("Сегодня осваивайся спокойно: штрафы начнутся только со следующего дня.","Take it easy today: penalties start only from tomorrow.","Сьогодні освоюйся спокійно: штрафи почнуться лише з наступного дня."),
+  function(){return'<rect class="bx a" x="18" y="22" width="124" height="80" rx="12" style="stroke:var(--ok)"/><text class="t" x="80" y="50" text-anchor="middle">'+L("Сегодня","Today","Сьогодні")+'</text><text class="o" x="80" y="80" text-anchor="middle" style="font-size:13.5px">'+L("без штрафов","no penalties","без штрафів")+'</text>'+
+   '<rect class="bx a" x="158" y="22" width="124" height="80" rx="12" style="animation-delay:.5s"/><text class="t a" x="220" y="50" text-anchor="middle" style="animation-delay:.5s">'+L("Завтра","Tomorrow","Завтра")+'</text><text class="m a" x="220" y="80" text-anchor="middle" style="animation-delay:.5s">'+L("штрафы включатся","penalties on","штрафи ввімкнуться")+'</text>'}]];
+function q(y,n,c,ok,dl){var d='style="animation-delay:'+dl+'s"';return'<g class="a" '+d+'><rect class="bx" x="14" y="'+y+'" width="272" height="30" rx="9"/><rect x="24" y="'+(y+7)+'" width="16" height="16" rx="4" style="fill:'+(ok?"var(--ok)":"none")+';stroke:'+(ok?"var(--ok)":"var(--line)")+';stroke-width:2"/>'+
+ (ok?'<text class="a" x="32" y="'+(y+20)+'" text-anchor="middle" style="fill:#0e1424;font-size:13px;font-weight:800;animation-delay:.2s">✓</text>':'')+'<text class="t" x="50" y="'+(y+20)+'">'+n+'</text><text class="m" x="278" y="'+(y+20)+'" text-anchor="end">'+c+'</text></g>'}
+var si=0;
+function fig(i){return'<svg class="nwbfg" viewBox="0 0 300 120" role="img" aria-label="'+String(S[i][0]).replace(/"/g,"&quot;")+'">'+S[i][1]()+'</svg>'}
+function nav(){return'<small>'+L("ШАГ СХЕМЫ ","PART ","КРОК СХЕМИ ")+(si+1)+' / '+S.length+'</small><button type="button" data-nwbs="-1"'+(si?'':' disabled')+'>◀ '+L("Назад","Back","Назад")+'</button><button type="button" data-nwbs="1"'+(si<S.length-1?'':' disabled')+'>'+L("Вперёд","Next","Вперед")+' ▶</button><button type="button" data-nwbs="0">↺ '+L("Сначала","Restart","Спочатку")+'</button>'}
+window.nwbHow=function(){si=0;return'<div class="nwbh"><h2>'+L("Как это работает","How it works","Як це працює")+'</h2></div><div class="nwbf" id="nwbfg">'+fig(0)+'</div><p class="nwbc" id="nwbcp" aria-live="polite">'+S[0][0]+'</p><div class="nwbs" id="nwbsn">'+nav()+'</div>'};
+function goS(k){si=k<0?Math.max(0,si-1):k>0?Math.min(S.length-1,si+1):0;var c=document.getElementById("nwbcp"),f=document.getElementById("nwbfg"),n=document.getElementById("nwbsn");if(c)c.textContent=S[si][0];if(n)n.innerHTML=nav();if(f)f.innerHTML=fig(si)}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-nwbs]");if(b){e.stopPropagation();goS(+b.dataset.nwbs)}},true);
+window.NWBTEST={steps:function(){return S.length},go:goS,cur:function(){return si}};
+document.addEventListener("DOMContentLoaded",function(){var P=window.uxP||{};
+/* ---------- 2. «Что сделать сейчас» ---------- */
+var WHY={wch:L("Квесты, сон и напоминания подстроятся под твою вахту.","Quests, sleep and reminders will fit your watch.","Квести, сон і нагадування підлаштуються під твою вахту."),
+ hfm:L("Появится счётчик «До дома». Дата одна для всех разделов.","A “Days to home” counter appears. One date for all sections.","З’явиться лічильник «До дому». Дата одна для всіх розділів."),
+ "#days":L("Открой квесты дня и отметь то, что уже сделал: за каждый — XP.","Open the daily quests and tick what you’ve done: XP for each.","Відкрий квести дня й відміть те, що вже зробив: за кожен — XP."),
+ dc:L("Приложение заранее напомнит, когда срок подходит к концу.","The app will remind you before it expires.","Застосунок заздалегідь нагадає, коли строк спливає."),
+ mt2:L("Шахматная задача на 2 хода: до +30 XP.","A mate-in-2 chess puzzle: up to +30 XP.","Шахова задача на 2 ходи: до +30 XP.")};
+function opn(){try{return localStorage.getItem("fm_nwbt")=="1"}catch(e){return false}}
+function nwbNow(){var t=document.getElementById("tdy"),r=st.ret||{},Sx=window.rtSteps?rtSteps():[],u=Sx.filter(function(z){return!z[3]}),on=!r.f&&!r.sh&&u.length>0&&Sx.length>0;
+ if(t)t.classList.toggle("nwbcl",on&&!opn());if(!on)return"";var z=u[0],n=Sx.length-u.length;
+ return'<div class="rtc hi nwbn"><b class="rtt">👉 '+L("Что сделать сейчас","What to do now","Що зробити зараз")+'</b><small>'+L("Шаг ","Step ","Крок ")+(n+1)+' / '+Sx.length+' · '+L("за все шаги +50 XP","+50 XP for all steps","за всі кроки +50 XP")+'</small>'+
+  '<button type="button" class="nwbgo" data-rt="go" data-k="'+esc(z[0])+'"><i>'+z[1]+'</i><span>'+esc(z[2])+'</span></button><p style="margin:6px 0 0">'+esc(WHY[z[0]]||"")+'</p>'+
+  '<button type="button" class="nwbtg" data-nwb="tdy">'+(opn()?L("Свернуть остальное ▴","Hide the rest ▴","Згорнути решту ▴"):L("Показать всё на сегодня ▾","Show everything for today ▾","Показати все на сьогодні ▾"))+'</button></div>'}
+(window.RTX=window.RTX||[]).unshift(nwbNow);
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-nwb="tdy"]');if(!b)return;try{localStorage.setItem("fm_nwbt",opn()?"0":"1")}catch(x){}if(window.rtCard)rtCard()});
+if(window.rtCard)rtCard();
+/* ---------- 3. «Курс на берег» — направление по должности, пока человек сам не выбрал ---------- */
+var PATH={na:5,me:4,el:0};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('[data-x="path"]');if(b&&typeof shs=="function")shs().u=1},true);
+if(typeof window.fmSetProf=="function"){var oSP=window.fmSetProf;window.fmSetProf=function(p,ex){var s=typeof shs=="function"?shs():null,keep=s&&s.u?s.p:null,auto=s&&!s.u&&(s.p==null||s.p==0||s.p==4||s.p==5);
+ if(auto&&PATH[p]!=null&&typeof SK!="undefined"&&SK[PATH[p]])s.p=PATH[p];var r=oSP.apply(this,arguments);
+ if(keep!=null&&shs().p!=keep){shs().p=keep;try{save()}catch(x){}if(typeof render=="function")render()}return r}}
+/* ---------- 4а. Резюме: «📋 Заполнить примером» ---------- */
+var EXR={
+ ru:{nm:"Иван Петров",ci:"Батуми, Грузия",sh:"Контейнеровоз, 50 000 DWT, MAN B&W, флаг Мальты",u:"Морская академия",x:"Готов к контрактам 4–6 месяцев. Визы США C1/D, водительские права кат. B.",
+  el:["Электромеханик (ETO)",["Обслуживал 3 дизель-генератора по 1 200 кВт и ГРЩ 440 В","Нашёл и устранил больше 40 неисправностей автоматики и сигнализации за контракт","Вёл планово-предупредительное обслуживание в AMOS: 120 заданий в месяц без просрочек","Подготовил судно к 2 проверкам PSC без замечаний по электрической части"],"Судовой электромеханик, диплом инженера"],
+  me:["Второй механик",["Обслуживал главный двигатель MAN B&W 6S60MC-C, 11 000 кВт, и 3 дизель-генератора","Нёс вахту в машинном отделении, в том числе в режиме UMS","Перебрал 2 сепаратора своими силами и сэкономил компании 15 000 USD","Снизил расход цилиндрового масла на 8 % настройкой лубрикаторов"],"Эксплуатация судовых энергетических установок, диплом инженера-механика"],
+  na:["Второй помощник капитана",["Нёс ходовую вахту на контейнеровозе 50 000 DWT в Средиземном и Северном морях","Готовил планы перехода в ECDIS и корректировал карты: 30 переходов за контракт","Руководил грузовыми операциями: до 2 000 TEU за рейс, контроль остойчивости и крепления","Подготовил судно к 3 проверкам PSC и аудиту ISM без замечаний"],"Судовождение, диплом инженера-судоводителя"]},
+ en:{nm:"Ivan Petrov",ci:"Batumi, Georgia",sh:"Container ship, 50,000 DWT, MAN B&W, Malta flag",u:"Maritime Academy",x:"Available for 4–6 month contracts. US C1/D visa, driving licence (B).",
+  el:["Electro-Technical Officer (ETO)",["Maintained 3 diesel generators of 1,200 kW each and the 440 V main switchboard","Found and fixed over 40 automation and alarm faults during one contract","Ran planned maintenance in AMOS: 120 jobs a month with nothing overdue","Prepared the vessel for 2 PSC inspections with no electrical deficiencies"],"Electro-technical officer, engineering degree"],
+  me:["Second Engineer",["Maintained the MAN B&W 6S60MC-C main engine, 11,000 kW, and 3 diesel generators","Kept engine room watches, including UMS operation","Overhauled 2 purifiers in-house, saving the company 15,000 USD","Cut cylinder oil consumption by 8% by tuning the lubricators"],"Marine engineering, engineer’s degree"],
+  na:["Second Officer",["Kept navigational watches on a 50,000 DWT container ship in the Mediterranean and North Sea","Prepared passage plans in ECDIS and kept charts corrected: 30 passages per contract","Supervised cargo operations: up to 2,000 TEU per voyage, stability and lashing control","Prepared the vessel for 3 PSC inspections and an ISM audit with no deficiencies"],"Navigation, deck officer’s degree"]},
+ uk:{nm:"Іван Петренко",ci:"Батумі, Грузія",sh:"Контейнеровоз, 50 000 DWT, MAN B&W, прапор Мальти",u:"Морська академія",x:"Готовий до контрактів 4–6 місяців. Візи США C1/D, водійське посвідчення кат. B.",
+  el:["Електромеханік (ETO)",["Обслуговував 3 дизель-генератори по 1 200 кВт і ГРЩ 440 В","Знайшов і усунув понад 40 несправностей автоматики й сигналізації за контракт","Вів планово-попереджувальне обслуговування в AMOS: 120 завдань на місяць без прострочень","Підготував судно до 2 перевірок PSC без зауважень з електричної частини"],"Судновий електромеханік, диплом інженера"],
+  me:["Другий механік",["Обслуговував головний двигун MAN B&W 6S60MC-C, 11 000 кВт, і 3 дизель-генератори","Ніс вахту в машинному відділенні, зокрема в режимі UMS","Перебрав 2 сепаратори власними силами й заощадив компанії 15 000 USD","Знизив витрату циліндрової оливи на 8 % налаштуванням лубрикаторів"],"Експлуатація суднових енергетичних установок, диплом інженера-механіка"],
+  na:["Другий помічник капітана",["Ніс ходову вахту на контейнеровозі 50 000 DWT у Середземному та Північному морях","Готував плани переходу в ECDIS і коригував карти: 30 переходів за контракт","Керував вантажними операціями: до 2 000 TEU за рейс, контроль остійності й кріплення","Підготував судно до 3 перевірок PSC і аудиту ISM без зауважень"],"Судноводіння, диплом інженера-судноводія"]}};
+function rzEx(){var v=st.cv;if(!v||!v.v||typeof RZT=="undefined"||typeof RZC=="undefined")return false;var lg=EXR[v.lang]?v.lang:"ru",E=EXR[lg],t=RZT[lg],r=typeof pf=="function"?pf():"el";if(!E[r])r="el";var R=E[r];
+ var used=(v.exp||[]).some(function(e){return Object.keys(e).some(function(k){return String(e[k]||"").trim()})})||(v.sk||[]).length||(v.cert||[]).length;
+ if(used&&!confirm(L("Заменить анкету резюме примером? Твои записи в ней сотрутся.","Replace your CV form with the example? Your entries in it will be erased.","Замінити анкету резюме прикладом? Твої записи в ній зітруться.")))return false;
+ v.name=E.nm;v.title=t[v.goal=="shore"?"tis":"ti"][r]||R[0];v.city=E.ci;v.phone="+995 555 123 456";v.email="ivan.petrov@example.com";v.link="";v.yrs="7";
+ v.exp=[{pos:R[0],co:"Blue Wave Shipping",ship:E.sh,from:"03.2022",to:"",b:R[1].join("\n")}];v.sk=t.sk[r].slice(0,7).concat(t.sk.all.slice(0,2));
+ v.cert=RZC[r].slice(0,2).concat(RZC.all.slice(0,4)).map(function(n){return{n:n,d:""}});v.edu=[{s:R[2],u:E.u,y:"2010–2015"}];
+ v.lng=[{n:t.ln[lg=="uk"?2:0],l:"nat"},{n:t.ln[1],l:"B2"}];v.x=E.x;v.sumA=1;v.sum="";try{save()}catch(e){}
+ var a=document.querySelector('#rz [data-rb="auto"]');if(a)a.click();else if(window.rzr)rzr();
+ toast("📋 "+L("Это пример. Замени имя, контакты и опыт своими данными.","This is an example. Replace the name, contacts and experience with your own.","Це приклад. Заміни ім’я, контакти й досвід своїми даними."));return true}
+function rzBtn(){var z=document.getElementById("rz");if(!z||z.querySelector(".nwbrz"))return;var q=z.querySelector("#rzbq");if(!q)return;var d=document.createElement("div");d.className="add nwbrz";d.setAttribute("translate","no");
+ d.innerHTML='<button type="button" class="alt" data-nwb="rzex">📋 '+L("Заполнить примером","Fill in an example","Заповнити прикладом")+'</button>';q.parentNode.insertBefore(d,q)}
+var rz=document.getElementById("rz");if(rz){new MutationObserver(rzBtn).observe(rz,{childList:true});rzBtn();rz.addEventListener("click",function(e){if(e.target.closest('[data-nwb="rzex"]'))rzEx()})}
+/* ---------- 4б. Отклики: воронка ---------- */
+function apF(){var A=st.ap||[],ex=!A.length,c=ex?[12,5,2,1,3]:[A.length,A.filter(function(a){return a.s>=1}).length,A.filter(function(a){return a.s==2||a.s==3}).length,A.filter(function(a){return a.s==3}).length,A.filter(function(a){return a.s==4}).length];
+ var N=[L("📤 Отправил","📤 Sent","📤 Надіслав"),L("💬 Ответили","💬 Replied","💬 Відповіли"),L("🤝 Собеседование","🤝 Interview","🤝 Співбесіда"),L("🎉 Оффер","🎉 Offer","🎉 Офер"),L("✖ Отказ","✖ Rejected","✖ Відмова")],C=["var(--acc)","var(--acc)","var(--xp)","var(--ok)","#e5484d"];
+ return{k:c.join(","),h:'<b class="h">'+(ex?'<span class="poel">'+L("ПРИМЕР","EXAMPLE","ПРИКЛАД")+'</span>':'')+L("Воронка откликов","Application funnel","Воронка відгуків")+'</b>'+c.map(function(n,i){return'<div class="nwbr"><span>'+N[i]+'</span><div><i data-w="'+(c[0]?Math.round(n/c[0]*100):0)+'" style="background:'+C[i]+'"></i></div><b>'+n+'</b></div>'}).join("")+
+  '<p>'+(ex?L("Обычно на 10 отправленных резюме отвечают 3–5. Не жди одного ответа — отправляй дальше.","Usually 3–5 out of 10 CVs get a reply. Don’t wait for one answer — keep sending.","Зазвичай на 10 надісланих резюме відповідають 3–5. Не чекай однієї відповіді — надсилай далі."):
+   L("Меняй статус у отклика — воронка пересчитается сама.","Change an application’s status — the funnel recounts itself.","Змінюй статус відгуку — воронка перерахується сама."))+'</p>'}}
+function apBox(){var a=document.getElementById("ap");if(!a||!a.firstChild)return;var f=apF(),x=a.querySelector(".nwbap");if(x&&x.dataset.k==f.k)return;if(!x){x=document.createElement("div");x.className="nwbap";x.setAttribute("translate","no");var n=a.querySelector(":scope>p.note")||a.querySelector(":scope>h3");if(!n)return;n.parentNode.insertBefore(x,n.nextSibling)}
+ x.dataset.k=f.k;x.innerHTML=f.h;requestAnimationFrame(function(){requestAnimationFrame(function(){[].forEach.call(x.querySelectorAll("i[data-w]"),function(i){i.style.width=i.dataset.w+"%"})})})}
+var ap=document.getElementById("ap");if(ap){new MutationObserver(apBox).observe(ap,{childList:true});apBox();ap.addEventListener("change",function(e){if(e.target.matches("[data-aps]"))setTimeout(apBox,0)})}
+/* ---------- 5. Редактор расписания: что значат категории ---------- */
+var CK={work:[L("Воля","Will","Воля"),L("работа, вахта, трудные дела","work, watch, hard tasks","робота, вахта, важкі справи")],gym:[L("Сила","Strength","Сила"),L("зарядка, зал, спорт","exercise, gym, sport","зарядка, зал, спорт")],
+ eng:[L("Язык","Language","Мова"),L("английский и другие языки","English and other languages","англійська та інші мови")],study:[L("Интеллект","Intellect","Інтелект"),L("учёба, курсы, подготовка к экзамену","study, courses, exam prep","навчання, курси, підготовка до іспиту")],
+ rest:[L("Восстановление","Recovery","Відновлення"),L("сон, отдых, дыхание","sleep, rest, breathing","сон, відпочинок, дихання")],read:[L("Кругозор","Outlook","Кругозір"),L("чтение, книги, статьи","reading, books, articles","читання, книжки, статті")],
+ life:[L("Порядок","Order","Порядок"),L("быт: каюта, стирка, звонок домой","daily chores: cabin, laundry, calling home","побут: каюта, прання, дзвінок додому")]};
+var kOp=false;
+function edK(){var e=document.getElementById("ed");if(!e||typeof CAT=="undefined"||e.querySelector(".nwbk"))return;var er=e.querySelector("#er");if(!er)return;var d=document.createElement("details");d.className="nwbk";d.setAttribute("translate","no");d.open=kOp;
+ d.innerHTML='<summary><b aria-hidden="true">?</b>'+L("Что значат категории (Порядок, Воля…)","What the categories mean (Order, Will…)","Що означають категорії (Порядок, Воля…)")+'</summary><p>'+L("Категория — это навык, который растёт от квеста, и сколько XP он даёт. Не отметил до полуночи — минус половина этого XP.","A category is the skill the quest grows and how much XP it gives. Not ticked by midnight — minus half of that XP.","Категорія — це навичка, яка росте від квесту, і скільки XP він дає. Не відмітив до півночі — мінус половина цього XP.")+'</p><ul>'+
+ Object.keys(CAT).map(function(k){var c=CK[k]||[CAT[k][0],""];return'<li><i style="background:'+CAT[k][1]+'"></i><span><b>'+esc(c[0])+'</b>'+(c[1]?' — '+esc(c[1]):'')+'</span><small>+'+CAT[k][2]+' XP</small></li>'}).join("")+'</ul>';
+ d.addEventListener("toggle",function(){kOp=d.open});er.parentNode.insertBefore(d,er)}
+var ed=document.getElementById("ed");if(ed){new MutationObserver(edK).observe(ed,{childList:true});edK()}
+window.NWBTEST.now=nwbNow;window.NWBTEST.rzEx=rzEx;window.NWBTEST.apF=apF;
+})})();
 </script>
 <script id="and-js">/* Android: в приложении ссылки «скачать файл» (резервная копия, таблицы CSV, резюме PDF) не работают сами — сохраняем файл в «Документы/Fac Modo» */
 (function(){var C=window.Capacitor;if(!C||!C.getPlatform||C.getPlatform()!="android")return;
