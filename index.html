@@ -1768,6 +1768,474 @@ setTimeout(check,3000);
 document.addEventListener("visibilitychange",function(){if(document.hidden)return;if(pending){var tr=+L.getItem("fm-ota-try")||0;if(tr<2){L.setItem("fm-ota-try",tr+1);if(!fmOtaGo(pending))L.setItem("fm-ota-try",tr)}return}check()});
 })();
 </script>
+<style id="lbx-css">
+#lib .lbx{margin:8px 0 4px}
+#lib .lbx .art{margin:0 0 6px}
+#lib .lbxs{margin:0 0 8px}
+#lib .lbxt{margin:0 0 6px;font-size:14px;line-height:1.35;min-height:2.7em}
+#lib .lbxt b{color:var(--acc);margin-right:4px;white-space:nowrap}
+#lib .lbxb{display:flex;gap:6px}
+#lib .lbxb button{flex:1 1 0;min-height:40px;min-width:0;padding:6px 4px;margin:0;font-size:13.5px}
+</style>
+<script id="lbx-js">/* Схемы к статьям «Библиотеки знаний» тем «Механика» (me0–me9) и «Навигация» (na0–na9). Решение 30.11.2026: у этих тем не было ни одной схемы.
+ Вставляются в тот же IMGX (libimg рисует IMGX[тема+номер]()), подпись под схемой — m[1] (объект с toString → fmL на текущем языке), m[2] — поиск фото на Wikimedia.
+ Схема: def(ключ, {h высота viewBox (ширина 300), c подпись [ru,en,uk], q поиск фото, b() неподвижная часть, d(t мс, шаг) → живая часть, s [[ru,en,uk]…] шаги «▶ По шагам», st:1 — без анимации, rt — кадр для prefers-reduced-motion}).
+ Кадры идут только пока схема на экране (IntersectionObserver) и приложение не свёрнуто, ≈30 кадров/с; prefers-reduced-motion — один кадр rt. Кнопки шагов (data-lbxa) ловятся до обработчика #lib. Проверка: window.LBXTEST. */
+(function(){if(!window.IMGX)return;
+var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},LA=function(a){return L(a[0],a[1],a[2])},
+I="var(--ink)",M="var(--mute)",A="var(--acc)",X="var(--xp)",G="var(--gym)",O="var(--ok)",B="var(--bg)",K="var(--card)",N="var(--line)",
+SEA="rgba(76,195,255,.13)",WA="rgba(76,195,255,.5)",
+rd=Math.PI/180,r=function(v){return Math.round(v*10)/10},
+RM=function(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}},
+now=function(){return window.performance&&performance.now?performance.now():Date.now()},
+en=function(){return!!(window.st&&st.lang=="en")},
+nf=function(x,d){var s=(Math.round(x*Math.pow(10,d==null?1:d))/Math.pow(10,d==null?1:d)).toFixed(d==null?1:d);return en()?s:s.replace(".",",")},
+dg3=function(x){x=Math.round(((x%360)+360)%360)%360;return("00"+x).slice(-3)+"°"},
+cl=function(v,a,b){return Math.max(a,Math.min(b,v))},sm=function(x){x=cl(x,0,1);return x*x*(3-2*x)};
+function q(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function T(x,y,t,c,a,s,w,o){return'<text x="'+r(x)+'" y="'+r(y)+'" text-anchor="'+(a||"middle")+'" style="fill:'+(c||I)+';font-size:'+(s||10)+'px'+(w?';font-weight:700':'')+(o!=null?';opacity:'+r(o*100)/100:'')+'">'+q(t)+'</text>'}
+function T2(x,y,t,c,a,s,w,lh){return String(t).split("|").map(function(z,i){return T(x,y+i*(lh||(s||10)*1.25),z,c,a,s,w)}).join("")}
+function Ln(x1,y1,x2,y2,c,w,d,o){return'<path d="M'+r(x1)+' '+r(y1)+'L'+r(x2)+' '+r(y2)+'" style="stroke:'+(c||I)+';stroke-width:'+(w||1.6)+';fill:none;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function P(d,s,f,w,x){return'<path d="'+d+'" style="fill:'+(f||"none")+';stroke:'+(s||"none")+';stroke-width:'+(w||1.6)+';stroke-linejoin:round;stroke-linecap:round'+(x||"")+'"/>'}
+function Rc(x,y,w,h,f,rx,s,sw,o){return'<rect x="'+r(x)+'" y="'+r(y)+'" width="'+r(w)+'" height="'+r(h)+'" rx="'+(rx||0)+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+(sw||1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function Ci(x,y,rr,f,s,sw,o){return'<circle cx="'+r(x)+'" cy="'+r(y)+'" r="'+r(Math.max(0,rr))+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+(sw||1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function Ar(x1,y1,x2,y2,c,w){var a=Math.atan2(y2-y1,x2-x1),h=function(d){return r(x2-6*Math.cos(a+d))+" "+r(y2-6*Math.sin(a+d))};return Ln(x1,y1,x2,y2,c,w)+'<path d="M'+r(x2)+' '+r(y2)+'L'+h(.45)+'L'+h(-.45)+'z" style="fill:'+(c||I)+'"/>'}
+function Bx(x,y,w,h,t1,t2,c,sw){return Rc(x,y,w,h,K,6,c||A,sw||1.3)+T(x+w/2,y+h/2+(t2?-1.5:3.5),t1,I,"middle",9.5)+(t2?T2(x+w/2,y+h/2+9.5,t2,M,"middle",8.5):"")}
+function pl(p,c,w,d,o){return'<path d="M'+p.map(function(z){return r(z[0])+" "+r(z[1])}).join("L")+'" style="fill:none;stroke:'+(c||I)+';stroke-width:'+(w||1.6)+';stroke-linejoin:round;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+o:'')+'"/>'}
+/* поток: пунктир бежит по линии (offset в px) */
+function fl(p,c,w,off){return pl(p,c,w||2.6,"5 7").replace('"/>',';stroke-dashoffset:'+r(-off)+'"/>')}
+/* точка на угле (по часовой от «вверх») */
+function pt(cx,cy,R,a){return[cx+R*Math.sin(a*rd),cy-R*Math.cos(a*rd)]}
+function arc(cx,cy,R,a0,a1){var p=pt(cx,cy,R,a0),e=pt(cx,cy,R,a1);return"M"+r(p[0])+" "+r(p[1])+"A"+R+" "+R+" 0 "+(Math.abs(a1-a0)>180?1:0)+" "+(a1>a0?1:0)+" "+r(e[0])+" "+r(e[1])}
+function wedge(cx,cy,R,a0,a1,f,s,o){return'<path d="M'+cx+" "+cy+"L"+arc(cx,cy,R,a0,a1).slice(1)+'Z" style="fill:'+f+';stroke:'+(s||"none")+';stroke-width:1'+(o!=null?';opacity:'+o:'')+'"/>'}
+/* судно сверху: нос по курсу a (° по часовой от вверх) */
+function hull(x,y,a,c,sc){sc=sc||1;var s=Math.sin(a*rd),co=Math.cos(a*rd);return'<path d="M'+[[0,-11],[4.5,-4],[4.5,9],[-4.5,9],[-4.5,-4]].map(function(p){var px=p[0]*sc,py=p[1]*sc;return r(x+px*co-py*s)+" "+r(y+px*s+py*co)}).join("L")+'z" style="fill:'+c+';stroke:var(--bg);stroke-width:1"/>'}
+function along(p,f){var i,seg=[],tot=0,d,s,k,a,b;for(i=1;i<p.length;i++){d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);seg.push(d);tot+=d}s=cl(f,0,1)*tot;
+for(i=0;i<seg.length;i++){if(s<=seg[i]||i==seg.length-1){k=seg[i]?cl(s/seg[i],0,1):0;a=p[i];b=p[i+1];return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,Math.atan2(b[0]-a[0],-(b[1]-a[1]))/rd,tot]}s-=seg[i]}}
+function dots(p,n,f,c,rr,o){var h="",i,z;for(i=0;i<n;i++){z=along(p,((f+i/n)%1+1)%1);h+=Ci(z[0],z[1],rr||2.4,c,null,null,o)}return h}
+/* волны звука/радио: кольца от точки */
+function rings(x,y,t,per,R,c,n){var h="",i,k;for(i=0;i<(n||3);i++){k=((t/per+i/(n||3))%1+1)%1;h+=Ci(x,y,6+k*R,"none",c,1.6,(1-k)*.85)}return h}
+
+var D={};
+function def(k,o){D[k]=o;IMGX[k]=[function(){return fig(k)},{toString:function(){return LA(o.c)}},o.q]}
+function t0(o){return RM()?(o.rt!=null?o.rt:1e9):0}
+function bt(a,t,dis){return'<button type="button" class="alt" data-lbxa="'+a+'"'+(dis?' disabled':'')+'>'+q(t)+'</button>'}
+function stx(o,i){return'<b>'+L("Шаг ","Step ","Крок ")+(i+1)+' / '+o.s.length+'</b> '+q(LA(o.s[i]))}
+function fig(k){var o=D[k],h=o.h||150;
+return'<div class="lbx" data-lbx="'+k+'" translate="no"><svg class="art" viewBox="0 0 300 '+h+'" role="img" aria-label="'+q(LA(o.c))+'"><rect width="300" height="'+h+'" rx="10" style="fill:var(--bg)"/>'+(o.b?o.b():"")+'<g class="lbxD">'+o.d(t0(o),0)+'</g></svg>'+
+(o.s?'<div class="lbxs"><p class="lbxt" aria-live="polite">'+stx(o,0)+'</p><div class="lbxb">'+bt("p",L("◀ Назад","◀ Back","◀ Назад"),1)+bt("n",L("Вперёд ▶","Next ▶","Далі ▶"))+bt("r",L("↺ Сначала","↺ Restart","↺ Спочатку"))+'</div></div>':'')+'</div>'}
+
+/* ================= МЕХАНИКА ================= */
+/* me0: двухтактный малооборотный дизель. Угол вала θ от ВМТ по часовой; кривошип 21, шатун 44, ось вала y=153 → крейцкопф 88…130, поршень 30…72, окна 60…70 */
+var ME0P=[[0,G,["Рабочий ход|газы толкают поршень вниз","Power stroke|gas pushes the piston down","Робочий хід|гази штовхають поршень униз"]],
+[110,M,["Выпуск|открылся клапан в крышке","Exhaust|the valve in the cover opens","Випуск|відкрився клапан у кришці"]],
+[140,A,["Продувка|воздух из окон гонит газы","Scavenging|port air drives gas out","Продування|повітря з вікон жене гази"]],
+[220,A,["Окна закрыты|клапан ещё выпускает","Ports closed|valve still open","Вікна закриті|клапан ще відкритий"]],
+[255,X,["Сжатие|воздух сильно нагревается","Compression|the air gets very hot","Стиснення|повітря дуже нагрівається"]],
+[355,G,["Впрыск|топливо загорается само","Injection|fuel ignites by itself","Впорскування|паливо займається само"]]];
+function me0ph(th){var i,p=ME0P[0];if(th>=355||th<20)return ME0P[5];for(i=0;i<5;i++)if(th>=ME0P[i][0])p=ME0P[i];return p}
+def("me0",{h:180,rt:2400,c:["Двухтактный малооборотный дизель: за один оборот вала — выпуск, продувка, сжатие, впрыск и рабочий ход","Two-stroke slow-speed diesel: exhaust, scavenging, compression, injection and power stroke in one revolution","Двотактний малообертовий дизель: за один оберт вала — випуск, продування, стиснення, впорскування і робочий хід"],
+q:"two-stroke crosshead diesel engine",
+b:function(){var h="";
+h+=Rc(14,52,18,26,"rgba(76,195,255,.18)",3,A,1)+Rc(88,52,10,26,"rgba(76,195,255,.18)",3,A,1)+Ar(2,65,12,65,A,1.4);
+h+=Ln(32,22,32,60,I,2.4)+Ln(32,70,32,84,I,2.4)+Ln(88,22,88,60,I,2.4)+Ln(88,70,88,84,I,2.4);
+h+=Rc(28,12,64,10,K,2,I,1.4)+P("M60 12V4H104",M,"none",5);
+h+=Ln(32,86,55,86,M,2)+Ln(65,86,88,86,M,2)+Rc(55,83,10,6,M,1);
+h+=Ln(50,90,50,138,M,1)+Ln(70,90,70,138,M,1)+Ci(60,153,21,"none",N,1,null)+Ci(60,153,4,M)+Ln(20,177,100,177,M,1.4);
+h+=T(98,20,L("клапан","valve","клапан"),M,"start",9)+T(102,68,L("окна","ports","вікна"),M,"start",9)+T(94,90,L("сальник","gland","сальник"),M,"start",9)+T(76,114,L("крейцкопф","crosshead","крейцкопф"),M,"start",9)+T(86,160,L("кривошип","crank","кривошип"),M,"start",9)+T(106,8,L("газы","gas","гази"),M,"start",8.5)+T(4,48,L("воздух","air","повітря"),A,"start",8.5);
+h+=Ci(232,62,36,K,N,1)+P(arc(232,62,30,110,255),M,"none",5)+P(arc(232,62,36,140,220),A,"none",5)+P(arc(232,62,36,355,380),G,"none",5)+T(232,21,L("ВМТ","TDC","ВМТ"),M,"middle",8.5)+T(232,110,L("НМТ","BDC","НМТ"),M,"middle",8.5);
+h+=T(232,174,L("1 оборот = 1 рабочий ход","1 revolution = 1 power stroke","1 оберт = 1 робочий хід"),M,"middle",9);
+return h},
+d:function(t){var th=((t/4800*360)%360+360)%360,s=Math.sin(th*rd),c=Math.cos(th*rd),pin=153-(21*c+Math.sqrt(44*44-21*21*s*s)),yp=pin-58,cx=60+21*s,cy=153-21*c,ph=me0ph(th),h="",ev=th>110&&th<255?Math.sin((th-110)/145*Math.PI):0,
+gas=(th>=355||th<110)?[G,.55-.3*cl(((th+5)%360)/115,0,1)]:th<140?[G,.18]:th<255?[A,.3]:[X,.15+.3*(th-255)/100];
+h+=Rc(33,22,54,Math.max(0,yp-22),gas[0],0,null,null,gas[1]);
+h+=P("M54 "+r(22+ev*7)+"H66L63 "+r(19+ev*7)+"H57Z",I,K,1.2)+Ln(60,13,60,19+ev*7,I,1.4);
+if(ev>.2)h+=Ar(60,10,60,4.5,G,1.6);
+if(yp>60){var op=cl((yp-60)/10,0,1);h+=Ar(30,65,40,58,A,1.6)+Ar(90,65,80,58,A,1.6);if(op>.5)h+=Ar(60,yp-6,60,Math.max(30,yp-24),A,1.4)}
+if(th>=355||th<20)h+=P("M40 23L52 40L46 42Z",X,X,1,";opacity:.9")+Ci(40,22,2.5,X);
+h+=Rc(34,yp,52,10,M,2,I,1)+Ln(34,yp+3,86,yp+3,B,1)+Ln(60,yp+10,60,pin,I,3)+Rc(52,pin-4,16,8,K,2,I,1.4)+Ln(60,pin,cx,cy,I,3.4)+Ln(60,153,cx,cy,M,6)+Ci(cx,cy,3,I);
+h+=Ln(232,62,232+30*s,62-30*c,ph[1],2.6)+Ci(232,62,3,ph[1])+T(232,67,Math.round(th)+"°",I,"middle",9);
+h+=T2(226,128,LA(ph[2]),ph[1],"middle",9.8,1,14);
+return h}});
+
+/* me1: сепаратор — центрифуга с пакетом тарелок; цикл 9 с: 7 с копится шлам, 1 с сброс */
+def("me1",{h:160,rt:6800,c:["Сепаратор: барабан крутится тысячи оборотов в минуту, вода и грязь уходят к стенке, чистое топливо — к центру","Separator: the bowl spins thousands of rpm, water and dirt go to the wall, clean fuel to the centre","Сепаратор: барабан крутиться тисячі обертів за хвилину, вода й бруд ідуть до стінки, чисте паливо — до центру"],
+q:"centrifugal separator disc stack",
+b:function(){var h=P("M136 26L86 60L72 92L90 118L140 128H160L210 118L228 92L214 60L164 26Z",I,K,1.8),i,y;
+for(i=0;i<6;i++){y=46+i*8;h+=Ln(136,y,98,y+17,M,1.4)+Ln(164,y,202,y+17,M,1.4)}
+h+=Rc(146,0,8,48,K,1,X,1.4)+Ln(150,128,150,148,I,3)+Rc(136,148,28,8,M,2);
+h+=T(8,12,L("грязное топливо","dirty fuel","брудне паливо"),X,"start",9)+T(8,24,L("подогрев ≈ 98 °C","heated ≈ 98 °C","підігрів ≈ 98 °C"),M,"start",8.5)+Ar(140,10,146,16,X,1.2);
+h+=T(292,12,L("чистое топливо","clean fuel","чисте паливо"),O,"end",9)+Ar(140,40,140,20,O,1.6)+Ar(160,40,160,20,O,1.6);
+h+=T(8,64,L("тарелки","discs","тарілки"),M,"start",9)+Ln(48,62,102,66,M,.8,"2 2");
+h+=T(292,80,L("вода и грязь —","water and dirt","вода і бруд —"),G,"end",9)+T(292,91,L("к стенке","to the wall","до стінки"),G,"end",9)+T(176,146,L("тысячи об/мин","thousands of rpm","тисячі об/хв"),M,"start",9);
+return h},
+d:function(t){var tc=(t%9000+9000)%9000,h="",i,k=0,sd,a,f,x,y,e,n=12,dis=tc>=7000&&tc<8000;
+for(i=0;i<n;i++){a=i*560;sd=i%2?1:-1;f=(tc-a)/1300;if(tc<a)continue;
+if(tc<7000){e=sm(f);var y0=50+(i%5)*8;x=150+sd*(16+e*(54-(i>>1)%3*3));y=y0+e*(92-y0+((i>>1)%3)*3-3);h+=Ci(x,y,2.4,G);if(f>=1)k++}
+else if(dis){e=(tc-7000)/1000;x=150+sd*(72+e*60);y=92+((i>>1)%3)*3+e*10;h+=Ci(x,y,2.4,G,null,null,1-e)}}
+if(!dis&&tc<7000){var th=Math.min(6,k*.6);h+=P("M"+r(72+0)+" 92Q76 100 82 108",G,"none",th,";opacity:.6")+P("M228 92Q224 100 218 108",G,"none",th,";opacity:.6")}
+if(dis)h+=T(150,112,L("сброс шлама","sludge discharge","скидання шламу"),G,"middle",10,1);
+for(i=0;i<5;i++){y=56+i*9;e=((tc/700+i/5)%1);h+=Ci(150+(i%2?1:-1)*(40-e*26),y+8-e*16,1.8,O,null,null,.9)}
+a=tc/1000*2*Math.PI*1.2;h+=P("M134 140A16 4 0 1 0 166 140A16 4 0 1 0 134 140",M,"none",1)+Ci(150+16*Math.sin(a),140+4*Math.cos(a),2.4,A);
+return h}});
+
+/* me2: охлаждение — замкнутый контур пресной воды и забортная вода через охладитель */
+var ME2H=[[80,52],[122,52],[160,52]],ME2C=[[160,98],[118,98],[80,98]],ME2BP=[[128,52],[128,98]],ME2S=[[240,150],[240,100],[206,100]],ME2O=[[206,50],[270,50],[270,140]];
+def("me2",{h:160,rt:0,c:["Охлаждение: пресная вода по замкнутому кругу, забортная только охлаждает её в теплообменнике","Cooling: fresh water runs in a closed loop, sea water only cools it in the heat exchanger","Охолодження: прісна вода по замкненому колу, забортна лише охолоджує її в теплообміннику"],
+q:"marine engine central cooling system",
+b:function(){var h=Rc(210,140,90,20,WA,0,null,null,.7)+T(286,155,L("море","sea","море"),B,"end",9);
+h+=Rc(14,40,66,64,K,8,I,1.6)+T(47,66,L("двигатель","engine","двигун"),I,"middle",9.5)+T(47,80,L("рубашки","jackets","сорочки"),M,"middle",8.5);
+h+=pl(ME2H,G,4,null,.25)+pl(ME2C,X,4,null,.25)+pl(ME2BP,X,3,null,.2)+pl(ME2S,A,4,null,.25)+pl(ME2O,A,4,null,.25);
+h+=Rc(160,40,46,70,K,4,I,1.6);for(var i=0;i<6;i++)h+=Ln(166+i*7,46,166+i*7,104,M,1);h+=T(183,122,L("охладитель","cooler","охолоджувач"),I,"middle",9);
+h+=P("M122 46L134 58V46L122 58Z",I,K,1.2)+T(118,40,L("термоклапан","thermostat","термоклапан"),M,"middle",8.5)+T(124,80,L("в обход","bypass","в обхід"),M,"end",8.5);
+h+=Ci(104,98,8,K,I,1.4)+P("M100 94L110 98L100 102Z",I,I,1)+Ci(240,118,8,K,I,1.4)+P("M236 122L240 112L244 122Z",I,I,1);
+h+=Rc(96,4,40,14,K,3,M,1.2)+T(116,14,L("расшир.","exp. tank","розшир."),M,"middle",8)+P("M136 11H154V46A6 6 0 0 1 154 58V98",M,"none",1.2)+Ar(270,128,270,140,A,1.6);
+h+=T(102,64,"≈ 85 °C",G,"middle",8.5)+T(100,114,"≈ 75 °C",X,"middle",8.5)+T(236,138,"≈ 25 °C",A,"end",8.5)+T(238,44,L("≈ 40 °C, за борт","≈ 40 °C, overboard","≈ 40 °C, за борт"),A,"middle",8.5);
+h+=T(8,134,L("Пресная вода: замкнутый контур","Fresh water: closed loop","Прісна вода: замкнений контур"),G,"start",9)+T(8,148,L("Забортная — только в охладитель","Sea water: cooler only","Забортна — тільки в охолоджувач"),A,"start",9);
+return h},
+d:function(t){var o=t/1000*22;return fl(ME2H,G,2.6,o)+fl(ME2C,X,2.6,o)+fl(ME2BP,X,2,o*.5)+fl(ME2S,A,2.6,o)+fl(ME2O,A,2.6,o)+Ln(104,98,104+6*Math.cos(t/90),98+6*Math.sin(t/90),M,1)+Ln(240,118,240+6*Math.cos(t/90),118+6*Math.sin(t/90),M,1)}});
+
+/* me3: пожар в машинном — по шагам */
+function flame(x,y,s){return P("M"+x+" "+y+"q-"+(6*s)+"-"+(8*s)+" 0-"+(18*s)+"q"+(2*s)+" "+(6*s)+" "+(5*s)+" "+(7*s)+"q"+(2*s)+"-"+(5*s)+" 0-"+(9*s)+"q"+(9*s)+" "+(9*s)+" "+(1*s)+" "+(20*s)+"z",X,G,1.2)}
+def("me3",{h:150,st:1,c:["Пожар в машинном: топливо на горячей поверхности, защита заранее, первые действия и объёмное тушение","Engine room fire: fuel on a hot surface, prevention, first actions and fixed fire-fighting","Пожежа в машинному: паливо на гарячій поверхні, захист заздалегідь, перші дії та об'ємне гасіння"],
+q:"engine room fire exhaust manifold insulation",
+s:[["Утечка: распылённое топливо попадает на горячий коллектор и загорается без искры","A leak: fuel spray hits the hot exhaust manifold and ignites without a spark","Витік: розпилене паливо потрапляє на гарячий колектор і займається без іскри"],
+["Защита заранее: трубки высокого давления с двойной стенкой и сигнализацией, горячее выше 220 °C — под изоляцией, изоляцию с маслом меняют","Prevention: double-walled high-pressure pipes with a leak alarm, anything above 220 °C insulated, oil-soaked lagging replaced","Захист заздалегідь: трубки високого тиску з подвійною стінкою й сигналізацією, гаряче понад 220 °C — під ізоляцією, ізоляцію з олією міняють"],
+["Если загорелось: тревога, остановить топливные насосы и вентиляцию, закрыть быстрозапорные клапаны цистерн","If it burns: raise the alarm, stop fuel pumps and ventilation, close the quick-closing tank valves","Якщо зайнялося: тривога, зупинити паливні насоси й вентиляцію, закрити швидкозапірні клапани цистерн"],
+["Объёмное тушение (CO₂): все вышли, людей пересчитали, двери и заслонки закрыты — только потом пуск","Fixed system (CO₂): everyone out, people counted, doors and dampers shut — only then release","Об'ємне гасіння (CO₂): усі вийшли, людей перерахували, двері й заслінки закриті — лише потім пуск"]],
+b:function(){var h=Rc(16,78,124,46,K,6,I,1.6)+T(78,106,L("двигатель","engine","двигун"),M,"middle",9.5);
+h+=Rc(14,60,136,12,"rgba(255,93,102,.25)",6,G,1.4)+Ci(160,64,12,K,G,1.6)+T(82,140,L("коллектор горячий: выше 220 °C","manifold: hotter than 220 °C","колектор гарячий: понад 220 °C"),G,"middle",9);
+h+=Ln(6,32,104,32,X,2.4)+Ln(104,32,104,60,X,2.4)+Ln(160,4,160,52,N,1);
+return h},
+d:function(t,s){var h="",i,fire=s!=1;
+if(s==0||s==2||s==3)for(i=0;i<7;i++)h+=Ci(62+i*3-(i%2)*4,38+i*3,1.6,X);
+if(s==0)h+=T(52,26,L("утечка","leak","витік"),X,"middle",9,1);
+if(fire)h+=flame(40,60,1)+flame(64,60,1.3)+flame(92,60,1)+flame(120,60,.8);
+if(s==1){h+=Rc(10,56,144,20,"none",6,M,2.2,null)+P("M18 56l10 20M34 56l10 20M50 56l10 20M66 56l10 20M82 56l10 20M98 56l10 20M114 56l10 20M130 56l10 20",M,"none",1)+Ln(6,28,100,28,X,1,"3 2")+Ln(6,36,100,36,X,1,"3 2");
+h+=T(178,24,L("✓ двойные трубки","✓ double-wall pipes","✓ подвійні трубки"),O,"start",9.5)+T(178,40,L("✓ датчик утечки","✓ leak alarm","✓ датчик витоку"),O,"start",9.5)+T(178,56,L("✓ изоляция, экраны","✓ lagging, shields","✓ ізоляція, екрани"),O,"start",9.5)+T(178,72,L("✓ нет масла в изоляции","✓ no oil in lagging","✓ без олії в ізоляції"),O,"start",9.5)}
+if(s==0)h+=T(178,30,L("Распылённое","Sprayed fuel","Розпилене"),I,"start",10)+T(178,44,L("топливо + горячее","+ hot surface","паливо + гаряче"),I,"start",10)+T(178,62,L("= пожар","= fire","= пожежа"),G,"start",12,1);
+if(s==2)h+=T(178,24,L("🔔 тревога","🔔 alarm","🔔 тривога"),G,"start",10)+T(178,42,L("⛔ насосы — стоп","⛔ pumps — stop","⛔ насоси — стоп"),I,"start",10)+T(178,60,L("⛔ вентиляция — стоп","⛔ fans — stop","⛔ вентиляція — стоп"),I,"start",10)+T(178,78,L("🔧 быстрозапорные","🔧 quick-closing","🔧 швидкозапірні"),I,"start",10)+T(192,90,L("клапаны — закрыть","valves — shut","клапани — закрити"),I,"start",10);
+if(s==3){for(i=0;i<4;i++)h+=Rc(240+i*13,72,10,46,M,4,I,1)+Rc(242+i*13,68,6,5,I,1);h+=T(255,128,"CO₂",I,"middle",10,1);
+h+=T(176,24,L("✓ все вышли","✓ all out","✓ усі вийшли"),O,"start",9.5)+T(176,40,L("✓ людей пересчитали","✓ people counted","✓ людей перераховано"),O,"start",9.5)+T(176,56,L("✓ двери, заслонки","✓ doors, dampers","✓ двері, заслінки"),O,"start",9.5)+T(186,68,L("закрыты","shut","закриті"),O,"start",9.5)}
+return h}});
+
+/* me4: топливная система — путь топлива; точка внимания идёт 8 с и стоит 1,5 с у двигателя */
+var ME4P=[[37,31],[111,31],[186,31],[262,31],[262,101],[178,101],[48,101]],ME4C=[0,74,149,225,379,509],
+ME4T=[["Бункерная: запас топлива","Bunker tank: the fuel stock","Бункерна: запас палива"],["Отстойная: подогрев, вода и грязь оседают","Settling tank: heated, water and dirt settle","Відстійна: підігрів, вода й бруд осідають"],["Сепаратор: центрифуга чистит топливо","Separator: a centrifuge cleans the fuel","Сепаратор: центрифуга чистить паливо"],["Расходная: чистое топливо для двигателя","Service tank: clean fuel for the engine","Видаткова: чисте паливо для двигуна"],["Модуль: насосы, подогрев по вискозиметру, фильтр","Module: pumps, heater set by viscosity, filter","Модуль: насоси, підігрів за віскозиметром, фільтр"],["Двигатель: впрыск, излишек — обратно в модуль","Engine: injection, the surplus returns","Двигун: впорскування, надлишок — назад у модуль"]];
+var ME4N,ME4B=[[4,14,66,34],[78,14,66,34],[152,14,68,34],[228,14,68,34],[118,84,120,34],[6,84,84,34]];
+def("me4",{h:152,rt:5600,c:["Топливная система: бункерная → отстойная → сепаратор → расходная → топливный модуль → двигатель","Fuel system: bunker → settling → separator → service tank → fuel module → engine","Паливна система: бункерна → відстійна → сепаратор → видаткова → паливний модуль → двигун"],
+q:"marine fuel oil system diagram",
+b:function(){var h=pl(ME4P,N,5,null,.9)+P("M48 118V128H178V118",M,"none",1.2,";stroke-dasharray:3 3")+T(113,137,L("обратно","return","назад"),M,"middle",8.5),n=[["Бункерная","Bunker","Бункерна"],["Отстойная","Settling","Відстійна"],["Сепаратор","Separator","Сепаратор"],["Расходная","Service","Видаткова"],["Модуль","Fuel module","Модуль"],["Двигатель","Engine","Двигун"]],sub=[["",""],["подогрев","heated","підігрів"],["центрифуга","centrifuge","центрифуга"],["чистое","clean","чисте"],["насосы, подогрев,|вискозиметр, фильтр","pumps, heater,|viscometer, filter","насоси, підігрів,|віскозиметр, фільтр"],["",""]];
+ME4N=[n,sub];return h},
+d:function(t){var tc=(t%9500+9500)%9500,f=Math.min(1,tc/8000),s=f*509,st=0,i,h="";for(i=0;i<6;i++)if(s>=ME4C[i]-8)st=i;
+h+=dots(ME4P.slice(0,3),5,t/5000,X,2.2,.9)+dots(ME4P.slice(2),8,t/9000,O,2.2,.9);
+ME4B.forEach(function(b,i){var n=ME4N[0],sub=ME4N[1],s=sub[i][0]?LA(sub[i]):"";h+=Rc(b[0],b[1],b[2],b[3],K,6,i<2?X:i==2?A:O,1.3)+T(b[0]+b[2]/2,b[1]+(s?13:21),LA(n[i]),I,"middle",9.5)+(s?T2(b[0]+b[2]/2,b[1]+25,s,M,"middle",8):"")});
+var b=ME4B[st];h+=Rc(b[0]-1,b[1]-1,b[2]+2,b[3]+2,"none",7,I,2.6);
+h+=T(150,148,LA(ME4T[st]),I,"middle",9.8,1);return h}});
+
+/* me5: смазка — масляный клин в подшипнике и круг масла */
+def("me5",{h:170,rt:0,c:["Смазка: масляный клин держит вал на плёнке, масло ходит по кругу через насос, фильтр и охладитель","Lubrication: an oil wedge carries the shaft on a film; oil circulates via pump, filter and cooler","Змащення: масляний клин тримає вал на плівці, олива ходить по колу через насос, фільтр і охолоджувач"],
+q:"journal bearing oil wedge hydrodynamic",
+b:function(){var h=Ci(70,62,46,K,M,1.4)+Ci(70,62,38,"rgba(255,200,61,.55)",null)+Ci(67.5,64.5,33,K,I,1.6),i,a,p,q2,k;
+for(i=0;i<7;i++){a=150+i*22;k=Math.exp(-Math.pow((a-215)/40,2));p=pt(70,62,52+18*k,a);q2=pt(70,62,47,a);h+=Ar(p[0],p[1],q2[0],q2[1],G,1.3)}
+h+=T(70,10,L("плёнка масла — доли мм","oil film: fractions of a mm","плівка оливи — частки мм"),M,"middle",8.5)+T(2,126,L("масляный клин","oil wedge","масляний клин"),G,"start",9)+T(70,142,L("металл не касается металла","no metal-to-metal contact","метал не торкається металу"),I,"middle",9);
+[[168,14,["Цистерна","Sump tank","Цистерна"]],[236,14,["Насос","Pump","Насос"]],[236,64,["Фильтр,|охладитель","Filter,|cooler","Фільтр,|охолоджувач"]],[168,64,["Подшипники","Bearings","Підшипники"]]].forEach(function(b){var s=LA(b[2]),two=s.indexOf("|")>0;h+=Rc(b[0],b[1],58,26,K,5,A,1.2)+T2(b[0]+29,b[1]+(two?11:16.5),s,I,"middle",two?8.5:9,0,10)});
+h+=Ar(226,27,235,27,M,1.4)+Ar(265,41,265,63,M,1.4)+Ar(235,77,228,77,M,1.4)+Ar(197,63,197,41,M,1.4);h+=T(231,106,L("сепаратор чистит постоянно","a separator cleans it all the time","сепаратор чистить постійно"),M,"middle",8.5);
+h+=T(8,155,L("Анализ: Fe ↑ — износ; Na и вода — забортная вода;","Analysis: Fe ↑ — wear; Na and water — sea water;","Аналіз: Fe ↑ — знос; Na і вода — забортна вода;"),I,"start",8.6)+T(8,166,L("топливо в масле — неполадки впрыска","fuel in oil — injection trouble","паливо в оливі — негаразди впорскування"),I,"start",8.6);
+return h},
+d:function(t){var a=t/1000*200,h="",i,p,q2,b;p=pt(67.5,64.5,30,a);q2=pt(67.5,64.5,8,a);h+=Ln(q2[0],q2[1],p[0],p[1],M,3)+Ci(67.5,64.5,4,M);
+for(i=0;i<10;i++){b=a*.5+i*36;p=pt(70,62,35.5,b);h+=Ci(p[0],p[1],1.6,X)}
+var c=[[168,14],[236,14],[236,64],[168,64]][Math.floor(t/1100)%4];h+=Rc(c[0]-1,c[1]-1,60,28,"none",6,X,2.4);return h}});
+
+/* me6: турбонагнетатель — турбина и компрессор на одном валу */
+var ME6G=[[230,118],[262,118],[262,52],[212,52]],ME6E=[[188,28],[188,4]],ME6A=[[4,52],[88,52]],ME6H=[[112,76],[112,82],[58,82],[58,88]],ME6C=[[58,116],[58,126],[120,126]];
+function wheel(x,y,a,c){var h=Ci(x,y,24,K,c,2),i,p,q2;for(i=0;i<7;i++){p=pt(x,y,20,a+i*360/7);q2=pt(x,y,5,a+i*360/7+25);h+=Ln(q2[0],q2[1],p[0],p[1],c,2.2)}return h+Ci(x,y,4,c)}
+def("me6",{h:150,rt:0,c:["Турбонагнетатель: выпускные газы крутят турбину, компрессор на том же валу сжимает воздух, охладитель делает его плотнее","Turbocharger: exhaust gas drives the turbine, the compressor on the same shaft compresses air, the cooler makes it denser","Турбонагнітач: вихлопні гази крутять турбіну, компресор на тому ж валу стискає повітря, охолоджувач робить його щільнішим"],
+q:"marine turbocharger cutaway",
+b:function(){var h=Rc(120,104,110,28,K,6,I,1.6)+T(175,122,L("двигатель","engine","двигун"),I,"middle",9.5);
+h+=pl(ME6G,G,5,null,.25)+pl(ME6E,G,5,null,.25)+pl(ME6A,A,5,null,.25)+pl(ME6H,X,5,null,.25)+pl(ME6C,A,5,null,.25);
+h+=Ln(112,52,188,52,M,5)+Rc(20,88,76,28,K,6,A,1.3)+T(58,100,L("охладитель","charge air","охолоджувач"),I,"middle",8.5)+T(58,111,L("воздуха","cooler","повітря"),M,"middle",8.5);
+h+=T(112,20,L("компрессор","compressor","компресор"),A,"middle",9)+T(218,40,L("турбина","turbine","турбіна"),G,"start",9)+T(150,94,L("общий вал","one shaft","спільний вал"),M,"middle",8.5);
+h+=T(6,44,L("воздух","air","повітря"),A,"start",9)+T(196,10,L("в трубу","to funnel","у трубу"),G,"start",9)+T(256,86,"≈ 400 °C",G,"end",8.5)+T(64,74,"≈ 180 °C",X,"end",8.5)+T(64,142,"≈ 40 °C",A,"start",8.5);
+return h},
+d:function(t){var a=t/1000*540,o=t/1000*26,h="";
+h+=fl(ME6G,G,2.4,o)+fl(ME6E,G,2.4,o)+fl(ME6A,A,2.4,o)+fl(ME6H,X,2.4,o)+fl(ME6C,A,2.4,o);
+h+=wheel(112,52,-a,A)+wheel(188,52,a,G);return h}});
+
+/* me7: сжатый воздух — по шагам, внутри шага течёт воздух */
+var ME7F=[[66,38],[98,38]],ME7S=[[144,42],[178,42]],ME7S2=[[222,42],[240,42]],ME7S3=[[268,54],[268,88],[208,88]],ME7R=[[121,70],[121,103],[112,103]],ME7R2=[[62,103],[54,103]],ME7R3=[[29,114],[29,132]];
+def("me7",{h:160,rt:1e9,c:["Сжатый воздух: компрессор, баллоны 30 бар, пуск двигателя и осушенный воздух для автоматики","Compressed air: compressor, 30 bar receivers, engine starting and dried air for controls","Стиснене повітря: компресор, балони 30 бар, пуск двигуна й осушене повітря для автоматики"],
+q:"starting air receiver marine engine",
+s:[["Компрессор (две ступени, охладитель между ними) накачивает баллоны до ≈ 30 бар","The compressor (two stages, cooler in between) fills the receivers to ≈ 30 bar","Компресор (два ступені, охолоджувач між ними) накачує балони до ≈ 30 бар"],
+["Из сжатого воздуха выпадает вода — её сливают продувками компрессора и баллонов","Water condenses out of compressed air — drain it from the compressor and receivers","Зі стисненого повітря випадає вода — її зливають продуванням компресора й балонів"],
+["Пуск: главный пусковой клапан → воздухораспределитель → воздух в цилиндры на такте расширения, пока не пойдёт топливо","Start: main starting valve → air distributor → air into cylinders on the expansion stroke until fuel fires","Пуск: головний пусковий клапан → повітророзподільник → повітря в циліндри на такті розширення, поки не піде паливо"],
+["Для автоматики: редукционный клапан снижает давление (≈ 7 бар), осушитель убирает влагу","For controls: a reducing valve lowers the pressure (≈ 7 bar), a dryer removes moisture","Для автоматики: редукційний клапан знижує тиск (≈ 7 бар), осушувач прибирає вологу"],
+["Запас: баллоны держат полными — правила требуют обычно 12 пусков реверсивного ГД подряд без подкачки (6 — нереверсивного)","Reserve: keep receivers full — rules usually ask for 12 consecutive starts of a reversible main engine without refilling (6 non-reversible)","Запас: балони тримають повними — правила вимагають зазвичай 12 пусків реверсивного ГД поспіль без підкачування (6 — нереверсивного)"]],
+b:function(){var h=Bx(6,20,60,36,L("компрессор","compressor","компресор"),L("2 ступени","2 stages","2 ступені"),A);
+h+=pl(ME7F,N,4)+pl(ME7S,N,4)+pl(ME7S2,N,4)+pl(ME7S3,N,4)+pl(ME7R,N,3)+pl(ME7R2,N,3)+pl(ME7R3,N,3);
+h+=Rc(98,14,20,56,K,9,I,1.4)+Rc(124,14,20,56,K,9,I,1.4)+Ln(118,40,124,40,I,2)+T(121,84,L("баллоны","receivers","балони"),M,"middle",8.5)+Ci(108,73,2.5,M)+Ci(134,73,2.5,M);
+h+=Bx(178,30,44,24,L("пуск. кл.","start v.","пуск. кл."),"",G)+Bx(240,30,56,24,L("воздухорасп.","distributor","розподільник"),"",G);
+for(var i=0;i<4;i++)h+=Rc(204+i*22,92,16,30,K,3,M,1.2);h+=T(248,136,L("цилиндры","cylinders","циліндри"),M,"middle",8.5);
+h+=Bx(62,92,50,22,L("редукц.","reducer","редукц."),"",X)+Bx(4,92,50,22,L("осушит.","dryer","осушув."),"",X)+T(6,146,L("→ автоматика","→ controls","→ автоматика"),M,"start",9);
+h+=Ci(164,20,11,K,M,1.2);return h},
+d:function(t,s){var h="",p,f=Math.min(1,t/4000),o=t/1000*24,i,fill=s==0?f:1,pr=s==0?30*f:s==2?30-3*Math.min(1,t/3000):s==4?30-12*Math.min(1,t/6000):30,cnt;
+h+=Rc(100,16+52*(1-fill),16,52*fill,A,7,null,null,.35)+Rc(126,16+52*(1-fill),16,52*fill,A,7,null,null,.35);
+p=pt(164,20,9,-120+240*pr/30);h+=Ln(164,20,p[0],p[1],G,1.6)+T(180,14,nf(pr,0)+L(" бар"," bar"," бар"),I,"start",9,1);
+if(s==0)h+=fl(ME7F,A,2.4,o);
+if(s==1)for(i=0;i<3;i++){var k=((t/900+i/3)%1);h+=Ci([108,134,36][i],[78,78,60][i]+k*14,2,A,null,null,1-k)}
+if(s==2){h+=fl(ME7S,A,2.4,o)+fl(ME7S2,A,2.4,o)+fl(ME7S3,A,2.4,o);var c=Math.floor(t/500)%4;h+=Rc(204+[0,2,1,3][c]*22,92,16,30,G,3,null,null,.55)}
+if(s==3)h+=fl(ME7R,A,2,o)+fl(ME7R2,A,2,o)+fl(ME7R3,A,2,o)+T(87,126,"30 → 7 "+L("бар","bar","бар"),X,"middle",9,1);
+if(s==4){cnt=Math.min(12,Math.floor(t/500)+1);if(RM())cnt=12;h+=T(196,74,L("пусков: ","starts: ","пусків: ")+cnt+" / 12",G,"start",10,1)}
+return h}});
+
+/* me8: насосы — центробежный и шестерённый */
+function gear(x,y,a,n,ro,ri){var p=[],i,k;for(i=0;i<n*4;i++){k=Math.floor(i/2)%2;p.push(pt(x,y,k?ri:ro,a+i*90/n))}return'<path d="M'+p.map(function(z){return r(z[0])+" "+r(z[1])}).join("L")+'Z" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3"/>'+Ci(x,y,3,M)}
+def("me8",{h:152,rt:0,c:["Насосы: центробежный отбрасывает жидкость к краю колеса, объёмный перекладывает одну и ту же порцию за оборот","Pumps: a centrifugal one throws liquid to the impeller rim, a positive displacement one moves a fixed volume per turn","Насоси: відцентровий відкидає рідину до краю колеса, об'ємний переносить ту саму порцію за оберт"],
+q:"centrifugal pump impeller volute",
+b:function(){var d="",th,rr,x,y;for(th=0;th<=360;th+=10){rr=28+10*th/360;x=74+rr*Math.cos(th*rd);y=64-rr*Math.sin(th*rd);d+=(th?"L":"M")+r(x)+" "+r(y)}
+var h=P(d+"L112 14H102V64",I,K,1.6)+Ar(108,30,108,10,O,1.6)+T(118,16,L("выход","out","вихід"),O,"start",9)+Ar(8,64,40,64,A,1.6)+T(8,56,L("вход","in","вхід"),A,"start",9);
+h+=P("M182 44H258Q266 44 266 52V72Q266 80 258 80H182Q174 80 174 72V52Q174 44 182 44Z",I,"none",1.6)+Ln(220,44,220,16,I,6)+Ar(220,30,220,10,O,1.6)+Ln(220,80,220,104,I,6)+Ar(220,104,220,86,A,1.6);
+h+=P("M223 22H282V34M282 52V96H226",G,"none",1.4,";stroke-dasharray:3 2")+Rc(274,34,16,18,K,2,G,1.2)+P("M276 38l12 3l-12 3l12 3l-12 3",G,"none",1)+T(272,39,L("пред. клапан","relief valve","запоб. клапан"),G,"end",8);
+h+=T(74,118,L("Центробежный","Centrifugal","Відцентровий"),I,"middle",10,1)+T(74,131,L("подача зависит от сети","flow depends on the system","подача залежить від мережі"),M,"middle",8.6)+T(74,143,L("сам не всасывает","not self-priming","сам не всмоктує"),M,"middle",8.6);
+h+=T(226,118,L("Объёмный (шестерённый)","Positive displacement","Об'ємний (шестеренний)"),I,"middle",10,1)+T(226,131,L("свой объём за оборот","fixed volume per turn","свій об'єм за оберт"),M,"middle",8.6)+T(226,143,L("закрыл выход — нужен клапан","closed outlet needs a relief","закрив вихід — потрібен клапан"),M,"middle",8.6);
+return h},
+d:function(t){var a=t/1000*200,h=Ci(74,64,24,K,M,1),i,p,q2,b,k;
+for(i=0;i<6;i++){b=-a+i*60;p=pt(74,64,6,b);q2=pt(74,64,22,b-40);h+=P("M"+r(p[0])+" "+r(p[1])+"Q"+r(pt(74,64,16,b-8)[0])+" "+r(pt(74,64,16,b-8)[1])+" "+r(q2[0])+" "+r(q2[1]),I,"none",2)}
+h+=Ci(74,64,5,M);for(i=0;i<5;i++){k=(t/1400+i/5)%1;p=pt(74,64,6+k*26,-a*.4+i*72+k*90);h+=Ci(p[0],p[1],1.8,A,null,null,1-k*.6)}
+h+=gear(204,62,a*.6,10,18,13)+gear(236,62,-a*.6+9,10,18,13);
+for(i=0;i<4;i++){k=((a*.6/180+i/4)%1+1)%1;p=pt(204,62,16,180+k*150);h+=Ci(p[0],p[1],2,A);p=pt(236,62,16,180-k*150);h+=Ci(p[0],p[1],2,A)}
+return h}});
+
+/* me9: рулевая машина — с 35° одного борта на 30° другого за 28 с (СОЛАС II-1/29), показано в 4 раза быстрее */
+var ME9Q=[[2,0,0],[15.1,0,35],[3,35,35],[28,35,-30],[3,-30,-30],[12.9,-30,0],[2,0,0]];
+function me9at(sim){var i,acc=0,q2;for(i=0;i<ME9Q.length;i++){q2=ME9Q[i];if(sim<acc+q2[0]){var k=(sim-acc)/q2[0];return{a:q2[1]+(q2[2]-q2[1])*k,mv:q2[1]!=q2[2],tm:q2[1]!=q2[2]?sim-acc:null,i:i}}acc+=q2[0]}return{a:0,mv:false,tm:null,i:6}}
+def("me9",{h:160,rt:1e9,c:["Рулевая машина: команда с мостика, два насоса от двух фидеров, гидроцилиндры поворачивают баллер руля","Steering gear: bridge order, two pumps on two feeders, rams turn the rudder stock","Стернова машина: команда з містка, два насоси від двох фідерів, гідроциліндри повертають баллер стерна"],
+q:"electro-hydraulic steering gear ram",
+b:function(){var h=Bx(6,8,84,24,L("Мостик","Bridge","Місток"),"",A)+Ar(48,32,48,46,M,1.4)+Bx(6,46,84,24,L("Управление","Control","Керування"),"",A)+Ar(28,70,28,84,M,1.4)+Ar(68,70,68,84,M,1.4);
+h+=T(25,132,L("фидер 1","feeder 1","фідер 1"),M,"middle",8.5)+T(71,132,L("фидер 2","feeder 2","фідер 2"),M,"middle",8.5)+Ln(25,112,25,124,M,1,"2 2")+Ln(71,112,71,124,M,1,"2 2");
+h+=P("M90 100H120V38H163M120 100V110H163",M,"none",1.4)+Rc(163,26,14,22,K,3,I,1.4)+Rc(163,98,14,22,K,3,I,1.4);
+var i,p,q2;for(i=-40;i<=40;i+=10){p=pt(206,72,74,90+i);q2=pt(206,72,79,90+i);h+=Ln(p[0],p[1],q2[0],q2[1],M,i%30?1:1.8)}
+p=pt(206,72,88,125);h+=T(p[0],p[1]+3,"35°",M,"middle",8.5);p=pt(206,72,88,55);h+=T(p[0],p[1]+3,"35°",M,"middle",8.5);
+h+=T(140,138,L("← нос","← bow","← ніс"),M,"middle",8.5)+T(8,152,L("СОЛАС: 35° → 30° другого борта ≤ 28 с","SOLAS: 35° → 30° other side ≤ 28 s","СОЛАС: 35° → 30° іншого борту ≤ 28 с"),I,"start",8.5);
+return h},
+d:function(t){var sim=t>=1e8?54:(t/1000*4)%66,z=me9at(sim),a=z.a,c=Math.cos(a*rd),s=Math.sin(a*rd),h="",tx=206-34*c,ty=72-34*s,m=z.mv;
+if(t>=1e8)z={a:-30,mv:false,tm:28};a=z.a;c=Math.cos(a*rd);s=Math.sin(a*rd);tx=206-34*c;ty=72-34*s;
+h+=Bx(6,88,38,24,L("Насос 1","Pump 1","Насос 1"),"",m?G:A,m?2.6:1.3)+Bx(52,88,38,24,L("Насос 2","Pump 2","Насос 2"),"",A);
+h+=Ln(170,48,tx,ty,I,2.4)+Ln(170,98,tx,ty,I,2.4)+Ln(206,72,tx,ty,I,4)+P("M"+r(206+6*s)+" "+r(72-6*c)+"L"+r(206+64*c)+" "+r(72+64*s)+"L"+r(206-6*s)+" "+r(72+6*c)+"Z",I,M,1.2)+Ci(206,72,6,K,I,1.6);
+var lab=Math.abs(a)<.5?"0°":Math.round(Math.abs(a))+"° "+(a>0?L("лев.","port","лів."):L("пр.","stbd","прав."));
+h+=T(294,16,L("Руль: ","Rudder: ","Стерно: ")+lab,I,"end",10,1);
+if(z.tm!=null)h+=T(104,18,"t = "+Math.round(z.tm)+L(" с"," s"," с"),z.i==3?G:M,"start",9.5,1);
+return h}});
+
+/* ================= НАВИГАЦИЯ ================= */
+/* na0: МППСС — по шагам, в каждом шаге суда движутся (7 с петля) */
+var NA0=[{o:[[150,145],[150,70]],x:[[225,70],[150,70]],e:.8},{o:[[150,150],[150,108],[178,84],[178,8]],x:[[150,10],[150,52],[122,76],[122,152]],e:1},
+{o:[[150,150],[150,122],[212,96],[212,8]],x:[[262,60],[20,60]],e:1},{o:[[150,152],[150,124],[184,100],[184,24]],x:[[150,80],[150,40]],e:1}];
+def("na0",{h:160,rt:1e9,c:["МППСС: риск столкновения по пеленгу, встречные курсы, пересечение и обгон","COLREG: risk by bearing, head-on, crossing and overtaking","МПЗЗС: ризик зіткнення за пеленгом, зустрічні курси, перетин і обгін"],
+q:"COLREG crossing situation rule 15",
+s:[["Риск столкновения (пр. 7): пеленг на судно почти не меняется, а дистанция падает","Risk of collision (Rule 7): the bearing hardly changes while the range closes","Ризик зіткнення (пр. 7): пеленг на судно майже не змінюється, а дистанція зменшується"],
+["Встречные курсы (пр. 14): оба отворачивают вправо и расходятся левыми бортами","Head-on (Rule 14): both alter to starboard and pass port to port","Зустрічні курси (пр. 14): обидва відвертають праворуч і розходяться лівими бортами"],
+["Пересечение (пр. 15): уступает тот, кто видит другое судно у себя справа; другое держит курс и скорость (пр. 17)","Crossing (Rule 15): the vessel with the other on her starboard side gives way; the other stands on (Rule 17)","Перетин (пр. 15): поступається той, хто бачить інше судно праворуч; інше тримає курс і швидкість (пр. 17)"],
+["Обгон (пр. 13): обгоняющий уступает дорогу, пока не пройдёт и не отойдёт совсем","Overtaking (Rule 13): the overtaking vessel keeps clear until finally past and clear","Обгін (пр. 13): той, хто обганяє, поступається, доки не пройде й не відійде зовсім"]],
+b:function(){return Rc(0,0,300,160,SEA,10)},
+d:function(t,s){var sc=NA0[s],f=t>=1e8?(s?0.62:sc.e):Math.min(sc.e,((t%7000)+7000)%7000/5500),
+a=along(sc.o,f),b=along(sc.x,f),h="";
+h+=pl(sc.o,A,1,"3 4",.6)+pl(sc.x,X,1,"3 4",.6);
+if(s==0){h+=Ln(a[0],a[1],b[0],b[1],G,1.4,"4 3")+T((a[0]+b[0])/2+10,(a[1]+b[1])/2+12,L("пеленг 045° — не меняется","bearing 045° — steady","пеленг 045° — не змінюється"),G,"start",9.5,1)}
+h+=hull(a[0],a[1],a[2],A,1.5)+hull(b[0],b[1],b[2],X,1.5)+T(a[0]-16,a[1]+4,L("ты","you","ти"),A,"end",10,1);
+if(s==1)h+=T(196,40,L("вправо","to starboard","праворуч"),A,"start",9.5)+T(104,120,L("вправо","to starboard","праворуч"),X,"end",9.5);
+if(s==2)h+=T(160,140,L("уступает","gives way","поступається"),A,"start",9.5,1)+T(288,48,L("держит курс","stands on","тримає курс"),X,"end",9.5,1);
+if(s==3)h+=T(160,40,L("обгоняемое","being overtaken","обганяють"),X,"start",9.5)+T(160,140,L("обгоняет — уступает","overtaking — keeps clear","обганяє — поступається"),A,"start",9.5,1);
+return h}});
+
+/* na1: радар и САРП. Шкала 6 миль = 70 px. Цель 1: относительный курс 225°, CPA 0,4 мили, отн. скорость 20 уз, 20 мин за 12 с */
+var NA1K=70/6,NA1U=[-Math.SQRT1_2,-Math.SQRT1_2],NA1P=[.4*Math.SQRT1_2,-.4*Math.SQRT1_2],NA1C=[[-.6,.5,.4],[.9,-.3,.6],[.2,1,.5],[-1,-.6,.3],[.5,.9,.5],[-.3,-1.1,.4],[1.1,.4,.3],[-.8,.2,.5]];
+function na1xy(x,y){return[84+x*NA1K,80-y*NA1K]}
+function na1A(tm){var d=20*tm/60,x=NA1P[0]-5.4*NA1U[0]+NA1U[0]*d,y=NA1P[1]-5.4*NA1U[1]+NA1U[1]*d;return{x:x,y:y,d:d}}
+def("na1",{h:160,rt:6000,c:["Радар и САРП: эхо целей, относительная линия движения, CPA и TCPA","Radar and ARPA: echoes, relative motion line, CPA and TCPA","Радар і САРП: відлуння цілей, відносна лінія руху, CPA і TCPA"],
+q:"ARPA radar display CPA",
+b:function(){var h=Ci(84,80,70,"rgba(76,195,255,.08)",M,1.2)+Ci(84,80,46.7,"none",N,1,null)+Ci(84,80,23.3,"none",N,1)+Ln(84,80,84,10,I,1,"2 2",.7)+hull(84,80,0,A,.9);
+var s=na1xy(NA1P[0]-6*NA1U[0],NA1P[1]-6*NA1U[1]),e=na1xy(NA1P[0]+2*NA1U[0],NA1P[1]+2*NA1U[1]),c=na1xy(NA1P[0],NA1P[1]);
+h+=Ln(s[0],s[1],e[0],e[1],G,1,"3 3",.8)+Ci(c[0],c[1],2.6,"none",G,1.4)+T(c[0]+5,c[1]+12,"CPA",G,"start",8.5,1)+T(84,158,L("шкала 6 миль, кольца через 2","6 mile range, rings 2 mi","шкала 6 миль, кільця через 2"),M,"middle",8.5);
+h+=Rc(166,8,128,94,K,8,N,1)+T(174,24,L("Цель 1 (САРП)","Target 1 (ARPA)","Ціль 1 (САРП)"),I,"start",10,1)+T(174,40,"CPA 0"+(en()?".":",")+"4 "+L("мили","nm","милі"),G,"start",10,1);
+h+=T(166,122,L("X (3 см) — чётче","X-band (3 cm): sharper","X (3 см) — чіткіше"),M,"start",8.8)+T(166,136,L("S (10 см) — лучше в дождь","S-band (10 cm): better in rain","S (10 см) — краще в дощ"),M,"start",8.8)+T(166,150,L("Векторы: истинные / относит.","Vectors: true / relative","Вектори: істинні / відносні"),M,"start",8.8);
+return h},
+d:function(t){var sw=((t/3000*360)%360+360)%360,tm=((t%12000)+12000)%12000/12000*20,a=na1A(tm),p=na1xy(a.x,a.y),h="",i,k,br,al,e,tc=16.2-tm,rg=Math.hypot(a.x,a.y),pb;
+for(i=0;i<8;i++){k=pt(84,80,70,sw-i*4);h+=Ln(84,80,k[0],k[1],O,i?1.6:2,null,i?.4-i*.045:.9)}
+function echo(x,y,rr,mu){var q2=na1xy(x,y),b=(Math.atan2(x,y)/rd+360)%360;al=(.25+.75*Math.max(0,1-((sw-b+360)%360)/300))*(mu||1);return Ci(q2[0],q2[1],rr,X,null,null,al)}
+NA1C.forEach(function(c){h+=echo(c[0],c[1],1.6,c[2])});
+h+=echo(a.x,a.y,3.4);if(rg<6.2){e=na1xy(a.x+2*NA1U[0],a.y+2*NA1U[1]);h+=Ar(p[0],p[1],e[0],e[1],G,1.6)}
+h+=echo(-3.12,1.8-.2*tm,2.6);h+=echo(2.9,-3.6+.05*tm,2.6);
+pb=(Math.atan2(a.x,a.y)/rd+360)%360;
+h+=T(174,56,"TCPA "+(tc>=0?nf(tc,0)+L(" мин"," min"," хв"):L("прошла","passed","пройшла")),tc>=0&&tc<15?G:I,"start",10,1)+T(174,72,L("дист. ","range ","дист. ")+nf(rg,1)+L(" мили"," nm"," милі"),I,"start",9.5)+T(174,88,L("пеленг ","bearing ","пеленг ")+dg3(pb),I,"start",9.5);
+return h}});
+
+/* na2: ЭКНИС — контур безопасности 10 м, судно сносит к банке, вектор упреждения пересекает контур → тревога */
+var NA2R=[[20,142],[150,128],[290,124]],NA2T=[[20,142],[110,120],[165,104],[205,118],[290,128]];
+function na2in(x,y){return Math.pow((x-190)/52,2)+Math.pow((y-70)/30,2)<1}
+def("na2",{h:160,rt:5900,c:["ЭКНИС: контур безопасности по осадке и запасу, вектор упреждения и тревога о мелководье","ECDIS: safety contour from draught and margin, look-ahead vector and shallow water alarm","ЕКНІС: контур безпеки за осадкою і запасом, вектор випередження та тривога про мілководдя"],
+q:"ECDIS safety contour display",
+b:function(){var h=Rc(0,0,300,160,"rgba(76,195,255,.10)",10)+'<ellipse cx="190" cy="70" rx="70" ry="40" style="fill:rgba(76,195,255,.18);stroke:var(--mute);stroke-width:1"/>'+'<ellipse cx="190" cy="70" rx="52" ry="30" style="fill:rgba(76,195,255,.34);stroke:var(--xp);stroke-width:2.6"/>'+'<ellipse cx="190" cy="70" rx="26" ry="14" style="fill:var(--mute);opacity:.45;stroke:var(--mute);stroke-width:1"/>';
+h+=T(190,27,"20",M,"middle",8.5)+T(190,48,L("10 м","10 m","10 м"),X,"middle",9,1)+T(190,74,"5",I,"middle",8.5);
+h+=pl(NA2R,O,1.6,"6 4")+Ci(150,128,3,"none",O,1.4)+T(8,156,L("Контур безопасности 10 м: осадка + запас под килем","Safety contour 10 m: draught + under-keel margin","Контур безпеки 10 м: осадка + запас під кілем"),I,"start",8.8);
+return h},
+d:function(t){var f=t>=1e8?.45:Math.min(1,((t%12000)+12000)%12000/10000),z=along(NA2T,f),h="",i,vx=Math.sin(z[2]*rd),vy=-Math.cos(z[2]*rd),al=false,tr=[];
+for(i=1;i<=6;i++)if(na2in(z[0]+vx*30*i/6,z[1]+vy*30*i/6))al=true;
+for(i=0;i<=20;i++){var w=along(NA2T,f*i/20);tr.push([w[0],w[1]])}
+h+=pl(tr,A,1.6)+Ln(z[0],z[1],z[0]+vx*30,z[1]+vy*30,al?G:A,2,"3 2")+hull(z[0],z[1],z[2],A,1.3);
+h+=al?Rc(8,6,192,18,G,5,null,null,.9)+T(104,19,L("⚠ Впереди мельче контура!","⚠ Shallower than contour ahead!","⚠ Попереду мілкіше за контур!"),B,"middle",9.5,1):Rc(8,6,140,18,O,5,null,null,.25)+T(78,19,L("Вектор чистый ✓","Vector clear ✓","Вектор чистий ✓"),O,"middle",9.5,1);
+return h}});
+
+/* na3: прокладка рейса — четыре этапа ИМО по шагам */
+var NA3R=[[30,122],[80,100],[150,96],[210,60],[262,36]];
+function na3off(p,d){var o=[],i,a,b,nx,ny,l;for(i=0;i<p.length;i++){a=p[Math.max(0,i-1)];b=p[Math.min(p.length-1,i+1)];nx=-(b[1]-a[1]);ny=b[0]-a[0];l=Math.hypot(nx,ny);o.push([p[i][0]+nx/l*d,p[i][1]+ny/l*d])}return o}
+def("na3",{h:150,rt:1e9,c:["Прокладка рейса: оценка, планирование, выполнение и контроль — от причала до причала","Passage planning: appraisal, planning, execution and monitoring — berth to berth","Прокладання рейсу: оцінка, планування, виконання й контроль — від причалу до причалу"],
+q:"passage plan nautical chart waypoints",
+s:[["Оценка: собрать карты и корректуры, лоции, огни, приливы и течения, погоду, правила районов и портов","Appraisal: collect charts and corrections, pilot books, lights, tides and currents, weather, area and port rules","Оцінка: зібрати карти й коректури, лоції, вогні, припливи й течії, погоду, правила районів і портів"],
+["Планирование: маршрут от причала до причала, точки поворота, запретные районы, запас под килем","Planning: berth-to-berth route, waypoints, no-go areas, under-keel clearance","Планування: маршрут від причалу до причалу, точки повороту, заборонені райони, запас під кілем"],
+["Выполнение: точка невозврата, где берём лоцмана, когда менять режим машины, запасные планы","Execution: abort point, pilot boarding, engine readiness, contingency plans","Виконання: точка неповернення, де беремо лоцмана, коли міняти режим машини, запасні плани"],
+["Контроль: место разными способами, отклонение от линии пути, доклады капитану","Monitoring: fixes by different methods, cross-track deviation, reports to the master","Контроль: місце різними способами, відхилення від лінії шляху, доповіді капітанові"]],
+b:function(){return Rc(0,0,300,150,SEA,10)+P("M0 150L0 112L22 116L40 130L58 150Z",M,"rgba(143,156,184,.45)",1)+P("M300 0L300 44L280 38L262 22L254 0Z",M,"rgba(143,156,184,.45)",1)+T(8,144,"A",I,"start",10,1)+T(292,14,"B",I,"end",10,1)},
+d:function(t,s){var h="",i,z;
+if(s==0){h+=Rc(56,18,188,112,K,8,A,1.2,.96);[["🗺️","карты и корректуры","charts and corrections","карти й коректури"],["📘","лоции, огни и знаки","pilot books, lights","лоції, вогні й знаки"],["🌊","приливы и течения","tides and currents","припливи й течії"],["🌦️","погода","weather","погода"],["⚓","правила районов и портов","area and port rules","правила районів і портів"]].forEach(function(x,i){h+=T(70,38+i*20,x[0]+" "+L(x[1],x[2],x[3]),I,"start",9.8)});return h}
+h+='<ellipse cx="184" cy="114" rx="30" ry="12" style="fill:rgba(255,93,102,.15);stroke:var(--gym);stroke-width:1.4;stroke-dasharray:4 2"/>'+'<ellipse cx="112" cy="56" rx="22" ry="11" style="fill:rgba(255,93,102,.15);stroke:var(--gym);stroke-width:1.4;stroke-dasharray:4 2"/>';
+h+=T(184,118,L("запретно","no-go","заборонено"),G,"middle",8.5)+T(112,60,L("мелко","shallow","мілко"),G,"middle",8.5);
+h+=pl(NA3R,O,2);NA3R.forEach(function(p,i){if(i&&i<4)h+=Ci(p[0],p[1],3.4,K,O,1.4)+T(p[0],p[1]-7,"WP"+i,O,"middle",8.5)});
+if(s==1)h+=T(150,140,L("запас под килем ≥ нормы","UKC ≥ the limit","запас під кілем ≥ норми"),I,"middle",9);
+if(s>=2){h+=P("M"+(210-5)+" "+(60+6)+"L"+(210+5)+" "+(60+6)+"L210 "+(60-3)+"Z",G,G,1)+T(218,74,L("точка невозврата","abort point","точка неповернення"),G,"start",8.5)+T(262,58,L("лоцман","pilot","лоцман"),A,"start",8.5)+Ci(254,42,3,A)}
+if(s==3){h+=pl(na3off(NA3R,9),M,1,"3 3")+pl(na3off(NA3R,-9),M,1,"3 3")+T(40,80,L("коридор","XTD","коридор"),M,"start",8.5)}
+if(s>=2){var f=t>=1e8?.55:((t%9000)+9000)%9000/8000;z=along(NA3R,Math.min(1,f));
+if(s==3){for(i=1;i<5;i++){var w=along(NA3R,Math.min(1,f)*i/5);h+=P("M"+r(w[0]-4)+" "+r(w[1]+3)+"L"+r(w[0]+4)+" "+r(w[1]+3)+"L"+r(w[0])+" "+r(w[1]-4)+"Z",I,"none",1.2)}h+=T(150,140,L("△ место по 2–3 способам","△ fixes by 2–3 methods","△ місце 2–3 способами"),I,"middle",9)}
+h+=hull(z[0],z[1],z[2],A,1.3)}
+return h}});
+
+/* na4: огни — секторы видимости и что видит наблюдатель, обходящий судно */
+var NA4S=[0,45,90,135,180,225,270,315];
+function na4v(b){b=((b+540)%360)-180;return{m:Math.abs(b)<=112.5,g:b>=-2&&b<=112.5,r:b<=2&&b>=-112.5,s:Math.abs(b)>=112.5}}
+def("na4",{h:160,rt:4000,c:["Огни судна на ходу: топовый 225°, бортовые по 112,5°, кормовой 135° — и что видно с разных сторон","Lights underway: masthead 225°, sidelights 112.5° each, sternlight 135° — and what you see from each side","Вогні судна на ходу: топовий 225°, бортові по 112,5°, кормовий 135° — і що видно з різних боків"],
+q:"navigation lights arcs COLREG",
+b:function(){var h=wedge(84,84,62,-112.5,112.5,I,M,.12)+wedge(84,84,46,0,112.5,O,null,.35)+wedge(84,84,46,-112.5,0,G,null,.35)+wedge(84,84,46,112.5,247.5,I,null,.18)+hull(84,84,0,K,2.4)+P("M84 84V18",M,"none",1,";stroke-dasharray:2 2");
+h+=T(100,26,"225°",I,"start",8.5)+T(130,66,"112,5°".replace(",",en()?".":","),O,"start",8.5)+T(38,66,"112,5°".replace(",",en()?".":","),G,"end",8.5)+T(84,146,"135°",M,"middle",8.5);
+h+=Rc(166,6,128,98,K,8,N,1)+T(230,20,L("Что видишь","What you see","Що бачиш"),M,"middle",9);
+h+=T(166,118,L("Топовый — 225°","Masthead: 225°","Топовий — 225°"),I,"start",8.8)+T(166,130,L("Бортовые — по 112,5°","Sidelights: 112.5° each","Бортові — по 112,5°"),I,"start",8.8)+T(166,142,L("Кормовой — 135°","Sternlight: 135°","Кормовий — 135°"),I,"start",8.8)+T(166,154,L("≥ 50 м — второй топовый","≥ 50 m: 2nd masthead","≥ 50 м — другий топовий"),M,"start",8.8);
+return h},
+d:function(t){var tc=((t%24000)+24000)%24000,i=Math.floor(tc/3000),ph=tc-i*3000,b=NA4S[i]+(ph>2200?45*sm((ph-2200)/800):0),h="",v,p,txt;
+v=na4v(b);p=pt(84,84,72,b);h+=Ln(p[0],p[1],84,84,I,1,"2 3",.5)+Ci(p[0],p[1],6,K,I,1.4)+Ci(p[0],p[1],2.4,I);
+function lt(x,y,c,on){return on?Ci(x,y,9,c,null,null,.25)+Ci(x,y,4.6,c):Ci(x,y,3,"none",M,1,.5)}
+h+=lt(230,40,I,v.m);if(v.r&&v.g){h+=lt(214,64,O,1)+lt(246,64,G,1)}else{h+=lt(230,64,v.r?G:O,v.r||v.g)}if(v.s)h+=lt(230,64,I,1);
+txt=v.r&&v.g?["Идёт прямо на тебя","Coming straight at you","Іде прямо на тебе"]:v.g&&v.m?["Ты справа от него","You are on its starboard side","Ти праворуч від нього"]:v.r&&v.m?["Ты слева от него","You are on its port side","Ти ліворуч від нього"]:["Ты у него за кормой","You are astern of it","Ти в нього за кормою"];
+h+=T(230,90,LA(txt),I,"middle",9,1);return h}});
+
+/* na5: ограниченная видимость — по шагам */
+function snd(x1,y1,n){var h="",i;for(i=0;i<n;i++)h+=Rc(x1+i*30,y1,24,6,I,3);return h}
+def("na5",{h:150,rt:1e9,c:["Ограниченная видимость (пр. 19, 35): туманные сигналы и как маневрировать по радару","Restricted visibility (Rules 19, 35): fog signals and how to manoeuvre on radar","Обмежена видимість (пр. 19, 35): туманні сигнали й як маневрувати за радаром"],
+q:"fog at sea ship radar",
+s:[["Туман: судно с механическим двигателем с ходом — один продолжительный звук не реже чем через 2 мин; без хода — два","Fog: a power-driven vessel making way — one prolonged blast at least every 2 min; stopped — two","Туман: судно з механічним двигуном з ходом — один тривалий звук не рідше ніж через 2 хв; без ходу — два"],
+["Цель только на радаре, впереди траверза: не отворачивай влево (кроме обгоняемого судна)","Radar-only target forward of the beam: do not alter to port (unless overtaking it)","Ціль лише на радарі, попереду траверзу: не відвертай ліворуч (крім судна, яке обганяєш)"],
+["Цель на траверзе или позади: не поворачивай в её сторону","Target abeam or abaft the beam: do not turn towards it","Ціль на траверзі або позаду: не повертай у її бік"],
+["Слышишь туманный сигнал впереди траверза — сбавь до минимального хода, при нужде остановись","Fog signal heard forward of the beam — slow to bare steerage way, stop if needed","Чуєш туманний сигнал попереду траверзу — зменш до мінімального ходу, за потреби зупинись"],
+["Не может управляться, ограничено в маневре, рыбак, парусник, буксир: — · · (продолжительный и два коротких)","NUC, RAM, fishing, sailing, towing: — · · (one prolonged, two short)","Не може керуватися, обмежене в маневрі, рибалка, вітрильник, буксир: — · · (тривалий і два короткі)"]],
+b:function(){return Rc(0,0,300,150,SEA,10)+'<ellipse cx="80" cy="60" rx="90" ry="34" style="fill:var(--mute);opacity:.16"/><ellipse cx="230" cy="96" rx="100" ry="40" style="fill:var(--mute);opacity:.14"/>'},
+d:function(t,s){var h="",X0=150,Y0=118,i,k;
+if(s==4){[["С ходом","Making way","З ходом",1,0],["Без хода","Stopped","Без ходу",2,0],["Не упр., рыбак, буксир…","NUC, fishing, towing…","Не керов., рибалка, буксир…",1,2]].forEach(function(r0,i){var y=28+i*34;h+=T(12,y+6,L(r0[0],r0[1],r0[2]),I,"start",10)+snd(186,y,r0[3]);for(k=0;k<r0[4];k++)h+=Ci(194+r0[3]*30+k*14,y+3,3.4,I)});
+h+=T(12,132,L("На якоре: колокол ≈ 5 с — каждую минуту","At anchor: bell ≈ 5 s every minute","На якорі: дзвін ≈ 5 с щохвилини"),M,"start",9.5);return h}
+h+=hull(X0,Y0,0,A,1.6);
+if(s==0){h+=rings(X0,Y0-10,t,1600,60,I,3)+snd(40,12,1)+T(150,18,L("≤ 2 мин","≤ 2 min","≤ 2 хв"),M,"middle",9.5)+snd(236,12,1)+T(150,36,L("без хода: — — каждые 2 мин","stopped: — — every 2 min","без ходу: — — кожні 2 хв"),M,"middle",9)}
+if(s==1||s==2){var tg=s==1?[118,34]:[236,Y0-4],bl=.4+.6*Math.abs(Math.sin(t/400));h+=Ci(tg[0],tg[1],6,G,null,null,bl)+T(tg[0],tg[1]-12,L("только радар","radar only","лише радар"),G,"middle",9);
+var bad=s==1?-1:1;h+=P("M"+X0+" "+(Y0-16)+"Q"+X0+" "+(Y0-44)+" "+(X0+bad*40)+" "+(Y0-48),G,"none",2)+Ar(X0+bad*34,Y0-48,X0+bad*44,Y0-48,G)+T(X0+bad*48,Y0-44,"✕",G,bad<0?"end":"start",16,1);
+h+=P("M"+X0+" "+(Y0-16)+"Q"+X0+" "+(Y0-44)+" "+(X0-bad*40)+" "+(Y0-48),O,"none",2)+Ar(X0-bad*34,Y0-48,X0-bad*44,Y0-48,O)+T(X0-bad*48,Y0-44,"✓",O,bad<0?"start":"end",16,1)}
+if(s==3){h+=rings(150,4,t,1600,70,G,3);var sp=t>=1e8?3:Math.max(3,12-9*Math.min(1,t/4000));h+=T(186,124,Math.round(sp)+L(" уз"," kn"," вуз"),sp<4?O:I,"start",14,1)+T(186,138,L("минимальный ход","bare steerage way","мінімальний хід"),M,"start",9)}
+return h}});
+
+/* na6: ходовая вахта — сигнализация бдительности BNWAS (MSC.128(75)): тишина 3–12 мин, свет, +15 с звук на мостике, +15 с капитану, +90 с экипажу */
+function na6x(s){return s<=360?20+90*s/360:s<=375?110+40*(s-360)/15:s<=390?150+40*(s-375)/15:190+90*Math.min(1,(s-390)/90)}
+function na6sim(rt){if(rt<2)return{s:180*rt,a:1};if(rt<2.4)return{s:360+15*(rt-2),a:1};if(rt<3.6)return{s:366,a:1,rs:1};rt-=3.6;if(rt<2)return{s:180*rt};if(rt<10)return{s:360+15*(rt-2)};return{s:480}}
+def("na6",{h:160,rt:1e9,c:["Ходовая вахта: система контроля бдительности (BNWAS) сама будит мостик, потом капитана, потом экипаж","Navigational watch: the bridge alarm system (BNWAS) alerts the bridge, then the master, then the crew","Ходова вахта: система контролю пильності (BNWAS) сама будить місток, потім капітана, потім екіпаж"],
+q:"bridge navigational watch alarm system",
+b:function(){var h=Rc(20,82,90,10,O,2,null,null,.35)+Rc(110,82,40,10,X,0,null,null,.5)+Rc(150,82,40,10,X,0,null,null,.8)+Rc(190,82,90,10,G,2,null,null,.6)+Ln(20,96,280,96,M,1);
+h+=T(65,108,L("тишина 3–12 мин","quiet 3–12 min","тиша 3–12 хв"),M,"middle",8.5)+T(130,108,"+15 "+L("с","s","с"),M,"middle",8.5)+T(170,108,"+15 "+L("с","s","с"),M,"middle",8.5)+T(235,108,"+90 "+L("с","s","с"),M,"middle",8.5);
+h+=T(130,64,L("свет","light","світло"),M,"middle",8.5)+T(170,64,L("звук","sound","звук"),M,"middle",8.5)+T(222,64,L("капитан","master","капітан"),M,"middle",8.5)+T(272,64,L("экипаж","crew","екіпаж"),M,"middle",8.5)+T(48,64,L("кнопка","reset","кнопка"),M,"middle",8.5);
+h+=T(8,144,L("Приём вахты: место, курс, план, суда вокруг,","Handover: position, course, plan, traffic,","Приймання вахти: місце, курс, план, судна навколо,"),I,"start",8.8)+T(8,156,L("погода, состояние приборов, приказы капитана","weather, equipment, master's orders","погода, стан приладів, накази капітана"),I,"start",8.8);
+return h},
+d:function(t){var rt=t>=1e8?99:((t/1000)%16.6+16.6)%16.6,z=na6sim(rt),s=z.s,x=na6x(s),h="",st=s<360?0:s<375?1:s<390?2:s<480?3:4,bl=Math.abs(Math.sin(t/200))>.4;
+if(t>=1e8){z={s:480};s=480;x=280;st=4;bl=true}
+h+=P("M"+r(x)+" 80l-5-8h10z",I,I,1);
+h+=Ci(130,40,10,st>=1&&!z.rs&&bl?X:K,M,1.4)+T(130,44,"💡",I,"middle",10)+Ci(170,40,10,st>=2&&!z.rs?X:K,M,1.4)+T(170,44,"🔊",I,"middle",10)+Ci(222,40,10,st>=3?G:K,M,1.4)+T(222,44,"👨‍✈️",I,"middle",10)+Ci(272,40,10,st>=4?G:K,M,1.4)+T(272,44,"👥",I,"middle",10);
+h+=Ci(48,40,12,z.rs?O:K,z.rs?O:M,1.6)+T(48,44,z.rs?"✓":"●",z.rs?B:M,"middle",11,1);
+var msg=z.rs?["Вахтенный нажал кнопку — отсчёт заново","Officer pressed reset — timer restarts","Вахтовий натиснув кнопку — відлік заново"]:[["Тишина: вахтенный двигается и жмёт кнопку","Quiet: the officer moves and presses reset","Тиша: вахтовий рухається й тисне кнопку"],["Мигает свет на мостике","Light flashes on the bridge","Блимає світло на містку"],["+15 с: звук на мостике","+15 s: sound on the bridge","+15 с: звук на містку"],["+15 с: вызов капитану или старшему","+15 s: master or back-up officer alerted","+15 с: виклик капітанові або старшому"],["+90 с: тревога остальному экипажу","+90 s: alarm for the rest of the crew","+90 с: тривога решті екіпажу"]][st];
+h+=T(150,128,LA(msg),st>=3&&!z.rs?G:z.rs?O:I,"middle",10,1);return h}});
+
+/* na7: ГМССБ — районы и сигнал бедствия по шагам */
+var NA7S=[16,110];
+def("na7",{h:160,rt:1e9,c:["ГМССБ: районы A1–A4, бедствие по ЦИВ и голосом, EPIRB через спутники, SART для поиска плота","GMDSS: sea areas A1–A4, distress by DSC and voice, EPIRB via satellites, SART to find a liferaft","ГМЗЛБ: райони A1–A4, лихо через ЦВВ і голосом, EPIRB через супутники, SART для пошуку плота"],
+q:"GMDSS EPIRB SART",
+s:[["Районы: A1 — УКВ берега (≈ 20–30 миль), A2 — ПВ (≈ 100–150), A3 — Инмарсат (≈ 70° с. ш. — 70° ю. ш.), A4 — полярные","Sea areas: A1 — shore VHF (≈ 20–30 nm), A2 — MF (≈ 100–150), A3 — Inmarsat (≈ 70°N–70°S), A4 — polar","Райони: A1 — УКХ берега (≈ 20–30 миль), A2 — ПХ (≈ 100–150), A3 — Інмарсат (≈ 70° пн. ш. — 70° пд. ш.), A4 — полярні"],
+["Бедствие: ЦИВ одной кнопкой — УКВ 70 канал или ПВ 2187,5 кГц, место и время уходят сами","Distress: DSC with one button — VHF channel 70 or MF 2187.5 kHz, position and time are sent automatically","Лихо: ЦВВ однією кнопкою — УКХ 70 канал або ПХ 2187,5 кГц, місце й час ідуть самі"],
+["Затем голосом: MAYDAY на 16 канале УКВ или 2182 кГц","Then by voice: MAYDAY on VHF channel 16 or 2182 kHz","Потім голосом: MAYDAY на 16 каналі УКХ або 2182 кГц"],
+["EPIRB 406 МГц → спутники КОСПАС-САРСАТ; при затоплении всплывает и включается сам","EPIRB 406 MHz → COSPAS-SARSAT satellites; floats free and switches on by itself","EPIRB 406 МГц → супутники КОСПАС-САРСАТ; при затопленні спливає й вмикається сам"],
+["SART помогает найти плот: на экране радара — линия из 12 точек. Навтекс (518 кГц) принимает предупреждения","SART helps find a raft: 12 dots in a line on the radar screen. NAVTEX (518 kHz) receives warnings","SART допомагає знайти пліт: на екрані радара — лінія з 12 точок. Навтекс (518 кГц) приймає попередження"]],
+b:function(){var h=Rc(0,0,300,160,SEA,10)+Rc(0,0,300,16,M,0,null,null,.25)+P("M0 160V40L14 60L10 90L20 120L12 160Z",M,"rgba(143,156,184,.5)",1)+Ln(16,110,16,94,I,1.6)+P("M11 110L21 110L16 100Z",I,I,1);
+h+=P(arc(16,110,46,0,180),O,"none",1.6,";stroke-dasharray:4 3")+P(arc(16,110,112,-10,180),X,"none",1.6,";stroke-dasharray:4 3");
+return h},
+d:function(t,s){var h="",ship=[120,95],e;
+if(s==0)h+=T(40,104,"A1",O,"middle",11,1)+T(98,136,"A2",X,"middle",11,1)+T(210,120,"A3",A,"middle",11,1)+T(150,11,L("A4 — полярные районы","A4 — polar areas","A4 — полярні райони"),I,"middle",9,1)+T(40,148,L("≈ 20–30 миль","≈ 20–30 nm","≈ 20–30 миль"),O,"start",8.5)+T(140,148,L("≈ 100–150 миль","≈ 100–150 nm","≈ 100–150 миль"),X,"start",8.5)+T(230,136,L("Инмарсат","Inmarsat","Інмарсат"),A,"middle",8.5)+T(250,40,"🛰",I,"middle",14);
+h+=hull(ship[0],ship[1],30,A,1.4);
+if(s==1){h+=Rc(140,60,112,34,K,6,G,1.6)+T(196,74,"DISTRESS",G,"middle",10,1)+T(196,87,L("УКВ 70 / ПВ 2187,5","VHF 70 / MF 2187.5","УКХ 70 / ПХ 2187,5"),I,"middle",8.5);for(var i=0;i<3;i++){e=((t/1400+i/3)%1);var x=ship[0]-e*(ship[0]-20),y=ship[1]+e*(110-ship[1]);h+=Ci(x,y,3,G,null,null,1-e*.5)}}
+if(s==2)h+=rings(ship[0],ship[1],t,1500,40,G,3)+T(160,62,"MAYDAY ×3",G,"start",11,1)+T(160,76,L("УКВ 16 / 2182 кГц","VHF 16 / 2182 kHz","УКХ 16 / 2182 кГц"),I,"start",9);
+if(s==3){var bx=150,by=132+2*Math.sin(t/300);h+=P("M"+(bx-3)+" "+(by+6)+"V"+(by-8)+"H"+(bx+3)+"V"+(by+6)+"Z",G,G,1)+Ln(bx,by-8,bx,by-16,I,1.2)+T(250,40,"🛰",I,"middle",16);
+for(i=0;i<3;i++){e=((t/1600+i/3)%1);h+=Ci(bx+e*(250-bx),by-16+e*(36-by+16),2.6,X,null,null,1-e*.5)}h+=T(186,100,L("406 МГц → КОСПАС-САРСАТ","406 MHz → COSPAS-SARSAT","406 МГц → КОСПАС-САРСАТ"),I,"start",8.6)+T(160,150,L("всплывает и включается сам","floats free, switches on","спливає й вмикається сам"),M,"start",8.6)}
+if(s==4){h+=Ci(70,138,6,O,I,1)+T(80,142,"SART",O,"start",9,1)+Ci(234,96,40,"rgba(76,195,255,.1)",M,1.2)+Ci(234,96,2,A);for(i=0;i<12;i++)h+=Ci(234+(i+2)*2.6*Math.cos(-.6),96+(i+2)*2.6*Math.sin(-.6),1.8,X);
+h+=T(234,148,L("12 точек на радаре","12 dots on radar","12 точок на радарі"),I,"middle",8.6)+T(150,11,L("Навтекс 518 кГц: предупреждения","NAVTEX 518 kHz: warnings","Навтекс 518 кГц: попередження"),I,"middle",9)}
+return h}});
+
+/* na8: гирокомпас приходит в меридиан (период ≈ 84 мин, затухание за часы); три севера: d = +15°, δ = −5°, КК 50° → ИК = 50 − 5 + 15 = 60° */
+function na8a(h0){return 40*Math.exp(-h0/1.6)*Math.cos(2*Math.PI*h0/1.4)}
+def("na8",{h:160,rt:1e9,c:["Компасы: гирокомпас сам приходит в меридиан за часы; магнитный исправляют на девиацию и склонение","Compasses: a gyro settles on the meridian within hours; a magnetic one is corrected for deviation and variation","Компаси: гірокомпас сам приходить у меридіан за години; магнітний виправляють на девіацію і схилення"],
+q:"gyrocompass repeater bridge",
+b:function(){var h=Ci(70,80,50,K,M,1.2),i,p,q2;for(i=0;i<12;i++){p=pt(70,80,50,i*30);q2=pt(70,80,44,i*30);h+=Ln(p[0],p[1],q2[0],q2[1],M,1)}
+h+=Ln(70,24,70,136,O,1,"3 3")+T(70,20,L("N истинный","true N","N істинний"),O,"middle",8.5)+T(70,10,L("Гирокомпас","Gyrocompass","Гірокомпас"),I,"middle",10,1);
+var o=[176,148];p=pt(o[0],o[1],124,0);h+=Ln(o[0],o[1],p[0],p[1],O,1.8)+T(p[0],p[1]-3,L("Nи","TN","Nі"),O,"middle",9,1);
+p=pt(o[0],o[1],128,15);h+=Ln(o[0],o[1],p[0],p[1],X,1.8)+T(p[0]+4,p[1]-2,L("Nм","MN","Nм"),X,"start",9,1);
+p=pt(o[0],o[1],106,10);h+=Ln(o[0],o[1],p[0],p[1],G,1.8)+T(p[0]-4,p[1]+2,L("Nк","CN","Nк"),G,"end",9,1);
+p=pt(o[0],o[1],100,60);h+=Ar(o[0],o[1],p[0],p[1],A,2)+T(p[0]+4,p[1]-4,L("курс","course","курс"),A,"start",9,1);
+h+=P(arc(o[0],o[1],62,0,15),X,"none",1.6)+P(arc(o[0],o[1],84,10,15),G,"none",1.6);
+h+=T(212,58,L("d склонение (карта)","Var (from chart)","d схилення (карта)"),X,"start",8.5)+T(212,71,L("δ девиация (таблица)","Dev (from table)","δ девіація (таблиця)"),G,"start",8.5);
+h+=T(296,128,L("ИК = КК + δ + d","TC = CC + Dev + Var","ІК = КК + δ + d"),I,"end",10,1)+T(296,142,"60° = 50° − 5° + 15°",I,"end",9.5);
+return h},
+d:function(t){var hr=t>=1e8?7:Math.min(7,((t%14500)+14500)%14500/12000*7),a=na8a(hr),p=pt(70,80,42,a),q2=pt(70,80,42,a+180),ok=Math.abs(a)<1.5&&hr>4,h="";
+h+=Ln(q2[0],q2[1],p[0],p[1],ok?O:A,3)+P("M"+r(p[0])+" "+r(p[1])+"L"+r(pt(70,80,32,a-8)[0])+" "+r(pt(70,80,32,a-8)[1])+"L"+r(pt(70,80,32,a+8)[0])+" "+r(pt(70,80,32,a+8)[1])+"Z",ok?O:A,ok?O:A,1)+Ci(70,80,3.5,I);
+h+=T(70,146,L("после включения: ","after start: ","після ввімкнення: ")+nf(hr,1)+L(" ч"," h"," год"),I,"middle",9.5,1)+T(70,158,ok?L("в меридиане ✓","on the meridian ✓","у меридіані ✓"):L("отклонение ","off by ","відхилення ")+Math.round(Math.abs(a))+"°",ok?O:M,"middle",9.5);
+return h}});
+
+/* na9: АИС — динамические данные каждые 2–10 с, статические и рейсовые раз в 6 мин (класс A) */
+def("na9",{h:152,rt:1300,c:["АИС: судно само передаёт по УКВ место, курс и скорость, а реже — название, размеры и рейс","AIS: a ship broadcasts position, course and speed on VHF, and less often its name, size and voyage","АІС: судно саме передає по УКХ місце, курс і швидкість, а рідше — назву, розміри й рейс"],
+q:"AIS transponder ship",
+b:function(){var h=Rc(0,0,300,92,SEA,10)+Ln(276,92,276,64,I,1.4)+P("M271 92H281L276 82Z",I,I,1)+T(276,58,L("берег","shore","берег"),M,"middle",8.5);
+h+=T(8,12,L("место, курс — каждые 2–10 с","position, course: every 2–10 s","місце, курс — кожні 2–10 с"),A,"start",8.8)+T(8,24,L("имя, рейс — раз в 6 мин","name, voyage: every 6 min","назва, рейс — раз на 6 хв"),O,"start",8.8);
+return h},
+d:function(t){var h="",tc=((t%12000)+12000)%12000,k=tc%2000/1600,big=tc<2000,i,rx,d2=Math.hypot(232-60,40-56),got=k<1&&k*140>d2;
+h+=hull(60,56,90,A,1.6)+hull(232,40,270,X,1.5);if(k<1)h+=Ci(60,56,6+k*140,"none",big?O:A,big?2.4:1.6,(1-k)*.9);
+if(got)h+=T(232,24,L("получено ✓","received ✓","отримано ✓"),O,"middle",9,1);
+[[4,["Статические","Static","Статичні"],["имя, позывной,","name, call sign,","назва, позивний,"],["IMO, размеры","IMO, size","IMO, розміри"],O,big],[102,["Динамические","Dynamic","Динамічні"],["место, курс,","position, course,","місце, курс,"],["скорость, ROT","speed, ROT","швидкість, ROT"],A,!big&&k<.5],[200,["Рейсовые","Voyage","Рейсові"],["осадка, груз,","draught, cargo,","осадка, вантаж,"],["порт, ETA (вручную)","port, ETA (typed in)","порт, ETA (вручну)"],O,big]].forEach(function(c){h+=Rc(c[0],98,96,50,K,7,c[4],c[5]?2.6:1.2)+T(c[0]+48,113,LA(c[1]),I,"middle",9.5,1)+T(c[0]+48,127,LA(c[2]),M,"middle",8.5)+T(c[0]+48,139,LA(c[3]),M,"middle",8.5)});
+return h}});
+
+/* ---------- движок: оживление, шаги ---------- */
+var F=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){e.target._v=e.isIntersecting});go()}):null;
+function init(el){if(el._lo)return;var o=D[el.getAttribute("data-lbx")];if(!o)return;el._lo=o;el._s=0;el._t0=now();el._g=el.querySelector(".lbxD");el._v=!io;if(io)io.observe(el);F.push(el);go()}
+function paint(el,t){var o=el._lo,h;if(!el._g)return;h=o.d(RM()?(o.rt!=null?o.rt:1e9):t-el._t0,el._s);if(h!==el._h){el._h=h;el._g.innerHTML=h}}
+function tick(){raf=0;var t=now(),any=0;F=F.filter(function(el){if(el.isConnected)return true;if(io)io.unobserve(el);return false});if(RM()||document.hidden)return;
+F.forEach(function(el){if(el._v&&!el._lo.st){any=1;if(t-(el._lt||0)>=33){el._lt=t;paint(el,t)}}});if(any)raf=requestAnimationFrame(tick)}
+function go(){if(!raf&&F.length&&!RM())raf=requestAnimationFrame(tick)}
+function setS(el){var o=el._lo,s=el._s,n=o.s.length,p=el.querySelector(".lbxt");if(p)p.innerHTML=stx(o,s);[].forEach.call(el.querySelectorAll("[data-lbxa]"),function(b){var a=b.getAttribute("data-lbxa");b.disabled=a=="p"?s==0:a=="n"?s==n-1:false})}
+function step(el,a){init(el);var o=el._lo;if(!o||!o.s)return;var n=o.s.length;el._s=a=="n"?Math.min(n-1,el._s+1):a=="p"?Math.max(0,el._s-1):0;el._t0=now();el._lt=0;setS(el);paint(el,now());go()}
+function scan(root){[].forEach.call((root||document).querySelectorAll(".lbx[data-lbx]"),init)}
+var lib=document.getElementById("lib");
+if(lib){lib.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-lbxa]");if(!b)return;var el=b.closest(".lbx");if(!el)return;ev.stopPropagation();ev.preventDefault();step(el,b.getAttribute("data-lbxa"))},true);
+if(window.MutationObserver)new MutationObserver(function(){scan(lib)}).observe(lib,{childList:true,subtree:true});scan(lib)}
+document.addEventListener("visibilitychange",go);
+window.LBXTEST={keys:function(){return Object.keys(D)},steps:function(k){return D[k]&&D[k].s?D[k].s.length:0},frame:function(k,t,s){return D[k].d(t,s||0)},fig:fig,step:step,live:function(){return F.length},me9:me9at,na1:na1A,na4:na4v,na6:na6sim};
+})();
+</script>
 <style id="fm3-css">
 #pnl .pnb{padding:10px 12px;margin:8px 0;border-left:4px solid var(--ok);background:var(--bg);border-radius:8px}
 #pnl .pnb.warn{border-color:var(--gym)}#pnl .pnb.rest{border-color:var(--rest)}

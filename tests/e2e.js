@@ -237,6 +237,26 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    st.stb=JSON.parse(sv.stb);if(!st.stb)delete st.stb;st.dsv=JSON.parse(sv.dsv);if(!st.dsv)delete st.dsv;st.cpc=JSON.parse(sv.cpc);if(!st.cpc)delete st.cpc;st.cgo=JSON.parse(sv.cgo);if(!st.cgo)delete st.cgo;
    if(sv.sh)st.shn.t=sv.sh;if(sv.g)st.shn.g=sv.g;save();cgoR();shnR();return o});
   ok(Object.values(dga).every(x=>x===true),'Живые схемы теории: остойчивость, драфт-сюрвей, поправка компаса — схемы есть, кнопки и ползунки работают, числа сходятся с ручным счётом ('+JSON.stringify(dga)+')');
+  /* Библиотека: схемы Механики и Навигации (lbx-js). У каждой из 20 статей тем me и na своя схема (не общая заставка ART), в en нет русских слов,
+     шаги «По шагам» переключаются сразу, живые схемы меняются со временем. Ручной счёт: рулевая машина 35° → 30° другого борта = 65° за 28 с (СОЛАС II-1/29), с 0 до 35° — 15,1 с;
+     САРП: относительная скорость 20 уз, CPA 0,4 мили, до CPA 5,4 мили → TCPA = 5,4/20·60 = 16,2 мин, через 10 мин — 6,2 ≈ 6 мин; огни: с 45° справа видны топовый и зелёный, с 180° — только кормовой. */
+  const lbx=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms)),T=LBXTEST,o={},cyr=/[А-Яа-яЁёІіЇїЄєҐґ]/,lg=st.lang,sv=[lb,lbo,lbq];
+   const ks=[];['me','na'].forEach(t=>{for(let i=0;i<10;i++)ks.push(t+i)});
+   o.all=ks.every(k=>IMGX[k]&&T.keys().includes(k));const mi=LB.findIndex(x=>x[0]=='me'),ni=LB.findIndex(x=>x[0]=='na');
+   o.notArt=ks.every(k=>{const h=libimg(k.slice(0,2),+k.slice(2));return h.indexOf('data-lbx="'+k+'"')>0&&h!==ART[k.slice(0,2)]});
+   o.order=LB[mi][4].length>=10&&LB[ni][4].length>=10;
+   const txt=k=>{const d=document.createElement('div');d.innerHTML=libimg(k.slice(0,2),+k.slice(2)).replace(/<p class="note"[\s\S]*$/,'');return d.textContent};
+   st.lang='en';o.en=ks.filter(k=>cyr.test(txt(k))||[...Array(T.steps(k)||1).keys()].some(s=>cyr.test(T.frame(k,1e9,s).replace(/<[^>]+>/g,''))));o.en=o.en.length?o.en.join():true;
+   st.lang='uk';o.uk=ks.every(k=>txt(k).length>20);st.lang=lg;
+   o.live=['me0','me1','me2','me4','me6','me8','me9','na1','na2','na4','na6','na8','na9'].every(k=>T.frame(k,0)!==T.frame(k,2700));
+   o.math=Math.abs(T.me9(2+15.1).a-35)<1e-9&&Math.abs(T.me9(2+15.1+3+28).a+30)<1e-9&&/TCPA 6 /.test(T.frame('na1',6000).replace(/<[^>]+>/g,' '))&&T.na4(45).m&&T.na4(45).g&&!T.na4(45).r&&T.na4(180).s&&!T.na4(180).m;
+   const lz=window.LZ_OFF;window.LZ_OFF=1;lb=mi;lbo=7;lbq='';lbr();await W(50);const el=document.querySelector('#lib .lbx[data-lbx="me7"]');
+   o.open=!!el&&!!el.querySelector('svg .lbxD')&&T.live()>0;
+   const cap=()=>el.querySelector('.lbxt').textContent,c0=cap();el.querySelector('[data-lbxa="n"]').click();const c1=cap();
+   o.step=c0!==c1&&/2 \/ 5/.test(c1)&&lbo===7&&!el.querySelector('[data-lbxa="p"]').disabled;el.querySelector('[data-lbxa="r"]').click();o.step=o.step&&/1 \/ 5/.test(cap());
+   lb=ni;lbo=0;lbr();await W(50);o.na=!!document.querySelector('#lib .lbx[data-lbx="na0"]')&&!document.querySelector('#lib .lbx[data-lbx="me7"]');
+   lb=sv[0];lbo=sv[1];lbq=sv[2];lbr();window.LZ_OFF=lz;return o});
+  ok(Object.values(lbx).every(x=>x===true),'Библиотека: схемы Механики и Навигации — у каждой из 20 статей своя схема, en без русских слов, шаги и живые схемы работают ('+JSON.stringify(lbx)+')');
   /* Новые инструменты штурмана (nvt-js). Ручной счёт:
      Запас под килем: 12,0 + 1,2 = 13,2; 13,2 − 10,5 = 2,70 без хода; squat = 0,80·10²/100 = 0,80 → UKC 1,90 ≥ 1,05 (10 % от 10,5) ✅;
        V max = √((2,70 − 1,05)·100/0,80) = √206,25 = 14,361 уз; канал: squat 0,80·100/50 = 1,60, UKC 1,10, V max = √103,125 = 10,155; на 8 уз squat 0,80·64/100 = 0,512;
