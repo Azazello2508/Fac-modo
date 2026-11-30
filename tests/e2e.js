@@ -416,6 +416,26 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    if(bar){bar.querySelector('button').click();await w(500)}r.back=(document.querySelector('#fmc > section')||{}).id==='dut'&&!document.querySelector('.dutbk');
    if(window.fmClose)fmClose();await w(100);r.gone=!document.querySelector('.dutbk');const o=JSON.parse(sv);if(o.d)st.dut=o.d;else delete st.dut;if(o.m)st.mtl=o.m;save();return r});
   ok(Object.values(dug).every(v=>v===true),'Моя должность: ярлык «Анализ масла» ведёт в анализ масла, полоска «← Моя должность» возвращает назад ('+JSON.stringify(dug)+')');
+  /* 🎖️ Моя должность: уроки и ❓как (dul-js). У каждой из 8 должностей свои уроки (RL) на вкладке «Обязанности»; схемы всех 9 уроков рисуются без NaN на каждом шаге (кадры 0, 0.5, 1);
+     «Вперёд ▶» сразу меняет подпись на «Шаг 2 из 7», «↺ Сначала» возвращает к шагу 1; «❓» стоит только у пунктов своей должности; ❓ у «Принять вахту» (o3.d.0) открывает урок bw,
+     ❓ у «Поправка гирокомпаса» (o2.d.0) — «Поправку компаса» в #shn с полоской «← Моя должность»; у палубы в ярлыках «📋 Порядок действий» (por), а не машинные тренажёры (trs);
+     в игре «Порядок действий» — 4 палубных сценария (g:"deck") с полем r (должности). */
+  const dul=await p.evaluate(async()=>{const q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],w=t=>new Promise(r=>setTimeout(r,t)),T=DULTEST,sv=JSON.stringify({d:st.dut||null,s:st.shn||null}),r={};
+   r.draw=T.all().length===0&&T.keys().length===9;r.rl=Object.values(T.rl).every(a=>a.length>=1&&a.length<=2);
+   if(window.fmClose)fmClose();await w(80);uxP.dut.b.click();await w(300);
+   r.own=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>{st.dut={r:k,t:'du'};dutR();const ls=qa('#dut details.dull').map(d=>d.dataset.dull);
+    st.dut.t='ck';dutR();const qs=qa('#dut [data-dulq]').map(b=>b.dataset.dulq);return ls.join()===T.rl[k].join()&&qs.length>=5&&qs.every(id=>id.indexOf(k+'.')===0&&!!T.how(id))});
+   st.dut={r:'o3',t:'du'};dutR();const f=q('#dut figure.dulf[data-dul=bw]');
+   r.step=!!f&&/(Шаг|Step|Крок) 1 (из|of|з) 7/.test(f.querySelector('.dulc').textContent)&&f.querySelector('[data-dulb="bw|-1"]').disabled&&!!f.querySelector('svg circle');
+   f.querySelector('[data-dulb="bw|1"]').click();r.next=/(Шаг|Step|Крок) 2 /.test(q('#dut figure.dulf[data-dul=bw] .dulc').textContent)&&T.st('bw')===1;
+   q('#dut [data-dulb="bw|0"]').click();r.re=T.st('bw')===0&&/(Шаг|Step|Крок) 1 /.test(q('#dut figure.dulf[data-dul=bw] .dulc').textContent);
+   st.dut.t='ck';dutR();q('#dut [data-dulq="o3.d.0"]').click();await w(50);r.les=st.dut.t==='du'&&!!q('#dut details.dull[data-dull=bw][open]');
+   st.dut={r:'o2',t:'ck'};dutR();q('#dut [data-dulq="o2.d.0"]').click();await w(700);r.tool=!!st.shn&&st.shn.t==='cpc'&&document.getElementById('fmc').contains(q('#shn'))&&!!q('#fmc .dutbk');
+   r.deck=['o3','o2','co'].every(k=>DUTTEST.mine(k).includes('por')&&!DUTTEST.mine(k).includes('trs'))&&DUTTEST.mine('e2').includes('trs')&&DUTTEST.mine('o2').includes('sfr')&&DUTTEST.mine('o2').includes('sfm');
+   const g=new TextDecoder().decode(Uint8Array.from(atob(q('#to-src').textContent.trim()),c=>c.charCodeAt(0)));
+   r.game=['pilot','anchor','moor','storm'].every(id=>new RegExp('\\{id:"'+id+'",[^\\n]*g:"deck",r:\\["(o3|o2|co)"').test(g))&&/\["all"\],\["deck"\],\["eng"\]/.test(g);
+   if(window.fmClose)fmClose();await w(100);const o=JSON.parse(sv);if(o.d)st.dut=o.d;else delete st.dut;if(o.s)st.shn=o.s;save();dutR();if(window.shnR)shnR();return r});
+  ok(Object.values(dul).every(v=>v===true),'Моя должность: уроки и ❓как — у каждой должности свои уроки и кнопки «❓», шаги «◀ / ▶ / ↺», ❓ ведёт в урок и в инструмент, у палубы «Порядок действий» с 4 палубными сценариями ('+JSON.stringify(dul)+')');
   /* 🔧 Инструменты механика, этап 2 (mtk2-js). Ручной счёт:
      slp: Vп = 5.2·95·60/1852 = 29640/1852 = 16.0043 уз; скольжение по GPS (16.0043 − 13.0)/16.0043 = 18.77 %, по лагу (16.0043 − 12.4)/16.0043 = 22.52 %; течение +0.6 уз;
       P = 9480·(95/105)³ = 9480·0.740633 = 7021.2 кВт; 7480 → (7480 − 7021.2)/7021.2 = +6.53 % 🟡; 7800 → +11.09 % 🔴; лаг 3.0 и 7100 кВт → скольжение 81.3 % 🟡, мощность +1.12 % 🟢.
