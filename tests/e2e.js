@@ -612,11 +612,11 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     const o=q('#sft #sfo'),fg=o.querySelector('figure.mtf'),g=fg&&fg.querySelector('svg > g');fg&&fg.scrollIntoView();await w(80);const h0=g&&g.innerHTML;await w(500);
     ui.push(k+':'+(go&&nh>=4&&!!o.querySelector('.mto.mto'+(k==='sfe'||k==='sfd'?'R':'G'))&&!!g&&g.innerHTML!==h0?1:0))}
    r.ui=ui.join(',');r.rows=st.sfe.r.length===7&&st.sfd.r.length===5;
-   const st_=[];for(const k of ['sfe','sfd','sfr','sfm']){sftGo(k);q('#sft [data-mtp=t]').click();await w(30);const ds=[...document.querySelectorAll('#sft details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(120);
+   const st_=[];for(const k of ['sfe','sfd','sfr','sfm']){sftGo(k);q('#sft [data-mtp=t]').click();await w(150);const ds=[...document.querySelectorAll('#sft details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(400);
     const fs=document.querySelectorAll('#sft .mtlvf figure').length,ss=[...document.querySelectorAll('#sft .mtlvf')].filter(m=>m._sf);let ok1=false;
-    if(ss[0]){const m=ss[0],b=m.querySelector('[data-sfp=next]');b.scrollIntoView();b.click();await w(30);const i1=m._sf.i();m.querySelector('[data-sfp=prev]').click();await w(30);const i0=m._sf.i();
+    if(ss[0]){const m=ss[0],b=m.querySelector('[data-sfp=next]');b.scrollIntoView();b.click();await w(150);const i1=m._sf.i();m.querySelector('[data-sfp=prev]').click();await w(150);const i0=m._sf.i();
      m.querySelector('[data-sfp=play]').click();const c0=m.querySelector('.sfcap').textContent;const bt=[...m.querySelectorAll('[data-sfp]')].every(x=>x.offsetHeight>=40);ok1=i1===1&&i0===0&&/1 \/ \d/.test(c0)&&bt}
-    st_.push(k+':'+(ds.length>=5&&ds.length<=6&&fs>=2&&ss.length>=1&&ok1?1:0));q('#sft [data-mtp=c]').click();await w(20)}
+    st_.push(k+':'+(ds.length>=5&&ds.length<=6&&fs>=2&&ss.length>=1&&ok1?1:0));q('#sft [data-mtp=c]').click();await w(80)}
    r.th=st_.join(',');const THS=['sfe','sfd','sfr','sfm'].map(k=>SFX[k].th());r.ths=THS.every(x=>x.t>=5&&x.t<=6&&x.q===5&&x.w);
    sftGo('sfm');q('#sft [data-mtp=t]').click();await w(20);q('#sft [data-mtq="0:0"]').click();r.qa=st.sfm.qa[0]===0;q('#sft [data-mtp=c]').click();await w(20);
    sftGo('sfm');const ms=q('#sft [data-mtv=m]');ms.value='s';ms.dispatchEvent(new Event('change',{bubbles:true}));await w(50);r.re=!!q('#sft [data-mtv=pt]')&&!q('#sft [data-mtv=dt]')&&/50/.test(q('#sft #sfo').textContent);

@@ -7979,7 +7979,7 @@ function step(m,o){var N=o.cap.length,i=RM()?N-1:0,ts=0,T=0,auto=false,last="";
  live(fg,function(t){if(t===Infinity){paint(1);return false}T=t;var p=Math.min(1,(t-ts)/(o.dur||1800));if(auto&&t-ts>(o.dur||1800)+1500){if(i<N-1){i++;ts=t;p=0}else auto=false}paint(p);return true});
  m.addEventListener("click",function(e){var b=e.target.closest("[data-sfp]");if(!b||!m.contains(b))return;var a=b.dataset.sfp;
   if(a=="play"){i=0;auto=true}else if(a=="prev"){auto=false;i=Math.max(0,i-1)}else if(a=="next"){auto=false;i=Math.min(N-1,i+1)}else{auto=false;i=0}
-  ts=T;if(RM())paint(1)});
+  ts=T;paint(RM()?1:0)});
  m._sf={go:function(k){i=Math.max(0,Math.min(N-1,k));ts=T;paint(1)},i:function(){return i},n:N}}
 /* живая схема в теории без кнопок: d(t) → svg, t мс (Infinity — конечный кадр) */
 function loopF(m,t0,vb,d,cap){m.innerHTML=fig(t0,vb,'<g data-sfl="1">'+d(Infinity)+'</g>',cap);var g=m.querySelector("[data-sfl]");live(m.querySelector("figure"),function(t){g.innerHTML=d(t);return t!==Infinity})}
