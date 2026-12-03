@@ -16,7 +16,16 @@ permissions:
   contents: read
 
 jobs:
+  # Сначала автотесты (gate.yml), как в ios.yml: если упали — в App Store ничего не отправляется
+  test:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/gate.yml
+    with:
+      ref: main
+
   store:
+    needs: test
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7

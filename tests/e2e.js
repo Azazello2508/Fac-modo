@@ -951,20 +951,50 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
      return{a,b,c,before,g,own:fmPro.owned(),free:fmPro.free(),ecl:fmPro.has('ecl')}},[pub,good,old,forged]);
     ok(!r.a&&!r.b&&!r.c&&!r.before&&r.g&&r.own&&r.free&&r.ecl,'Код доступа: мусор, чужая подпись и просроченный код не работают, настоящий открывает всё ('+JSON.stringify(r)+')')}
    ok(qe.length===0,'Play-сборка: нет ошибок в консоли'+(qe.length?' — '+qe.slice(0,3).join(' | '):''));await c2.close()}
-  {/* сборка для App Store (FM_STORE=1 → fm_store): та же покупка через платформу Apple, мок плагина (настоящую покупку Apple без аккаунта разработчика проверить нельзя) */
-   const c4=await b.newContext();await c4.addInitScript(()=>{localStorage.setItem('fm_store','1');window.__ord=0;window.__pl=[];window.__rs=0;const cb=[],own={v:0};
-    const prod={owned:false,offers:[{pricingPhases:[{price:'9,99 $'}],order(){window.__ord++;own.v=1;prod.owned=true;cb.forEach(f=>f());return Promise.resolve()}}],getOffer(){return this.offers[0]}};
-    window.CdvPurchase={Platform:{GOOGLE_PLAY:'android-playstore',APPLE_APPSTORE:'ios-appstore'},ProductType:{NON_CONSUMABLE:'non consumable'},store:{register(r){window.__pl.push(r[0].platform+':'+r[0].id+':'+r[0].type)},when(){const w={approved(){return w},productUpdated(f){cb.push(f);return w},receiptUpdated(){return w}};return w},error(){},initialize(p){window.__pl.push('init:'+p.join());return Promise.resolve()},get(id,pl){return pl==='ios-appstore'?prod:null},owned(){return !!own.v},restorePurchases(){window.__rs++;return Promise.resolve()}}}});
+  {/* сборка для App Store (FM_STORE=1 → fm_store): та же покупка через платформу Apple, мок плагина (настоящую покупку Apple без аккаунта разработчика проверить нельзя).
+     Проба на iOS — по правилу Apple 3.1.1: товар fm_trial3 за 0 $; до него платное закрыто, после — 3 дня использования, потом закрыто и кнопки пробы нет */
+   const c4=await b.newContext();await c4.addInitScript(()=>{localStorage.setItem('fm_store','1');window.__ord={};window.__pl=[];window.__rs=0;const cb=[],own={};
+    const mk=(id,pr)=>{const p={owned:false,offers:[{pricingPhases:[{price:pr}],order(){window.__ord[id]=(window.__ord[id]||0)+1;own[id]=1;p.owned=true;cb.forEach(f=>f());return Promise.resolve()}}],getOffer(){return this.offers[0]}};return p};
+    const PR={fm_full:mk('fm_full','9,99 $'),fm_trial3:mk('fm_trial3','0,00 $')};
+    window.CdvPurchase={Platform:{GOOGLE_PLAY:'android-playstore',APPLE_APPSTORE:'ios-appstore'},ProductType:{NON_CONSUMABLE:'non consumable'},store:{register(r){r.forEach(x=>window.__pl.push(x.platform+':'+x.id+':'+x.type))},when(){const w={approved(){return w},productUpdated(f){cb.push(f);return w},receiptUpdated(){return w}};return w},error(){},initialize(p){window.__pl.push('init:'+p.join());return Promise.resolve()},get(id,pl){return pl==='ios-appstore'?PR[id]||null:null},owned(id){return !!own[id]},restorePurchases(){window.__rs++;return Promise.resolve()}}}});
    const q=await c4.newPage(),qe=[];q.on('pageerror',e=>qe.push(e.message));await q.goto(URL+'index.html');await q.waitForTimeout(2500);
-   const a=await q.evaluate(()=>({on:fmPro.on(),ios:PROTEST.ios(),left:fmPro.trial().left,ecl:fmPro.has('ecl'),price:fmPro.price(),pl:window.__pl.join('|'),ota:fmOtaStore()&&!fmOtaPre({build:99999999999})&&!fmOtaPlay(),pro:!document.getElementById('pro').hidden,code:!!document.querySelector('#pro .fpc')}));
-   await q.evaluate(()=>{localStorage.setItem('fm_pro',JSON.stringify({v:2,t0:1,b0:0,own:0,d:['2000-01-01','2000-01-02','2000-01-03']}))});
-   const c=await q.evaluate(async()=>{const g=id=>document.getElementById(id);g('ecl').previousElementSibling.click();const W=g('fpw'),r={tr:fmPro.trial().on,ecl:fmPro.has('ecl'),qz:fmPro.has('qz'),wall:!!W&&W.classList.contains('on'),btn:(W.querySelector('[data-fp=buy]')||{}).textContent||'',rst:!!W.querySelector('[data-fp=restore]'),code:!!W.querySelector('.fpc')};
-    r.red=await fmPro.redeem('FM1.abc.def');r.redn=/App Store/.test(fmPro.note());W.querySelector('[data-fp=restore]').click();await new Promise(z=>setTimeout(z,50));r.rs=window.__rs;r.rsn=/Apple ID/.test(W.textContent);return r});
-   const d=await q.evaluate(()=>{document.querySelector('#fpw [data-fp=buy]').click();return{ord:window.__ord,own:fmPro.owned(),ecl:fmPro.has('ecl'),dut:fmPro.has('dut'),txt:/App Store/.test(fmPro.note())&&!/Google/.test(fmPro.note())}});
-   ok(a.on&&a.ios&&a.left===3&&a.ecl&&a.price==='9,99 $'&&a.pl==='ios-appstore:fm_full:non consumable|init:ios-appstore'&&a.ota&&a.pro&&!a.code,'App Store: покупка fm_full через Apple, 3 дня пробы, цена из магазина, самообновление только store_ok, поля кода нет ('+JSON.stringify(a)+')');
-   ok(!c.tr&&!c.ecl&&c.qz&&c.wall&&/9,99/.test(c.btn)&&c.rst&&!c.code&&c.red===false&&c.redn&&c.rs===1&&c.rsn,'App Store: после пробы платное закрыто окном покупки, есть «Восстановить покупку», коды FM1 не принимаются ('+JSON.stringify(c)+')');
+   const a=await q.evaluate(async()=>{const pr=document.getElementById('pro'),r={on:fmPro.on(),ios:PROTEST.ios(),tr:fmPro.trial().on,left:fmPro.trial().left,ecl:fmPro.has('ecl'),price:fmPro.price(),pl:window.__pl.join('|'),ota:fmOtaStore()&&!fmOtaPre({build:99999999999})&&!fmOtaPlay(),pro:!pr.hidden,code:!!document.querySelector('#pro .fpc'),
+     tb:!!pr.querySelector('[data-fp=trial]'),cond:/3 дня использования бесплатно/.test(pr.textContent)&&/9,99 \$/.test(pr.textContent)&&/не подписка/.test(pr.textContent)};
+    fmPro.restore();await new Promise(z=>setTimeout(z,50));r.rsn=/Apple ID/.test(fmPro.note());r.tr2=fmPro.trial().on;return r});
+   const t=await q.evaluate(async()=>{const g=id=>document.getElementById(id);g('ecl').previousElementSibling.click();const W=g('fpw'),r={wall:!!W&&W.classList.contains('on'),tb:!!W.querySelector('[data-fp=trial]'),cond:/3 дня использования бесплатно/.test(W.textContent)};
+    W.querySelector('[data-fp=trial]').click();await new Promise(z=>setTimeout(z,50));r.ord=window.__ord.fm_trial3;r.t3=fmPro.t3();r.tr=fmPro.trial().on;r.left=fmPro.trial().left;r.ecl=fmPro.has('ecl');r.dut=fmPro.has('dut');r.own=fmPro.owned();r.tb2=!!W.querySelector('[data-fp=trial]');W.classList.remove('on');return r});
+   await q.evaluate(()=>{localStorage.setItem('fm_pro',JSON.stringify({v:2,t0:1,b0:0,own:0,t3:1,d:['2000-01-01','2000-01-02','2000-01-03','2000-01-04']}))});
+   const c=await q.evaluate(async()=>{const g=id=>document.getElementById(id);g('ecl').previousElementSibling.click();const W=g('fpw'),r={tr:fmPro.trial().on,ecl:fmPro.has('ecl'),qz:fmPro.has('qz'),wall:!!W&&W.classList.contains('on'),btn:(W.querySelector('[data-fp=buy]')||{}).textContent||'',rst:!!W.querySelector('[data-fp=restore]'),code:!!W.querySelector('.fpc'),tb:!!W.querySelector('[data-fp=trial]')};
+    r.red=await fmPro.redeem('FM1.abc.def');r.redn=/App Store/.test(fmPro.note());W.querySelector('[data-fp=restore]').click();await new Promise(z=>setTimeout(z,50));r.rs=window.__rs;r.again=fmPro.trial().on||fmPro.has('ecl');return r});
+   const d=await q.evaluate(()=>{document.querySelector('#fpw [data-fp=buy]').click();return{ord:window.__ord.fm_full,own:fmPro.owned(),ecl:fmPro.has('ecl'),dut:fmPro.has('dut'),txt:/App Store/.test(fmPro.note())&&!/Google/.test(fmPro.note())}});
+   ok(a.on&&a.ios&&!a.tr&&a.left===0&&!a.ecl&&a.price==='9,99 $'&&a.pl==='ios-appstore:fm_full:non consumable|ios-appstore:fm_trial3:non consumable|init:ios-appstore'&&a.ota&&a.pro&&!a.code&&a.tb&&a.cond&&a.rsn&&!a.tr2,'App Store: товары fm_full и fm_trial3 через Apple, до пробы платное закрыто, условие пробы и цена видны, самообновления нет, поля кода нет ('+JSON.stringify(a)+')');
+   ok(t.wall&&t.tb&&t.cond&&t.ord===1&&t.t3&&t.tr&&t.left===3&&t.ecl&&t.dut&&!t.own&&!t.tb2,'App Store: «🎁 Попробовать 3 дня бесплатно» покупает fm_trial3 и открывает платное на 3 дня использования ('+JSON.stringify(t)+')');
+   ok(!c.tr&&!c.ecl&&c.qz&&c.wall&&/9,99/.test(c.btn)&&c.rst&&!c.code&&!c.tb&&c.red===false&&c.redn&&c.rs===2&&!c.again,'App Store: после 3 дней пробы платное закрыто, кнопки пробы нет, «Восстановить» пробу заново не начинает, коды FM1 не принимаются ('+JSON.stringify(c)+')');
    ok(d.ord===1&&d.own&&d.ecl&&d.dut&&d.txt,'App Store: «Купить» открывает окно App Store, после покупки всё открыто ('+JSON.stringify(d)+')');
    ok(qe.length===0,'App Store: нет ошибок в консоли'+(qe.length?' — '+qe.slice(0,3).join(' | '):''));await c4.close()}
+  {/* App Store: магазинный режим (fm_store=1, без плагина): самообновления нет (2.5.2), «Поделиться» спрятано, пока нет ссылки на App Store, входа «Для разработчиков» нет,
+     нигде не видно установки в обход магазина (.ipa); на всех сборках — «🔎 Где смотреть» вместо «Где скачать» и предупреждение в «Дыхании» */
+   const c5=await b.newContext();await c5.addInitScript(()=>{localStorage.setItem('fm_store','1')});
+   const q=await c5.newPage(),qe=[];let dlg=0;q.on('pageerror',e=>qe.push(e.message));q.on('dialog',d=>{dlg++;d.dismiss().catch(()=>{})});await q.goto(URL+'index.html');await q.waitForTimeout(2500);
+   const r=await q.evaluate(async()=>{const w=t=>new Promise(z=>setTimeout(z,t)),g=id=>document.getElementById(id),o={};
+    o.pre=fmOtaPre({build:99999999999,store_ok:true,sig:'x',sha256:'0'});o.ver=await fmOtaVerify({build:99999999999,store_ok:true,sig:'x',sha256:'0'},new ArrayBuffer(4)).then(()=>'ok',e=>String(e));
+    o.log=JSON.parse(localStorage.getItem('fm_log')||'[]').some(x=>x.ev&&/store-skip/.test(x.ev));
+    o.tr=fmPro.trial().on;o.ecl=fmPro.has('ecl');o.dut=fmPro.has('dut');
+    o.url=RVWTEST.url();o.sh=fmShareApp();o.rvw=!!document.querySelector('[data-rvw=share]');
+    const qb=g('qab');if(qb){qb.click();await w(80)}o.qa=!!document.querySelector('#qam [data-rvw]');if(qb&&g('qam')&&g('qam').classList.contains('on'))qb.click();
+    const txt=[];const op=async k=>{if(window.fmClose)fmClose();await w(80);const s=g(k);if(s&&s.previousElementSibling)s.previousElementSibling.click();await w(250);txt.push(s?s.textContent:'');return s};
+    const sh=await op('shr');o.shr=!!sh&&!sh.querySelector('[data-x=share]')&&/App Store/.test(sh.textContent)&&!/fac-modo\.html/.test(sh.textContent);
+    await op('snd');await op('prv');o.dv=!g('elgdv');const h3=document.querySelector('#prv h3');if(h3)for(let i=0;i<7;i++)h3.click();await w(50);
+    const br=await op('brt');o.brt=!!br&&/не медицинский совет/.test(br.textContent);
+    const fl=await op('flm');o.flm=!!fl&&!/Где скачать/.test(fl.textContent);if(window.fmClose)fmClose();
+    const all=txt.join(' ')+' '+document.body.innerText;o.ipa=/\.ipa\b|FacModo\.apk|Releases/.test(all);o.snd=txt[1].length>50;return o});
+   ok(r.pre===false&&r.ver==='store'&&r.log,'App Store: самообновление выключено — подписанная store_ok-версия не скачивается и не принимается, в журнале store-skip ('+JSON.stringify({pre:r.pre,ver:r.ver,log:r.log})+')');
+   ok(!r.tr&&!r.ecl&&!r.dut,'App Store: до покупки пробы платное закрыто ('+JSON.stringify({tr:r.tr,ecl:r.ecl,dut:r.dut})+')');
+   ok(r.url===''&&r.sh==='off'&&!r.rvw&&!r.qa&&r.shr,'App Store: «Поделиться» спрятано (кнопка, «＋», «Поделиться и начать путь»), пока нет ссылки на App Store ('+JSON.stringify({url:r.url,sh:r.sh,rvw:r.rvw,qa:r.qa,shr:r.shr})+')');
+   ok(r.dv&&dlg===0,'App Store: входа «🛠 Для разработчиков» нет (ни кнопки, ни 7 нажатий) ('+JSON.stringify({dv:r.dv,dlg})+')');
+   ok(!r.ipa&&r.snd,'App Store: на экране нет FacModo.ipa и других установок в обход магазина ('+JSON.stringify({ipa:r.ipa,snd:r.snd})+')');
+   ok(r.brt&&r.flm,'Дыхание: предупреждение «не медицинский совет»; фильмы: «Где смотреть» вместо «Где скачать» ('+JSON.stringify({brt:r.brt,flm:r.flm})+')');
+   ok(qe.length===0,'App Store, магазинный режим: нет ошибок в консоли'+(qe.length?' — '+qe.slice(0,3).join(' | '):''));await c5.close()}
   {/* обычная сборка без флагов магазина: всё бесплатно, поле кода не нужно */
    const free=await p.evaluate(()=>({on:fmPro.on(),ios:PROTEST.ios(),store:fmOtaStore()}));ok(!free.on&&!free.ios&&!free.store,'Сайт, ПК, apk и ipa для своих: покупка выключена ('+JSON.stringify(free)+')')}
   {/* Оценка в Google Play и «Поделиться приложением» (rvw-js): мок плагина In-App Review, настоящее окно Google проверяется только на телефоне со сборкой из Play */
