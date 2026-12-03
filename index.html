@@ -32,7 +32,7 @@ OTA_PUB — открытый ключ ECDSA P-256 (SPKI, base64); закрыты
 "fm-ota\n<сборка>\n<store_ok 0|1>\n<sha256 index.html>" и кладёт sha256 и sig в version.json.
 fmOtaVerify(j, байты) — проверка ДО сохранения: нет подписи → как раньше, пока не пришла хоть одна подписанная (fm_otasig=1);
 подпись есть → строго. Проверка через crypto.subtle, если его нет — своя (BigInt + своя SHA-256).
-FM_STORE — сборка для App Store (ios-store.yml подставляет 1): обновление ставится только с store_ok:true (только исправления, правило Apple 2.5.2).
+FM_STORE — сборка для App Store (ios-store.yml подставляет 1): самообновления нет совсем (как в Play-сборке; правило Apple 2.5.2), обновления — только через App Store.
 Флаг запоминается в fm_store, потому что скачанная с сайта версия собрана с FM_STORE=0. */
 window.FM_STORE=("__FM_STORE__"=="1")?1:0;
 window.FM_PLAY=("__FM_PLAY__"=="1")?1:0;/* сборка для Google Play (android.yml подставляет 1 в AAB): включает покупку (pro-js) и выключает самообновление с сайта (правила Google Play) */
@@ -71,11 +71,11 @@ function verify(msg,sg){var pub=b64(OTA_PUB),S=sub();
 window.fmOtaStore=function(){return!!(FM_STORE||L.getItem("fm_store")=="1")};
 window.fmOtaPlay=function(){return!!(FM_PLAY||L.getItem("fm_play")=="1")};
 /* до скачивания index.html: не качать 4 МБ, если версию всё равно не примем (магазинный режим, нет подписи после подписанной, эта сборка уже не прошла проверку подписи) */
-window.fmOtaPre=function(j){var b=+j.build||0;return!fmOtaPlay()&&!(fmOtaStore()&&j.store_ok!==true)&&!(!j.sig&&L.getItem("fm_otasig")=="1")&&String(b)!==L.getItem("fm_otabad")};
+window.fmOtaPre=function(j){var b=+j.build||0;return!fmOtaPlay()&&!fmOtaStore()&&!(!j.sig&&L.getItem("fm_otasig")=="1")&&String(b)!==L.getItem("fm_otabad")};
 window.fmOtaVerify=function(j,ab){var u=new Uint8Array(ab),b=+j.build||0,so=j.store_ok===true;
  var txt=function(){return new TextDecoder("utf-8").decode(u)};
  if(fmOtaPlay()){lg("play-skip",{b:b});return Promise.reject("play")}
- if(fmOtaStore()&&!so){lg("store-skip",{b:b});return Promise.reject("store")}
+ if(fmOtaStore()){lg("store-skip",{b:b,so:so?1:0});return Promise.reject("store")}
  if(!j.sig){if(L.getItem("fm_otasig")=="1"){lg("unsigned",{b:b});return Promise.reject("unsigned")}return Promise.resolve(txt())}
  return digest(u).then(function(h){var hx=hex(h);if(typeof j.sha256!="string"||j.sha256.toLowerCase()!==hx){lg("sha",{b:b});throw"sha"}
   var sg;try{sg=b64(String(j.sig))}catch(e){sg=new Uint8Array(0)}
@@ -1081,7 +1081,7 @@ if(!ivs.show)h+='<textarea id="ivt" rows="3" placeholder="Напиши свой 
 else h+='<p class="note" style="margin:8px 0 6px">'+(ivs.cnt?"✅ Ответ засчитан. Сравни со своим:":"Пример ответа:")+'</p><p class="tp">'+q[1]+'</p><div class="add"><button type="button" data-x="ivn2">Дальше</button></div>'}
 else h+='<p class="qq">Готово. Написано ответов: '+ivs.typed+'. Бонус за сегодня: +'+(d.iv?d.iv.x:0)+' XP.</p><div class="add"><button type="button" data-x="ivrs" class="alt">Ещё раз</button></div>';
 $("iv").innerHTML=h}
-function shcard(){$("shr").innerHTML='<h3>Поделиться и начать путь</h3><p class="note" style="margin:8px 0">Друг получит своё приложение и свой прогресс: твои данные ему не передаются.</p><div class="add"><button type="button" data-x="share">Поделиться приложением</button></div><p class="note">Онлайн: отправь ссылку на страницу. Офлайн: отправь файл fac-modo.html, он открывается в любом браузере без интернета. Версия 2.0. На компьютере клавиши 1–6 переключают вкладки.</p>'}
+function shcard(){if(window.fmShareOk?!fmShareOk():(window.fmOtaStore&&fmOtaStore()&&!window.FM_PLAY)){var L3=function(a,b,c){return window.fmL?fmL(a,b,c):a};$("shr").innerHTML='<h3>'+L3("Поделиться и начать путь","Share and start the journey","Поділитися й почати шлях")+'</h3><p class="note" translate="no" style="margin:8px 0">'+L3("Fac Modo есть в App Store: друг найдёт его по названию. У него будет своё приложение и свой прогресс: твои данные ему не передаются.","Fac Modo is on the App Store: your friend can find it by name. They get their own app and progress: your data is not shared.","Fac Modo є в App Store: друг знайде його за назвою. У нього буде свій застосунок і свій прогрес: твої дані йому не передаються.")+'</p>';return}$("shr").innerHTML='<h3>Поделиться и начать путь</h3><p class="note" style="margin:8px 0">Друг получит своё приложение и свой прогресс: твои данные ему не передаются.</p><div class="add"><button type="button" data-x="share">Поделиться приложением</button></div><p class="note">Онлайн: отправь ссылку на страницу. Офлайн: отправь файл fac-modo.html, он открывается в любом браузере без интернета. Версия 2.0. На компьютере клавиши 1–6 переключают вкладки.</p>'}
 function side(c){var L=lvl(c.xp),di=(now.getDay()+6)%7,tn=new Date(),hh=p2(tn.getHours())+":"+p2(tn.getMinutes()),dd=st.done[today]||{},nx=items(today,di).filter(function(x){return!dd[x.id]&&x.t.slice(0,5)>=hh}).slice(0,3),qq=Q[qIdx()];
 var bf=["штиль","тихий","лёгкий","слабый","умеренный","свежий","сильный","крепкий","очень крепкий","шторм","сильный шторм","жестокий шторм","ураган"],sp=["<1","1–3","4–6","7–10","11–16","17–21","22–27","28–33","34–40","41–47","48–55","56–63","64+"];
 $("sl").innerHTML='<section class="card"><h3>Фраза дня</h3><p class="tp">«'+esc(qq[0])+'»</p><p class="note" style="margin:0">— '+esc(qq[1])+'</p></section><section class="card"><h3>Факт дня</h3><p class="tp" style="margin:0">'+CF[li2%CF.length]+'</p></section><section class="card"><h3>Шкала Бофорта</h3>'+bf.map(function(n,i){return'<div class="dp" style="margin:2px 0"><span>'+i+' · '+n+'</span><span>'+sp[i]+' уз.</span></div>'}).join("")+'</section>';
@@ -1299,7 +1299,7 @@ else if(a=="pinask"){dcMode="set";dcr();var i1=$("dp1");if(i1)i1.focus()}
 else if(a=="pincancel"){dcMode="";dcr()}
 else if(a=="pinset"){var p1=$("dp1").value,p2=$("dp2").value;if(!/^\d{4}$/.test(p1)){toast("PIN-код должен состоять из 4 цифр");return}if(p1!==p2){toast("PIN-коды не совпадают");return}var sl=Math.random().toString(36).slice(2,10);dcH(p1,sl).then(function(h){st.pin={s:sl,h:h};dcU=true;dcMode="";save();if(window.fmAudit)fmAudit("pin-set");dcr();toast("PIN-код установлен")})}
 else if(a=="pinoff"){if(!confirm(T("Убрать PIN-код?")))return;delete st.pin;save();if(window.fmAudit)fmAudit("pin-off");dcr()}
-else if(a=="nt"){if(st.dcn!==0){st.dcn=0;save();dcr();toast("Напоминания выключены");return}var N=dcNP();if(!N){toast("Уведомления работают только в приложении на iPhone");return}N.requestPermissions().then(function(r){if(r&&r.display=="granted"){st.dcn=1;save();dcr();toast("Напоминания включены")}else toast("Нет разрешения: включи уведомления для Fac Modo в настройках iPhone")}).catch(function(){toast("Для уведомлений нужна новая версия приложения: установи свежий файл FacModo.ipa")})}});
+else if(a=="nt"){if(st.dcn!==0){st.dcn=0;save();dcr();toast("Напоминания выключены");return}var N=dcNP();if(!N){toast("Уведомления работают только в приложении на iPhone");return}N.requestPermissions().then(function(r){if(r&&r.display=="granted"){st.dcn=1;save();dcr();toast("Напоминания включены")}else toast("Нет разрешения: включи уведомления для Fac Modo в настройках iPhone")}).catch(function(){toast(window.fmOtaStore&&fmOtaStore()?(window.fmL?fmL("Для уведомлений обнови приложение в App Store","To get notifications, update the app in the App Store","Для сповіщень онови застосунок в App Store"):"Для уведомлений обнови приложение в App Store"):"Для уведомлений нужна новая версия приложения: установи свежий файл FacModo.ipa")})}});
 document.addEventListener("keydown",function(e){if(e.key=="Enter"&&e.target&&e.target.id=="dpn"){var u=document.querySelector('[data-dk="unlock"]');if(u)u.click()}});
 document.addEventListener("click",function(e){if(st.pin&&dcU&&(e.target.closest&&e.target.closest("#fmx,#nav")||e.target.id=="fmm")){dcU=false;dcr()}},true);
 document.addEventListener("visibilitychange",function(){if(document.hidden&&st.pin&&dcU){dcU=false;dcr()}});
@@ -2894,7 +2894,7 @@ h+='<div class="sdg">'+SDS.map(function(s){return'<button type="button" data-sd=
 if(SD.s){var s=SDS.filter(function(x){return x[0]==SD.s})[0];h+='<div class="sdp"><span style="font-size:30px">'+s[1]+'</span><div><b>'+s[2]()+'</b><br><small class="note" id="sdl">'+sdLeft()+'</small></div><button type="button" data-sd="stop" style="margin-left:auto">⏹ '+L("Стоп","Stop","Стоп")+'</button></div>'}
 h+='<p class="note" style="margin:8px 0 4px">'+L("Громкость","Volume","Гучність")+'</p><div class="sdg">'+[L("Тихо","Low","Тихо"),L("Средне","Medium","Середньо"),L("Громко","Loud","Голосно")].map(function(t,i){return'<button type="button" data-sdv="'+i+'"'+(SD.v==i?' class="on"':'')+'>'+t+'</button>'}).join("")+'</div>';
 h+='<p class="note" style="margin:8px 0 4px">'+L("Выключить через","Turn off after","Вимкнути через")+'</p><div class="sdg">'+[15,30,60,0].map(function(m){return'<button type="button" data-sdt="'+m+'"'+(SD.t==m?' class="on"':'')+'>'+(m?m+L(" мин"," min"," хв"):"∞")+'</button>'}).join("")+'</div>';
-h+='<p class="note">'+L("Громкость можно добавить кнопками телефона. Звук играет и при заблокированном экране, если приложение обновлено с новой сборки (FacModo.ipa).","You can also use the phone volume buttons. Sound keeps playing with the screen locked if the app is installed from the new build (FacModo.ipa).","Гучність можна додати кнопками телефону. Звук грає і при заблокованому екрані, якщо застосунок оновлено з нової збірки (FacModo.ipa).")+'</p>';
+h+='<p class="note">'+(window.fmOtaStore&&fmOtaStore()?L("Громкость можно добавить кнопками телефона. Звук играет и при заблокированном экране.","You can also use the phone volume buttons. Sound keeps playing with the screen locked.","Гучність можна додати кнопками телефона. Звук грає і при заблокованому екрані."):L("Громкость можно добавить кнопками телефона. Звук играет и при заблокированном экране, если приложение обновлено с новой сборки (FacModo.ipa).","You can also use the phone volume buttons. Sound keeps playing with the screen locked if the app is installed from the new build (FacModo.ipa).","Гучність можна додати кнопками телефону. Звук грає і при заблокованому екрані, якщо застосунок оновлено з нової збірки (FacModo.ipa)."))+'</p>';
 el.innerHTML=h}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-sd],[data-sdv],[data-sdt]");if(!b||!b.closest("#snd"))return;var d=b.dataset;
 if(d.sd=="stop")sdStop();else if(d.sd){if(SD.s==d.sd)sdStop();else{sdEnd=0;sdPlay(d.sd)}}
@@ -2922,6 +2922,7 @@ h+='<div class="sdg">'+BRP.map(function(p){return'<button type="button" data-brp
 h+='<div class="sdg">'+[2,5].map(function(m){return'<button type="button" data-brm="'+m+'"'+(BR.m==m?' class="on"':'')+'>'+m+L(" минуты"," minutes"," хвилини")+'</button>'}).join("")+'</div>';
 h+='<div class="brc"><i id="brcc"></i><b id="brct">'+(dn?"✓":"🫁")+'</b></div><div class="add" style="justify-content:center"><button type="button" data-brgo="1">▶ '+L("Начать","Start","Почати")+'</button></div>';
 h+='<p class="note" style="text-align:center">'+(dn?L("Сегодня отдых уже засчитан (+10 XP). Можно дышать ещё сколько хочется.","Rest is already counted today (+10 XP). Breathe more whenever you like.","Сьогодні відпочинок уже зараховано (+10 XP). Можна дихати ще скільки хочеться."):L("За первую сессию в день: +10 XP к «Восстановлению».","First session of the day: +10 XP to Recovery.","За першу сесію за день: +10 XP до «Відновлення»."))+'</p>';
+h+='<p class="note" style="text-align:center;margin-top:4px">⚠️ '+L("Если закружилась голова — остановись и дыши обычно. Это не медицинский совет.","If you feel dizzy, stop and breathe normally. This is not medical advice.","Якщо запаморочилося в голові — зупинись і дихай звичайно. Це не медична порада.")+'</p>';
 el.innerHTML=h}
 function brRun(){var el=$("brt");if(!el)return;BR.run=1;BR.ph=0;BR.end=Date.now()+BR.m*60000;
 var c=el.querySelector(".brc");c.insertAdjacentHTML("afterend",'<p class="note" style="text-align:center;margin:0">'+L("Осталось ","Left ","Залишилось ")+'<b id="brl"></b></p>');
@@ -11456,12 +11457,14 @@ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",s
 пробный период 3 ДНЯ ИСПОЛЬЗОВАНИЯ (считаются разные дни, когда приложение открывали), цена 9,99 $ (задаётся в Play Console).
 ВКЛЮЧЕНО ТОЛЬКО В МАГАЗИННЫХ СБОРКАХ: Google Play (FM_PLAY=1: android.yml подставляет 1 в AAB; fm_play) и App Store (FM_STORE=1: ios-store.yml через ios_prepare.sh; fm_store — так флаг переживает самообновление).
 Во всех остальных сборках (сайт, ПК, apk для друзей и тестировщиков, ipa из ios.yml) fmPro.on()=false, и всё открыто.
-App Store (IOS=1): та же покупка fm_full через платформу APPLE_APPSTORE, тексты про App Store и Apple ID; поле кода доступа FM1 скрыто и коды не принимаются (правило Apple 3.1.1: свои ключи для открытия функций запрещены) — для друзей там TestFlight или Offer Codes Apple; включить обратно — ACC_IOS=1.
+App Store (IOS=1): та же покупка fm_full через платформу APPLE_APPSTORE, тексты про App Store и Apple ID; проба — по правилу Apple 3.1.1 как покупка за 0 $:
+ товар fm_trial3 (Non-Consumable, «3-day Trial»), до него всё платное закрыто; после покупки (или «Восстановить покупку», или магазин сообщил, что она есть) fm_pro.t3=1 и fm_pro.d=[сегодня] —
+ дальше тот же счётчик «3 дня использования»; второй раз проба не начинается (t3 уже стоит); поле кода доступа FM1 скрыто и коды не принимаются (правило Apple 3.1.1: свои ключи для открытия функций запрещены) — для друзей там TestFlight или Offer Codes Apple; включить обратно — ACC_IOS=1.
 Платные разделы — список PKG ниже (единственное место, где это задаётся). Покупка одна и открывает все три пакета.
 Ключ fm_pro = {v, t0, b0 (сборка при первом открытии), own (куплено, 0/1), d (дни использования)}. Не переносится и не попадает в копии (TRX: |pro): покупка возвращается из магазина (восстановление), а не из файла.
 Плагин оплаты — cordova-plugin-purchase (глобальный CdvPurchase), ставится ТОЛЬКО в сборку AAB (android.yml) и в сборку для App Store (ios-store.yml). Без него (или без интернета) окно покупки пишет, что покупка недоступна; уже купленное остаётся (own=1), отзыв покупки не отнимает доступ.
 Проверка логики: PROTEST.decide(...), PROTEST.force(on) (только для тестов). */
-(function(){var K="fm_pro",PID="fm_full",TRIAL=3,ACC_PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8FoFzac0aEsAuJ8t6IdVqWI9U64r5xir7f0w5/eZauK59okrj2pSMBtiAqTxPfORtaSfrSqMwmm+x6iwfGdr7w==",L=localStorage,GP=(window.FM_PLAY||L.getItem("fm_play")=="1")?1:0,IOS=!GP&&(window.FM_STORE||L.getItem("fm_store")=="1")?1:0,ON=(GP||IOS)?1:0,ACC_IOS=0;
+(function(){var K="fm_pro",PID="fm_full",TID="fm_trial3",TRIAL=3,ACC_PUB="MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8FoFzac0aEsAuJ8t6IdVqWI9U64r5xir7f0w5/eZauK59okrj2pSMBtiAqTxPfORtaSfrSqMwmm+x6iwfGdr7w==",L=localStorage,GP=(window.FM_PLAY||L.getItem("fm_play")=="1")?1:0,IOS=!GP&&(window.FM_STORE||L.getItem("fm_store")=="1")?1:0,ON=(GP||IOS)?1:0,ACC_IOS=0;
 var PKG={coast:["sh1","sh2","sh3","sh5","rz","ap","iv"],exams:["lib","gl"],tools:["ecl","mcl","trs","shn","mtl","tnk","cyl","slp","hex","pmp","mix","sep","sfc","sta","oil","bw","etl","gpar","gnd","mst","ebat","sel","pln","wov","lrg","pix","ntm","tcy","sft","sfe","sfd","sfr","sfm","stb","dsv","tkb","dlc","imd","lsh","bwe","cpc","ukc","psg","air","anc","twd","dut","srt"]},PAID={};
 Object.keys(PKG).forEach(function(k){PKG[k].forEach(function(i){PAID[i]=k})});
 var T=function(r,e,u){return window.fmL?fmL(r,e,u):r},SN=function(){return IOS?"App Store":"Google Play"},PLN=function(){return IOS?"APPLE_APPSTORE":"GOOGLE_PLAY"},ACC=function(){return!IOS||!!ACC_IOS};
@@ -11484,7 +11487,7 @@ function redeem(code){var t=String(code||"").replace(/\s+/g,""),m=/^FM1\.([A-Za-
   if(!ok)return say(bad);var o;try{o=JSON.parse(new TextDecoder().decode(b64(m[1])))}catch(e){return say(bad)}
   if(!o||typeof o!="object")return say(bad);if(o.e&&String(o.e)<day())return say(T("Срок этого кода закончился.","This code has expired.","Термін цього коду закінчився."));
   var s=st0();s.fr={n:String(o.n||"").slice(0,40),e:o.e?String(o.e):""};wr(s);note=T("Код принят: полный доступ открыт.","Code accepted: full access is unlocked.","Код прийнято: повний доступ відкрито.");ev();return true}).catch(function(){return say(bad)})}
-var S=null,PR=null,note="",tries=0;
+var S=null,PR=null,PT=null,note="",tries=0;
 var P=window.fmPro={
  on:function(){return!!ON},
  tier:function(id){return PAID[id]?"paid":"free"},
@@ -11492,23 +11495,27 @@ var P=window.fmPro={
  owned:function(){var o=st0();return!!o.own||frOk(o.fr)},
  free:function(){var o=st0();return!o.own&&frOk(o.fr)},
  redeem:function(code){return redeem(code)},
- trial:function(){var u=st0().d.length;return{on:u<=TRIAL,left:Math.max(0,TRIAL-u+1)}},
+ trial:function(){var o=st0();if(IOS&&!o.t3)return{on:false,left:0};var u=o.d.length;return{on:u<=TRIAL,left:Math.max(0,TRIAL-u+1)}},
+ t3:function(){return!!st0().t3},
+ tbuy:function(){P.buy(PT)},
  has:function(id){return decide(ON,PAID[id],P.owned(),P.trial().on)},
  setOwned:function(v){var s=st0();s.own=v?1:0;wr(s);ev()},
  price:function(){try{var o=PR&&PR.offers&&PR.offers[0];if(!o)return"";var p=(o.pricingPhases&&o.pricingPhases[0])||o.pricing||{};return p.price||""}catch(e){return""}},
  ready:function(){return!!(S&&PR)},
  note:function(){return note},
- buy:function(){try{var o=PR&&PR.getOffer&&PR.getOffer();if(!o){note=T("Покупка сейчас недоступна: нужен интернет и "+SN()+".","Purchase is unavailable now: internet and "+SN()+" are required.","Покупка зараз недоступна: потрібен інтернет і "+SN()+".");ev();return}
+ buy:function(X){X=X||PR;try{var o=X&&X.getOffer&&X.getOffer();if(!o){note=T("Покупка сейчас недоступна: нужен интернет и "+SN()+".","Purchase is unavailable now: internet and "+SN()+" are required.","Покупка зараз недоступна: потрібен інтернет і "+SN()+".");ev();return}
    note=T("Открываю окно "+SN()+"…","Opening "+SN()+"…","Відкриваю вікно "+SN()+"…");ev();o.order().then(function(e){if(e&&e.isError){note=String(e.message||e.code||"");ev()}})}catch(e){note=String(e&&e.message||e);ev()}},
  restore:function(){try{if(!S){note=T("Магазин недоступен.","Store is unavailable.","Магазин недоступний.");ev();return}
-   note=T("Проверяю покупки…","Checking purchases…","Перевіряю покупки…");ev();S.restorePurchases().then(function(){sync();if(!P.owned()){note=IOS?T("Покупок на этом Apple ID не найдено.","No purchases found on this Apple ID.","Покупок на цьому Apple ID не знайдено."):T("Покупок на этом аккаунте Google не найдено.","No purchases found on this Google account.","Покупок на цьому акаунті Google не знайдено.");ev()}})}catch(e){note=String(e&&e.message||e);ev()}},
+   note=T("Проверяю покупки…","Checking purchases…","Перевіряю покупки…");ev();S.restorePurchases().then(function(){sync();if(!P.owned()&&!(IOS&&st0().t3)){note=IOS?T("Покупок на этом Apple ID не найдено.","No purchases found on this Apple ID.","Покупок на цьому Apple ID не знайдено."):T("Покупок на этом аккаунте Google не найдено.","No purchases found on this Google account.","Покупок на цьому акаунті Google не знайдено.");ev()}})}catch(e){note=String(e&&e.message||e);ev()}},
  wall:function(id){wall(id)}
 };
 function ev(){try{dispatchEvent(new CustomEvent("fmpro"))}catch(e){}}
-function sync(){try{if(!S)return;PR=S.get(PID,window.CdvPurchase.Platform[PLN()])||PR;if(S.owned(PID)||(PR&&PR.owned))P.setOwned(1);else ev()}catch(e){}}
+/* iOS: проба куплена (fm_trial3) — начать счёт 3 дней использования, один раз */
+function startT(){var o=st0();if(o.t3)return;o.t3=1;o.d=[day()];wr(o);ev()}
+function sync(){try{if(!S)return;var PL=window.CdvPurchase.Platform[PLN()];PR=S.get(PID,PL)||PR;if(IOS){PT=S.get(TID,PL)||PT;if(S.owned(TID)||(PT&&PT.owned))startT()}if(S.owned(PID)||(PR&&PR.owned))P.setOwned(1);else ev()}catch(e){}}
 function initStore(){if(!ON||S)return;var C=window.CdvPurchase;
  if(!C||!C.store){if(tries++<5)setTimeout(initStore,2000);return}
- try{var st=C.store,PL=C.Platform[PLN()];st.register([{id:PID,type:C.ProductType.NON_CONSUMABLE,platform:PL}]);
+ try{var st=C.store,PL=C.Platform[PLN()];st.register([{id:PID,type:C.ProductType.NON_CONSUMABLE,platform:PL}].concat(IOS?[{id:TID,type:C.ProductType.NON_CONSUMABLE,platform:PL}]:[]));
   st.when().approved(function(t){try{t.finish()}catch(e){}});st.when().productUpdated(sync);st.when().receiptUpdated(sync);
   st.error(function(e){note=String(e&&e.message||e);ev()});S=st;st.initialize([PL]).then(sync)}catch(e){S=null;note=String(e&&e.message||e)}}
 document.addEventListener("deviceready",initStore);window.addEventListener("load",function(){setTimeout(initStore,500)});
@@ -11517,25 +11524,26 @@ var W=null;
 function pk(k,r){return"<li><b>"+r[0]+"</b>"+r[1]+"</li>"}
 function body(id){var tr=P.trial(),h="<h3>💎 "+T("Полный доступ","Full access","Повний доступ")+"</h3>";
  if(P.owned())return h+"<p>✅ "+(P.free()?T("Открыто по коду доступа. Спасибо, что помогаете тестировать!","Unlocked with an access code. Thank you for helping to test!","Відкрито за кодом доступу. Дякуємо, що допомагаєте тестувати!"):T("Куплено. Спасибо! Всё открыто навсегда.","Purchased. Thank you! Everything is unlocked for good.","Придбано. Дякуємо! Усе відкрито назавжди."))+"</p>";
- h+="<p>"+(tr.on?T("Пробный период: осталось дней использования — ","Trial: days of use left — ","Пробний період: залишилось днів використання — ")+tr.left+".":(id?T("Этот раздел входит в полный доступ. ","This section is part of full access. ","Цей розділ входить у повний доступ. "):"")+T("Пробный период закончился.","The trial is over.","Пробний період закінчився."))+"</p>";
+ var t0=IOS&&!st0().t3,pr=P.price(),p1=tr.on?T("Пробный период: осталось дней использования — ","Trial: days of use left — ","Пробний період: залишилось днів використання — ")+tr.left+".":(id?T("Этот раздел входит в полный доступ. ","This section is part of full access. ","Цей розділ входить у повний доступ. "):"")+(t0?"":T("Пробный период закончился.","The trial is over.","Пробний період закінчився."));if(p1)h+="<p>"+p1+"</p>";
+ if(t0)h+='<p class="fpt" style="margin:6px 0"><b>'+T("3 дня использования бесплатно, потом платные разделы закроются. Полный доступ — разовая покупка"+(pr?" "+pr:"")+", навсегда, не подписка.","3 days of use for free, then the paid sections close. Full access is a one-time purchase"+(pr?" of "+pr:"")+", forever, not a subscription.","3 дні використання безкоштовно, потім платні розділи закриються. Повний доступ — разова покупка"+(pr?" "+pr:"")+", назавжди, не підписка.")+"</b></p>";
  h+='<ul class="fpl">'+pk("coast",[T("Берег и карьера","Shore and career","Берег і кар’єра"),T("Курс на берег, дерево навыков, дорожные карты, резюме, трекер откликов, собеседование на английском","Shore course, skill tree, roadmaps, résumé, job tracker, English interview","Курс на берег, дерево навичок, дорожні карти, резюме, трекер відгуків, співбесіда англійською")])
   +pk("exams",[T("Дипломы и экзамены","Certificates and exams","Дипломи та іспити"),T("Библиотека знаний и глоссарий","Knowledge library and glossary","Бібліотека знань і глосарій")])
-  +pk("tools",[T("Тренажёры и расчёты","Trainers and calculators","Тренажери та розрахунки"),T("25 тренажёров, расчёты электромеханика и механика, все инструменты штурмана, расчёт остойчивости, драфт-сюрвей, поправка компаса, запас под килем, переход, мост, якорь, истинный ветер, новые тренажёры и расчёты","25 trainers, electrician’s and engineer’s calculations, all navigator’s tools, stability calculation, draught survey, compass error, under-keel clearance, passage plan, air draft, anchoring, true wind, new trainers and calculations","25 тренажерів, розрахунки електромеханіка та механіка, усі інструменти штурмана, розрахунок остійності, драфт-сюрвей, поправка компаса, запас під кілем, перехід, міст, якір, істинний вітер, нові тренажери й розрахунки")])+"</ul>";
+  +pk("tools",[T("Тренажёры и расчёты","Trainers and calculators","Тренажери та розрахунки"),T("25 тренажёров, расчёты электромеханика и механика, все инструменты штурмана, расчёт остойчивости, драфт-сюрвей, поправка компаса, запас под килем, переход, мост, якорь, истинный ветер","25 trainers, electrician’s and engineer’s calculations, all navigator’s tools, stability calculation, draught survey, compass error, under-keel clearance, passage plan, air draft, anchoring, true wind","25 тренажерів, розрахунки електромеханіка та механіка, усі інструменти штурмана, розрахунок остійності, драфт-сюрвей, поправка компаса, запас під кілем, перехід, міст, якір, істинний вітер")])+"</ul>";
  h+='<p class="note" style="margin:6px 0">'+T("Один платёж, навсегда, без подписки. Бесплатными остаются вахта и сон, часы отдыха, документы, дом, игры и справочник.","One payment, forever, no subscription. Watch and sleep, rest hours, documents, home, games and the reference stay free.","Один платіж, назавжди, без підписки. Безкоштовними лишаються вахта і сон, години відпочинку, документи, дім, ігри та довідник.")+"</p>";
- var pr=P.price();h+='<button type="button" class="fpbtn" data-fp="buy" style="background:var(--acc);color:#04202e;border:0">'+T("Купить навсегда","Buy for good","Придбати назавжди")+(pr?" — "+pr:"")+"</button>";
+ h+=(t0?'<button type="button" class="fpbtn" data-fp="trial" style="background:var(--ok);color:#04202e;border:0">🎁 '+T("Попробовать 3 дня бесплатно","Try 3 days for free","Спробувати 3 дні безкоштовно")+"</button>":"")+'<button type="button" class="fpbtn" data-fp="buy" style="background:var(--acc);color:#04202e;border:0">'+T("Купить навсегда","Buy for good","Придбати назавжди")+(pr?" — "+pr:"")+"</button>";
  h+='<button type="button" class="fpbtn" data-fp="restore" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">'+T("Восстановить покупку","Restore purchase","Відновити покупку")+"</button>";
  if(ACC())h+='<details style="margin:10px 0 0"><summary style="cursor:pointer;min-height:40px;display:flex;align-items:center">'+T("У меня есть код доступа (друзья и тестировщики)","I have an access code (friends and testers)","У мене є код доступу (друзі та тестувальники)")+'</summary><input class="fpc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="FM1.…" style="width:100%;box-sizing:border-box;min-height:44px;margin:6px 0 0;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit"><button type="button" class="fpbtn" data-fp="code" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">'+T("Активировать код","Activate code","Активувати код")+"</button></details>";
  if(note)h+='<p class="note" role="status" style="margin:8px 0 0">'+String(note).replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+"</p>";return h}
 function keep(el,fn){var i=el&&el.querySelector(".fpc"),v=i?i.value:"",o=i?i.parentNode.open:false;fn();var n=el&&el.querySelector(".fpc");if(n&&v){n.value=v;n.parentNode.open=o||!!v}}
 function paint(){var h=null;if(W&&W.classList.contains("on"))keep(W,function(){W.firstChild.innerHTML=body(W.dataset.id)+'<button type="button" class="fpbtn" data-fp="x" style="background:transparent;color:var(--mute);border:0">'+T("Закрыть","Close","Закрити")+"</button>"})}
 function wall(id){if(!W){W=document.createElement("div");W.id="fpw";W.setAttribute("role","dialog");W.setAttribute("aria-modal","true");W.setAttribute("translate","no");W.innerHTML='<div class="fpb"></div>';document.body.appendChild(W);
-  W.addEventListener("click",function(e){var b=e.target.closest("[data-fp]");if(e.target==W||(b&&b.dataset.fp=="x")){W.classList.remove("on");return}if(!b)return;if(b.dataset.fp=="buy")P.buy();else if(b.dataset.fp=="restore")P.restore();else if(b.dataset.fp=="code")P.redeem((W.querySelector(".fpc")||{}).value)})}
+  W.addEventListener("click",function(e){var b=e.target.closest("[data-fp]");if(e.target==W||(b&&b.dataset.fp=="x")){W.classList.remove("on");return}if(!b)return;if(b.dataset.fp=="buy")P.buy();else if(b.dataset.fp=="trial")P.tbuy();else if(b.dataset.fp=="restore")P.restore();else if(b.dataset.fp=="code")P.redeem((W.querySelector(".fpc")||{}).value)})}
  W.dataset.id=id||"";W.classList.add("on");paint()}
 addEventListener("fmpro",function(){paint();try{if(window.fmProPaint)fmProPaint()}catch(e){}});
 window.PROTEST={decide:decide,trial:TRIAL,force:function(v){ON=v?1:0;ev()},ios:function(){return!!IOS},pub:function(v){ACC_PUB=v},ids:PAID};
 function sec(){var e=document.getElementById("pro");if(!e)return;e.hidden=!ON;keep(e,function(){e.innerHTML=ON?body(""):""})}
 window.fmProPaint=sec;
-document.addEventListener("click",function(e){var b=e.target.closest("#pro [data-fp]");if(!b)return;if(b.dataset.fp=="buy")P.buy();else if(b.dataset.fp=="restore")P.restore();else if(b.dataset.fp=="code")P.redeem((document.querySelector("#pro .fpc")||{}).value)});
+document.addEventListener("click",function(e){var b=e.target.closest("#pro [data-fp]");if(!b)return;if(b.dataset.fp=="buy")P.buy();else if(b.dataset.fp=="trial")P.tbuy();else if(b.dataset.fp=="restore")P.restore();else if(b.dataset.fp=="code")P.redeem((document.querySelector("#pro .fpc")||{}).value)});
 document.addEventListener("DOMContentLoaded",sec);
 st0()})();</script>
 <style id="rvw-css">/* Оценка в Google Play и «Поделиться приложением» (блок rvw-js) */
@@ -11550,15 +11558,18 @@ st0()})();</script>
    fm_rvw = {n: дней использования, l: последний день, a: [время вызовов], lv: уровень}. Привязан к этой установке: не переносится и не попадает в копии (TRX и pack: |rvw),
    иначе восстановление старой копии обнулило бы счётчик вызовов.
    Кнопка «⭐ Оценить в Google Play» (Настройки → «💬 Отзыв и идеи») — только в Play-сборке, открывает страницу приложения в магазине.
-2) Поделиться: кнопка там же (во всех сборках), пункт в «＋», кнопка в «Поделиться и начать путь» (#shr) — window.fmShareApp().
+2) Поделиться: кнопка там же (во всех сборках, кроме App Store, пока APPSTORE_URL пустой — fmShareOk()), пункт в «＋», кнопка в «Поделиться и начать путь» (#shr) — window.fmShareApp().
    Ссылка — SHARE_URL ниже (единственное место): в Play-сборке — страница в Google Play, в остальных — сайт. Когда приложение выйдет в магазине для всех, вписать PLAY в обе строки.
    Как: плагин Capacitor Share (Android, ставится в android.yml), иначе navigator.share (iPhone, браузер), иначе копия текста в буфер и «Скопировано».
 Проверка: RVWTEST (тест «Оценка в Google Play» в tests/e2e.js). */
 (function(){var K="fm_rvw",LS=localStorage,DAYS=7,GAP=60*864e5,MAX=3,PKG="io.github.azazello2508.facmodo",
 PLAY="https://play.google.com/store/apps/details?id="+PKG,SITE="https://azazello2508.github.io/Fac-modo/",
-SHARE_URL=function(){return play()?PLAY:SITE},MOCK=null;
+APPSTORE_URL="",/* ссылка на страницу в App Store (https://apps.apple.com/app/id…); пока пусто — в сборке для App Store «Поделиться» спрятано */
+SHARE_URL=function(){return play()?PLAY:ios()?APPSTORE_URL:SITE},MOCK=null;
 var T=function(r,e,u){return window.fmL?fmL(r,e,u):r};
 function play(){try{return!!(window.FM_PLAY||LS.getItem("fm_play")=="1")}catch(e){return false}}
+function ios(){try{return!play()&&!!(window.FM_STORE||LS.getItem("fm_store")=="1")}catch(e){return false}}
+function shOk(){return!!SHARE_URL()}window.fmShareOk=shOk;
 function log(l,ev,d){try{if(window.fmLog)fmLog(l,ev,d||{})}catch(e){}}
 function cap(n){try{if(n=="InAppReview"&&MOCK)return MOCK;var C=window.Capacitor;if(!C||!C.isPluginAvailable||!C.isPluginAvailable(n))return null;return(C.Plugins&&C.Plugins[n])||(C.registerPlugin&&C.registerPlugin(n))||null}catch(e){return null}}
 function on(){return play()&&!!cap("InAppReview")}
@@ -11581,7 +11592,7 @@ function rate(){log("info","review-store");try{location.href="market://details?i
 function copy(t){var ok=function(){if(window.toast)toast(T("Скопировано: отправь другу в любом мессенджере","Copied: send it to a friend in any messenger","Скопійовано: надішли другові в будь-якому месенджері"))};
  var old=function(){try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(a);a.select();var r=document.execCommand("copy");a.remove();if(r){ok();return}}catch(e){}if(window.toast)toast(t)};
  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,old);return"copy"}}catch(e){}old();return"copy"}
-function share(){var u=SHARE_URL(),t=T("Fac Modo — помощник для моряков: вахта и сон, часы отдыха, документы, навигация, расчёты, остойчивость, драфт-сюрвей. Работает без интернета.",
+function share(){if(!shOk())return"off";var u=SHARE_URL(),t=T("Fac Modo — помощник для моряков: вахта и сон, часы отдыха, документы, навигация, расчёты, остойчивость, драфт-сюрвей. Работает без интернета.",
  "Fac Modo — a helper app for seafarers: watch and sleep, rest hours, documents, navigation, calculations, stability, draught survey. Works offline.",
  "Fac Modo — помічник для моряків: вахта й сон, години відпочинку, документи, навігація, розрахунки, остійність, драфт-сюрвей. Працює без інтернету."),all=t+"\n"+u,S=cap("Share");
  log("info","share-app");
@@ -11590,7 +11601,7 @@ function share(){var u=SHARE_URL(),t=T("Fac Modo — помощник для м�
  return copy(all)}
 window.fmShareApp=share;
 function btns(){var f=document.getElementById("fbk")||document.getElementById("prv");if(!f)return;var b=document.getElementById("rvwb");if(!b){b=document.createElement("div");b.id="rvwb";b.setAttribute("translate","no");f.appendChild(b)}
- b.innerHTML='<button type="button" data-rvw="share">📤 '+T("Поделиться приложением","Share the app","Поділитися застосунком")+"</button>"+(play()?'<button type="button" data-rvw="rate">⭐ '+T("Оценить в Google Play","Rate on Google Play","Оцінити в Google Play")+"</button>":"")}
+ b.innerHTML=(shOk()?'<button type="button" data-rvw="share">📤 '+T("Поделиться приложением","Share the app","Поділитися застосунком")+"</button>":"")+(play()?'<button type="button" data-rvw="rate">⭐ '+T("Оценить в Google Play","Rate on Google Play","Оцінити в Google Play")+"</button>":"");b.hidden=!b.innerHTML}
 document.addEventListener("click",function(e){var x=e.target.closest&&e.target.closest("[data-rvw]");if(!x)return;e.preventDefault();
  if(x.dataset.rvw=="rate")rate();else{var m=document.getElementById("qam"),q=document.getElementById("qab");if(m&&m.contains(x)){m.classList.remove("on");if(q)q.setAttribute("aria-expanded","false")}share()}});
 var lt=0;function act(){if(!play())return;clearTimeout(lt);lt=setTimeout(lvCheck,1500)}
@@ -11599,7 +11610,7 @@ document.addEventListener("DOMContentLoaded",function(){btns();bump();lvCheck();
  document.addEventListener("click",act);document.addEventListener("change",act);
  document.addEventListener("visibilitychange",function(){if(!document.hidden)bump()});document.addEventListener("fmday",function(){bump()});
  /* пункт «📤 Поделиться приложением» в меню «＋» (qa-js собирает меню при нажатии — добавляем свой пункт следом) */
- setTimeout(function(){var q=document.getElementById("qab");if(q)q.addEventListener("click",function(){var m=document.getElementById("qam");if(m&&m.classList.contains("on")&&!m.querySelector("[data-rvw]"))m.insertAdjacentHTML("beforeend",'<button type="button" data-rvw="share">📤 '+esc(T("Поделиться приложением","Share the app","Поділитися застосунком"))+"</button>")})},0)});
+ setTimeout(function(){var q=document.getElementById("qab");if(q)q.addEventListener("click",function(){var m=document.getElementById("qam");if(shOk()&&m&&m.classList.contains("on")&&!m.querySelector("[data-rvw]"))m.insertAdjacentHTML("beforeend",'<button type="button" data-rvw="share">📤 '+esc(T("Поделиться приложением","Share the app","Поділитися застосунком"))+"</button>")})},0)});
 window.RVWTEST={st:rd,why:why,ask:ask,bump:bump,on:on,url:SHARE_URL,share:share,btns:btns,plug:function(p){MOCK=p},days:DAYS,max:MAX}})();</script>
 <style id="ux-css">/* Все разделы, поиск и «⭐ Моё» (этап 1 нового вида) */
 main>.uxs{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;min-height:44px;margin:0;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--mute);font:inherit;font-size:15px;text-align:left;cursor:pointer;backdrop-filter:blur(4px)}
@@ -14309,7 +14320,7 @@ function all(){return F.map(function(x){return{i:x[0],t:nm(x),o:en?"":x[2],y:x[3
 function stars(i,v){var h='<div class="fms">';for(var n=1;n<=5;n++)h+='<button type="button" data-fs="'+i+':'+n+'" class="'+(n<=v?"on":"")+'" aria-label="★ '+n+'">'+(n<=v?"★":"☆")+'</button>';return h+'</div>'}
 function card(x){var m=S()[x.i]||{},h='<div class="fmi"><div class="fmh"><b translate="no">'+esc(x.t)+'</b>'+(x.r?'<span class="fmr">★ ≈ '+x.r.toFixed(1)+'</span>':'')+'</div><small>'+(x.o?'<span translate="no">'+esc(x.o)+'</span> · ':'')+(x.y?x.y+' · ':'')+'<span>'+(x.k=="s"?"сериал":"фильм")+'</span>'+(x.u?' · <span>своё</span>':'')+'</small>'+(x.d?'<p translate="no">'+esc(x.d)+'</p>':'');
 h+=stars(x.i,m.r||0)+'<div class="fma">'+(m.r?'':'<button type="button" data-fw="'+x.i+'" class="'+(m.l?"on":"")+'">'+(m.l?"🔖 В списке":"🔖 Хочу посмотреть")+'</button>')+'<button type="button" data-fv="'+x.i+'" class="'+(m.w||m.r?"on":"")+'">'+(m.w||m.r?"✓ Посмотрел":"Посмотрел?")+'</button>'+(x.u?'<button type="button" data-fx="'+x.i+'">✕ Удалить</button>':'<button type="button" data-vd="'+esc(x.o||x.t)+' trailer">🎬 Трейлер</button>')+'</div>'+flvB(x)+'</div>';return h}
-function flvB(x){var n=window.flvN?flvN(x.i):0;return'<div class="fma"><button type="button" data-flv="'+x.i+'" data-flvt="'+esc(x.t)+'" class="'+(n?"on":"")+'">'+(n?(n>1?"▶ Смотреть ("+n+")":"▶ Смотреть"):"📂 Мой файл")+'</button>'+(FLD[x.i]?window.fldB?fldB(x.i):'':'<a href="https://www.justwatch.com/'+(en?"us":uk?"ua":"ru")+'/search?q='+encodeURIComponent(x.t)+'" target="_blank" rel="noopener noreferrer">⬇ Где скачать</a>')+'</div>'}
+function flvB(x){var n=window.flvN?flvN(x.i):0;return'<div class="fma"><button type="button" data-flv="'+x.i+'" data-flvt="'+esc(x.t)+'" class="'+(n?"on":"")+'">'+(n?(n>1?"▶ Смотреть ("+n+")":"▶ Смотреть"):"📂 Мой файл")+'</button>'+(FLD[x.i]?window.fldB?fldB(x.i):'':'<a href="https://www.justwatch.com/'+(en?"us":uk?"ua":"ru")+'/search?q='+encodeURIComponent(x.t)+'" target="_blank" rel="noopener noreferrer">'+(window.fmL?fmL("🔎 Где смотреть","🔎 Where to watch","🔎 Де дивитися"):"🔎 Где смотреть")+'</a>')+'</div>'}
 function draw(){var A=all(),M=S(),L;
 var nr=A.filter(function(x){var m=M[x.i];return m&&(m.r||m.w)}).length,nl=A.filter(function(x){var m=M[x.i];return m&&m.l&&!m.r}).length;
 var h='<h3>🎬 Фильмы и сериалы</h3><p class="note" style="margin:0 0 10px">Подборка с примерной оценкой зрителей (★) и твои оценки. Ставь звёзды, отмечай, что хочешь посмотреть, и добавляй свои фильмы. Оценки примерные и со временем меняются.</p>';
@@ -15045,11 +15056,12 @@ const SHA=(()=>{const P=[];for(let n=2;P.length<64;n++)if(P.every(p=>n%p))P.push
   return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}})();
 var DEVH="0d399940a8a1e3fa22f97d5174a05ca1d622ad4a46c4b9ea6954d5fa95d1ce89",dev=false;try{dev=localStorage.getItem("fm_dev")===DEVH}catch(e){}
 window.elgDev=function(){return dev};var aud=false;
-var tp=[];document.addEventListener("click",function(e){if(!e.target.closest)return;var btn=e.target.closest("#elgdv");if(!btn){if(!e.target.closest("#prv h3"))return;var n=Date.now();tp=tp.filter(function(t){return n-t<4000});tp.push(n);if(tp.length<7)return}tp=[];
+var STO=!!(window.fmOtaStore&&fmOtaStore());/* сборка для App Store: входа в режим разработчика нет (правило Apple 2.5.19) */
+var tp=[];document.addEventListener("click",function(e){if(!e.target.closest||STO)return;var btn=e.target.closest("#elgdv");if(!btn){if(!e.target.closest("#prv h3"))return;var n=Date.now();tp=tp.filter(function(t){return n-t<4000});tp.push(n);if(tp.length<7)return}tp=[];
  if(dev){toast(fmL("Режим разработчика уже включён","Developer mode is already on","Режим розробника вже увімкнено"));return}
  var c=prompt(fmL("Код разработчика","Developer code","Код розробника"));if(!c)return;
  var k=c.toUpperCase().replace(/[^A-Z0-9]/g,"");if(/^FM[A-Z0-9]{8}$/.test(k))k="FM-"+k.slice(2,6)+"-"+k.slice(6);if(SHA("fm-dev:"+k)===DEVH){try{localStorage.setItem("fm_dev",DEVH)}catch(x){}fmAudit("dev-on");location.reload()}else{fmAudit("dev-bad-code");toast(fmL("Неверный код","Wrong code","Невірний код"))}});
-if(!dev){var sec=document.getElementById("elg");if(sec)sec.parentNode.removeChild(sec);var pv=document.getElementById("prv");if(pv&&!document.getElementById("elgdv")){var db=document.createElement("button");db.id="elgdv";db.type="button";db.className="alt";db.style.cssText="margin-top:10px;min-height:36px;font-size:13px;opacity:.7";db.textContent=fmL("🛠 Для разработчиков","🛠 For developers","🛠 Для розробників");pv.appendChild(db)}}var L=function(r,e,u){return fmL(r,e,u)},E=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
+if(!dev){var sec=document.getElementById("elg");if(sec)sec.parentNode.removeChild(sec);var pv=document.getElementById("prv");if(pv&&!STO&&!document.getElementById("elgdv")){var db=document.createElement("button");db.id="elgdv";db.type="button";db.className="alt";db.style.cssText="margin-top:10px;min-height:36px;font-size:13px;opacity:.7";db.textContent=fmL("🛠 Для разработчиков","🛠 For developers","🛠 Для розробників");pv.appendChild(db)}}var L=function(r,e,u){return fmL(r,e,u)},E=function(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})};
 /* Кэш подсчёта XP: calc() проходит всю историю, а при одной перерисовке экрана его звали 12 раз подряд (как «N+1 запросов»).
    Теперь в пределах одного действия считается один раз; кэш сбрасывается после действия и при каждом сохранении (инвалидация).
    Этот блок должен идти после всех обёрток calc (fm3, fm4, fm5). */

@@ -10,7 +10,7 @@
 | SKU | `facmodo-ios` |
 | Основной язык | Русский |
 | Категория | Основная — Производительность (Productivity), дополнительная — Образование (Education) |
-| Цена | Бесплатно + **одна разовая покупка «Полный доступ»** (решено 04.11.2026, цена — 9,99 $): In-App Purchase, тип **Non-Consumable** (один раз навсегда, не подписка), Product ID `fm_full`. Пробный период — 3 дня использования. Нужны договор Paid Apps, банк и налоги; комиссия 15 % в Small Business Program. Шаги — раздел «Покупка «Полный доступ» в App Store Connect» ниже |
+| Цена | Бесплатно + **одна разовая покупка «Полный доступ»** (решено 04.11.2026, цена — 9,99 $): In-App Purchase, тип **Non-Consumable** (один раз навсегда, не подписка), Product ID `fm_full`. Пробный период — 3 дня использования, на iPhone — после бесплатной покупки `fm_trial3` «3-day Trial» за 0 $ (правило 3.1.1). Нужны договор Paid Apps, банк и налоги; комиссия 15 % в Small Business Program. Шаги — раздел «Покупка «Полный доступ» в App Store Connect» ниже |
 | Устройства | Только iPhone (сборка с `TARGETED_DEVICE_FAMILY=1`) |
 | Privacy Policy URL | https://azazello2508.github.io/Fac-modo/privacy.html |
 | Support URL | https://azazello2508.github.io/Fac-modo/support.html |
@@ -52,6 +52,8 @@ Fac Modo — помощник для моряков. Он помогает де�
 
 Навигационные расчёты — учебный помощник: всегда сверяйте их с картой, альманахом и судовыми приборами.
 
+Часть инструментов (тренажёры, профессиональные расчёты, «Моя должность», курс на берег, библиотека) — в разовой покупке «Полный доступ» (навсегда, не подписка). Можно бесплатно попробовать 3 дня использования.
+
 ## English
 **Name:** Fac Modo
 **Subtitle:** Seafarer's companion at sea
@@ -85,6 +87,8 @@ ASHORE
 No sign-up, no ads, no tracking. Three languages: Russian, English, Ukrainian.
 
 Navigation calculations are a study aid: always check them against the chart, the almanac and the ship's instruments.
+
+Some tools (trainers, professional calculators, “My position”, the shore course, the library) are part of the one-time “Full access” purchase (forever, not a subscription). You can try them free for 3 days of use.
 
 ## Українська
 **Назва:** Fac Modo
@@ -120,6 +124,8 @@ Fac Modo — помічник для моряків. Він допомагає �
 
 Навігаційні розрахунки — навчальний помічник: завжди звіряйте їх із картою, альманахом і судновими приладами.
 
+Частина інструментів (тренажери, професійні розрахунки, «Моя посада», курс на берег, бібліотека) — у разовій покупці «Повний доступ» (назавжди, не підписка). Можна безкоштовно спробувати 3 дні використання.
+
 ## Конфиденциальность в App Store Connect (App Privacy)
 - «Do you or your third-party partners collect data from this app?» → **No, we do not collect data from this app.**
 - Итог в карточке: **Data Not Collected**.
@@ -142,12 +148,17 @@ Content notes:
 - Books (Project Gutenberg, Wikisource) and films in the "Free to download" genre (Internet Archive) are public-domain works; other films only link to JustWatch, which lists legal services. The app does not download from YouTube or any streaming service.
 - External links (YouTube search, Wikipedia, official maritime sites) open in Safari.
 - Navigation calculations are labelled as a study aid and must be checked against official charts and instruments.
-- The app may refresh its bundled web content (bug fixes and text updates) from our own site azazello2508.github.io; this never changes the app's purpose or adds paid features. New features are shipped through App Store updates.
+- No self-updating: the App Store build never downloads code or content updates. All changes are shipped only as App Store updates.
+- Works offline: quests, watch and sleep, rest hours, documents, calculators, navigator's tools, library, games, sleep sounds — everything except the optional online games, YouTube/web links and downloading public-domain books/films.
+- No accounts, no sign-in, no server-side data, no ads, no analytics.
+- Native features: local notifications (quests, document expiry), camera (photos for the repair log, QR code to connect two phones for offline games over Wi-Fi), PDF CV generated on the device, offline video and books.
+- Built-in games have Russian interface text.
 - Online games "Tanks" and "Planes" have an optional two-player mode by room code that connects to our relay server (tanchiki-server.pinkovskyi2508.workers.dev, Cloudflare). Only the game state is relayed; nothing is stored, no account, no personal data. Chess, checkers, etc. "over the network" are peer-to-peer between two phones on the same Wi-Fi.
 - Camera / photo library are used only when the user chooses to add a photo to the repair log or profile.
 - Background audio is used only for "Sleep sounds" (white/sea noise that keeps playing with the screen locked).
-- In-App Purchase: one non-consumable item "Full access" (fm_full). The app is free; for the first 3 days of use everything is open as a trial (the remaining days are shown in the purchase window before the trial ends). After that the career, exams and professional tools sections show the purchase window with "Buy" and "Restore purchase". Watch and sleep, rest hours, documents, home, games and the seafarer reference stay free. To test: open Profile/My cabin → Settings → "💎 Full access", or tap "🎖️ My position" on the deck (a paid section).
-- The bundled-content refresh never unlocks or adds paid features; the paid list is part of the reviewed build.
+- In-App Purchases: two non-consumable items. "Full access" (fm_full, 9.99 $) — one payment, forever, not a subscription. "3-day Trial" (fm_trial3, free, 0 $) — the optional free trial required by guideline 3.1.1. Paid sections (career, exams and library, professional tools, "My position") are locked until one of them is bought. Watch and sleep, rest hours, documents, home, games and the seafarer reference are free.
+- How to test: tap "🎖️ My position" on the deck (a paid section) or open My cabin → Settings → "💎 Full access". The purchase window states the terms before anything starts: "3 days of use for free, then the paid sections close. Full access is a one-time purchase of <price>, forever, not a subscription." Buttons: "🎁 Try 3 days for free" (buys fm_trial3 → paid sections open for 3 days of use; the remaining days are shown in the window), "Buy for good — <price>" (fm_full), "Restore purchase". After the trial ends the trial button disappears and only "Buy for good" remains; the trial cannot be started twice.
+- There is no developer menu, no hidden features and no access codes in the App Store build.
 ```
 Контакт для проверяющего: имя, телефон, e-mail — заполнить при отправке (почта приложения — facmodo111@gmail.com).
 
@@ -164,7 +175,7 @@ Content notes:
 8. Заполнить карточку тексты/скриншоты/конфиденциальность/рейтинг из этого файла → выбрать сборку → Submit for Review.
 
 ## Покупка «Полный доступ» в App Store Connect
-Так же, как в Google Play: одна покупка навсегда открывает все платные пакеты (`PKG` в блоке `pro-js`), пробный период 3 дня использования, «Восстановить покупку» есть (Apple её требует).
+Так же, как в Google Play: одна покупка навсегда открывает все платные пакеты (`PKG` в блоке `pro-js`), пробный период 3 дня использования, «Восстановить покупку» есть (Apple её требует). Отличие: на iPhone проба начинается только после бесплатной покупки `fm_trial3` (правило 3.1.1), до неё платное закрыто.
 Покупка включена только в сборке, которую отправляет «Отправка в App Store» (`ios-store.yml`, `FM_STORE=1`, плагин `cordova-plugin-purchase` ставится только туда). ipa из «Сборки для iPhone» (`ios.yml`), сайт, ПК и APK остаются бесплатными.
 
 Что сделать Косте или брату (по шагам, после регистрации в Apple Developer):
@@ -177,13 +188,19 @@ Content notes:
    - Localization (ru / en / uk): название «Полный доступ» / «Full access» / «Повний доступ», описание «Все тренажёры, расчёты, инструменты и курс на берег — навсегда» / «All trainers, calculators, tools and the shore course — for good» / «Усі тренажери, розрахунки, інструменти й курс на берег — назавжди»;
    - Review Information: скриншот окна покупки (💎 Полный доступ) и заметка «Unlocks paid sections; see App Review notes».
    - Family Sharing — по желанию (можно включить, тогда покупку получит и семья).
-5. Первую покупку Apple проверяет **вместе с версией приложения**: на странице версии → раздел **In-App Purchases and Subscriptions** → добавить `fm_full` → Submit for Review.
+   Второй товар — бесплатная проба (правило 3.1.1), там же «+»:
+   - Type: **Non-Consumable**; Reference Name: `3-day Trial`; Product ID: **`fm_trial3`** (ровно так);
+   - Price: **Free** (0 $);
+   - Localization: «Пробный доступ на 3 дня» / «3-day Trial» / «Пробний доступ на 3 дні», описание «3 дня использования все платные разделы открыты бесплатно, потом закроются. Полный доступ — отдельная разовая покупка.» / «All paid sections free for 3 days of use, then they close. Full access is a separate one-time purchase.» / «3 дні використання всі платні розділи відкриті безкоштовно, потім закриються. Повний доступ — окрема разова покупка.»;
+   - Review Information: тот же скриншот окна покупки (с кнопкой «🎁 Попробовать 3 дня бесплатно»).
+5. Первую покупку Apple проверяет **вместе с версией приложения**: на странице версии → раздел **In-App Purchases and Subscriptions** → добавить `fm_full` и `fm_trial3` → Submit for Review.
 6. Проверка до выпуска: **Users and Access → Sandbox → Test Accounts** → «+» (любой новый e-mail, не настоящий Apple ID). На iPhone: Настройки → App Store → **Sandbox Account** → войти этим тестовым аккаунтом. Поставить сборку из TestFlight и купить — деньги не списываются. Проверить «Купить», затем удалить и снова поставить приложение → «Восстановить покупку».
    В TestFlight покупки тоже бесплатные (это тестовая среда).
 
 Чем App Store отличается от Google Play (правила Apple):
 - **Коды доступа `FM1.…` в версии из App Store не принимаются**, поле для кода спрятано: правило 3.1.1 запрещает открывать функции своими ключами и кодами мимо покупки Apple. Друзьям и тестировщикам — бесплатный TestFlight (до 10 000 человек), ipa из `ios.yml` или **Offer Codes** Apple (App Store Connect → In-App Purchases → `fm_full` → Offer Codes: одноразовые коды, человек вводит их в App Store). Вернуть поле кода — `ACC_IOS=1` в `pro-js` (риск отказа).
-- **Пробный период.** Apple советует делать пробу бесплатной покупкой «3-day Trial» за 0 $ (правило 3.1.1). У нас проба считается в самом приложении, и окно покупки до её конца показывает, сколько дней осталось и что закроется. Если проверяющий попросит — добавить бесплатный Non-Consumable `fm_trial` (это новая сборка).
-- **Самообновление (правило 2.5.2):** в версии из App Store ставятся только обновления с `[store-ok]` (только исправления). Новые платные разделы (`PKG`) и изменения покупки — только новой сборкой через App Store, коммиты с такими правками метку `[store-ok]` не получают.
+- **Пробный период (правило 3.1.1).** На iPhone проба — бесплатная покупка `fm_trial3` «3-day Trial» за 0 $. До неё платное закрыто; окно покупки заранее пишет условие (3 дня использования, что закроется, цена полного доступа). После покупки пробы (или «Восстановить покупку», если она уже была) идёт тот же счётчик «3 дня использования», что в Google Play; второй раз проба не начинается, а когда дни кончились, кнопки пробы нет — только «Купить навсегда».
+- **Самообновления нет (правило 2.5.2):** версия из App Store ничего не скачивает с сайта (`fmOtaPre`/`fmOtaVerify` отказывают при `fm_store`, в журнал — `store-skip`). Все исправления и новое — только новой сборкой через App Store.
+- **В версии из App Store спрятано:** «📤 Поделиться приложением» (пока в `rvw-js` не вписана ссылка `APPSTORE_URL` на страницу в App Store), вход «🛠 Для разработчиков», упоминания файла FacModo.ipa.
 - Ранние пользователи: кто пользуется ipa из `ios.yml`, сайтом или ПК, ничего не платят — там покупки нет.
 - Настоящую покупку Apple без аккаунта разработчика проверить нельзя: проверена только логика на макете плагина (`tests/e2e.js`, «App Store: …»).
