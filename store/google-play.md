@@ -44,11 +44,11 @@ Fac Modo — помощник для моряков всех судовых пр
 
 ЗНАНИЯ И РАБОТА НА СУДНЕ
 • Инструменты штурмана с живыми схемами и теорией: поправка компаса, секстан, место по звёздам, широта по Полярной, счисление, течение и дрейф, расхождение (CPA/TCPA), прилив, запас под килем, переход
-• Прокладка и погода: точка начала поворота, дальность видимости огня, параллельный индекс, корректура карт, тропический циклон
-• Безопасность: сроки спасательного и пожарного снабжения, журнал учений, сигнал бедствия (MAYDAY), человек за бортом и схемы поиска
+• Прокладка и погода: точка начала поворота, дальность видимости огня, параллельный индекс, корректура карт, тропический циклон, манёвр расхождения, время и пояса, дальность радара, безопасная глубина ЭКНИС, потеря скорости, поправка лага, ETA с течением
+• Безопасность: сроки спасательного и пожарного снабжения, журнал учений, сигнал бедствия (MAYDAY), человек за бортом и схемы поиска, места в шлюпках и плотах
 • Инструменты механика: замер танков и бункеровка, баланс цилиндров, скольжение винта, теплообменник, насос, сепаратор, анализ масла, котловая вода и др.
 • Инструменты электромеханика: генераторы в параллель, поиск замыкания на корпус, пуск двигателя, аккумуляторы, селективность автоматов и др.
-• Остойчивость: загрузка и GM, свободная поверхность, крен, диаграмма GZ с проверкой критериев IMO; драфт-сюрвей от осадок до веса груза; осадка после погрузки, опасные грузы (IMDG), крепление груза, замена балласта; теория со схемами
+• Остойчивость: загрузка и GM, свободная поверхность, крен, диаграмма GZ с проверкой критериев IMO; драфт-сюрвей от осадок до веса груза; осадка после погрузки, опасные грузы (IMDG), крепление груза, замена балласта, вентиляция трюмов, темп погрузки, обледенение, швартовы; теория со схемами
 • Расчёты электромеханика и механика: ток, сопротивление, расход топлива, вязкость
 • Тренажёры МППСС и МАМС: кто уступает, огни судов ночью, какой это буй
 • 25 тренажёров: электростанция, пуск двигателя, котёл, синхронизация генераторов, питание навигации; «Порядок действий» — пожар, лоцман, якорь, параллель ДГ и др.
@@ -67,7 +67,7 @@ Fac Modo — помощник для моряков всех судовых пр
 ПОЛНЫЙ ДОСТУП
 Скачивание бесплатное, покупка внутри. Бесплатно остаются: квесты, вахта и сон, часы отдыха, документы, дом, игры, справочник моряка. Первые 3 дня использования открыто всё. Потом одна покупка «Полный доступ» (9,99 $, один раз навсегда, не подписка) открывает: «Моя должность» с уроками по шагам, все инструменты штурмана, механика и электромеханика, тренажёры МППСС, остойчивость и драфт-сюрвей, расчёты и тренажёры, «Берег и карьера», «Дипломы и экзамены».
 
-Без регистрации, рекламы и слежки. Три языка: русский, английский, украинский. Встроенные игры пока на русском.
+Без регистрации, рекламы и слежки. Три языка: русский, английский, украинский.
 
 Навигационные расчёты — учебный помощник: всегда сверяйте их с картой, альманахом и судовыми приборами. Советы по сну, питанию и тренировкам — общие, не медицинские.
 
@@ -91,11 +91,11 @@ MY RANK
 
 KNOWLEDGE AND WORK ON BOARD
 • Navigator's tools with live diagrams and theory: compass error, sextant, star fix, latitude by Polaris, dead reckoning, current and leeway, collision risk (CPA/TCPA), tides, under-keel clearance, passage planning
-• Passage plan and weather: wheel-over point, light range, parallel indexing, chart corrections, tropical cyclones
-• Safety: LSA and fire-fighting equipment due dates, drill log, distress message (MAYDAY), man overboard and search patterns
+• Passage plan and weather: wheel-over point, light range, parallel indexing, chart corrections, tropical cyclones, collision avoidance manoeuvre, time zones, radar detection range, ECDIS safety depth, speed loss in waves, log calibration, ETA with currents
+• Safety: LSA and fire-fighting equipment due dates, drill log, distress message (MAYDAY), man overboard and search patterns, lifeboat and liferaft capacity
 • Engineer's tools: tank sounding and bunkering, cylinder balance, propeller slip, heat exchanger, pump, purifier, oil analysis, boiler water and more
 • ETO's tools: generators in parallel, earth fault finding, motor starting, batteries, breaker discrimination and more
-• Stability: loading and GM, free surface, heel, GZ curve with IMO criteria check; draught survey from draughts to cargo weight; draughts after loading, dangerous goods (IMDG), cargo securing, ballast water exchange; theory with diagrams
+• Stability: loading and GM, free surface, heel, GZ curve with IMO criteria check; draught survey from draughts to cargo weight; draughts after loading, dangerous goods (IMDG), cargo securing, ballast water exchange, hold ventilation, loading rate, icing, mooring line loads; theory with diagrams
 • Electrician's and engineer's calculations: current, resistance, fuel consumption, viscosity
 • COLREG and IALA trainers: who gives way, vessel lights at night, which buoy
 • 25 trainers: power plant, motor starting, boiler, generator synchronisation, navigation power; "Order of actions" — fire, pilot, anchoring, paralleling generators and more
@@ -114,7 +114,7 @@ ASHORE
 FULL ACCESS
 The download is free, the purchase is inside the app. These stay free: quests, watch and sleep, rest hours, documents, home, games, the seafarer's reference. Everything is open for your first 3 days of use. After that one purchase, Full access ($9.99, once, for good, no subscription), unlocks: My rank with step-by-step lessons, all navigator's, engineer's and ETO tools, COLREG trainers, stability and draught survey, calculations and trainers, Shore and career, Certificates and exams.
 
-No sign-up, no ads, no tracking. Three languages: Russian, English, Ukrainian. Built-in games are in Russian for now.
+No sign-up, no ads, no tracking. Three languages: Russian, English, Ukrainian.
 
 Navigation calculations are a study aid: always check them against the chart, the almanac and the ship's instruments. Sleep, nutrition and workout tips are general, not medical advice.
 
@@ -138,11 +138,11 @@ Fac Modo — помічник для моряків усіх суднових п
 
 ЗНАННЯ Й РОБОТА НА СУДНІ
 • Інструменти штурмана з живими схемами й теорією: поправка компаса, секстан, місце за зірками, широта за Полярною, числення, течія й дрейф, розходження (CPA/TCPA), приплив, запас під кілем, перехід
-• Прокладка й погода: точка початку повороту, дальність видимості вогню, паралельний індекс, коректура карт, тропічний циклон
-• Безпека: терміни рятувального й протипожежного постачання, журнал навчань, сигнал лиха (MAYDAY), людина за бортом і схеми пошуку
+• Прокладка й погода: точка початку повороту, дальність видимості вогню, паралельний індекс, коректура карт, тропічний циклон, маневр розходження, часові пояси, дальність радара, безпечна глибина ЕКНІС, втрата швидкості, поправка лага, ETA з течією
+• Безпека: терміни рятувального й протипожежного постачання, журнал навчань, сигнал лиха (MAYDAY), людина за бортом і схеми пошуку, місця в шлюпках і плотах
 • Інструменти механіка: заміри танків і бункерування, баланс циліндрів, ковзання гвинта, теплообмінник, насос, сепаратор, аналіз оливи, котлова вода та ін.
 • Інструменти електромеханіка: генератори паралельно, пошук замикання на корпус, пуск двигуна, акумулятори, селективність автоматів та ін.
-• Остійність: завантаження і GM, вільна поверхня, крен, діаграма GZ з перевіркою критеріїв IMO; драфт-сюрвей від осадок до ваги вантажу; осадка після навантаження, небезпечні вантажі (IMDG), кріплення вантажу, заміна баласту; теорія зі схемами
+• Остійність: завантаження і GM, вільна поверхня, крен, діаграма GZ з перевіркою критеріїв IMO; драфт-сюрвей від осадок до ваги вантажу; осадка після навантаження, небезпечні вантажі (IMDG), кріплення вантажу, заміна баласту, вентиляція трюмів, темп навантаження, обледеніння, швартови; теорія зі схемами
 • Розрахунки електромеханіка та механіка: струм, опір, витрата палива, в’язкість
 • Тренажери МППЗС і МАМС: хто поступається, вогні суден уночі, який це буй
 • 25 тренажерів: електростанція, пуск двигуна, котел, синхронізація генераторів, живлення навігації; «Порядок дій» — пожежа, лоцман, якір, паралель ДГ та ін.
@@ -161,11 +161,11 @@ Fac Modo — помічник для моряків усіх суднових п
 ПОВНИЙ ДОСТУП
 Завантаження безкоштовне, покупка всередині. Безкоштовними лишаються: квести, вахта й сон, години відпочинку, документи, дім, ігри, довідник моряка. Перші 3 дні користування відкрито все. Потім одна покупка «Повний доступ» (9,99 $, один раз назавжди, не підписка) відкриває: «Моя посада» з уроками крок за кроком, усі інструменти штурмана, механіка й електромеханіка, тренажери МППЗС, остійність і драфт-сюрвей, розрахунки й тренажери, «Берег і кар’єра», «Дипломи та іспити».
 
-Без реєстрації, реклами й стеження. Три мови: російська, англійська, українська. Вбудовані ігри поки російською.
+Без реєстрації, реклами й стеження. Три мови: російська, англійська, українська.
 
 Навігаційні розрахунки — навчальний помічник: завжди звіряйте їх із картою, альманахом і судновими приладами. Поради щодо сну, харчування й тренувань — загальні, не медичні.
 
-(Длины проверены 30.11.2026 после добавления новых инструментов: короткие — ru 74, en 75, uk 76 знаков из 80; полные — ru 3607, en 3684, uk 3666 знаков из 4000; «Что нового» — не больше 500 на язык.)
+(Длины проверены 07.12.2026 после 12 новых инструментов палубы и перевода игр: короткие — ru 74, en 75, uk 76 знаков из 80; полные — ru 3784, en 3879, uk 3844 знаков из 4000; «Что нового» — не больше 500 на язык.)
 
 ## Data safety (Безопасность данных)
 Отвечать так:
