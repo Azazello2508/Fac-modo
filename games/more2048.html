@@ -1,5 +1,24 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<html lang="ru"><head><!--fm-i18n--><script>(function(){var L=window.FM_LANG;if(L!=="en"&&L!=="uk")return;var X=L==="en"?0:1,D={"Морская 2048":["Sea 2048","Морська 2048"],"🐋 Морская 2048":["🐋 Sea 2048","🐋 Морська 2048"],"Очки":["Score","Очки"],"Рекорд":["Best","Рекорд"],"Лучший":["Top","Найкращий"],"↩ Назад":["↩ Undo","↩ Назад"],"Новая игра":["New game","Нова гра"],"← Меню":["← Menu","← Меню"],"Проведи пальцем вверх, вниз, влево или вправо — все фишки поедут в ту сторону. Две одинаковые фишки сливаются в следующую: из двух ракушек получается креветка, из двух креветок — рыбка… Цель — вырастить кита 🐋 (2048). Кнопка «Назад» отменяет один последний ход.":["Swipe up, down, left or right — all tiles slide that way. Two identical tiles merge into the next one: two shells make a shrimp, two shrimp make a fish… The goal is to grow a whale 🐋 (2048). The “Undo” button cancels the last move.","Проведи пальцем угору, униз, ліворуч або праворуч — усі фішки поїдуть у той бік. Дві однакові фішки зливаються в наступну: з двох мушель виходить креветка, з двох креветок — рибка… Мета — виростити кита 🐋 (2048). Кнопка «Назад» скасовує один останній хід."],"ракушка":["shell","мушля"],"креветка":["shrimp","креветка"],"рыбка":["fish","рибка"],"рыба-клоун":["clownfish","риба-клоун"],"рыба-ёж":["pufferfish","риба-їжак"],"краб":["crab","краб"],"осьминог":["octopus","восьминіг"],"кальмар":["squid","кальмар"],"дельфин":["dolphin","дельфін"],"акула":["shark","акула"],"кит":["whale","кит"],"лайнер":["liner","лайнер"],"якорь":["anchor","якір"],"Нептун":["Neptune","Нептун"],"🎉 Ты вырастил кита! Можно играть дальше":["🎉 You grew a whale! You can keep playing","🎉 Ти виростив кита! Можна грати далі"],"Ходов нет. Лучший житель":["No moves left. Top creature","Ходів немає. Найкращий мешканець"],". Нажми «Новая игра» или «Назад»":[". Press “New game” or “Undo”",". Натисни «Нова гра» або «Назад»"],"Цель — кит 🐋":["Goal: the whale 🐋","Мета — кит 🐋"]};
+document.documentElement.lang=L;var CY=/[А-Яа-яЁё]/,keys=Object.keys(D).filter(function(k){return k.charAt(0)!=="="}).sort(function(a,b){return b.length-a.length});
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}var re=new RegExp(keys.map(esc).join("|"),"g"),cache=new Map();
+/* перевод одной строки: самые длинные фразы первыми, фраза не должна начинаться или кончаться внутри русского слова */
+function T(s){if(typeof s!=="string"||!CY.test(s))return s;var q=s.trim(),e=D["="+q];if(e)return s.replace(q,e[X]);var c=cache.get(s);if(c!==undefined)return c;
+ var r=s.replace(re,function(m,o,str){var v=D[m];if(!v)return m;if(CY.test(m.charAt(0))&&o>0&&CY.test(str.charAt(o-1)))return m;
+  if(CY.test(m.charAt(m.length-1))&&CY.test(str.charAt(o+m.length)))return m;return v[X]});
+ if(cache.size>4000)cache.clear();cache.set(s,r);return r}
+window.FM_T=T;var AT=["title","placeholder","aria-label"],done=new WeakMap();
+function attrs(n){for(var i=0;i<AT.length;i++){var v=n.getAttribute(AT[i]);if(v&&CY.test(v)){var r=T(v);if(r!==v)n.setAttribute(AT[i],r)}}}
+function node(n){if(n.nodeType===3){var v=n.nodeValue;if(!CY.test(v)||done.get(n)===v)return;var r=T(v);if(r!==v)n.nodeValue=r;done.set(n,n.nodeValue)}
+ else if(n.nodeType===1){var t=n.tagName;if(t==="SCRIPT"||t==="STYLE")return;attrs(n);for(var c=n.firstChild;c;c=c.nextSibling)node(c)}}
+/* холст: тексты рисуются через fillText/strokeText, меряются через measureText */
+var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;
+if(P)["fillText","strokeText","measureText"].forEach(function(f){var o=P[f];P[f]=function(s){arguments[0]=T(s);return o.apply(this,arguments)}});
+["alert","confirm","prompt"].forEach(function(f){var o=window[f];if(o)window[f]=function(m){if(arguments.length)arguments[0]=T(String(m));return o.apply(window,arguments)}});
+function start(){node(document.documentElement);new MutationObserver(function(ms){ms.forEach(function(m){
+  if(m.type==="characterData")node(m.target);else if(m.type==="attributes")attrs(m.target);else for(var i=0;i<m.addedNodes.length;i++)node(m.addedNodes[i])})})
+ .observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start()})();</script><!--/fm-i18n--><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Морская 2048</title>
 <style>
 body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0d2236;color:#eef;display:flex;flex-direction:column;align-items:center;padding:12px 8px 24px;overscroll-behavior:none}

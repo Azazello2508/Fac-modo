@@ -16,7 +16,7 @@ game_path = sys.argv[1]
 block_id = sys.argv[2] if len(sys.argv) > 2 else "tk-src"
 app_path = "index.html"
 g = open(game_path, encoding="utf-8").read()
-s = open(app_path, encoding="utf-8").read()
+s = open(app_path, encoding="utf-8", newline="").read()
 
 # Внутри Fac Modo игре не нужны Telegram, свой манифест, иконки и офлайн-кэш.
 g = re.sub(r'<script src="https://telegram\.org/js/telegram-web-app\.js"></script>', "", g)
@@ -39,5 +39,5 @@ if m.group(2) == b64:
     print("changed=false")
     sys.exit(0)
 s = s[:m.start(2)] + b64 + s[m.end(2):]
-open(app_path, "w", encoding="utf-8").write(s)
+open(app_path, "w", encoding="utf-8", newline="").write(s)
 print("changed=true")

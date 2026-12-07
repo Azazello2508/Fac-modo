@@ -1047,6 +1047,21 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
  {const {ctx,p,errs}=await open({...devices['iPhone 13'],defaultBrowserType:undefined});await tabs(p);
   const sc=await p.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);ok(sc<=1,'Мобильный: нет горизонтальной прокрутки ('+sc+' px)');
   ok(errs.length===0,'Мобильный: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
+ // Игры: перевод на английский и украинский — слой fm-i18n (tools/games_i18n.py, словари tools/games_i18n/*.json), у кроссворда свои наборы слов в игре.
+ // Каждая игра открывается в iframe 390×844 с window.FM_LANG (как делает fmGame): текст страницы, заголовок и всё, что нарисовано на холсте (fillText/strokeText), без русского.
+ {const {ctx,p,errs}=await open({viewport:{width:390,height:844}});
+  const r=await p.evaluate(async G=>{const dec=id=>new TextDecoder().decode(Uint8Array.from(atob(document.getElementById(id).textContent.trim()),c=>c.charCodeAt(0)));
+   const run=(g,L)=>new Promise(z=>{const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:0;top:0;width:390px;height:844px;opacity:0';
+    const pre='<script>window.FM_LANG='+JSON.stringify(L)+';window.__E=[];window.__C=[];addEventListener("error",function(e){__E.push(String(e.message))})<\/script>';
+    const cap='<script>(function(){var P=CanvasRenderingContext2D.prototype;["fillText","strokeText"].forEach(function(f){var o=P[f];P[f]=function(s){__C.push(String(s));return o.apply(this,arguments)}})})()<\/script>';
+    const h=g.replace('<head>','<head>'+pre+cap);/* запись холста — до слоя перевода: слой переводит и передаёт ей готовый текст */
+    fr.onload=()=>setTimeout(()=>{const w=fr.contentWindow;let t='';try{t=w.document.body.innerText+' '+w.__C.join(' ')+' '+w.document.title}catch(e){t='ERR '+e.message}const e=w.__E||[];fr.remove();z({t,e})},900);fr.srcdoc=h;document.body.appendChild(fr)});
+   const out={};for(const id of G){const g=dec(id),a=await run(g,'en'),u=await run(g,'uk'),ru=await run(g,'ru');
+    out[id]={L:g.includes('fm-i18n')||id==='kw-src',en:(a.t.match(/[А-Яа-яЁёІіЇїЄєҐґ][^\n]{0,30}/)||[''])[0],uk:(u.t.match(/[ЫыЭэЪъЁё][^\n]{0,30}/)||[''])[0],ru:/[А-Яа-я]/.test(ru.t),e:[...a.e,...u.e,...ru.e].slice(0,2).join(' | ')}}
+   return out},['tk-src','sm-src','dr-src','db-src','cs-src','cr-src','nd-src','mb-src','su-src','p15-src','kw-src','g2-src']);
+  const inj=await p.evaluate(()=>/sm\|dr\|db\|cs\|cr\|nd\|mb\|su\|p15\|kw\|g2/.test(String(window.fmGame)));
+  const bad=Object.entries(r).filter(([k,v])=>!v.L||v.en||v.uk||!v.ru||v.e).map(([k,v])=>k+':'+JSON.stringify(v));
+  ok(inj&&!bad.length&&!errs.length,'Игры: перевод на английский и украинский — в меню 12 игр нет русского текста (en — без кириллицы, uk — без ы/э/ъ/ё), на ru всё по-русски, fmGame передаёт язык'+(bad.length?' — '+bad.join(' ; '):'')+(errs.length?' / '+errs[0]:''));await ctx.close()}
  // 3. Контракты игр по сети
  // Язык по умолчанию: новая установка — английский, старые данные без st.lang — русский (ручная проверка: index.html, строка после чтения quest-v2)
  {const ctx=await b.newContext();await ctx.addInitScript(()=>{delete window.FM_LANG0});const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
