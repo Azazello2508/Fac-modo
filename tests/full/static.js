@@ -210,7 +210,13 @@ function dependencies() {
     const a = JSON.parse(out), v = a.metadata && a.metadata.vulnerabilities || {};
     const lock = JSON.parse(fs.readFileSync(path.join(dir, 'package-lock.json')));
     const n = Object.keys(lock.packages || {}).length - 1;
-    const serious = (v.high || 0) + (v.critical || 0);
+    // Известные уязвимости без исправления у авторов: имя пакета → до какого дня считать предупреждением, а не ошибкой.
+    // tar внутри @capacitor/cli (сборка на GitHub, в приложение на телефоне не попадает): даже Capacitor 9.1 требует tar ^7, а исправлено в tar 8.0.2 (решение Кости 07.12.2026).
+    const ALLOW = { tar: '2027-01-31' }, today = new Date().toISOString().slice(0, 10);
+    const sev = Object.entries(a.vulnerabilities || {}).filter(([, x]) => x.severity === 'high' || x.severity === 'critical');
+    const allowed = sev.filter(([k]) => ALLOW[k] && today <= ALLOW[k]).map(([k]) => k);
+    if (allowed.length) rec('warn', 'Известная уязвимость без исправления у авторов — временно допускается (в приложение на телефоне не попадает)', allowed.map(k => k + ' до ' + ALLOW[k]).join(', '));
+    const serious = sev.length - allowed.length;
     ok(serious === 0, 'Нет серьёзных уязвимостей в библиотеках приложения и тестов (' + Object.keys(deps).length + ' пакетов, всего с зависимостями ' + n + ')',
       'high: ' + (v.high || 0) + ', critical: ' + (v.critical || 0) + ' — ' + Object.keys(a.vulnerabilities || {}).join(', '));
     if ((v.moderate || 0) + (v.low || 0)) rec('warn', 'Мелкие уязвимости в библиотеках сборки (в само приложение на телефоне они не попадают)', 'moderate: ' + (v.moderate || 0) + ', low: ' + (v.low || 0) + ' — ' + Object.keys(a.vulnerabilities || {}).join(', '));
