@@ -779,7 +779,57 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const D=window.DUTDTL||{},fl=g=>(g||[]).reduce((a,x)=>a.concat(x[1]),[]);r.dut=!!window.DUTTL&&['wov','lrg','pix','ntm','tcy'].every(k=>DUTTL[k]&&DUTTL[k][2]==='pln'&&fl(D.o2).indexOf(k)>=0)&&fl(D.o3).indexOf('lrg')>=0&&fl(D.o3).indexOf('wov')>=0;
    r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');r.etl=!Object.keys(PLX).some(k=>window.ETX&&ETX[k]||window.MTX&&MTX[k]);
    T.now(null);if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();plnR();return r});
-  ok(Object.entries(pln).every(([k,v])=>k==='gr'?v==='rte,chr,wx':v===true),'Прокладка и погода: точка поворота, дальность огня, параллельный индекс, корректура карт, тропический циклон — ручной счёт, цвета, пример, теория, уроки по шагам, живые схемы ('+JSON.stringify(pln)+')');
+  ok(Object.entries(pln).every(([k,v])=>k==='gr'?v==='rte,chr,wx,wch':v===true),'Прокладка и погода: точка поворота, дальность огня, параллельный индекс, корректура карт, тропический циклон — ручной счёт, цвета, пример, теория, уроки по шагам, живые схемы ('+JSON.stringify(pln)+')');
+  /* 🗺️ Палуба: новые штурманские инструменты (pl2-js в #pln, PL2TEST). Ручной счёт:
+     avd: свой 000° 12 уз; цель 045° 8 → 045° 7 миль за 6 мин: Vотн = 1 миля / 0.1 ч = 10 уз к центру = (−7.071, −7.071); Vц = Vотн + (0, 12) = (−7.071, 4.929) → 304.9°, 8.62 уз;
+      CPA 0, TCPA 7/10·60 = 42 мин. Манёвр через 6 мин: Pм = 6 миль на 045° = (4.2426, 4.2426). Вправо 30°: V′ = (6, 10.392), Vотн′ = (−13.071, −5.463), |Vотн′| = 14.167;
+      t = (4.2426·13.071 + 4.2426·5.463)/14.167² = 0.3918 ч = 23.5 мин → TCPA′ 29.5 мин; CPA′ = 4.2426·(13.071 − 5.463)/14.167 = 2.278 ≥ 2. 25° → 1.944 < 2, 26° → 2.012: наименьший 26°, по пр. 8 — 30° 🟢.
+      Ход: 6 уз (вдвое): Vотн′ = (−7.071, −1.071), t = (30 + 4.544)/51.147 = 0.6754 ч → TCPA′ 46.5 мин, CPA′ = 4.2426·6/7.152 = 3.559. Влево — цель впереди траверза 🟡; манёвр через 40 мин (Pм 0.33 мили) 🔴; П2 050° — CPA 4.09 🟢 без манёвра.
+     tzn: 65° E → 65/15 = 4.33 → пояс +4; часы UTC+3, 20:00 → UTC 17:00, порт UTC+4 21:00; перевод +1 ч на 3 вахты = +20 мин 🟡. 70° W, часы −2, 01:00 → UTC 03:00, пояс −5: −3 ч на 2 вахты = −90 мин 🔴. 30° E и UTC+2 🟢. Через 180° на восток — дата −1 🟡.
+     rdr: антенна 25 м: 2.23·5 = 11.15; цель 5 м: 2.23·2.236 = 4.986 → 16.14 мили; ориентир IMO > 500 GT — 8 → ожидаемо 8; мачта 1.2 м в 8 м: 2·atan(0.075) = 8.58° прямо по носу 🔴.
+      16 м, гроулер 1 м: 8.92 + 2.23 = 11.15, ориентир 2 → 🔴. 16 м, > 5000 GT 10 м: ориентир 11; мачта 1 м в 10 м за кормой: 2·atan(0.05) = 5.72° 🟡.
+     ecd: T 9.5, 10 уз, Cb 0.8, открытая вода: squat 0.8·100/100 = 0.80; UKC 10 % = 0.95 → safety depth 11.25 → изобата 15; shallow 9.5, deep 19 🟢; в ECDIS стоит 10 < 11.25 🔴; канал (0.8·100/50 = 1.6) и прилив 1.5: 9.5 + 1.6 + 0.95 − 1.5 = 10.55 🟡.
+     wsl (Kwon): 13 уз, L 180, Cb 0.80, Δ 40000, BN 7, встречная: Fn = 6.687/√1765.8 = 0.1591; Cu = 2.6 − 13.1·0.1591 − 15.1·0.0253 = 0.1329; ∇ = 39024, ∇^(2/3) = 1151;
+      CForm = 3.5 + 7^6.5/(2.7·1151) = 3.5 + 100.2 = 103.70; ΔV = 13.78 % → 11.21 уз; 600 миль: 2769.2 → 3211.9 мин, задержка 442.6 мин, +9.22 т (30 т/сут) 🟡. BN 5 попутная 170°: 2Cβ = 0.4 − 0.03·9 = 0.13 → 0.12 % 🟢; BN 8: 32.25 % 🔴.
+     mml: миля, 5:00 / 5:30 / 5:06 → 12.000, 10.909, 11.765 уз; лаг 0.983/1.082/1.003 → 11.796, 11.804, 11.800; Vист = (12 + 2·10.909 + 11.765)/4 = 11.396, Vлаг = 11.801; поправка −3.43 % 🟡; течение (12 − 21.818 + 11.765)/4 = 0.487 уз.
+     eta: 12 уз; участок 2: путь 045°, течение 180° 2 уз: поперёк 2·sin135° = 1.414, вдоль 2·cos135° = −1.414; α = asin(−1.414/12) = −6.77° → CTS 038.2°, SOG 12·cos6.77° − 1.414 = 10.502;
+      участок 3: путь 000°, течение 270° 3.5 уз: α = asin(3.5/12) = 16.96° > 15 🟡, SOG 11.478; всего 40/13.5 + 30/10.502 + 25/11.478 + 20/10.5 = 594.1 мин → ETA 17:54 от 08:00; течение 12 уз поперёк при 10 уз — не пройти 🔴. */
+  const pl2=await p.evaluate(async()=>{const T=PL2TEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),K=['pln'].concat(T.keys),sv=JSON.stringify(Object.fromEntries(K.map(k=>[k,st[k]||null]))),
+    q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),cp=x=>JSON.parse(JSON.stringify(x)),r={},run=(k,v,rr)=>{st[k]={v:cp(v),qa:{}};if(rr)st[k].r=cp(rr);return PLX[k].run()},E=T.ex;let x,a;
+   x=run('avd',E.avd.v);a=T.last('avd');r.avd=near(a.tc,304.88)&&near(a.ts,8.62)&&near(a.cpa,0,1e-6)&&near(a.tcpa,42)&&a.min===26&&a.rec===30&&near(a.cpa2,2.278,0.001)&&near(a.tcpa2,29.51)&&a.nc===30&&x.lv==='G'&&/<figure/.test(x.fig);
+   x=run('avd',Object.assign({},E.avd.v,{m:'s'}));a=T.last('avd');r.avd2=a.nv===6&&near(a.cpa2,3.559,0.001)&&near(a.tcpa2,46.52)&&x.lv==='G';
+   r.avd3=run('avd',Object.assign({},E.avd.v,{sd:'p'})).lv==='Y'&&T.last('avd').nc===330;r.avd4=run('avd',Object.assign({},E.avd.v,{tm:'40'})).lv==='R'&&T.last('avd').late;
+   x=run('avd',Object.assign({},E.avd.v,{b2:'50'}));r.avd5=x.lv==='G'&&!T.last('avd').need&&near(T.last('avd').cpa,4.087);
+   x=run('tzn',E.tzn.v);a=T.last('tzn');r.tzn=a.Z===4&&a.dZ===1&&a.per===20&&a.utc===1020&&a.port===1260&&x.lv==='Y'&&/17:00/.test(x.h)&&/21:00/.test(x.h);
+   x=run('tzn',{lo:'70',ew:'w',sh:'-2',tt:'01:00',w:'2'});a=T.last('tzn');r.tzn2=a.Z===-5&&a.per===-90&&a.utc===180&&x.lv==='R';
+   r.tzn3=run('tzn',{lo:'30',ew:'e',sh:'2',tt:'12:00'}).lv==='G'&&run('tzn',{lo:'179',ew:'e',sh:'12',dl:'e'}).lv==='Y'&&T.last('tzn').dd===-1&&T.zone(180)===12&&T.zone(-172)===-11;
+   x=run('rdr',E.rdr.v);a=T.last('rdr');r.rdr=near(a.Da,11.15,1e-9)&&near(a.Dt,4.986,0.001)&&near(a.Dr,16.136,0.001)&&a.ex===8&&near(a.sec,8.578,0.001)&&x.lv==='R';
+   x=run('rdr',{ha:'16',ty:'ic'});r.rdr2=near(T.last('rdr').Dr,11.15,1e-9)&&T.last('rdr').ex===2&&x.lv==='R';x=run('rdr',{ha:'16',ty:'s1',ow:'1',od:'10',ob:'180'});r.rdr3=near(T.last('rdr').sec,5.725,0.001)&&T.last('rdr').ex===11&&x.lv==='Y';
+   x=run('ecd',E.ecd.v);a=T.last('ecd');r.ecd=near(a.sq,0.8,1e-9)&&near(a.uk,0.95,1e-9)&&near(a.sd,11.25,1e-9)&&a.sc===15&&a.sh===9.5&&a.dp===19&&x.lv==='G';
+   r.ecd2=run('ecd',Object.assign({},E.ecd.v,{sc:'10'})).lv==='R';x=run('ecd',Object.assign({},E.ecd.v,{ch:'c',ut:'1',tt:'1.5'}));r.ecd3=near(T.last('ecd').sq,1.6,1e-9)&&near(T.last('ecd').sd,10.55,1e-9)&&x.lv==='Y';
+   x=run('wsl',E.wsl.v);a=T.last('wsl');r.wsl=near(a.Fn,0.1591,0.0001)&&near(a.cu,0.1329,0.0001)&&near(a.cf,103.70)&&near(a.dv,13.78)&&near(a.v2,11.21)&&near(a.dl,442.6,0.1)&&near(a.fuel,9.22)&&x.lv==='Y';
+   x=run('wsl',Object.assign({},E.wsl.v,{bn:'5',hd:'170'}));r.wsl2=near(T.last('wsl').cbt,0.065,1e-9)&&x.lv==='G';x=run('wsl',Object.assign({},E.wsl.v,{bn:'8'}));r.wsl3=near(T.last('wsl').dv,32.25)&&x.lv==='R';
+   x=run('mml',E.mml.v,E.mml.r);a=T.last('mml');r.mml=a.n===3&&near(a.vt,11.396,0.001)&&near(a.vl,11.801,0.001)&&near(a.corr,-3.43)&&near(a.cur,0.487,0.001)&&x.lv==='Y';
+   r.mml2=run('mml',{dm:'1'},[{mn:'5',sc:'0',ld:'1'},{mn:'5',sc:'0',ld:'1'}]).lv==='G'&&T.last('mml').corr===0;
+   x=run('eta',E.eta.v,E.eta.r);a=T.last('eta');r.eta=near(a.legs[1].cts,38.23)&&near(a.legs[1].sog,10.502,0.001)&&near(a.legs[2].al,16.96)&&a.legs[2].lv==='Y'&&near(a.tot,594.14)&&/17:54/.test(x.h)&&x.lv==='Y';
+   r.eta2=run('eta',{t0:'08:00',vd:'10'},[{d:'10',tr:'0',cd:'90',cs:'12'}]).lv==='R';
+   T.keys.forEach(k=>delete st[k]);st.pln={t:'avd'};if(window.uxP&&uxP.pln&&q('#pln').parentNode===q('#mn'))uxP.pln.b.click();await w(300);plnR();
+   r.gr=[...document.querySelectorAll('#pln .mtgr [data-mtg]')].map(b=>b.dataset.mtg).join(',');r.tb=[...document.querySelectorAll('#pln [data-mtt]')].map(b=>b.dataset.mtt).join(',');
+   q('#pln [data-mtex]').click();await w(60);r.ui=!!q('#pln .mto.mtoG')&&q('#pln #plo').querySelectorAll('figure.mtf').length===1&&document.querySelectorAll('#pln .mth').length>=12;
+   const af=q('#pln #plo [data-av]');af.scrollIntoView();await w(80);const a0=af.innerHTML;await w(450);r.anim=af.innerHTML!==a0;
+   q('#pln [data-mtp=t]').click();r.th1=document.querySelectorAll('#pln details.mtth').length===7;const d2=q('#pln details[data-mti="2"]');d2.open=true;d2.scrollIntoView();await w(150);
+   const sc=()=>d2.querySelector('.mtsc').textContent,s0=sc();d2.querySelector('[data-mts=n]').click();const s1=sc();d2.querySelector('[data-mts=p]').click();const s2=sc();
+   r.lesson=/1 \/ 6/.test(s0)&&/2 \/ 6/.test(s1)&&/1 \/ 6/.test(s2)&&[...d2.querySelectorAll('[data-mts]')].every(b=>b.getBoundingClientRect().height>=40);
+   const d3=q('#pln details[data-mti="3"]');d3.open=true;d3.scrollIntoView();await w(150);const g3=d3.querySelector('[data-a2]'),h3=g3.innerHTML;await w(400);r.live2=g3.innerHTML!==h3;
+   q('#pln [data-mtq="0:0"]').click();r.qa=st.avd.qa[0]===0;
+   r.th=T.keys.every(k=>{const t=PLX[k].th();return t.t===6&&t.q===5&&t.w});r.grp=T.keys.map(k=>PLX[k].grp).join(',')==='wch,wch,wch,chr,wx,rte,rte';
+   plnGo('mml');q('#pln [data-mtp=c]').click();q('#pln [data-mtex]').click();await w(50);r.rows=document.querySelectorAll('#pln .mtrow').length===3&&!!q('#pln .mto.mtoY');r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   const kw=window.uxKW?uxKW('pln'):'';r.srch=/расхождени/.test(kw)&&/мерн/.test(kw)&&/safety contour/.test(kw);
+   const D=window.DUTDTL||{},fl=g=>(g||[]).reduce((a,x)=>a.concat(x[1]),[]);r.dut=!!window.DUTTL&&T.keys.every(k=>DUTTL[k]&&DUTTL[k][2]==='pln'&&DUTTL[k][3]===k)&&['avd','tzn','rdr'].every(k=>fl(D.o3).indexOf(k)>=0)&&['ecd','wsl','mml','eta'].every(k=>fl(D.o2).indexOf(k)>=0);
+   r.how=!!window.DULTEST&&DULTEST.how('o2.d.1')==='t:tzn'&&DULTEST.how('o2.dep.3')==='t:eta';
+   r.free=T.keys.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');r.shape=['avd','tzn','rdr','ecd','wsl','mml','eta'].every(k=>{st[k]=[];fmHeal(st);const ok=!(k in st);return ok});
+   if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();plnR();return r});
+  ok(Object.entries(pl2).every(([k,v])=>k==='gr'?v==='rte,chr,wx,wch':k==='tb'?v==='avd,tzn,rdr':v===true),'Палуба: новые штурманские инструменты — манёвр расхождения, время и пояса, дальность радара, глубина ЭКНИС, потеря скорости, поправка лага, ETA с течением: ручной счёт, цвета, пример, теория, урок по шагам, живые схемы, «Моя должность» ('+JSON.stringify(pl2)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
@@ -980,6 +1030,12 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=T.every(k=>{const y=document.createElement('div');PLX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
     plnR();r.n=[...document.querySelectorAll('#pln [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#pln [data-mtt]');return r});
    ok(pl.pkg&&pl.has===''&&pl.wall&&pl.inbox&&pl.g&&pl.lock&&pl.n,'Play-сборка: «🗺️ Прокладка и погода» закрыта целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(pl)+')');
+   const pq2=await q.evaluate(()=>{const W=document.getElementById('fpw'),T=['avd','tzn','rdr','ecd','wsl','mml','eta'],r={};W.classList.remove('on');
+    r.pkg=T.every(k=>fmPro.pkg(k)==='tools');r.has=T.filter(k=>fmPro.has(k)).join(',');
+    r.g=T.every(k=>PLX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=T.every(k=>{const y=document.createElement('div');PLX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    plnGo('wch');plnR();r.n=T.every(k=>{const b=document.querySelector('#pln [data-mtt="'+k+'"]');return!b||/🔒/.test(b.textContent)})&&!!document.querySelector('#pln [data-mtt=avd]');return r});
+   ok(pq2.pkg&&pq2.has===''&&pq2.g&&pq2.lock&&pq2.n,'Play-сборка: семь новых штурманских инструментов в «🗺️ Прокладке и погоде» — 🔒 и окно покупки ('+JSON.stringify(pq2)+')');
    const du=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),r={};W.classList.remove('on');
     r.pkg=fmPro.pkg('dut')==='tools'&&!fmPro.has('dut');uxP.dut.b.click();r.wall=W.classList.contains('on');r.inbox=g('dut').parentNode===g('mn');W.classList.remove('on');
     const sv=JSON.stringify(st.dut||null);st.dut={r:'co'};dutR();const b=[...document.querySelectorAll('#dut .dtb [data-dtk]')];
