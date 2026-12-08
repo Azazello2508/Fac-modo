@@ -3891,7 +3891,7 @@ function pick(k,auto){var x=n(V(k));return isFinite(x)?x:auto}
 function locked(){return!!(window.fmPro&&!fmPro.has("stb"))}
 /* ---------- вид ---------- */
 var MD=[["ld",function(){return L("1. Загрузка → GM","1. Loading → GM","1. Завантаження → GM")}],["fs",function(){return L("2. Свободная поверхность","2. Free surface","2. Вільна поверхня")}],["hl",function(){return L("3. Крен от груза","3. Heel from a weight","3. Крен від вантажу")}],["rp",function(){return L("4. GM по качке","4. GM from rolling","4. GM за хитавицею")}],["gz",function(){return L("5. Диаграмма GZ","5. GZ curve","5. Діаграма GZ")}]];
-function inp(id,lab,ph,v){return'<label>'+lab+'<input data-sbv="'+id+'" inputmode="decimal" autocomplete="off" value="'+q(v==null?V(id):v)+'" placeholder="'+q(ph||"")+'"></label>'}
+function inp(id,lab,ph,v){return'<label>'+lab+'<input data-sbv="'+id+'" inputmode="decimal" autocomplete="off" value="'+q(v==null?V(id):v)+'" placeholder="'+q(ph||"")+'">'+(window.fmHintH?fmHintH("stb",id):"")+'</label>'}
 function cell(i,k,v,ph,lab,txt){return'<input data-sbr="'+i+'" data-sbk="'+k+'" '+(txt?'':'inputmode="decimal" ')+'autocomplete="off" aria-label="'+q(lab)+'" value="'+q(v)+'" placeholder="'+q(ph||"")+'">'}
 function form(m){var s=S(),c=chain(),h="",W=TH().W;
  if(m=="ld"){h='<p class="snx">'+L("Впиши массы и центры тяжести по высоте (KG над основной плоскостью). Первая строка — судно порожнём из информации об остойчивости.","Enter masses and their vertical centres of gravity (KG above the keel). The first row is the lightship from the stability booklet.","Впиши маси й центри ваги по висоті (KG над основною площиною). Перший рядок — судно порожнем з інформації про остійність.")+'</p>'+(window.DGM?DGM(L,"ld"):"")
@@ -3958,7 +3958,7 @@ function res(m){var s=S(),c=chain(),M=L("м","m","м"),T=L("т","t","т");
   +'<span class="snx">'+L("Общие критерии Кодекса остойчивости IMO 2008, ч. A, 2.2. Критерий погоды и особые требования для твоего типа судна здесь не проверяются.","General criteria of the IMO IS Code 2008, part A, 2.2. The weather criterion and special requirements for your ship type are not checked here.","Загальні критерії Кодексу остійності IMO 2008, ч. A, 2.2. Критерій погоди й особливі вимоги для твого типу судна тут не перевіряються.")+'</span>',bad)}
 var box=null,tm=0;
 function mode(){var m=S().m;return MD.some(function(x){return x[0]==m})?m:"ld"}
-function upd(){if(!box)return;var m=mode(),o=box.querySelector("#sbo"),z=box.querySelector("#sbsm");if(z)z.innerHTML=sum();if(o){try{o.innerHTML=res(m)}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}}
+function upd(){if(!box)return;var m=mode(),o=box.querySelector("#sbo"),z=box.querySelector("#sbsm");if(z)z.innerHTML=sum();if(o){try{o.innerHTML=res(m)}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}try{if(window.HWSX)HWSX.put(o,HWSX.stb(m))}catch(e){}}
  clearTimeout(tm);tm=setTimeout(function(){try{save()}catch(e){}},400)}
 function render(b){box=b;var s=S();s.on=1;
  if(locked()){b.innerHTML='<p class="note">'+L("🔒 Расчёт остойчивости входит в полный доступ (разовая покупка).","🔒 Stability calculation is part of the full access (one-time purchase).","🔒 Розрахунок остійності входить у повний доступ (разова покупка).")+'</p><button type="button" data-sbw="1">💎 '+L("Открыть полный доступ","Get full access","Відкрити повний доступ")+'</button>';return}
@@ -4137,7 +4137,7 @@ function TH(){return window.DSVT?DSVT(L):{T:[],Q:[],W:""}}
 /* ---------- вид ---------- */
 var M_=function(){return L("м","m","м")},T_=function(){return L("т","t","т")};
 function V(o,k){var x=o&&o[k];return x==null?"":x}
-function inp(p,k,lab,ph){var s=S(),o=p=="c"?s.c:s[p];return'<label>'+lab+'<input data-dvv="'+p+"."+k+'" inputmode="decimal" autocomplete="off" value="'+q(V(o,k))+'" placeholder="'+q(ph||"")+'"></label>'}
+function inp(p,k,lab,ph){var s=S(),o=p=="c"?s.c:s[p];return'<label>'+lab+'<input data-dvv="'+p+"."+k+'" inputmode="decimal" autocomplete="off" value="'+q(V(o,k))+'" placeholder="'+q(ph||"")+'">'+(window.fmHintH?fmHintH("dsv",k):"")+'</label>'}
 function sel(p,k,lab,opts,def){var s=S(),o=p=="c"?s.c:s[p],v=V(o,k)||def;return'<label>'+lab+'<select data-dvv="'+p+"."+k+'">'+opts.map(function(x){return'<option value="'+x[0]+'"'+(x[0]==v?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select></label>'}
 function shipForm(){return'<p class="snx">'+L("Это вводится один раз для судна: из гидростатических таблиц и чертежа марок осадок. Расстояния марок — от перпендикуляров, по чертежу марок.","Entered once for the ship: from the hydrostatic tables and the draught mark plan. Mark distances are from the perpendiculars, per the draught mark plan.","Це вводиться один раз для судна: з гідростатичних таблиць і креслення марок осадок. Відстані марок — від перпендикулярів, за кресленням марок.")+'</p>'
  +'<div class="sng">'+inp("c","L",L("Длина между перпендикулярами LBP, м","Length between perpendiculars LBP, m","Довжина між перпендикулярами LBP, м"))+'</div>'
@@ -4219,7 +4219,7 @@ function theory(){var D=TH(),a=S().qa||{},k=0;D.Q.forEach(function(x,i){if(a[i]=
 var box=null,tm=0,MD=[["s",function(){return L("⚓ Судно и марки","⚓ Ship and marks","⚓ Судно й марки")}],["i",function(){return L("1️⃣ Начальный","1️⃣ Initial","1️⃣ Початковий")}],["f",function(){return L("2️⃣ Конечный","2️⃣ Final","2️⃣ Кінцевий")}]];
 function mode(){var m=S().m;return m=="s"||m=="f"?m:"i"}
 function upd(){if(!box)return;var m=mode(),o=box.querySelector("#dvo"),z=box.querySelector("#dvsm");if(z)z.innerHTML=sum();
- if(o){try{o.innerHTML=m=="s"?shipRes():res(m)}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}}
+ if(o){try{o.innerHTML=m=="s"?shipRes():res(m)}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}try{if(window.HWSX)HWSX.put(o,HWSX.dsv(m))}catch(e){}}
  var mm=box.querySelector("#dvmmm");if(mm){var rr=survey(S()[m],S().c);mm.textContent=isFinite(rr.dT)?" ≈ "+f(rr.dT):""}
  box.querySelectorAll("[data-dvv]").forEach(function(x){var k=x.dataset.dvv.split("."),fk=k[1];if(k[0]!="c"&&(fk=="D"||fk=="tp"||fk=="lc")){var s=S();x.placeholder=hp(s[k[0]],{D:"D",tp:"T",lc:"C"}[fk],{D:1,tp:2,lc:3}[fk])}});
  clearTimeout(tm);tm=setTimeout(function(){try{save()}catch(e){}},400)}
@@ -5052,9 +5052,9 @@ function ang(k,v){v=v||S().v;var d=n(v[k+"_d"]),m=n(v[k+"_m"]);if(!isFinite(d)&&
 function fi(k,ph,a){return'<input data-cpv="'+k+'" inputmode="decimal" autocomplete="off" value="'+q(V(k))+'" placeholder="'+(ph||"")+'"'+(a?' aria-label="'+a+'"':'')+'>'}
 function hh(k,o){var c=V(k)||o[0];return'<select data-cpv="'+k+'" aria-label="'+o.join(" / ")+'">'+o.map(function(x){return'<option'+(c==x?" selected":"")+'>'+x+'</option>'}).join("")+'</select>'}
 function pm(){return'<button type="button" class="alt" data-cpneg="1" aria-label="±">±</button>'}
-function inp(k,lab,ph,sg){return'<label>'+lab+(sg?'<span class="snr">'+fi(k,ph)+pm()+'</span>':fi(k,ph))+'</label>'}
+function inp(k,lab,ph,sg){return'<label>'+lab+(sg?'<span class="snr">'+fi(k,ph)+pm()+'</span>':fi(k,ph))+(window.fmHintH?fmHintH("cpc",k):"")+'</label>'}
 function sel(k,lab,o){var c=V(k)||o[0][0];return'<label>'+lab+'<select data-cpv="'+k+'">'+o.map(function(x){return'<option value="'+x[0]+'"'+(String(c)==String(x[0])?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select></label>'}
-function dm(k,lab,hs){return'<label>'+lab+'<span class="snr">'+fi(k+"_d","°",lab+" °")+fi(k+"_m","′",lab+" ′")+(hs?hh(k+"_h",hs):"")+'</span></label>'}
+function dm(k,lab,hs){return'<label>'+lab+'<span class="snr">'+fi(k+"_d","°",lab+" °")+fi(k+"_m","′",lab+" ′")+(hs?hh(k+"_h",hs):"")+'</span>'+(window.fmHintH?fmHintH("cpc",k):"")+'</label>'}
 function utc(){var d=new Date().toISOString();return[d.slice(0,10),d.slice(11,19)]}
 function tmF(lab){var s=S();if(!s.v.dt||!s.v.tm){var u=utc();s.v.dt=u[0];s.v.tm=u[1]}
  return'<label class="snfull">'+(lab||L("Дата и время наблюдения","Date and time of the sight","Дата й час спостереження"))+'<span class="snr"><input type="date" data-cpv="dt" value="'+q(V("dt"))+'"><input type="time" step="1" data-cpv="tm" value="'+q(V("tm"))+'"><button type="button" class="alt" data-cpnow="1" title="UTC" aria-label="UTC">🕒</button></span></label>'
@@ -5159,7 +5159,7 @@ function fillEx(){var s=S(),m=mode(),E=EXC[m];if(!E)return;var g=SH().v,dv=vari(
  else Object.keys(E.v).forEach(function(k){s.v[k]=E.v[k]});
  if(E.d!=null&&(!isFinite(dv)||Math.abs(dv-E.d)>1e-6)&&(!isFinite(dv)||confirm(L("В примере склонение d = +"+E.d+".0° E. Записать его и в «🧭 Компас»?","The example uses variation +"+E.d+".0° E. Write it into “🧭 Compass” too?","У прикладі схилення d = +"+E.d+".0° E. Записати його і в «🧭 Компас»?")))){g.sn_vd_d=String(E.d);g.sn_vd_m="0";g.sn_vd_h="E";g.sn_vy="";g.sn_va=""}
  s.p="c";render(box);try{save()}catch(x){}}
-function upd(ns){if(!box)return;var o=box.querySelector("#cpo");if(o){try{o.innerHTML=res(mode())}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}}
+function upd(ns){if(!box)return;var o=box.querySelector("#cpo");if(o){try{o.innerHTML=res(mode())}catch(e){o.innerHTML=out(L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа."),1)}try{if(window.HWSX)HWSX.put(o,HWSX.cpc(mode()))}catch(e){}}
  if(!ns){clearTimeout(tm);tm=setTimeout(function(){try{save()}catch(x){}},400)}}
 function readIn(t){var s=S(),k;if((k=t.dataset.cpv)!=null){if(!/^[a-z0-9_]{1,8}$/.test(k))return 0;s.v[k]=String(t.value).slice(0,40)}
  else if((k=t.dataset.cpg)!=null){if(VG.indexOf(k)<0)return 0;SH().v[k]=String(t.value).slice(0,40)}
@@ -5406,7 +5406,7 @@ var box=null,CK="",tm=0,FGN=null,NEED=function(){return L("Заполни пол
 function V(x){var v=S(CK).v[x];return v==null?"":v}
 function fi(x,ph,a){return'<input data-nxv="'+x+'" inputmode="decimal" autocomplete="off" value="'+q(V(x))+'" placeholder="'+q(ph||"")+'"'+(a?' aria-label="'+q(a)+'"':'')+'>'}
 function pm(){return'<button type="button" class="alt" data-nxneg="1" aria-label="±">±</button>'}
-function inp(x,lab,ph,sg){return'<label>'+lab+(sg?'<span class="snr">'+fi(x,ph,lab)+pm()+'</span>':fi(x,ph))+'</label>'}
+function inp(x,lab,ph,sg){return'<label>'+lab+(sg?'<span class="snr">'+fi(x,ph,lab)+pm()+'</span>':fi(x,ph))+(window.fmHintH?fmHintH("nvt:"+CK,x):"")+'</label>'}
 function sel(x,lab,o,rr){var c=V(x)||o[0][0];return'<label>'+lab+'<select data-nxv="'+x+'"'+(rr?' data-nxr="1"':'')+'>'+o.map(function(y){return'<option value="'+y[0]+'"'+(String(c)==String(y[0])?" selected":"")+'>'+y[1]+'</option>'}).join("")+'</select></label>'}
 function hs(p,x,o){var v=(S(CK).pt[p]||{})[x]||o[0];return'<select data-nxp="'+p+':'+x+'" aria-label="'+o.join(" / ")+'">'+o.map(function(y){return'<option'+(v==y?" selected":"")+'>'+y+'</option>'}).join("")+'</select>'}
 function pi(p,x,ph,a){var v=(S(CK).pt[p]||{})[x];return'<input data-nxp="'+p+':'+x+'" inputmode="decimal" autocomplete="off" value="'+q(v==null?"":v)+'" placeholder="'+ph+'" aria-label="'+q(a)+'">'}
@@ -7091,6 +7091,253 @@ window.HOWTEST={find:function(t){return find(String(t))},esc:H,
   return{steps:b.querySelectorAll(".fmhs>li").length,sub:b.querySelectorAll(".fmhf sub").length,sym:[].map.call(b.querySelectorAll(".fmhy code"),function(c){return c.textContent}),
    bad:this.bad(h),xss:!!window.fmHow([["<img src=x onerror=alert(1)>","<b>x</b>","",""]]).match(/<img|<b>/),
    inword:find("UKC = MAX(U)").join(","),open:b.querySelector("details.fmhow")&&!b.querySelector("details.fmhow").open}}};
+})();</script>
+<style id="hws-css">
+#shn small.mth,#cgo small.mth{display:block;font-size:11.5px;line-height:1.3;color:var(--mute);font-weight:400;margin:1px 0 0}
+#shn details.fmhow[data-hws],#cgo details.fmhow[data-hws]{margin-top:8px}
+</style>
+<script id="hws-js">/* 🧮 «Как посчитано» для инструментов штурмана и груза (просьба Кости 08.12.2026: «людям должно быть понятно, что и откуда берётся»). shn-js и nvt-js не правятся:
+ window.SNF (snf-js) обёрнут — после схемы в контейнер результата (#sno / #nxo, вне .sno, чтобы цветной итог sno-js не брал эти числа) дописывается fmHow(HW[ключ](данные)).
+ Данные — те же FG (shn-js) / FGN (nvt-js), формулы — те же, что в расчёте; для «Истинного ветра» FGN нет — числа берутся из st.twd.v и NVTEST.twd/twi.
+ Нет данных для режима — блока нет. Блок один: старый [data-hws] удаляется перед вставкой; открытый остаётся открытым после перерисовки (OPN по контейнеру и инструменту, событие toggle).
+ Ещё: подсказки «откуда взять число» под полями — window.fmHintH(блок, id) (вызывают inp() в stb-js, dsv-js, cpc-js, nvt-js), ход расчёта для «Остойчивости», «Драфт-сюрвея»
+ и «Поправки компаса» — window.HWSX.stb/dsv/cpc(режим) + HWSX.put(o, html) (вызов в их upd()). Обозначения — Object.assign(FMSYM, …). Проверка: HWSTEST. */
+(function(){
+var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},Rd=Math.PI/180;
+function sn(x){return Math.sin(x*Rd)}function cs(x){return Math.cos(x*Rd)}
+function nr(x){x%=360;return x<0?x+360:x}function n180(x){x=nr(x);return x>180?x-360:x}
+function ok(){for(var i=0;i<arguments.length;i++)if(typeof arguments[i]!="number"||!isFinite(arguments[i]))return false;return true}
+function F(x,d){return window.fmHow?fmHow.f(x,d):String(x)}
+function fc(x){return F(nr(x),1)+"°"}
+function fs(x){return(x<0?"−":"+")+F(Math.abs(x),1)+"°"}
+function fdm(x,hs){var a=Math.abs(x),d=Math.floor(a),m=(a-d)*60;if(m>=59.95){d++;m=0}return(hs?"":x<0?"−":"")+d+"°"+(m<10?"0":"")+F(m,1)+"′"+(hs?" "+(x<0?hs[1]:hs[0]):"")}
+function fla(x){return fdm(x,["N","S"])}function flo(x){return fdm(n180(x),["E","W"])}
+function fmn(x){return(x<0?"−":"+")+F(Math.abs(x*60),1)+"′"}
+function P(x,d){return x<0?"("+F(x,d)+")":F(x,d)}
+function n(x){x=String(x==null?"":x).replace(",",".").replace(/\s+/g,"").replace(/^[−–]/,"-");return x===""?NaN:+x}
+var MI=["мили","nm","милі"],KN=["уз","kn","вуз"],MM=["м","m","м"],MN=["мин","min","хв"];
+function U(x,u){return [x+" "+u[0],x+" "+u[1],x+" "+u[2]]}
+/* общие обозначения штурмана и груза */
+var A=function(ru,en,uk,u){return u==null?[ru,en,uk]:[ru,en,uk,u]},DG=["°","°","°"];
+Object.assign(window.FMSYM=window.FMSYM||{},{
+ "ИП":A("истинный пеленг (с карты, створ, азимут светила)","true bearing (from the chart, a transit, the body's azimuth)","істинний пеленг (з карти, створ, азимут світила)",DG),
+ "КП":A("компасный пеленг — по пеленгатору магнитного компаса","compass bearing — by the magnetic compass","компасний пеленг — за пеленгатором магнітного компаса",DG),
+ "ГКП":A("гирокомпасный пеленг — по репитеру гирокомпаса","gyro bearing — by the gyro repeater","гірокомпасний пеленг — за репітером гірокомпаса",DG),
+ "H/T":A("отношение глубины к осадке (меньше 1,1 — очень мелко)","depth to draught ratio (below 1.1 — very shallow)","відношення глибини до осадки (менше 1,1 — дуже мілко)"),
+ "Fp":A("осадка носом на носовом перпендикуляре","forward draught at the forward perpendicular","осадка носом на носовому перпендикулярі",MM),
+ "Mp":A("осадка на миделе","midship draught","осадка на міделі",MM),
+ "Ap":A("осадка кормой на кормовом перпендикуляре","aft draught at the aft perpendicular","осадка кормою на кормовому перпендикулярі",MM),
+ "Δφ":A("разность широт","difference of latitude","різниця широт",["′","′","′"]),
+ "Δλ":A("разность долгот","difference of longitude","різниця довгот",["′","′","′"]),
+ "Δψ":A("разность меридиональных частей","difference of meridional parts","різниця меридіональних частин",["′","′","′"]),
+ "φ":A("широта","latitude","широта",DG),"λ":A("долгота","longitude","довгота",DG),
+ "Hc":A("счислимая (вычисленная) высота светила","computed altitude","обчислена висота світила",DG),
+ "Zn":A("азимут светила","azimuth of the body","азимут світила",DG),
+ "ПУ":A("путевой угол — направление линии пути на карте","course over ground planned — the track on the chart","шляховий кут — напрямок лінії шляху на карті",DG),
+ "ПУα":A("курс с поправкой на течение (истинный курс без учёта дрейфа)","course corrected for current (true course without leeway)","курс з поправкою на течію (істинний курс без дрейфу)",DG)});
+/* построители: данные схемы → how */
+function qS(dp,dl,mp,la,S){var q=Math.abs(mp)>1e-6?dp/mp:cs(la);return[[["Во сколько раз минута долготы здесь короче минуты широты","How much shorter a minute of longitude is here","У скільки разів хвилина довготи тут коротша за хвилину широти"],Math.abs(mp)>1e-6?"q = Δφ / Δψ":"q = cos φ",Math.abs(mp)>1e-6?P(dp,1)+" / "+P(mp,1):"cos "+F(la,2)+"°",F(q,4)],
+ [["Плавание: теорема Пифагора для Δφ и отшествия q·Δλ","Distance: Pythagoras for Δφ and the departure q·Δλ","Плавання: теорема Піфагора для Δφ і відшестя q·Δλ"],"S = √(Δφ<sup>2</sup> + (q·Δλ)<sup>2</sup>)","√("+P(dp,1)+"² + ("+F(q,4)+"·"+P(dl,1)+")²)",U(F(S,1),MI)]]}
+var QSY={"q":["отношение Δφ / Δψ: насколько минута долготы на этой широте короче минуты широты (на экваторе 1, у полюса 0)","ratio Δφ / Δψ: how much shorter a minute of longitude is at this latitude (1 at the equator, 0 at the pole)","відношення Δφ / Δψ: наскільки хвилина довготи на цій широті коротша за хвилину широти (на екваторі 1, біля полюса 0)"]};
+
+var HW={};
+HW["cmp/conv"]=function(d){if(!ok(d.ik,d.d,d.de,d.kk))return null;var mk=d.ik-d.d,h=[
+ [["Магнитный курс","Magnetic course","Магнітний курс"],"МК = ИК − d",fc(d.ik)+" − ("+fs(d.d)+")",fc(mk)],
+ [["Компасный курс","Compass course","Компасний курс"],"КК = МК − δ",fc(mk)+" − ("+fs(d.de)+")",fc(d.kk)],
+ [["Поправка компаса","Compass error","Поправка компаса"],"ΔК = d + δ",fs(d.d)+" + ("+fs(d.de)+")",fs(d.d+d.de)]];
+ if(ok(d.g))h.push([["Курс по гирокомпасу","Gyro course","Курс за гірокомпасом"],"ГКК = ИК − ΔГК",fc(d.ik)+" − ("+fs(d.g)+")",fc(d.ik-d.g)]);
+ return{h:h,s:SD}};
+var SD={"d":["магнитное склонение (с карты, на текущий год), E +, W −","magnetic variation (from the chart, for this year), E +, W −","магнітне схилення (з карти, на поточний рік), E +, W −","°"],"δ":["девиация (из таблицы девиации по КК), E +, W −","deviation (from the deviation table by the compass course), E +, W −","девіація (з таблиці девіації за КК), E +, W −","°"]};
+HW["cmp/brg"]=HW["cmp/sun"]=function(d){if(!ok(d.tp,d.cp,d.dk))return null;var h=[[d.m=="sun"?["ИП — истинный азимут Солнца (посчитан по времени и месту)","TB — the Sun's true azimuth (from time and position)","ІП — істинний азимут Сонця (пораховано за часом і місцем)"]:["Поправка компаса","Compass error","Поправка компаса"],"ΔК = ИП − КП",fc(d.tp)+" − "+fc(d.cp),fs(d.dk)]];
+ if(ok(d.dv,d.d))h.push([["Девиация","Deviation","Девіація"],"δ = ΔК − d",fs(d.dk)+" − ("+fs(d.d)+")",fs(d.dv)]);return{h:h,s:SD}};
+HW["sxt/ho"]=function(d){var c=d.c;if(!c||!ok(d.hs,c.i,c.e,c.dip,c.ha,c.R,c.sd,c.px,c.ho))return null;var st=d.b=="st",h=[
+ [["Наклонение горизонта: глаз выше воды — горизонт ниже (1,76′ — с учётом земной рефракции)","Dip: the higher the eye, the lower the horizon (1.76′ includes terrestrial refraction)","Нахил горизонту: око вище води — горизонт нижче (1,76′ — з урахуванням земної рефракції)"],"dip = −1,76′·√e","−1,76′·√"+F(c.e,1),fmn(c.dip)],
+ [["Видимая высота","Apparent altitude","Видима висота"],"h = Hs + i + dip",fdm(d.hs)+" "+fmn(c.i)+" "+fmn(c.dip),fdm(c.ha)],
+ [["Рефракция: луч в атмосфере изгибается, светило кажется выше (формула Беннета)","Refraction: the ray bends in the air, the body looks higher (Bennett's formula)","Рефракція: промінь в атмосфері згинається, світило здається вищим (формула Беннета)"],"R = −1′ / tg(h + 7,31 / (h + 4,4))","",fmn(c.R)],
+ st?[["Наблюдённая высота","Observed altitude","Спостережена висота"],"Ho = h + R",fdm(c.ha)+" "+fmn(c.R),fdm(c.ho)]
+   :[["Наблюдённая высота","Observed altitude","Спостережена висота"],"Ho = h + R + SD + p",fdm(c.ha)+" "+fmn(c.R)+" "+fmn(c.sd)+" "+fmn(c.px),fdm(c.ho)]];
+ return{h:h,s:{"i":["поправка индекса секстана","index correction","поправка індексу секстана","′"],"e":["высота глаза над водой","height of eye","висота ока над водою",MM],"dip":["наклонение горизонта","dip","нахил горизонту","′"],"h":["видимая высота","apparent altitude","видима висота","°"],"R":["рефракция","refraction","рефракція","′"],"SD":["полудиаметр Солнца (нижний край +, верхний −)","Sun's semi-diameter (lower limb +, upper −)","півдіаметр Сонця (нижній край +, верхній −)","′"],"p":["параллакс","parallax","паралакс","′"]}}};
+HW["sxt/noon"]=function(d){if(!ok(d.ho,d.z,d.la,d.dec))return null;var S=d.ns=="S";
+ return{h:[[["Зенитное расстояние","Zenith distance","Зенітна відстань"],"z = 90° − Ho","90° − "+fdm(d.ho),fdm(d.z)],
+  [["Широта (Солнце "+(S?"к S":"к N")+")","Latitude (Sun bearing "+(S?"S":"N")+")","Широта (Сонце "+(S?"на S":"на N")+")"],S?"φ = δ⊙ + z":"φ = δ⊙ − z",F(d.dec,2)+"° "+(S?"+":"−")+" "+F(d.z,2)+"°",fla(d.la)]],
+  s:{"δ⊙":["склонение Солнца (N +, S −)","Sun's declination (N +, S −)","схилення Сонця (N +, S −)","°"],"z":["зенитное расстояние","zenith distance","зенітна відстань","°"]}}};
+HW["str/fix"]=function(d){var S2=d.S2;if(!S2||!S2.length)return null;var h=[];S2.forEach(function(x,j){if(!ok(x.ho,x.hc,x.p,x.z))return;
+  h.push([[(j+1)+". Перенос высотной линии, Zn "+fc(x.z),(j+1)+". Intercept, Zn "+fc(x.z),(j+1)+". Перенос висотної лінії, Zn "+fc(x.z)],x.adv?"p = (Ho − Hc)·60 + перенос":"p = (Ho − Hc)·60",fdm(x.ho)+" − "+fdm(x.hc)+(x.adv?" ("+F(x.adv,1)+"′)":""),F(Math.abs(x.p),1)+"′ "+L(x.p>=0?"к светилу":"от светила",x.p>=0?"towards":"away",x.p>=0?"до світила":"від світила")])});
+ if(ok(d.dx,d.dy))h.push([["Место — точка, ближе всего ко всем линиям (наименьшие квадраты)","Fix — the point closest to all lines (least squares)","Місце — точка, найближча до всіх ліній (найменші квадрати)"],"Δx·sin Zn + Δy·cos Zn = p","",F(Math.sqrt(d.dx*d.dx+d.dy*d.dy),1)+" "+L("мили от счислимого","nm from DR","милі від счисленого")]);
+ return h.length?{h:h,s:{"p":["перенос: на сколько минут (миль) сдвинуть высотную линию","intercept, minutes (miles)","перенос: на скільки хвилин (миль) зсунути висотну лінію","′"],"Δx":["сдвиг места на восток","shift east","зсув місця на схід","′"],"Δy":["сдвиг места на север","shift north","зсув місця на північ","′"],"Ho":["наблюдённая высота","observed altitude","спостережена висота","°"]}}:null};
+HW["str/pol"]=function(d){if(!ok(d.ho,d.la))return null;return{h:[[["Широта по Полярной","Latitude by Polaris","Широта за Полярною"],"φ = Ho + поправка за положение Полярной",fdm(d.ho)+" "+fmn(d.la-d.ho),fla(d.la)]]}};
+HW["lmk/bb"]=function(d){if(!ok(d.pa,d.pb,d.cut,d.t1,d.dB))return null;return{h:[
+ [["Угол между пеленгами","Angle between bearings","Кут між пеленгами"],"|ИП A − ИП B|",fc(d.pa)+" − "+fc(d.pb),F(d.cut,0)+"°"],
+ [["Место — пересечение двух линий пеленга","Fix — where the two bearing lines cross","Місце — перетин двох ліній пеленга"],"","",["до A "+F(Math.abs(d.t1),1)+" мили, до B "+F(d.dB,1),"to A "+F(Math.abs(d.t1),1)+" nm, to B "+F(d.dB,1),"до A "+F(Math.abs(d.t1),1)+" милі, до B "+F(d.dB,1)]]]}};
+HW["lmk/bd"]=function(d){if(!ok(d.pa,d.da))return null;return{h:[[["Обратный пеленг (с ориентира на судно)","Reverse bearing (landmark → ship)","Зворотний пеленг (з орієнтира на судно)"],"ИП + 180°",fc(d.pa)+" + 180°",fc(d.pa+180)],
+ [["Место — на обратном пеленге на дистанции D","Fix — on the reverse bearing at range D","Місце — на зворотному пеленгу на дистанції D"],"D","",U(F(d.da,1),MI)]]}};
+HW["lmk/kp"]=function(d){if(!ok(d.q1,d.q2,d.sr,d.d2,d.ab))return null;return{h:[
+ [["Пройдено между пеленгами","Run between bearings","Пройдено між пеленгами"],"S = V·t / 60",(function(){var v=(st.shn||{}).v||{},V=n(v.sn_kv),t=n(v.sn_kt);return ok(V,t)&&Math.abs(V*t/60-d.sr)<1e-6?F(V,1)+"·"+F(t,0)+" / 60":""})(),U(F(d.sr,2),MI)],
+ [["Дистанция сейчас (теорема синусов)","Distance off now (sine rule)","Дистанція зараз (теорема синусів)"],"D<sub>2</sub> = S·sin q<sub>1</sub> / sin(q<sub>2</sub> − q<sub>1</sub>)",F(d.sr,2)+"·sin "+F(d.q1,0)+"° / sin "+F(d.q2-d.q1,0)+"°",U(F(d.d2,2),MI)],
+ [["Дистанция на траверзе","Distance abeam","Дистанція на траверзі"],"D<sub>тр</sub> = D<sub>2</sub>·sin q<sub>2</sub>",F(d.d2,2)+"·sin "+F(d.q2,0)+"°",U(F(d.ab,2),MI)]],
+ s:{"q1":["первый курсовой угол","first relative bearing","перший курсовий кут","°"],"q2":["второй курсовой угол","second relative bearing","другий курсовий кут","°"],"S":["пройденное расстояние","distance run","пройдена відстань",MI]}}};
+HW["lmk/va"]=function(d){if(!ok(d.h,d.a,d.d))return null;return{h:[[["Расстояние по вертикальному углу","Distance by vertical angle","Відстань за вертикальним кутом"],"D = h / tg α",F(d.h,1)+" / tg "+F(d.a,2)+"°",U(F(d.d,0),MM)],[["В милях (в морской миле 1852 м)","In miles (1852 m in a nautical mile)","У милях (у морській милі 1852 м)"],"D / 1852",F(d.d,0)+" / 1852",U(F(d.d/1852,2),MI)]],
+ s:{"h":["высота ориентира над уровнем моря (с карты)","height of the object above sea level (chart)","висота орієнтира над рівнем моря (з карти)",MM],"α":["вертикальный угол секстаном (исправленный)","vertical sextant angle (corrected)","вертикальний кут секстаном (виправлений)","°"]}}};
+HW["lmk/vis"]=function(d){if(!ok(d.e,d.D1))return null;var h=[[["Дальность видимого горизонта (2,08 — миль на √метра, с рефракцией)","Distance to the horizon (2.08 — miles per √metre, with refraction)","Дальність видимого горизонту (2,08 — миль на √метра, з рефракцією)"],"D<sub>e</sub> = 2,08·√e","2,08·√"+F(d.e,1),U(F(d.D1,1),MI)]];
+ if(ok(d.h,d.D2))h.push([["Ориентир откроется","Object rises at","Орієнтир відкриється"],"D<sub>п</sub> = 2,08·(√e + √h)","2,08·(√"+F(d.e,1)+" + √"+F(d.h,1)+")",U(F(d.D2,1),MI)]);
+ return{h:h,s:{"e":["высота глаза над водой","height of eye","висота ока над водою",MM],"h":["высота ориентира (с карты)","height of the object (chart)","висота орієнтира (з карти)",MM]}}};
+HW["dr/np"]=function(d){var p=d.p,e=d.e2;if(!p||!e||!ok(d.c,d.s,p.a,p.o,e.a,e.o))return null;return{h:[
+ [["Разность широт","Difference of latitude","Різниця широт"],"Δφ = S·cos K",F(d.s,1)+"·cos "+fc(d.c),F((e.a-p.a)*60,1)+"′"],
+ [["Отшествие","Departure","Відшестя"],"w = S·sin K",F(d.s,1)+"·sin "+fc(d.c),F(d.s*sn(d.c),1)+"′"],
+ [["Разность долгот (по меридиональным частям)","Difference of longitude (by meridional parts)","Різниця довгот (за меридіональними частинами)"],"Δλ = Δψ·tg K","",F(n180(e.o-p.o)*60,1)+"′"],
+ [["Пришли","Arrival","Прийшли"],"φ<sub>2</sub> = φ<sub>1</sub> + Δφ, λ<sub>2</sub> = λ<sub>1</sub> + Δλ","",fla(e.a)+"  "+flo(e.o)]],s:{"S":["плавание (пройденное расстояние)","distance","плавання (пройдена відстань)",MI],"K":["истинный курс","true course","істинний курс","°"],"w":["отшествие","departure","відшестя","′"]}}};
+HW["dr/cd"]=function(d){var p=d.p,x=d.x2;if(!p||!x||!ok(d.rk,d.rd,d.gk,d.gd))return null;var dp=(x.a-p.a)*60,dl=n180(x.o-p.o)*60,mp=3437.747*Math.log(Math.tan((45+x.a/2)*Rd)/Math.tan((45+p.a/2)*Rd)),cK=cs(d.rk);
+ var R0={h:[[["Разность широт","Difference of latitude","Різниця широт"],"Δφ = φ<sub>2</sub> − φ<sub>1</sub>",fla(x.a)+" − "+fla(p.a),F(dp,1)+"′"],
+  [["Разность долгот","Difference of longitude","Різниця довгот"],"Δλ = λ<sub>2</sub> − λ<sub>1</sub>",flo(x.o)+" − "+flo(p.o),F(dl,1)+"′"],
+  [["Разность меридиональных частей (3437,7′ — столько минут в радиане)","Difference of meridional parts (3437.7′ — minutes in one radian)","Різниця меридіональних частин (3437,7′ — стільки хвилин у радіані)"],"Δψ = 3437,7′·[ln tg(45° + φ<sub>2</sub>/2) − ln tg(45° + φ<sub>1</sub>/2)]","",F(mp,1)+"′"],
+  [["Курс по локсодромии","Rhumb line course","Курс за локсодромією"],"K = atan2(Δλ, Δψ)","atan2("+P(dl,1)+", "+P(mp,1)+")",fc(d.rk)],
+  "QS",
+  [["Ортодромия: расстояние","Great circle: distance","Ортодромія: відстань"],"cos D = sin φ<sub>1</sub>·sin φ<sub>2</sub> + cos φ<sub>1</sub>·cos φ<sub>2</sub>·cos Δλ","",U(F(d.gd,1),MI)],
+  [["Ортодромия: начальный курс","Great circle: initial course","Ортодромія: початковий курс"],"K<sub>0</sub> = atan2(sin Δλ·cos φ<sub>2</sub>, cos φ<sub>1</sub>·sin φ<sub>2</sub> − sin φ<sub>1</sub>·cos φ<sub>2</sub>·cos Δλ)","",fc(d.gk)]],
+  s:{"K":["истинный курс","true course","істинний курс","°"],"S":["плавание","distance","плавання",MI],"q":QSY.q,"D":["расстояние по дуге большого круга (1′ = 1 миля)","great-circle distance (1′ = 1 nm)","відстань по дузі великого кола (1′ = 1 миля)",MI]}};
+ var i=R0.h.indexOf("QS");R0.h.splice.apply(R0.h,[i,1].concat(qS(dp,dl,mp,p.a,d.rd)));return R0};
+HW.cur=function(d){if(!ok(d.tr,d.vs,d.ck,d.cc,d.be,d.sog,d.pua,d.ik))return null;var x=d.cc*sn(d.ck-d.tr),a=d.cc*cs(d.ck-d.tr),h=[
+ [["Течение поперёк пути","Current across the track","Течія поперек шляху"],"x = V<sub>т</sub>·sin(K<sub>т</sub> − ПУ)",F(d.cc,1)+"·sin("+fc(d.ck)+" − "+fc(d.tr)+")",U(F(x,2),KN)],
+ [["Течение вдоль пути","Current along the track","Течія вздовж шляху"],"a = V<sub>т</sub>·cos(K<sub>т</sub> − ПУ)",F(d.cc,1)+"·cos("+fc(d.ck)+" − "+fc(d.tr)+")",U(F(a,2),KN)],
+ [["Поправка на течение","Current correction","Поправка на течію"],"β = arcsin(−x / V)","arcsin(−("+F(x,2)+") / "+F(d.vs,1)+")",fs(d.be)],
+ [["Курс с поправкой на течение","Course corrected for current","Курс з поправкою на течію"],"ПУα = ПУ + β",fc(d.tr)+" + ("+fs(d.be)+")",fc(d.pua)]];
+ if(d.aw)h.push([["Истинный курс с учётом дрейфа","True course with leeway","Істинний курс з дрейфом"],"ИК = ПУα ± α",fc(d.pua)+" "+fs(d.ik-d.pua),fc(d.ik)]);
+ h.push([["Скорость над грунтом","Speed over ground","Швидкість над ґрунтом"],"SOG = V·cos β + a",F(d.vs,1)+"·cos("+F(d.be,1)+"°) + "+P(a,2),U(F(d.sog,1),KN)]);
+ return{h:h,s:{"V":["ход судна (по лагу)","ship's speed (log)","хід судна (за лагом)",KN],"Vт":["скорость течения","current rate","швидкість течії",KN],"Kт":["куда идёт течение","current set (towards)","куди йде течія","°"],"β":["поправка на течение","current correction","поправка на течію","°"],"α":["угол дрейфа от ветра","leeway angle","кут дрейфу від вітру","°"]}}};
+HW.cpa=function(d){if(!d.P1||!d.P2||!d.vr||!ok(d.tc,d.cpa,d.d1,d.d2,d.h,d.ts))return null;var b1=nr(Math.atan2(d.P1[0],d.P1[1])/Rd),b2=nr(Math.atan2(d.P2[0],d.P2[1])/Rd),v2=d.vr[0]*d.vr[0]+d.vr[1]*d.vr[1],
+ pp=function(P){return"("+F(P[0],2)+"; "+F(P[1],2)+")"},h=[
+ [["Положение цели по замерам (x — на восток, y — на север)","Target position from the plots (x east, y north)","Положення цілі за замірами (x — на схід, y — на північ)"],"P = D·(sin П; cos П)",F(d.d1,1)+"·(sin "+fc(b1)+"; cos "+fc(b1)+"); "+F(d.d2,1)+"·(sin "+fc(b2)+"; cos "+fc(b2)+")","P<sub>1</sub> "+pp(d.P1)+", P<sub>2</sub> "+pp(d.P2)],
+ [["Относительная скорость (вектор ЛОД)","Relative velocity (the relative motion line)","Відносна швидкість (вектор ЛВР)"],"V<sub>отн</sub> = (P<sub>2</sub> − P<sub>1</sub>) / Δt",pp([d.P2[0]-d.P1[0],d.P2[1]-d.P1[1]])+" / "+F(d.h,3)+" "+L("ч","h","год")+" ("+F(d.h*60,0)+" "+L("мин","min","хв")+")",U(pp(d.vr)+", |V| = "+F(Math.sqrt(v2),1),KN)],
+ [["Через сколько будет кратчайшее сближение (× 60 — в минуты)","Time to the closest approach (× 60 — to minutes)","Через скільки буде найкоротше зближення (× 60 — у хвилини)"],"TCPA = −(P<sub>2</sub>·V<sub>отн</sub>) / |V<sub>отн</sub>|<sup>2</sup>","−("+P(d.P2[0],2)+"·"+P(d.vr[0],2)+" + "+P(d.P2[1],2)+"·"+P(d.vr[1],2)+") / "+F(v2,2)+" = "+F(d.tc,4)+" "+L("ч","h","год"),U(F(d.tc*60,0),MN)]];
+ if(d.tc>0)h.push([["Кратчайшее сближение","Closest approach","Найкоротше зближення"],"CPA = |P<sub>2</sub> + V<sub>отн</sub>·TCPA|","|"+pp([d.P2[0]+d.vr[0]*d.tc,d.P2[1]+d.vr[1]*d.tc])+"|",U(F(d.cpa,2),MI)]);
+ else h.push([["TCPA ≤ 0 — цель уже расходится","TCPA ≤ 0 — the target is opening","TCPA ≤ 0 — ціль уже розходиться"],"CPA = D<sub>2</sub>","",U(F(d.d2,2),MI)]);
+ h.push([["Скорость цели: её движение = относительное + наше","Target speed: its motion = relative + ours","Швидкість цілі: її рух = відносний + наш"],"V<sub>ц</sub> = |V<sub>отн</sub> + V<sub>с</sub>|",(function(){var v=(st.shn||{}).v||{},C=n(v.sn_ok),S=n(v.sn_ov);if(!ok(C,S))return"";var o=[S*sn(C),S*cs(C)],t=[d.vr[0]+o[0],d.vr[1]+o[1]];return Math.abs(Math.sqrt(t[0]*t[0]+t[1]*t[1])-d.ts)<0.05?"|"+pp(d.vr)+" + "+pp(o)+"| = |"+pp(t)+"|":""})(),U(F(d.ts,1),KN)]);
+ return{h:h,s:{"P":["положение цели относительно нас","target position relative to us","положення цілі відносно нас",MI],"D":["дистанция по радару","radar range","дистанція за радаром",MI],"П":["пеленг на цель","bearing of the target","пеленг на ціль","°"],"Δt":["время между замерами","time between plots","час між замірами",["ч","h","год"]],"Vс":["скорость своего судна (вектор)","own ship velocity","швидкість свого судна (вектор)",KN]}}};
+HW.tide=function(d){if(!d.a0||!d.a1||typeof d.t!="function"||!ok(d.a0[0],d.a0[1],d.a1[0],d.a1[1]))return null;var T=d.a1[0]-d.a0[0],h=[
+ [["Величина прилива","Range of tide","Величина припливу"],"R = |h<sub>1</sub> − h<sub>0</sub>|",F(d.a1[1],2)+" − "+F(d.a0[1],2),U(F(Math.abs(d.a1[1]-d.a0[1]),2),MM)],
+ [["Время от малой до полной воды (или наоборот)","Time between low and high water","Час між малою і повною водою"],"T = t<sub>1</sub> − t<sub>0</sub>",d.t(d.a1[0])+" − "+d.t(d.a0[0]),U(F(T,0),MN)]];
+ if(ok(d.qt,d.hq))h.push([[("Уровень в ")+d.t(d.qt),"Height at "+d.t(d.qt),"Рівень о "+d.t(d.qt)],"h = h<sub>0</sub> + (h<sub>1</sub> − h<sub>0</sub>)·(1 − cos(π·(t − t<sub>0</sub>)/T)) / 2",F(d.a0[1],2)+" + ("+F(d.a1[1]-d.a0[1],2)+")·(1 − cos(π·"+F(d.qt-d.a0[0],0)+"/"+F(T,0)+")) / 2",U(F(d.hq,2),MM)]);
+ if(ok(d.qd,d.qr,d.uk))h.push([["Запас под килем","Under-keel clearance","Запас під кілем"],"UKC = глубина + h − осадка",F(d.qd,1)+" + "+F(d.hq,2)+" − "+F(d.qr,1),U(F(d.uk,2),MM)]);
+ return{h:h,s:{"h0":["высота воды в начале (малая или полная вода)","height at the start (low or high water)","висота води на початку (мала або повна вода)",MM],"h1":["высота воды в конце","height at the end","висота води в кінці",MM],"t0":["время начала","start time","час початку",MN]}}};
+HW.psg=function(d){var PT=d.a,rt=d.rt;if(!PT||PT.length<2||!rt||!rt.l||!rt.l.length||!window.NVTEST)return null;var a=PT[0],b=PT[1],l0=rt.l[0],dp=(b.la-a.la)*60,dl=n180(b.lo-a.lo)*60,h=[
+ [["Участок 1: разность широт","Leg 1: difference of latitude","Ділянка 1: різниця широт"],"Δφ = φ<sub>2</sub> − φ<sub>1</sub>",fla(b.la)+" − "+fla(a.la),F(dp,1)+"′"],
+ [["Разность долгот (короткой стороной)","Difference of longitude (the short way)","Різниця довгот (коротшим боком)"],"Δλ = λ<sub>2</sub> − λ<sub>1</sub>",flo(b.lo)+" − "+flo(a.lo),F(dl,1)+"′"]];
+ if(!d.g){var r=NVTEST.rl(a,b);if(!r||!ok(r.mp))return null;
+  h.push([["Разность меридиональных частей (3437,7′ — столько минут в радиане)","Difference of meridional parts (3437.7′ — minutes in one radian)","Різниця меридіональних частин (3437,7′ — стільки хвилин у радіані)"],"Δψ = 3437,7′·[ln tg(45° + φ<sub>2</sub>/2) − ln tg(45° + φ<sub>1</sub>/2)]","",F(r.mp,1)+"′"]);
+  h.push([["Курс по локсодромии","Rhumb line course","Курс за локсодромією"],"K = atan2(Δλ, Δψ)","atan2("+P(dl,1)+", "+P(r.mp,1)+")",fc(l0.c)]);
+  h.push.apply(h,qS(dp,dl,r.mp,a.la,l0.d))}
+ else{h.push([["Расстояние по дуге большого круга (гаверсинус)","Great-circle distance (haversine)","Відстань по дузі великого кола (гаверсинус)"],"hav D = hav Δφ + cos φ<sub>1</sub>·cos φ<sub>2</sub>·hav Δλ","",U(F(l0.d,1),MI)]);
+  h.push([["Начальный курс","Initial course","Початковий курс"],"K<sub>0</sub> = atan2(sin Δλ·cos φ<sub>2</sub>, cos φ<sub>1</sub>·sin φ<sub>2</sub> − sin φ<sub>1</sub>·cos φ<sub>2</sub>·cos Δλ)","",fc(l0.c)])}
+ if(rt.l.length>1)h.push([["Весь переход","The whole passage","Увесь перехід"],"S = ΣS<sub>i</sub>",rt.l.map(function(x){return F(x.d,1)}).join(" + "),U(F(rt.d,1),MI)]);
+ var V=n(((st.psg||{}).v||{}).V);if(V>0&&ok(rt.d)){var mm=NVTEST.mins(rt.d,V);h.push([["Время в пути","Time on passage","Час у дорозі"],"t = S / V",F(rt.d,1)+" / "+F(V,1),[F(rt.d/V,2)+" ч ≈ "+mm+" мин",F(rt.d/V,2)+" h ≈ "+mm+" min",F(rt.d/V,2)+" год ≈ "+mm+" хв"]])}
+ return{h:h,s:{"K":["курс","course","курс","°"],"S":["плавание (расстояние), 1′ = 1 миля","distance, 1′ = 1 nm","плавання (відстань), 1′ = 1 миля",MI],"q":QSY.q,"D":["расстояние по ортодромии","great-circle distance","відстань по ортодромії",MI],"V":["скорость","speed","швидкість",KN]}}};
+/* истинный ветер: FGN нет — те же функции nvt-js (NVTEST.twd/twi) по полям st.twd.v */
+var KM_S=1852/3600;
+function twdHow(){var T=window.NVTEST,s=st.twd;if(!T||!s||!s.v)return null;var v=s.v,m=s.m=="i"?"i":"a",C=n(v.C),Vs=n(v.vs),ms=v.u=="ms",cv=function(x){return ms?x/KM_S:x};if(!isFinite(Vs))Vs=0;if(!isFinite(C))return null;
+ var wv=function(dd,ss){return[ss*sn(dd),ss*cs(dd)]},pp=function(P){return"("+F(P[0],2)+"; "+F(P[1],2)+")"},h=[],b=wv(C,Vs),S0={"A":["откуда дует ветер (как в прогнозе)","where the wind blows from","звідки дме вітер",DG],"W":["ветер вектором (на восток; на север)","wind as a vector (east; north)","вітер вектором (на схід; на північ)",KN],"КУ":["курсовой угол ветра (правый борт +, левый −)","relative bearing of the wind (starboard +, port −)","курсовий кут вітру (правий борт +, лівий −)",DG],"K":["курс судна","ship's course","курс судна",DG]};
+ if(m=="a"){var da,Va=n(v.va);if(v.am=="d")da=n(v.da);else{var qa=n(v.qa),p=v.sd=="p";if(!ok(qa))return null;da=nr(C+(p?-qa:qa));h.push([["Откуда дует видимый ветер","Apparent wind direction","Звідки дме видимий вітер"],"A<sub>вид</sub> = K + КУ",fc(C)+" "+(p?"−":"+")+" "+F(qa,0)+"°",fc(da)])}
+  if(!ok(da,Va))return null;if(ms)h.push([["Перевод скорости в узлы (1 уз = 1852 м / 3600 с = 0,5144 м/с)","Speed to knots (1 kn = 1852 m / 3600 s = 0.5144 m/s)","Переведення швидкості у вузли (1 вуз = 1852 м / 3600 с = 0,5144 м/с)"],"V = V<sub>м/с</sub> / 0,5144",F(Va,1)+" / 0,5144",U(F(cv(Va),1),KN)]);Va=cv(Va);var a=wv(da,Va),t=T.twd(C,Vs,da,Va);if(!ok(t.d,t.s))return null;
+  h.push([["Видимый ветер вектором","Apparent wind as a vector","Видимий вітер вектором"],"W<sub>вид</sub> = V<sub>вид</sub>·(sin A<sub>вид</sub>; cos A<sub>вид</sub>)",F(Va,1)+"·(sin "+fc(da)+"; cos "+fc(da)+")",U(pp(a),KN)]);
+  h.push([["Ветер от хода судна","Wind from the ship's motion","Вітер від ходу судна"],"W<sub>с</sub> = V<sub>с</sub>·(sin K; cos K)",F(Vs,1)+"·(sin "+fc(C)+"; cos "+fc(C)+")",U(pp(b),KN)]);
+  h.push([["Истинный = видимый − ход судна","True = apparent − ship's motion","Істинний = видимий − хід судна"],"W = W<sub>вид</sub> − W<sub>с</sub>",pp(a)+" − "+pp(b),U(pp([a[0]-b[0],a[1]-b[1]]),KN)]);
+  var r=t}
+ else{var dt=n(v.dt),vt=n(v.vt);if(!ok(dt,vt))return null;if(ms)h.push([["Перевод скорости в узлы (1 уз = 1852 м / 3600 с = 0,5144 м/с)","Speed to knots (1 kn = 1852 m / 3600 s = 0.5144 m/s)","Переведення швидкості у вузли (1 вуз = 1852 м / 3600 с = 0,5144 м/с)"],"V = V<sub>м/с</sub> / 0,5144",F(vt,1)+" / 0,5144",U(F(cv(vt),1),KN)]);vt=cv(vt);var w=wv(dt,vt),t2=T.twi(C,Vs,dt,vt);if(!ok(t2.d,t2.s))return null;
+  h.push([["Истинный ветер вектором","True wind as a vector","Істинний вітер вектором"],"W<sub>ист</sub> = V<sub>ист</sub>·(sin A<sub>ист</sub>; cos A<sub>ист</sub>)",F(vt,1)+"·(sin "+fc(dt)+"; cos "+fc(dt)+")",U(pp(w),KN)]);
+  h.push([["Ветер от хода судна","Wind from the ship's motion","Вітер від ходу судна"],"W<sub>с</sub> = V<sub>с</sub>·(sin K; cos K)",F(Vs,1)+"·(sin "+fc(C)+"; cos "+fc(C)+")",U(pp(b),KN)]);
+  h.push([["Видимый = истинный + ход судна","Apparent = true + ship's motion","Видимий = істинний + хід судна"],"W = W<sub>ист</sub> + W<sub>с</sub>",pp(w)+" + "+pp(b),U(pp([w[0]+b[0],w[1]+b[1]]),KN)]);r=t2}
+ h.push([["Откуда дует и с какой силой (м/с = уз · 0,5144)","Where from and how strong (m/s = kn · 0.5144)","Звідки дме і з якою силою (м/с = вуз · 0,5144)"],"A = atan2(W<sub>x</sub>, W<sub>y</sub>), V = √(W<sub>x</sub><sup>2</sup> + W<sub>y</sub><sup>2</sup>)","",[fc(r.d)+", "+F(r.s,1)+" уз = "+F(r.s*KM_S,1)+" м/с",fc(r.d)+", "+F(r.s,1)+" kn = "+F(r.s*KM_S,1)+" m/s",fc(r.d)+", "+F(r.s,1)+" вуз = "+F(r.s*KM_S,1)+" м/с"]]);
+ if(m=="a")h.push([["Балл по шкале Бофорта (по м/с)","Beaufort force (by m/s)","Бал за шкалою Бофорта (за м/с)"],"","",String(T.bft(r.s*KM_S))]);
+ return{h:h,s:S0}}
+/* вставка: один блок на контейнер, открытость сохраняется между перерисовками */
+document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.classList&&t.classList.contains("fmhow")&&t.hasAttribute("data-hws")&&t.parentNode)OPN[okey(t.parentNode)]=t.open},true);
+var OPN={};function okey(o){return(o.id||"")+"|"+((window.st&&st.shn||{}).t||"")}
+function html(x){if(!x||!x.h||!x.h.length||!window.fmHow)return"";var h=fmHow(x.h,x.s);if(!h||(window.HOWTEST&&HOWTEST.bad(h)))return"";return h.replace('<details class="fmhow"','<details class="fmhow" data-hws="1"')}
+function put(o,h){if(!o||!o.querySelectorAll)return;[].forEach.call(o.querySelectorAll("details.fmhow[data-hws]"),function(e){if(e.parentNode===o)o.removeChild(e)});if(!h)return;o.insertAdjacentHTML("beforeend",h);if(OPN[okey(o)]){var d=o.lastElementChild;if(d&&d.matches&&d.matches("details.fmhow"))d.open=true}}
+function build(o,d){if(d&&d.k){var fn=HW[d.k+"/"+(d.m||"")]||HW[d.k];return fn?fn(d):null}if(o&&o.id=="nxo"&&(st.shn||{}).t=="twd")return twdHow();return null}
+var S0=window.SNF;
+window.SNF=function(o,d){var r;if(S0)r=S0.apply(this,arguments);try{put(o,html(build(o,d)))}catch(e){if(window.fmLog)fmLog("warn","hws-err",{e:String(e&&e.message||e).slice(0,120)})}return r};
+/* подсказки «откуда взять число»: блок → {id поля: [ru, en, uk]} */
+var LM=["Loading manual: гидростатические таблицы по средней осадке","Loading manual: hydrostatic tables at the mean draught","Loading manual: гідростатичні таблиці за середньою осадкою"];
+var HN={
+ stb:{km:["Гидростатические таблицы (Loading manual) по средней осадке — колонка KM (KMT)","Hydrostatic tables (Loading manual) at the mean draught — the KM (KMT) column","Гідростатичні таблиці (Loading manual) за середньою осадкою — колонка KM (KMT)"],
+  hw:["Масса груза — из грузового плана или накладной","The weight — from the cargo plan or the bill","Маса вантажу — з вантажного плану або накладної"],
+  hd:["Насколько груз сдвигается поперёк судна — по чертежу (Capacity plan)","How far the weight moves across the ship — from the Capacity plan","Наскільки вантаж зсувається поперек судна — за кресленням (Capacity plan)"],
+  hD:["Пусто — Δ из пункта 1; или из гидростатических таблиц по осадке","Blank — Δ from step 1; or from the hydrostatic tables by draught","Порожньо — Δ з пункту 1; або з гідростатичних таблиць за осадкою"],
+  hG:["Пусто — GM исправленная из пункта 2; или из грузового компьютера","Blank — corrected GM from step 2; or from the loading computer","Порожньо — GM виправлена з пункту 2; або з вантажного комп’ютера"],
+  rT:["Секундомером: полный размах борт — борт — борт, среднее из 5–10 качаний","With a stopwatch: a full roll side — side — side, average of 5–10 rolls","Секундоміром: повний розмах борт — борт — борт, середнє з 5–10 хитань"],
+  rB:["Ширина судна — Ship’s particulars","Breadth — Ship’s particulars","Ширина судна — Ship’s particulars"],rd:["Средняя осадка по маркам","Mean draught from the marks","Середня осадка за марками"],
+  rL:["Длина по ватерлинии — Ship’s particulars или гидростатические таблицы","Waterline length — Ship’s particulars or the hydrostatic tables","Довжина по ватерлінії — Ship’s particulars або гідростатичні таблиці"],
+  gK:["Пусто — KG исправленная из пунктов 1–2; или из грузового компьютера","Blank — corrected KG from steps 1–2; or from the loading computer","Порожньо — KG виправлена з пунктів 1–2; або з вантажного комп’ютера"],
+  gG:["Пусто — GM исправленная из пункта 2","Blank — corrected GM from step 2","Порожньо — GM виправлена з пункту 2"],
+  tf:["Угол заливания — Loading manual (таблица углов заливания по осадке)","Flooding angle — Loading manual (table of flooding angles by draught)","Кут заливання — Loading manual (таблиця кутів заливання за осадкою)"]},
+ dsv:{L:["LBP — Ship’s particulars или Loading manual","LBP — Ship’s particulars or the Loading manual","LBP — Ship’s particulars або Loading manual"],
+  dF:["Таблица поправок марок (draft mark corrections) в Loading manual или чертёж марок","Draft mark corrections table in the Loading manual or the marks drawing","Таблиця поправок марок (draft mark corrections) у Loading manual або креслення марок"],
+  dM:["Та же таблица поправок марок (обычно 0 — марки на миделе)","The same draft mark table (usually 0 — marks amidships)","Та сама таблиця поправок марок (зазвичай 0 — марки на міделі)"],
+  dA:["Таблица поправок марок или чертёж марок","Draft mark corrections table or the marks drawing","Таблиця поправок марок або креслення марок"],
+  k:["Толщина киля — Ship’s particulars, чертёж мидель-шпангоута","Keel thickness — Ship’s particulars, midship section drawing","Товщина кіля — Ship’s particulars, креслення мідель-шпангоута"],
+  ls:["Lightship — Loading manual (по акту кренования)","Lightship — Loading manual (from the inclining test)","Lightship — Loading manual (за актом кренування)"],
+  D:[LM[0]+": Δ по MMM (вода 1,025)",LM[1]+": Δ at the MMM (water 1.025)",LM[2]+": Δ за MMM (вода 1,025)"],tp:[LM[0]+": TPC по MMM",LM[1]+": TPC at the MMM",LM[2]+": TPC за MMM"],
+  lc:[LM[0]+": LCF — проверь, от миделя или от AP",LM[1]+": LCF — check whether from midships or AP",LM[2]+": LCF — перевір, від міделя чи від AP"],
+  m1:[LM[0]+": MTC при MMM + 0,5 м",LM[1]+": MTC at MMM + 0.5 m",LM[2]+": MTC при MMM + 0,5 м"],m2:[LM[0]+": MTC при MMM − 0,5 м",LM[1]+": MTC at MMM − 0.5 m",LM[2]+": MTC при MMM − 0,5 м"],
+  ro:["Ареометр в пробе забортной воды у борта (с половины осадки)","Hydrometer in a sea-water sample taken alongside (at half draught)","Ареометр у пробі забортної води біля борту (з половини осадки)"]},
+ cpc:{ip:["С карты: направление створа (карта, лоция)","From the chart: the transit direction (chart, sailing directions)","З карти: напрямок створу (карта, лоція)"],
+  kp:["Пеленгатор магнитного компаса в момент, когда знаки в створе","Magnetic compass azimuth ring when the marks are in line","Пеленгатор магнітного компаса в момент, коли знаки у створі"],
+  kk:["Курс по магнитному компасу в момент наблюдения — запиши сразу","Magnetic compass heading at the moment of the sight — write it down at once","Курс за магнітним компасом у момент спостереження — запиши одразу"],
+  kpa:["Пеленгатор компаса на центр Солнца у горизонта","Compass azimuth ring on the Sun’s centre at the horizon","Пеленгатор компаса на центр Сонця біля горизонту"],kps:["Пеленгатор компаса на светило","Compass azimuth ring on the body","Пеленгатор компаса на світило"],
+  ipg:["С карты (ориентир, створ) или азимут светила","From the chart (landmark, transit) or the body’s azimuth","З карти (орієнтир, створ) або азимут світила"],gkp:["Пеленгатор на репитере гирокомпаса","Azimuth ring on the gyro repeater","Пеленгатор на репітері гірокомпаса"],
+  gkk:["Курс по репитеру гирокомпаса","Heading on the gyro repeater","Курс за репітером гірокомпаса"],dgk:["Последнее определение — журнал сличения компасов","The last check — the compass error book","Останнє визначення — журнал звіряння компасів"],
+  tz:["Судовое время минус UTC — судовой журнал","Ship’s time minus UTC — the deck log","Суднове час мінус UTC — судновий журнал"],la:["Место по GPS / ECDIS","Position by GPS / ECDIS","Місце за GPS / ECDIS"],lo:["Место по GPS / ECDIS","Position by GPS / ECDIS","Місце за GPS / ECDIS"],
+  dc:["Морской астрономический ежегодник (Nautical Almanac) на дату и час","Nautical Almanac for the date and hour","Морський астрономічний щорічник (Nautical Almanac) на дату й годину"]},
+ "nvt:ukc":{D:["Карта (ECDIS или бумажная): глубина от нуля глубин","Chart (ECDIS or paper): depth below chart datum","Карта (ECDIS або паперова): глибина від нуля глибин"],
+  h:["Таблицы приливов (Admiralty Tide Tables, TotalTide) на время прохода","Tide tables (Admiralty Tide Tables, TotalTide) for the passage time","Таблиці припливів (Admiralty Tide Tables, TotalTide) на час проходу"],
+  T:["Осадка по маркам — наибольшая (обычно кормой)","Draught from the marks — the deepest (usually aft)","Осадка за марками — найбільша (зазвичай кормою)"],V:["Ход на участке — по лагу / GPS","Speed on the leg — log / GPS","Хід на ділянці — за лагом / GPS"],
+  cb:["Cb — Ship’s particulars или гидростатические таблицы","Cb — Ship’s particulars or the hydrostatic tables","Cb — Ship’s particulars або гідростатичні таблиці"],rq:["Требование компании (SMS), лоции или порта","Company (SMS), sailing directions or port requirement","Вимога компанії (SMS), лоції або порту"]},
+ "nvt:air":{Hc:["Карта или лоция: вертикальный габарит моста","Chart or sailing directions: vertical clearance of the bridge","Карта або лоція: вертикальний габарит мосту"],hat:["Таблицы приливов: HAT или MHWS для порта","Tide tables: HAT or MHWS for the port","Таблиці припливів: HAT або MHWS для порту"],
+  h:["Таблицы приливов на время прохода","Tide tables for the passage time","Таблиці припливів на час проходу"],kh:["Чертёж общего расположения (General arrangement): от киля до верхней точки мачты","General arrangement: keel to the top of the mast","Креслення загального розташування (General arrangement): від кіля до верху щогли"],
+  T:["Осадка по маркам сейчас","Draught from the marks now","Осадка за марками зараз"],ad:["Air draft — бумаги судна или расчёт старпома","Air draft — ship’s papers or the chief officer’s calculation","Air draft — папери судна або розрахунок старпома"],rq:["Требование компании (SMS) или порта","Company (SMS) or port requirement","Вимога компанії (SMS) або порту"]},
+ "nvt:anc":{d:["Карта или эхолот на месте якорной стоянки","Chart or echo sounder at the anchorage","Карта або ехолот на місці якірної стоянки"],hc:["Чертёж: высота клюза над ватерлинией при этой осадке","Drawing: hawse pipe height above the waterline at this draught","Креслення: висота клюза над ватерлінією при цій осадці"],
+  ls:["Ship’s particulars: длина наибольшая (LOA)","Ship’s particulars: length overall (LOA)","Ship’s particulars: довжина найбільша (LOA)"],sl:["Паспорт (сертификат) якорной цепи","The anchor chain certificate","Паспорт (сертифікат) якірного ланцюга"]},
+ "nvt:twd":{C:["Курс по гирокомпасу (ИК)","Heading by the gyro (true course)","Курс за гірокомпасом (ІК)"],vs:["Ход по лагу (относительно воды)","Speed by log (through the water)","Хід за лагом (відносно води)"],
+  qa:["Анемометр: направление относительно носа судна","Anemometer: direction relative to the bow","Анемометр: напрямок відносно носа судна"],da:["Анемометр, пересчитанный в градусы от N","Anemometer, converted to degrees from N","Анемометр, перерахований у градуси від N"],
+  va:["Анемометр: скорость","Anemometer: speed","Анемометр: швидкість"],dt:["Прогноз погоды, NAVTEX, метеокарта","Weather forecast, NAVTEX, weather chart","Прогноз погоди, NAVTEX, метеокарта"],vt:["Прогноз погоды, NAVTEX, метеокарта","Weather forecast, NAVTEX, weather chart","Прогноз погоди, NAVTEX, метеокарта"]},
+ "nvt:psg":{V:["Плановая скорость перехода","Planned passage speed","Планова швидкість переходу"],fr:["Суточный расход — машинный журнал или паспорт ГД","Daily consumption — engine log or main engine data","Добова витрата — машинний журнал або паспорт ГД"],tz:["Судовое время минус UTC — судовой журнал","Ship’s time minus UTC — the deck log","Суднове час мінус UTC — судновий журнал"]}};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+window.fmHintH=function(b,id){var t=(HN[b]||{})[id];return t?'<small class="mth">'+esc(L(t[0],t[1],t[2]))+'</small>':""};
+/* «Остойчивость», «Драфт-сюрвей», «Поправка компаса»: ход расчёта по тем же функциям блоков (STBTEST, DSVTEST, CPCTEST) */
+function V(k,x){var s=st[k]||{};return n((s.v||{})[x])}
+var X={};
+X.stb=function(m){var T=window.STBTEST;if(!T)return null;var c=T.chain(),s=st.stb||{},t="t",Mm="m",h=[];
+ if(m=="ld"){var l=T.load(s.ld);if(!(l.D>0))return null;var rw=(s.ld||[]).filter(function(r){return isFinite(n(r.m))&&isFinite(n(r.k))}),cut=function(a){return a.length>5?a.slice(0,5).join(" + ")+" + …":a.join(" + ")};
+  h.push([["Водоизмещение — сумма всех масс","Displacement — the sum of all weights","Водотоннажність — сума всіх мас"],"Δ = Σm",cut(rw.map(function(r){return F(n(r.m),1)})),U(F(l.D,1),["т","t","т"])],[["Центр тяжести по высоте — средний KG, взвешенный по массам","Height of the centre of gravity — mean KG weighted by mass","Центр ваги по висоті — середній KG, зважений за масами"],"KG = Σ(m·KG) / Δ","("+cut(rw.map(function(r){return F(n(r.m),1)+"·"+F(n(r.k),2)}))+") / "+F(l.D,1)+" = "+F(l.M,1)+" / "+F(l.D,1),U(F(l.KG,3),MM)]);
+  if(ok(c.GM))h.push([["Метацентрическая высота","Metacentric height","Метацентрична висота"],"GM = KM − KG",F(V("stb","km"),3)+" − "+F(l.KG,3),U(F(c.GM,3),MM)])}
+ else if(m=="fs"){if(!(c.D>0)||!ok(c.S,c.gg))return null;h.push([["Подъём G от свободной поверхности","Virtual rise of G","Підйом G від вільної поверхні"],"GG′ = ΣFSM / Δ",F(c.S,1)+" / "+F(c.D,1),U(F(c.gg,3),MM)]);
+  if(ok(c.GM,c.GMf))h.push([["GM исправленная","Corrected GM","GM виправлена"],"GM′ = GM − GG′",F(c.GM,3)+" − "+F(c.gg,3),U(F(c.GMf,3),MM)]);if(ok(c.KG,c.KGf))h.push([["KG исправленная","Corrected KG","KG виправлена"],"KG′ = KG + GG′",F(c.KG,3)+" + "+F(c.gg,3),U(F(c.KGf,3),MM)])}
+ else if(m=="hl"){var w=V("stb","hw"),d=V("stb","hd"),D=V("stb","hD"),G=V("stb","hG");if(!ok(D))D=c.D;if(!ok(G))G=c.GMf;if(!ok(w,d,D,G)||!(G>0)||!(D>0))return null;var x=T.heel(w,d,D,G);if(!ok(x.t,x.deg))return null;
+  h.push([["Тангенс угла крена","Tangent of the heel","Тангенс кута крену"],"tg θ = w·d / (Δ·GM)",P(w,1)+"·"+P(d,2)+" / ("+F(D,1)+"·"+F(G,3)+")",F(x.t,4)],[["Угол крена","Angle of heel","Кут крену"],"θ = arctg(tg θ)","arctg "+F(x.t,4),F(x.deg,1)+"°"])}
+ else if(m=="rp"){var Tt=V("stb","rT"),B=V("stb","rB"),dd=V("stb","rd"),Lw=V("stb","rL");if(!(Tt>0&&B>0&&dd>0&&Lw>0))return null;var z=T.roll(Tt,B,dd,Lw);
+  h.push([["Коэффициент C — числа 0,373, 0,023 и 0,043 взяты из IS Code 2008, ч. B","Coefficient C — 0.373, 0.023 and 0.043 come from the IS Code 2008, part B","Коефіцієнт C — числа 0,373, 0,023 і 0,043 взято з IS Code 2008, ч. B"],"C = 0,373 + 0,023·B/d − 0,043·L/100","0,373 + 0,023·"+F(B,2)+"/"+F(dd,2)+" − 0,043·"+F(Lw,1)+"/100",F(z.C,4)],
+   [["GM по периоду качки","GM from the rolling period","GM за періодом хитавиці"],"GM = (2·C·B / T)<sup>2</sup>","(2·"+F(z.C,4)+"·"+F(B,2)+" / "+F(Tt,1)+")²",U(F(z.GM,3),MM)])}
+ else if(m=="gz"){var KG=V("stb","gK");if(!ok(KG))KG=c.KGf;var g=ok(KG)?T.gz((s.v||{}).kn,KG,V("stb","tf")):null;if(!g||!g.y||!ok(g.y[3]))return null;var kn30=n(((s.v||{}).kn||[])[3]);
+  h.push([["Плечо остойчивости при 30°","Righting lever at 30°","Плече остійності при 30°"],"GZ = KN − KG·sin θ",F(kn30,3)+" − "+F(KG,3)+"·sin 30°",U(F(g.y[3],3),MM)]);
+  if(ok(g.a30))h.push([["Площадь под кривой GZ 0–30° (правило Симпсона)","Area under GZ 0–30° (Simpson’s rule)","Площа під кривою GZ 0–30° (правило Сімпсона)"],"A = h/3·(y<sub>0</sub> + 4y<sub>1</sub> + 2y<sub>2</sub> + …)","",F(g.a30,3)+" "+L("м·рад","m·rad","м·рад")]);
+  if(ok(g.mv,g.ma))h.push([["Максимум GZ (парабола по 3 точкам)","Maximum GZ (parabola through 3 points)","Максимум GZ (парабола через 3 точки)"],"","",F(g.mv,3)+" "+L("м при","m at","м при")+" "+F(g.ma,1)+"°"])}
+ return h.length?{h:h,s:{"w":["масса перемещаемого груза","weight shifted","маса переміщуваного вантажу",["т","t","т"]],"d":["перемещение поперёк судна","transverse shift","переміщення поперек судна",MM],"T":["период качки","rolling period","період хитавиці",["с","s","с"]],"B":["ширина судна","breadth","ширина судна",MM],"L":["длина по ватерлинии","waterline length","довжина по ватерлінії",MM]}}:null};
+X.dsv=function(m){var T=window.DSVTEST,s=st.dsv;if(!T||!s||(m!="i"&&m!="f"))return null;var r=T.survey(s[m],s.c),mk=r&&r.m,g=r&&r.g;if(!mk||!ok(mk.Fp,mk.Ap,mk.Mp,mk.MMM,mk.LBM))return null;
+ var h=[[["Расстояние между марками","Length between the marks","Відстань між марками"],"LBM = LBP − dF − dA",F(g.L,2)+" − "+F(g.dF,2)+" − "+F(g.dA,2),U(F(mk.LBM,2),MM)],
+  [["Осадки на перпендикулярах","Draughts at the perpendiculars","Осадки на перпендикулярах"],"Fp = F − t·dF/LBM, Ap = A + t·dA/LBM",F(mk.F,3)+" − "+P(mk.ta,3)+"·"+P(g.dF,2)+"/"+F(mk.LBM,2)+"; "+F(mk.A,3)+" + "+P(mk.ta,3)+"·"+P(g.dA,2)+"/"+F(mk.LBM,2),"Fp "+F(mk.Fp,3)+", Ap "+F(mk.Ap,3)],
+  [["Средняя из средних","Mean of means","Середня із середніх"],"MMM = (Fp + Ap + 6·Mp) / 8","("+F(mk.Fp,3)+" + "+F(mk.Ap,3)+" + 6·"+F(mk.Mp,3)+") / 8",U(F(mk.MMM,3),MM)]];
+ if(!r.miss&&ok(r.c1,r.Dc,r.Dr,r.net)){var hv=r.h;h.push([["1-я поправка на дифферент","1st trim correction","1-ша поправка на диферент"],"t·LCF·TPC·100 / LBP",P(mk.t,3)+"·"+P(hv.C,3)+"·"+F(hv.T,2)+"·100 / "+F(g.L,2),U(F(r.c1,1),["т","t","т"])]);
+  if(r.mt&&ok(r.c2))h.push([["2-я поправка на дифферент","2nd trim correction","2-га поправка на диферент"],"50·t<sup>2</sup>·(MTC<sub>1</sub> − MTC<sub>2</sub>) / LBP","50·"+P(mk.t,3)+"²·("+F(r.m1,1)+" − "+F(r.m2,1)+") / "+F(g.L,2),U(F(r.c2,1),["т","t","т"])]);
+  h.push([["Поправка на плотность: таблицы даны для воды 1,025 т/м³","Density correction: the tables are for 1.025 t/m³ water","Поправка на густину: таблиці дано для води 1,025 т/м³"],"Δρ = (Δ + 1-я + 2-я)·ρ / 1,025","("+F(hv.D,1)+" + "+P(r.c1,1)+" + "+P(r.c2,1)+")·"+F(r.ro,4)+" / 1,025",U(F(r.Dr,1),["т","t","т"])],[["Чистое водоизмещение","Net displacement","Чиста водотоннажність"],"Δρ − Σ вычетов",F(r.Dr,1)+" − "+F(r.S,1),U(F(r.net,1),["т","t","т"])])}
+ return{h:h,s:{"F":["средняя осадка носовых марок (ЛБ + ПБ)/2","mean forward draught (P + S)/2","середня осадка носових марок (ЛБ + ПБ)/2",MM],"A":["средняя осадка кормовых марок","mean aft draught","середня осадка кормових марок",MM],"t":["дифферент (+ на корму)","trim (+ by the stern)","диферент (+ на корму)",MM],"dF":["носовые марки от носового перпендикуляра","forward marks from FP","носові марки від носового перпендикуляра",MM],"dA":["кормовые марки от кормового перпендикуляра","aft marks from AP","кормові марки від кормового перпендикуляра",MM],"ρ":["плотность забортной воды (ареометр)","sea water density (hydrometer)","густина забортної води (ареометр)",["т/м³","t/m³","т/м³"]]}}};
+X.cpc=function(m){var T=window.CPCTEST;if(!T)return null;var h=[];
+ if(m=="rng"){var ip=V("cpc","ip"),kp=V("cpc","kp");if(!ok(ip,kp))return null;h.push([["Поправка компаса по створу","Compass error by a transit","Поправка компаса за створом"],"ΔК = ИП − КП",fc(ip)+" − "+fc(kp),fs(n180(ip-kp))])}
+ else if(m=="dgk"&&((st.cpc||{}).v||{}).src!="bd"){var ig=V("cpc","ipg"),gp=V("cpc","gkp");if(!ok(ig,gp))return null;h.push([["Поправка гирокомпаса","Gyro error","Поправка гірокомпаса"],"ΔГК = ИП − ГКП",fc(ig)+" − "+fc(gp),fs(T.dgk(ig,gp))])}
+ else if(m=="gyr"){var g=V("cpc","gkk"),dg=V("cpc","dgk"),kk=V("cpc","kk");if(!ok(g,kk))return null;if(!ok(dg))dg=0;var x=T.gyr(g,dg,kk);
+  h.push([["Истинный курс по гирокомпасу","True course by the gyro","Істинний курс за гірокомпасом"],"ИК = ГКК + ΔГК",fc(g)+" + ("+fs(dg)+")",fc(x.ik)],[["Поправка магнитного компаса","Magnetic compass error","Поправка магнітного компаса"],"ΔК = ИК − КК",fc(x.ik)+" − "+fc(kk),fs(x.dk)])}
+ return h.length?{h:h}:null};
+window.HWSX={put:put,stb:function(m){return html(X.stb(m))},dsv:function(m){return html(X.dsv(m))},cpc:function(m){return html(X.cpc(m))}};
+window.HWSTEST={keys:function(){return Object.keys(HW)},how:function(d){var x=d&&d.k?(HW[d.k+"/"+(d.m||"")]||HW[d.k]):null;return x?x(d):null},twd:twdHow,x:X,hint:window.fmHintH,hn:HN};
 })();</script>
 <style id="mtl-css">
 #mtl .mtwarn{margin:0 0 10px;padding:8px 10px;border-left:4px solid var(--gym);background:var(--bg);border-radius:8px}
@@ -10089,6 +10336,22 @@ function srchSvg(o,t,cur){var P=[[0,0]];o.lg.forEach(function(g){P.push([g.x1,g.
  h+=tx(316,206,(T>=1?o.lg.length:i+1)+" / "+o.lg.length+" · "+f(o.lg[Math.min(i,o.lg.length-1)].c,0)+"°","i","end",12);return h}
 function srFigS(o){return{h:fig(o.pt=="vs"?L("Поиск по секторам","Sector search","Пошук за секторами"):L("Расширяющийся квадрат","Expanding square","Розширювальний квадрат"),"0 0 320 214",'<g data-shb="1">'+srchSvg(o,Infinity)+'</g>',L("красная точка — datum (последнее известное место); судно проходит галсы по порядку","red dot — the datum (last known position); the ship runs the legs in order","червона точка — datum (останнє відоме місце); судно проходить галси по порядку")),
  an:function(fg){var g=fg.querySelector("[data-shb]");live(fg,function(t){g.innerHTML=srchSvg(o,t);return t!==Infinity})}}}
+/* «Как посчитано» для sfm: манёвр (R, Vm, Vt, d, T выбранного манёвра) и поиск (галсы, путь, время) */
+function smHow(o,srch){var M=[" м"," m"," м"],MM=[" м/мин"," m/min"," м/хв"],MN=[" мин"," min"," хв"],NM=[" мили"," NM"," милі"],u=function(x,a){return[x+a[0],x+a[1],x+a[2]]};
+ if(srch){var g=o.lg,sh=g.slice(0,4).map(function(x){return f(x.l,2)}).join(" + ")+(g.length>4?" + …":"");
+  return[[o.pt=="vs"?["Поиск по секторам: 9 галсов, каждый равен радиусу r","Sector search: 9 legs, each equal to the radius r","Пошук за секторами: 9 галсів, кожен дорівнює радіусу r"]:["Расширяющийся квадрат: галс i = ⌈i/2⌉·S, поворот 90° вправо","Expanding square: leg i = ⌈i/2⌉·S, 90° turn to starboard","Розширювальний квадрат: галс i = ⌈i/2⌉·S, поворот 90° праворуч"],o.pt=="vs"?"9·r":"S, S, 2S, 2S, 3S…",o.pt=="vs"?"9·"+f(o.S,2):"S = "+f(o.S,2),""],
+   [["Весь путь","Total distance","Увесь шлях"],"D = Σ галсов",sh,u(f(o.D,2),NM)],
+   [["Время поиска","Search time","Час пошуку"],"T = D / V · 60",f(o.D,2)+" / "+f(o.V,1)+" · 60",u(f(o.T,0),MN)]]}
+ var V=o.Vm*60/1852,kt=o.Vt/o.Vm*100,c=o.rec,h=[[["Радиус циркуляции","Turning radius","Радіус циркуляції"],"R = D<sub>т</sub> / 2",f(o.R*2,0)+" / 2",u(f(o.R,0),M)],
+  [["Ход в метрах в минуту (в миле 1852 м, в часе 60 мин)","Speed in metres per minute (1852 m in a mile, 60 min in an hour)","Хід у метрах за хвилину (у милі 1852 м, у годині 60 хв)"],"V<sub>м</sub> = V · 1852 / 60",f(V,1)+" · 1852 / 60",u(f(o.Vm,1),MM)],
+  [["Ход в повороте (судно теряет скорость)","Speed in the turn (the ship slows down)","Хід у повороті (судно втрачає швидкість)"],"V<sub>п</sub> = V<sub>м</sub> · k / 100",f(o.Vm,1)+" · "+f(kt,0)+" / 100",u(f(o.Vt,1),MM)],
+  [["Пройдено до начала манёвра","Run before the manoeuvre","Пройдено до початку маневру"],"d = V<sub>м</sub> · t",f(o.Vm,1)+" · "+f(o.tf,1),u(f(o.d,1),M)]];
+ var ar="2π·"+f(o.R,0)+" / "+f(o.Vt,1);
+ if(c=="W")h.push([["Вильямсон: полная циркуляция + путь назад к месту падения","Williamson: a full turn + the run back to the place","Вільямсон: повна циркуляція + шлях назад до місця падіння"],"T = 2πR / V<sub>п</sub> + (2R + d) / V<sub>м</sub>",ar+" + ("+f(2*o.R,0)+" + "+f(o.d,1)+") / "+f(o.Vm,1),u(f(o.T,1),MN)]);
+ else if(c=="S")h.push([["Шарнов: полная циркуляция + путь по своему следу","Scharnow: a full turn + the run along the own wake","Шарнов: повна циркуляція + шлях по своєму сліду"],"T = 2πR / V<sub>п</sub> + (d − 2R) / V<sub>м</sub>",ar+" + max(0; "+f(o.d,1)+" − "+f(2*o.R,0)+") / "+f(o.Vm,1),u(f(o.T,1),MN)]);
+ else h.push([["Одинарный разворот: одна циркуляция","Single turn: one full turn","Одинарний розворот: одна циркуляція"],"T = 2πR / V<sub>п</sub>",ar,u(f(o.T,1),MN)]);
+ return h}
+var SMSY={"Dт":["тактический диаметр циркуляции (таблица манёвренных элементов на мостике)","tactical diameter (manoeuvring booklet on the bridge)","тактичний діаметр циркуляції (таблиця маневрових елементів на містку)",["м","m","м"]],"R":["радиус циркуляции","turning radius","радіус циркуляції",["м","m","м"]],"k":["сколько хода остаётся в повороте","share of speed kept in the turn","скільки ходу лишається в повороті",["%","%","%"]],"t":["минут от падения до начала манёвра","minutes from the fall to the start of the manoeuvre","хвилин від падіння до початку маневру",["мин","min","хв"]],"S":["расстояние между галсами","track spacing","відстань між галсами",["мили","NM","милі"]],"r":["радиус сектора","sector radius","радіус сектора",["мили","NM","милі"]],"V":["ход судна","ship's speed","хід судна",["уз","kn","вуз"]]};
 function sfm(s){var v=s.v,h="",W=[],lv;
  if(v.m=="s"){var o=mobS(v);sfm.last=o;if(!o)return{h:sm(L("Впиши ход и расстояние между галсами (или радиус) — посчитаю галсы и время.","Enter the speed and the track spacing (or radius) — I’ll work out the legs and the time.","Впиши хід і відстань між галсами (або радіус) — порахую галси й час.")),lv:""};
   h+='<div>'+(o.pt=="vs"?L("Поиск по секторам","Sector search","Пошук за секторами"):L("Расширяющийся квадрат","Expanding square","Розширювальний квадрат"))+': '+L("путь","distance","шлях")+' <b>'+f(o.D,1)+' '+L("мили","NM","милі")+'</b>, '+L("время","time","час")+' <b>'+f(o.T,0)+' '+L("мин","min","хв")+'</b> ('+f(o.T/60,1)+' '+L("ч","h","год")+')</div>';
@@ -10097,7 +10360,7 @@ function sfm(s){var v=s.v,h="",W=[],lv;
   lv="G";if(o.S>1){lv="Y";W.push(L("🟡 Галсы реже 1 мили — человека в воде можно пропустить: голову в волнах видно лишь на небольшом расстоянии. Расстояние между галсами берут по таблицам ширины обзора IAMSAR (том III) — для человека в воде оно обычно небольшое.","🟡 Legs wider apart than 1 mile — a person in the water may be missed: a head in the waves is seen only at short range. Take the track spacing from the IAMSAR sweep width tables (Vol. III) — for a person in the water it is usually small.","🟡 Галси рідше 1 милі — людину у воді можна пропустити: голову в хвилях видно лише на невеликій відстані. Відстань між галсами беруть за таблицями ширини огляду IAMSAR (том III) — для людини у воді вона зазвичай невелика."))}
   if(o.T>120){lv="Y";W.push(L("🟡 Поиск дольше 2 часов: спроси у спасательного центра (MRCC), нужна ли помощь других судов и вертолёта.","🟡 The search takes over 2 hours: ask the rescue centre (MRCC) whether other ships and a helicopter should help.","🟡 Пошук довший за 2 години: запитай рятувальний центр (MRCC), чи потрібна допомога інших суден і вертольота."))}
   W.push(L("Отметь datum на карте (ECDIS), держи наблюдателей на обоих бортах и на крыльях мостика, записывай время начала каждого галса.","Mark the datum on the chart (ECDIS), keep lookouts on both sides and on the bridge wings, log the start time of each leg.","Познач datum на карті (ECDIS), тримай спостерігачів на обох бортах і на крилах містка, записуй час початку кожного галсу."));
-  h+=hn(W);var F_=srFigS(o);return{h:h,lv:lv,why:lv=="Y"?L("проверь расстояние и время","check the spacing and time","перевір відстань і час"):L("схема готова","the pattern is ready","схема готова"),fig:F_.h,an:F_.an}}
+  h+=hn(W);var F_=srFigS(o);return{how:smHow(o,1),sym:SMSY,h:h,lv:lv,why:lv=="Y"?L("проверь расстояние и время","check the spacing and time","перевір відстань і час"):L("схема готова","the pattern is ready","схема готова"),fig:F_.h,an:F_.an}}
  var o=mobT(v);sfm.last=o;if(!o)return{h:sm(L("Впиши ход и тактический диаметр циркуляции — посчитаю, за сколько минут судно вернётся к человеку.","Enter the speed and the tactical diameter — I’ll work out how many minutes the ship needs to return to the person.","Впиши хід і тактичний діаметр циркуляції — порахую, за скільки хвилин судно повернеться до людини.")),lv:""};
  var mn=function(k){return A(MN[k])};
  h+='<div>'+L("Рекомендую","I recommend","Рекомендую")+': <b>'+mn(o.rec)+'</b> — '+L("к человеку примерно за","back to the person in about","до людини приблизно за")+' <b>'+f(o.T,1)+' '+L("мин","min","хв")+'</b></div>';
@@ -10112,7 +10375,7 @@ function sfm(s){var v=s.v,h="",W=[],lv;
  if(o.tw<10){LV.push("Y");W.push(L("🟡 Вода холоднее 10 °C: первые минуты — холодовой шок, через полчаса и раньше слабеют руки. Счёт идёт на минуты — шлюпку на спуск сразу.","🟡 Water below 10 °C: the first minutes bring cold shock, within half an hour or sooner the hands weaken. Every minute counts — have the boat ready to lower at once.","🟡 Вода холодніша за 10 °C: перші хвилини — холодовий шок, за пів години й раніше слабшають руки. Рахунок іде на хвилини — шлюпку на спуск одразу."))}
  if(lv=="R")W.push(L("🔴 Больше 20 минут до человека: сразу готовь дежурную шлюпку, проси помощи у судов рядом и у MRCC.","🔴 Over 20 minutes to the person: get the rescue boat ready now, ask nearby ships and the MRCC for help.","🔴 Понад 20 хвилин до людини: одразу готуй чергову шлюпку, проси допомоги в суден поруч і в MRCC."));
  h+=hn(W);var w0=worst(LV),F2=mvFig(o);
- return{h:h,lv:w0,why:w0=="G"?L("вернёмся быстро","back quickly","повернемося швидко"):w0=="Y"?L("время дорого","time is short","час дорогий"):L("долго до человека","long way back","довго до людини"),fig:F2.h,an:F2.an}}
+ return{how:smHow(o,0),sym:SMSY,h:h,lv:w0,why:w0=="G"?L("вернёмся быстро","back quickly","повернемося швидко"):w0=="Y"?L("время дорого","time is short","час дорогий"):L("долго до человека","long way back","довго до людини"),fig:F2.h,an:F2.an}}
 /* теория: Вильямсон по шагам */
 function wsD(i,p){var e=ease(p),R=1,P1=[],P2=[],P3=[],h,th,F;for(h=0;h<=60;h+=3)P1.push([R-R*Math.cos(h*Rd),R*Math.sin(h*Rd)]);for(h=60;h<=90;h+=3)P2.push([R-R*Math.cos(h*Rd),R*Math.sin(h*Rd)]);
  var A1=[],A2=[];for(th=-90;th<=160;th+=5)A1.push([R+R*Math.cos(th*Rd),2*R+R*Math.sin(th*Rd)]);for(th=160;th<=180;th+=4)A2.push([R+R*Math.cos(th*Rd),2*R+R*Math.sin(th*Rd)]);var L5=[[0,2*R],[0,0]];
@@ -13797,6 +14060,19 @@ function srvFig(o){return function(t){var T=t===Infinity?8999:t%9000,k=cl(T/7000
     s+=rc(x,156-46*wf*vis,bw,46*wf*vis,"b",0.7)+rc(x,160,bw,16*ff*vis,"y",0.7)+tx(x+bw/2,108,String(dI+1),"m","middle",10.5)}
    s+=tx(150,124,"💧","i","end",12)+tx(150,172,"🍞","i","end",12)+tx(296,100,L("дни","days","дні"),"m","end",11)}
   return s}}
+/* «Как посчитано» для srv: время в воде по таблице SVT и множитель защиты, вода и пища по дням */
+function srvHow(o){var h=[],u=function(x,a){return[x+a[0],x+a[1],x+a[2]]},HH=[" ч"," h"," год"],DD=[" сут"," days"," діб"];
+ if(o.h!=null){var t=o.tw,i=1;while(i<SVT.length-1&&t>SVT[i][0])i++;var a=SVT[i-1],b=SVT[i];
+  if(t<=SVT[0][0])h.push([["Без защиты — по таблице (ниже −2 °C — как при −2 °C)","No protection — from the table (below −2 °C as at −2 °C)","Без захисту — за таблицею (нижче −2 °C — як при −2 °C)"],"t<sub>0</sub> = SVT(−2 °C)","",u(f(o.h0,2),HH)]);
+  else if(t>=SVT[SVT.length-1][0])h.push([["Без защиты — по таблице (выше 25 °C — как при 25 °C)","No protection — from the table (above 25 °C as at 25 °C)","Без захисту — за таблицею (вище 25 °C — як при 25 °C)"],"t<sub>0</sub> = SVT(25 °C)","",u(f(o.h0,2),HH)]);
+  else h.push([["Без защиты — между строками таблицы, по логарифму","No protection — between table rows, on a log scale","Без захисту — між рядками таблиці, за логарифмом"],"ln t<sub>0</sub> = ln t<sub>a</sub> + k·(ln t<sub>b</sub> − ln t<sub>a</sub>), k = (T − T<sub>a</sub>) / (T<sub>b</sub> − T<sub>a</sub>)",a[0]+" °C → "+a[1]+"; "+b[0]+" °C → "+b[1]+"; k = ("+f(t,1)+" − "+a[0]+") / ("+b[0]+" − "+a[0]+") = "+f((t-a[0])/(b[0]-a[0]),2),u(f(o.h0,2),HH)]);
+  var m=CLM[o.cl]||1;h.push([["С защитой: множитель (жилет ×1,5, гидрокостюм ×4, но не меньше 6 ч)","With protection: multiplier (lifejacket ×1.5, immersion suit ×4, at least 6 h)","Із захистом: множник (жилет ×1,5, гідрокостюм ×4, але не менше 6 год)"],"t = t<sub>0</sub> · m",f(o.h0,2)+" · "+f(m,1),u(f(o.h,1),HH)])}
+ if(o.pb!=null){h.push([["Вода раненым в первые сутки","Water for the injured on day 1","Вода пораненим у першу добу"],"d<sub>1</sub> = раненых · норма",o.ij+" · "+f(o.wr,2),u(f(o.d1,1),[" л"," l"," л"])]);
+  if(o.W0<=o.d1)h.push([["Воды не хватает даже на первые сутки","Not enough water even for day 1","Води не вистачає навіть на першу добу"],"дней = W / d<sub>1</sub>",f(o.W0,1)+" / "+f(o.d1,1),u(f(o.wd,1),DD)]);
+  else h.push([["Воды хватит (первые 24 ч — только раненым, потом всем)","Water lasts (first 24 h — injured only, then everyone)","Води вистачить (перші 24 год — лише пораненим, потім усім)"],"дней = 1 + (W − d<sub>1</sub>) / (N · норма)","1 + ("+f(o.W0,1)+" − "+f(o.d1,1)+") / ("+o.pb+" · "+f(o.wr,2)+")",u(f(o.wd,1),DD)]);
+  h.push([["Пищи хватит","Food lasts","Їжі вистачить"],"дней = E / (N · норма)",f(o.F0,0)+" / ("+o.pb+" · "+f(o.fr,0)+")",u(f(o.fdays,1),DD)])}
+ return h}
+var SRVSY={"t0":["время в воде без защиты (ориентир)","time in water without protection (a guide)","час у воді без захисту (орієнтир)",["ч","h","год"]],"m":["множитель защиты","protection multiplier","множник захисту"],"T":["температура воды","water temperature","температура води",["°C","°C","°C"]],"W":["запас воды","water supply","запас води",["л","l","л"]],"N":["людей в плоту","persons in the raft","людей у плоту"],"E":["запас пищи","food supply","запас їжі",["кДж","kJ","кДж"]]};
 function srvCalc(s){var o=srvR(s);srvCalc.last=o;if(o.miss)return{h:sm(L("Впиши температуру воды — оценю время в воде; впиши людей в плоту — посчитаю воду и пищу по дням.","Enter the water temperature — I will estimate time in the water; enter persons in the raft — I will count water and food by days.","Впиши температуру води — оціню час у воді; впиши людей у плоту — порахую воду та їжу по днях.")),lv:""};
  var h='<span class="sf4big">'+(o.LV=="R"?"❌ "+L("Опасно","Dangerous","Небезпечно"):o.LV=="Y"?"⚠ "+L("Будь осторожен","Be careful","Будь обережним"):"✅ "+L("Запас есть","There is a margin","Запас є"))+'</span>',rows="";
  if(o.h!=null){rows+='<tr><td colspan="2"><b>'+L("В воде при ","In water at ","У воді при ")+f(o.tw,0)+' °C</b> <small>('+L("очень приблизительно, зависит от человека","very approximate, depends on the person","дуже приблизно, залежить від людини")+')</small></td></tr>';
@@ -13811,7 +14087,7 @@ function srvCalc(s){var o=srvR(s);srvCalc.last=o;if(o.miss)return{h:sm(L("Впи
  h+='<div class="mttw"><table class="mtt">'+rows+'</table></div>';
  o.W.forEach(function(x){h+=x[0]=="R"?wr(x[1]):x[0]=="Y"?wy(x[1]):sm(x[1])});
  h+=sm(L("Ориентир для учёбы. Время в воде зависит от телосложения, одежды, волнения и движения; нормы запасов — по перечню снабжения плота.","A study guide. Time in the water depends on build, clothing, waves and movement; supplies — by the raft equipment list.","Орієнтир для навчання. Час у воді залежить від статури, одягу, хвилювання й руху; норми запасів — за переліком постачання плота."));
- return{h:h,lv:o.LV,why:"",fig:fig(L("Выживание: схема","Survival: diagram","Виживання: схема"),"0 0 300 180","",L("Слева — человек в воде: температура тела падает (время ускорено). Справа — плот: вода и пища по дням.","Left — a person in the water: body temperature falls (time sped up). Right — the raft: water and food by days.","Ліворуч — людина у воді: температура тіла падає (час прискорено). Праворуч — пліт: вода та їжа по днях.")),
+ return{how:srvHow(o),sym:SRVSY,h:h,lv:o.LV,why:"",fig:fig(L("Выживание: схема","Survival: diagram","Виживання: схема"),"0 0 300 180","",L("Слева — человек в воде: температура тела падает (время ускорено). Справа — плот: вода и пища по дням.","Left — a person in the water: body temperature falls (time sped up). Right — the raft: water and food by days.","Ліворуч — людина у воді: температура тіла падає (час прискорено). Праворуч — пліт: вода та їжа по днях.")),
   an:function(fg){var sv=fg.querySelector("svg"),dr=srvFig(o);live(fg,function(t){sv.innerHTML=dr(t);return true})}}}
 var SRVEX={v:{tw:"8",cl:"j",pb:"20",cap:"25",ij:"2",wl:"37.5",fd:"250000",wr:"0.5",fr:"2000"}};
 function srvForm(F,s){return'<h4>'+L("В воде","In the water","У воді")+'</h4>'+F.grid(F.num("tw",L("Температура воды, °C","Water temperature, °C","Температура води, °C"),L("Судовой журнал (забортная вода), карта температур или навтекс","Deck log (sea water), a temperature chart or NAVTEX","Судновий журнал (забортна вода), карта температур або навтекс"),{ph:"8",neg:1})

@@ -1501,6 +1501,62 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   ok(Object.entries(hw).every(([k,v])=>k==='err'||k==='badHow'||k==='withHow'||k==='n'?(k==='err'||k==='badHow'?v==='':true):v===true)&&/mix/.test(hw.withHow)&&errs.length===0,'Как посчитано: fmHow и словарь обозначений, все инструменты с примером дают ответ, how без NaN/undefined, закон Ома и смешивание топлив раскрываются, 320 px ('+JSON.stringify(hw)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
+ /* 🧮 «Как посчитано: штурман и безопасность» (hws-js). После «Заполнить примером» под ответом — ровно один блок fmHow (data-hws), без NaN/undefined,
+    после перерисовки не дублируется и остаётся открытым. Числа сверены с независимым ручным пересчётом (node, без кода приложения):
+    CPA (свой 0°/12 уз; 40°/8,0 → 41,5°/7,0 за 6 мин): TCPA 40,3 мин, CPA 1,44 мили, цель 302,0° / 5,9 уз.
+    Течение (ПУ 90°, 12 уз, течение в 180° 2 уз, дрейф 3° левого): β = arcsin(−2/12) = −9,6°, ПУα 80,4°, ИК 77,4°, SOG 11,8 уз.
+    Счисление (41°00′N 29°00′E, ИК 45°, 12 уз × 5 ч = 60 миль): Δφ 42,4′, Δλ 56,5′ → 41°42,4′ N 29°56,5′ E.
+    Курс и расстояние (41°00′N 29°00′E → 44°30′N 33°30′E): Δψ 286,1′, K 43,3°, q = 210/286,1 = 0,7340, S = √(210² + (0,734·270)²) = 288,8; ортодромия 288,7, K0 41,8°.
+    Прилив (06:10 0,6 м → 12:25 4,2 м, на 09:00): T 375 мин, h = 0,6 + 3,6·(1 − cos(π·170/375))/2 = 2,14 м, UKC 8,0 + 2,14 − 9,0 = 1,14 м.
+    Крюйс-пеленг 30°/60°, 12 уз, 15 мин: S 3,00, D2 3,00, траверз 2,60 мили. Вертикальный угол 0°30′ на 60 м: 6875 м = 3,71 мили. Горизонт e 15 м: 8,1, ориентир 60 м — 24,2 мили.
+    Переход Батуми → Стамбул: Δφ −38,0′, Δλ −759,0′, Δψ −50,6′, K 266,2°, q 0,7509, S 571,2 мили (47,60 ч при 12 уз); ортодромия 570,7, K0 270,4°.
+    Ветер (курс 90°, 12 уз, видимый 30° правого 20 уз): W = (17,32; −10,00) − (12; 0) = (5,32; −10,00) → с 152,0°, 11,3 уз = 5,8 м/с; обратно 152°/11,3 → с 120,0°, 20,0 уз.
+    Компас: КК 120°, d +3,5°, δ −1,5° → МК 118,5°, ИК 122,0°, ΔК +2,0°; ИП 45° КП 42° → ΔК +3,0°, δ −0,5°. Гирокомпас: 120° − 1° = 119°, ΔК = 119 − 117,5 = +1,5°.
+    Секстан Hs 35°20,0′, i +1,0′, e 15 м: dip −6,8′, h 35°14,2′, R −1,4′ (SD и параллакс — по дате).
+    Остойчивость: KG = 30000 / 5500 = 5,455, GM 1,045, ΣFSM = 1,025·10·8³/12 + 112,67 = 550,0, GG′ 0,100, GM′ 0,945, tg θ = 500/(5500·0,945) = 0,0962 (5,5°), C 0,3789, GM по качке 1,021, GZ30 = 3,1 − 5,555·0,5 = 0,323.
+    Драфт-сюрвей начальный: Fp 4,100, Ap 6,983, MMM 5,503, Δ 24365,0, LCF 3,098, 1-я 232,3, 2-я 31,2, Δρ = 24628,5·1,018/1,025 = 24460,3, чистое 8221,3;
+    конечный: MMM 10,672, Δ 48330,2, 1-я 11,7, 2-я 0,6, Δρ 48083,1, чистое 46513,1.
+    Человек за бортом (12 уз, Dт 600 м, 70 %, 1 мин): Vм 370,4, Vп 259,3 м/мин, Вильямсон 2π·300/259,3 + 970,4/370,4 = 9,9 мин; квадрат S 0,5, 8 галсов: 10,00 мили, 50 мин.
+    Выживание (8 °C, жилет, 20 чел., 2 раненых, 37,5 л, 250 000 кДж): t0 = e^(ln 1,5 + 0,6·ln 2) = 2,27 ч, ×1,5 = 3,4 ч; вода 1 + 36,5/10 = 4,7 сут; пища 6,3 сут. */
+ {const {ctx,p,errs}=await open();
+  const hd=await p.evaluate(async()=>{const r={},q=s=>document.querySelector(s),w=ms=>new Promise(z=>setTimeout(z,ms||40)),bad=h=>HOWTEST.bad(h);
+   const K=['shn','sno','psg','twd','cpc','ukc','cgo','stb','dsv','sfm','srv'],sv={};K.forEach(k=>sv[k]=st[k]===undefined?null:JSON.stringify(st[k]));
+   const one=sel=>{const a=document.querySelectorAll(sel+' details.fmhow[data-hws]');return a.length===1&&!bad(a[0].innerHTML)?a[0].textContent:'×'+a.length};
+   if(window.uxP&&uxP.shn)uxP.shn.b.click();await w(200);
+   const C=[['cpa','',[/40 мин/,/1,44 мили/,/5,9 уз/]],['cur','',[/−9,6°/,/80,4°/,/77,4°/,/11,8 уз/]],['dr','np',[/42,4′/,/56,5′/,/41°42,4′ N/]],['dr','cd',[/286,1′/,/43,3°/,/0,7340/,/288,8 мили/,/288,7/,/41,8°/]],
+    ['tide','',[/375 мин/,/2,14 м/,/1,14 м/]],['lmk','kp',[/12,0·15 \/ 60/,/3,00 мили/,/2,60 мили/]],['lmk','va',[/6875 м/,/3,71 мили/]],['lmk','vis',[/8,1 мили/,/24,2 мили/]],
+    ['cmp','conv',[/118,5°/,/120,0°/,/\+2,0°/]],['cmp','brg',[/\+3,0°/,/−0,5°/]],['sxt','ho',[/−6,8′/,/35°14,2′/,/−1,4′/]]];
+   for(const [k,m,re] of C){st.shn.t=k;st.shn.m=st.shn.m||{};st.shn.m[k]=m;(st.sno=st.sno||{}).p=st.sno.p||{};st.sno.p[k]='c';shnGo(k);await w();const e=q('#shn [data-snoex]');if(e)e.click();await w();
+    const t=one('#shn');r[k+(m?'/'+m:'')]=re.every(x=>x.test(t))||t.slice(0,160)}
+   /* перерисовка: блок один и остаётся открытым */
+   st.shn.t='cpa';st.shn.m.cpa='';shnGo('cpa');await w();q('#shn [data-snoex]').click();await w();let d=q('#shn details.fmhow[data-hws]');d.querySelector('summary').click();await w();shnR();await w();shnR();await w();
+   r.keep=document.querySelectorAll('#shn details.fmhow[data-hws]').length===1&&q('#shn details.fmhow[data-hws]').open&&!q('#shn #sno .sno details.fmhow');
+   for(const k of ['psg','twd']){shnGo(k);const b=q('#shn [data-snt='+k+']');if(b)b.click();(st[k]=st[k]||{}).p='c';shnR();await w();q('#shn #snxw [data-nxex]').click();await w();
+    let t=one('#shn #nxo');r[k]=(k=='psg'?[/−38,0′/,/−759,0′/,/−50,6′/,/266,2°/,/0,7509/,/571,2 мили/,/47,60 ч/]:[/\(5,32; −10,00\)/,/152,0°, 11,3 уз = 5,8 м\/с/,/= 4/]).every(x=>x.test(t))||t.slice(0,160);
+    if(k=='psg'){st.psg.m='g';shnR();await w();t=one('#shn #nxo');r.psgG=[/570,7 мили/,/270,4°/].every(x=>x.test(t))||t.slice(0,160)}
+    if(k=='twd'){st.twd.m='i';st.twd.v.dt='152';st.twd.v.vt='11.3';shnR();await w();t=one('#shn #nxo');r.twdI=/120,0°, 20,0 уз/.test(t)||t.slice(0,160)}}
+   shnGo('ukc');let b=q('#shn [data-snt=ukc]');if(b)b.click();(st.ukc=st.ukc||{}).p='c';shnR();await w();r.ukcH=document.querySelectorAll('#shn small.mth').length>=4;
+   shnGo('cpc');b=q('#shn [data-snt=cpc]');if(b)b.click();(st.cpc=st.cpc||{}).p='c';st.cpc.m='gyr';shnR();await w();q('#shn [data-cpex]').click();await w();
+   r.cpcH=document.querySelectorAll('#shn small.mth').length>=2;let t=one('#shn #cpo');r.cpc=/119,0°/.test(t)&&/\+1,5°/.test(t)||t.slice(0,160);
+   if(window.fmClose)try{fmClose()}catch(e){}await w(100);
+   if(window.uxP&&uxP.cgo)uxP.cgo.b.click();await w(200);(st.cgo=st.cgo||{}).t='stb';(st.stb=st.stb||{}).p='c';st.stb.m='ld';cgoR();await w();q('#cgo [data-sbex]').click();await w();
+   r.stbH=document.querySelectorAll('#cgo small.mth').length>=1;
+   const SB={ld:[/2000,0 \+ 3000,0 \+ 500,0/,/30000,0 \/ 5500,0/,/5,455 м/,/1,045 м/],fs:[/550,0 \/ 5500,0/,/0,945 м/,/5,555 м/],hl:[/0,0962/,/5,5°/],rp:[/0,3789/,/1,021 м/],gz:[/0,323 м/]};
+   for(const m in SB){st.stb.m=m;cgoR();await w();t=one('#cgo #sbo');r['stb/'+m]=SB[m].every(x=>x.test(t))||t.slice(0,160)}
+   st.cgo.t='dsv';(st.dsv=st.dsv||{}).p='c';cgoR();await w();q('#cgo [data-dvex]').click();await w();r.dsvH=document.querySelectorAll('#cgo small.mth').length>=4;
+   const DV={i:[/Fp 4,100, Ap 6,983/,/5,503 м/,/3,098/,/232,3 т/,/31,2 т/,/\(24365,0 \+ 232,3 \+ 31,2\)/,/24460,3 т/,/8221,3 т/],f:[/10,672 м/,/11,7 т/,/0,6 т/,/48083,1 т/,/46513,1 т/]};
+   for(const m in DV){st.dsv.m=m;cgoR();await w();t=one('#cgo #dvo');r['dsv/'+m]=DV[m].every(x=>x.test(t))||t.slice(0,160)}
+   if(window.fmClose)try{fmClose()}catch(e){}await w(100);
+   /* безопасность: how из calc (MTK.tool) */
+   const hs=(k,m)=>{const x=SFX[k],ex=JSON.parse(JSON.stringify(x.D.ex));st[k]={p:'c',v:ex.v||{},r:ex.r||[],qa:{}};if(m)st[k].v.m=m;const a=x.run();if(!a||!a.how||a.how.length<2)return'нет how';const h=fmHow(a.how,a.sym);if(bad(h))return'NaN';
+    const e=document.createElement('div');e.innerHTML=h;return e.textContent};
+   t=hs('sfm');r.sfm=[/370[.,]4 м\/мин/,/259[.,]3 м\/мин/,/9[.,]9 мин/].every(x=>x.test(t))||t.slice(0,160);
+   t=hs('sfm','s');r.sfmS=[/10[.,]00 мили/,/50 мин/].every(x=>x.test(t))||t.slice(0,160);
+   t=hs('srv');r.srv=[/2[.,]27 ч/,/3[.,]4 ч/,/4[.,]7 сут/,/6[.,]3 сут/].every(x=>x.test(t))||t.slice(0,160);
+   K.forEach(k=>{if(sv[k]==null)delete st[k];else st[k]=JSON.parse(sv[k])});save();
+   return r});
+  ok(Object.values(hd).every(v=>v===true)&&errs.length===0,'Как посчитано: штурман и безопасность — один блок без NaN у 8 старых инструментов, перехода и ветра, не дублируется и остаётся открытым, числа как в ручном счёте, подсказки у остойчивости, сюрвея, поправки компаса и UKC, how у «Человека за бортом» и «Выживания» ('+JSON.stringify(hd)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
