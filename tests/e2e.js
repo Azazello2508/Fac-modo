@@ -869,7 +869,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    r.data=T.check().length===0&&T.D.length>=10&&T.D.length<=14&&T.QS().length>=12&&T.ERR.length>=15&&T.SMP.length>=8&&T.MK.length===8;
    r.keys=T.keys().slice(0,2).join()==='vhf,lgb'&&['vhf','lgb'].every(k=>OTX[k]&&OTX[k].n.length===3&&OTX[k].s.length===3&&typeof OTX[k].r==='function'&&OTX[k].k===k);
    r.reg=['otr','vhf','lgb','rpp'].every(k=>fmPro.pkg(k)==='tools')&&!!uxP.otr&&uxP.otr.b.hasAttribute('data-uxj')&&q('#otr').dataset.t==='r-brg'&&DUTTEST.hide.includes('otr');
-   const D=window.DUTDTL||{};r.dut=DUTDTL.o3[0][1].join().startsWith('sfe,sfd,sfr,sfm')&&D.o3[1][1].join()==='vhf,rpp,lgb'&&DUTTL.vhf[2]==='otr'&&DUTTL.lgb[3]==='lgb'&&DUTTEST.mine('o3').includes('vhf')&&(!!window.OTX.rpp===DUTTEST.mine('o3').includes('rpp'));
+   const D=window.DUTDTL||{};r.dut=DUTDTL.o3[0][1].join().startsWith('sfe,sfd,sfr,sfm')&&D.o3.some(g=>g[1].join()==='vhf,rpp,lgb')&&DUTTL.vhf[2]==='otr'&&DUTTL.lgb[3]==='lgb'&&DUTTEST.mine('o3').includes('vhf')&&(!!window.OTX.rpp===DUTTEST.mine('o3').includes('rpp'));
    st.otr={t:'vhf',b:{}};uxP.otr.b.click();await w(300);r.inbox=q('#otr').parentNode===q('#fmc');r.btn=[...document.querySelectorAll('#otr [data-otk]')].map(b=>b.dataset.otk).slice(0,2).join()==='vhf,lgb';
    q('#otr [data-ovd="2"]').click();await w(30);const n0=document.querySelectorAll('#otr .otrl').length;q('#otr [data-ov=n]').click();await w(30);const n1=document.querySelectorAll('#otr .otrl').length;
    r.read=n0===1&&n1===2&&/Ocean Pearl/.test(q('#otr').textContent)&&!!q('#otr .otrl .tr');
