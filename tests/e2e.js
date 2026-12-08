@@ -1501,6 +1501,33 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   ok(Object.entries(hw).every(([k,v])=>k==='err'||k==='badHow'||k==='withHow'||k==='n'?(k==='err'||k==='badHow'?v==='':true):v===true)&&/mix/.test(hw.withHow)&&errs.length===0,'Как посчитано: fmHow и словарь обозначений, все инструменты с примером дают ответ, how без NaN/undefined, закон Ома и смешивание топлив раскрываются, 320 px ('+JSON.stringify(hw)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
+ /* 🧮 «Как посчитано», часть B: механик и электромеханик. Для каждого инструмента после «Заполнить примером» (D.ex) run() даёт how ≥ 2 шагов без NaN/undefined,
+    и ключевое число (посчитанное вручную в node отдельно от кода приложения) встречается в шагах. Ручной счёт примеров:
+    tnk: поправка −3,6 и +1,7 см → 150,1 см; V = 246,24 м³; α15 = 6,810e-4, VCF 0,9760; V15 = 240,33 м³; m = 237,90 т. cyl: средняя Pmax = 149,8 бар; kP = 83,12 кВт/бар. slp: Vп = 16,00 уз; P = 7021 кВт.
+    hex: Qг = 3142,5, Qх = 3108,9 кВт; LMTD = 6,25 °C; U = 4170 Вт/м²·К. pmp: Q = 312,2 м³/ч, H = 24,42 м, P = 29,58 кВт. sep: ρt = 928,1, ρв = 959,8, Δρ = 31,7 кг/м³.
+    sfc: SFOC = 182,3 → 177,3 г/кВт·ч. sta: t0 = 50,8 мин, Δp = 1,52 бар, 13 пусков. oil: вязкость +10,0 %. bw: OH = 2·180 − 240 = 120; продувка 2,56 %, 3,09 м³.
+    gpar: P = 1730 кВт, Q = 1240 кВАр, S = 2128 кВА, cos φ = 0,813; синхронизация Δf = +0,10 Гц, T = 10,0 с. gnd: Uф = 254 В, I = 5,08 мА. mst: Iн = 144,4 А, Iп = 1011 А, ΔU = 15,6 %, Mэ = 1,57 Mн.
+    ebat: C = 630 Ач, запас 4,7 %, Cп = 380 Ач, заряд 7,1 ч. sel: Iкз = 3 кА, запас пары 0,30 − 0,10 = 0,20 с. */
+ {const {ctx,p,errs}=await open({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const hb=await p.evaluate(async()=>{const r={bad:[],few:[],miss:[],none:[]};
+      const spec=[['tnk','MTX','237.90'],['cyl','MTX','149.8'],['slp','MTX','16.00'],['hex','MTX','6.25'],['pmp','MTX','312.2'],['sep','MTX','31.7'],['sfc','MTX','177.3'],['sta','MTX','50.8'],['oil','MTX','+10.0'],['bw','MTX','120'],
+    ['gpar','ETX','1730'],['gnd','ETX','5.08'],['mst','ETX','15.6'],['ebat','ETX','630'],['sel','ETX','0.20']];
+   const sv={};
+   const one=(R,k,want,mode)=>{const x=(window[R]||{})[k];if(!x||!x.D||!x.D.ex){r.none.push(k);return}
+    if(!(k in sv))sv[k]=st[k]===undefined?null:JSON.stringify(st[k]);const ex=JSON.parse(JSON.stringify(x.D.ex));if(mode){ex.v=Object.assign({},ex.v,{m:mode})}st[k]={p:'c',v:ex.v||{},r:ex.r||[],qa:{}};
+    let a=null;try{a=x.run()}catch(e){r.bad.push(k+': '+e.message)}
+    if(!a||!a.how){r.none.push(k+(mode||''));return}
+    if(a.how.length<2)r.few.push(k);const h=fmHow(a.how,a.sym);if(!h||HOWTEST.bad(h))r.bad.push(k);
+    const tx=a.how.map(s=>s.map(z=>Array.isArray(z)?z[0]:z).join(' ')).join(' ').replace(/\s+/g,' ');
+    if(tx.indexOf(want)<0)r.miss.push(k+'('+want+')')};
+   for(const [k,R,w] of spec)one(R,k,w);
+   one('ETX','gpar','10.0','s');
+   Object.keys(sv).forEach(k=>{if(sv[k]==null)delete st[k];else st[k]=JSON.parse(sv[k])});
+   /* bw: щёлочность M видна в таблице ответа */
+   const bw=MTX.bw;if(bw){st.bw={p:'c',v:JSON.parse(JSON.stringify(bw.D.ex.v)),r:[],qa:{}};const a=bw.run();r.bwM=!!a&&/M/.test(a.h)&&a.h.indexOf('240')>=0;delete st.bw}
+   return r});
+  ok(!hb.bad.length&&!hb.few.length&&!hb.miss.length&&!hb.none.length&&hb.bwM&&errs.length===0,'Как посчитано, часть B: механик и электромеханик ('+JSON.stringify(hb)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
