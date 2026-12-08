@@ -1902,7 +1902,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   ok(Object.values(hc).every(v=>v===true)&&errs.length===0,'Как посчитано: «Поправка компаса» — амплитуда, Полярная и девиационные работы с подстановкой ('+JSON.stringify(hc)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
  /* 🧮 «Как посчитано» на en и uk без русских букв. Все инструменты с примером: реестры MTX ETX PLX SFX CGX (и режимы F.sel("m")), «⚡/⚙️ Расчёты» (CALTEST.full),
-    старые инструменты штурмана, переход, ветер, поправка компаса (все режимы), остойчивость и драфт-сюрвей. Русские индексы (Iн, Vлаг, ИП…) заменяются через sym._tr и FMSYMTR (how-js),
+    старые инструменты штурмана, переход, ветер, запас под килем, под мостом, якорь (их how — в hws-js: ukcHow, airHow, HW.anc; пример: UKC 1,90 м, запас под мостом 2,70 м, радиус 261,1 м), поправка компаса (все режимы), остойчивость и драфт-сюрвей. Русские индексы (Iн, Vлаг, ИП…) заменяются через sym._tr и FMSYMTR (how-js),
     в en не должно остаться кириллицы, в uk — букв ы, э, ъ, ё; дробные числа — en с точкой, uk с запятой (кроме номеров правил вроде 19.3.6). */
  for(const LG of ['en','uk']){const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.addInitScript(l=>{window.FM_LANG0=l},LG);const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL+'index.html');await p.waitForTimeout(2500);
@@ -1918,7 +1918,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    try{if(window.uxP&&uxP.shn)uxP.shn.b.click();await W(200);
     for(const [k,m] of [['cpa',''],['cur',''],['dr','np'],['dr','cd'],['tide',''],['lmk','kp'],['lmk','bb'],['lmk','bd'],['lmk','va'],['lmk','vis'],['cmp','conv'],['cmp','brg'],['cmp','sun'],['sxt','ho'],['sxt','noon'],['str','fix'],['str','pol']]){
      tag='shn.'+k+'/'+m;st.shn.t=k;st.shn.m=st.shn.m||{};st.shn.m[k]=m;(st.sno=st.sno||{}).p=st.sno.p||{};st.sno.p[k]='c';shnGo(k);await W();const e=q('#shn [data-snoex]');if(e)e.click();await W()}
-    for(const k of ['psg','twd','ukc']){tag='shn.'+k;shnGo(k);const bb=q('#shn [data-snt='+k+']');if(bb)bb.click();(st[k]=st[k]||{}).p='c';shnR();await W();const e=q('#shn #snxw [data-nxex]');if(e)e.click();await W();
+    for(const k of ['psg','twd','ukc','air','anc']){tag='shn.'+k;shnGo(k);const bb=q('#shn [data-snt='+k+']');if(bb)bb.click();(st[k]=st[k]||{}).p='c';shnR();await W();const e=q('#shn #snxw [data-nxex]');if(e)e.click();await W();
      if(k=='psg'){st.psg.m='g';shnR();await W()}if(k=='twd'){st.twd.m='i';shnR();await W()}}
     shnGo('cpc');const cb=q('#shn [data-snt=cpc]');if(cb)cb.click();(st.cpc=st.cpc||{}).p='c';
     for(const m of ['rng','amp','str','gyr','dgk','dev']){tag='cpc/'+m;st.cpc.m=m;shnR();await W();const e=q('#shn [data-cpex]');if(e)e.click();await W()}
@@ -1930,6 +1930,8 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return out});
   const RX=LG=='en'?/[А-Яа-яЁёІіЇїЄєҐґ]+/g:/[A-Za-zА-Яа-яЁёІіЇїЄєҐґ]*[ыэъёЫЭЪЁ][A-Za-zА-Яа-яЁёІіЇїЄєҐґ]*/g,
    DX=LG=='en'?/(^|[^\d.,\/])\d+,\d+(?![.,]?\d)/g:/(^|[^\d.,\/])\d+\.\d+(?![.,]?\d)/g,bad={},dec={},er=hl.filter(x=>/^ERR /.test(x[1])).map(x=>x[0]+': '+x[1]);
+  const NV={'shn.ukc':LG=='en'?/1\.90 m ≥ 1\.05 m/:/1,90 м ≥ 1,05 м/,'shn.air':LG=='en'?/2\.70 m ≥ 2\.00 m/:/2,70 м ≥ 2,00 м/,'shn.anc':LG=='en'?/261\.1 m \(0\.14 nm\)/:/261,1 м \(0,14 милі\)/};
+  for(const t in NV)if(!hl.some(x=>x[0]===t&&NV[t].test(x[1])))bad['нет блока '+t]=[t];
   for(const [t,x] of hl){const m=x.match(RX);if(m)m.forEach(w=>{(bad[w]=bad[w]||[]).push(t)});const d=x.match(DX);if(d)dec[t]=d.slice(0,4).join(' ')}
   ok(hl.length>=120&&!Object.keys(bad).length&&!Object.keys(dec).length&&!er.length&&errs.length===0,'Как посчитано на '+LG+': '+hl.length+' блоков'+(LG=='en'?' без кириллицы':' без ы/э/ъ/ё')+', дроби '+(LG=='en'?'с точкой':'с запятой')+' ('+JSON.stringify({bad,dec,er}).slice(0,600)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
