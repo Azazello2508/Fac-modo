@@ -207,6 +207,43 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    if(window.fmClose)fmClose();await w(80);K.concat(['lfs','cgo','sft']).forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();cgoR();sftR();
    return r});
   ok(Object.values(cx3).every(v=>v===true),'Груз и безопасность: новые инструменты — вентиляция трюмов, темп погрузки и балласт, обледенение, швартовы, места в шлюпках; числа сходятся с ручным счётом, 🟢🟡🔴, теория с уроком по шагам ('+JSON.stringify(cx3)+')');
+  /* Безопасность: закрытые помещения, PSC, расписание (sf3-js, вкладки в «🛟 Инструментах безопасности»). Ручной счёт (SF3TEST.ex.ecs, сейчас 10:20):
+     ecs: верх 10:05 O₂ 20,9 LEL 0 H₂S 0 CO 0; середина 10:08 20,9/0/0/2; низ 10:10 20,8/0/0/3 — все в норме (O₂ 20,8–21,5, LEL ≤ 1 %, H₂S ≤ 1, CO ≤ 10), последний замер 10:10 → 10 мин ≤ 30 → 🟢 «можно входить».
+      низ O₂ 19,0 < 19,5 → 🔴 «нельзя»; низ H₂S 3 (1…5) → 🟡 «только в аппарате»; сейчас 10:50 → 40 мин > 30 → 🟡 «перемерь»; без верхней точки → 🟡 «перемерь» (не все уровни); LEL 2 % > 1 → 🔴.
+     pss: 30–40 пунктов; пусто — 🔴 (важные не отмечены); все важные — 🟡; все — 🟢.
+     mus: вопросов ≥ 20, в каждом 4 разных варианта и ровно один верный; раунд 10 вопросов, все верно → счёт 10, лучший 10. */
+  const sf3=await p.evaluate(async()=>{const T=SF3TEST,w=ms=>new Promise(r=>setTimeout(r,ms)),q=s=>document.querySelector(s),cl=o=>JSON.parse(JSON.stringify(o)),r={},K=['ecs','pss','mus'],sv={};
+    K.concat(['sft']).forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+   const e=s=>{const o=T.ecs(s);return o.lv+':'+o.dec},ex=()=>cl(T.ex.ecs);
+   const a=T.ecs(ex());r.ecs=a.lv==='G'&&a.dec==='ok'&&a.age===10&&a.R.length===3;
+   r.ecsv=[e((s=>{s.r[2].o2='19.0';return s})(ex())),e((s=>{s.r[2].h2s='3';return s})(ex())),e((s=>{s.v.tn='10:50';return s})(ex())),e((s=>{s.r.shift();return s})(ex())),e((s=>{s.r[1].lel='2';return s})(ex()))].join()==='R:no,Y:ba,Y:re,Y:re,R:no';
+   r.txt=/Enclosed Space Entry Permit/i.test(T.txt(ex()))&&/10:10/.test(T.txt(ex()));
+   const it=T.items();r.items=it.length>=30&&it.length<=40&&new Set(it.map(x=>x.id)).size===it.length;
+   const pv=f=>{const v={};it.forEach(x=>{if(f(x))v[x.id]='2026-12-08'});return T.pss({v}).lv};r.pss=[pv(x=>0),pv(x=>x.imp),pv(x=>1)].join('')==='RYG';
+   const QS=T.qs();r.qs=QS.length>=20&&QS.every(x=>x.o.length===4&&x.o.filter(k=>k===x.k).length===1&&x.o.indexOf(x.k)===x.c&&new Set(x.tx).size===4);
+   r.draw=T.draw()===0;
+   r.reg=K.every(k=>!!SFX[k]&&fmPro.pkg(k)==='tools'&&DUTTL[k]&&DUTTL[k][2]==='sft')&&SFX.ecs.grp==='wrk'&&SFX.pss.grp==='wrk'&&SFX.mus.grp==='drl'
+    &&DUTDTL.o3.some(g=>['ecs','pss','mus'].every(k=>g[1].includes(k)))&&(()=>{const o={ecs:[],pss:'x',mus:1};fmHeal(o);return!o.ecs&&!o.pss&&!o.mus})()&&/muster/i.test(window.uxKW?uxKW('sft'):'');
+   /* интерфейс */
+   uxP.sft.b.click();await w(300);const ui={};r.gr=[...document.querySelectorAll('#sft .mtgr [data-mtg]')].map(x=>x.dataset.mtg).join();
+   for(const k of K){sftGo(k);await w(60);st[k]={p:'c'};if(k==='ecs')T.now('10:20');sftR();await w(60);const xb=q('#sft [data-mtex]');if(xb){xb.click();await w(150)}
+    const o=q('#sfo');ui[k]=!!o&&!!o.querySelector('figure.mtf svg')&&!/NaN|undefined/.test(q('#sft').textContent)&&(k!=='ecs'||(st.ecs.r.length===3&&!!o.querySelector('[data-mtb="cp:1"]')));
+    q('#sft [data-mtp=t]').click();await w(50);const th=T.th(k),ds=[...document.querySelectorAll('#sft details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(300);
+    const sp=q('#sft figure.mtst'),nx=sp&&sp.querySelector('[data-mts=n]');if(nx)nx.click();await w(50);
+    ui[k+'h']=th.t===6&&th.q===5&&!!th.w&&ds.length===6&&document.querySelectorAll('#sft .mtlvf figure').length>=3&&!!sp&&/(Шаг|Step|Крок) 2 \//.test(sp.textContent);
+    q('#sft [data-mtp=c]').click();await w(50)}
+   T.now(null);
+   /* PSC: отметка кнопкой */
+   sftGo('pss');st.pss={p:'c',v:{}};sftR();await w(60);const cb=q('#sfo [data-mtb^="ck:"]');const id=cb&&cb.dataset.mtb.slice(3);if(cb)cb.click();await w(60);r.ck=!!id&&!!st.pss.v[id];
+   /* тренажёр: раунд из 10, все ответы верные */
+   sftGo('mus');st.mus={p:'c',v:{m:'t'}};sftR();await w(60);let ok=0;
+   for(let i=0;i<10;i++){const z=st.mus.z;if(!z)break;const Q=QS[z.o[z.k]],b=q('#sfo [data-mtb="qa:'+Q.c+'"]');if(!b)break;b.click();await w(30);const nb=q('#sfo [data-mtb="qn:1"]');if(!nb)break;nb.click();await w(30);ok++}
+   r.mus=ok===10&&st.mus.z.s===10&&!!st.mus.b&&st.mus.b.s===10&&/10 \/ 10/.test(q('#sfo').textContent);
+   r.ui=Object.values(ui).every(Boolean)||JSON.stringify(ui);r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   if(window.fmClose)fmClose();await w(80);K.concat(['sft']).forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();sftR();
+   return r});
+  const gr3=sf3.gr;delete sf3.gr;
+  ok(Object.values(sf3).every(v=>v===true)&&/^lsa,drl,rad,sar,wrk/.test(gr3),'Безопасность: закрытые помещения, PSC, расписание — ручной счёт газов, 🟢🟡🔴, допуск, чек-лист PSC, тренажёр (ровно один верный ответ), теория с уроком по шагам ('+JSON.stringify(sf3)+' '+gr3+')');
   /* Поправка компаса (cpc-js). Ручной счёт:
      створ: ИП 312,0 − КП 309,5 → ΔК = +2,5° E; d = +1,0° E → δ = ΔК − d = +1,5° E (КК 0,5° → строка таблицы КК 0°).
      амплитуда: φ = 40° N, δ⊙ = +15°: sin A = 0,258819/0,766044 = 0,337864 → A = 19,7468°; восход ИП = 90 − 19,7468 = 70,2532° (≈ 70,3°); заход ИП = 270 + 19,7468 = 289,7468°;
@@ -730,7 +767,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const kw=window.uxKW?uxKW('sft'):'';r.srch=/гидростат/.test(kw)&&/MAYDAY/.test(kw)&&/Вильямсон/.test(kw);
    r.dut=!!(window.DUTTL&&DUTTL.sfe&&DUTTL.sfm)&&DUTDTL.o3[0][1].join().startsWith('sfe,sfd,sfr,sfm');
    if(window.fmClose)try{fmClose()}catch(e){}const ob=JSON.parse(sv);K.forEach(k=>{if(ob[k])st[k]=ob[k];else delete st[k]});save();sftR();return r});
-  ok(Object.entries(sft).every(([k,v])=>k==='gr'?v==='lsa,drl,rad,sar':k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
+  ok(Object.entries(sft).every(([k,v])=>k==='gr'?/^lsa,drl,rad,sar/.test(v):k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
   /* 🗺️ Прокладка и погода (#pln, pln-js на общей обвязке MTK.section). Ручной счёт:
      wov: 12 уз, Δ 60°, R 0.5 мили, 30 с, XTL 1.5 кбт: ROT = 0.955·12/0.5 = 22.92 °/мин; R·tg30° = 0.5·0.57735 = 0.28868; V·t = 12·30/3600 = 0.1 → WO за 0.38868 мили;
       дуга 0.5·π/3 = 0.5236; Δ/ROT = 2.618 мин; запас τ = 0.15/(12·0.86603)·3600 = 51.96 с → 🟡. ROT 15 °/мин на 10 уз → R = 0.955·10/15 = 0.63667 🟢; Δ 120° → 🟡; 5 кбт, XTL 0.5 кбт → τ 17.3 с 🔴.
@@ -1021,8 +1058,9 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     uxP.sft.b.click();r.wall=W.classList.contains('on');r.inbox=g('sft').parentNode===g('mn');W.classList.remove('on');
     r.g=['sfe','sfd','sfr','sfm'].every(k=>SFX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
     r.lock=['sfe','sfd','sfr','sfm'].every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    r.lock3=['ecs','pss','mus'].every(k=>fmPro.pkg(k)==='tools'&&!fmPro.has(k)&&SFX[k].g()===false&&(()=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')})());W.classList.remove('on');
     sftR();r.n=[...document.querySelectorAll('#sft [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#sft [data-mtt]');return r});
-   ok(sf.pkg&&sf.has===''&&sf.wall&&sf.inbox&&sf.g&&sf.lock&&sf.n,'Play-сборка: «🛟 Инструменты безопасности» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(sf)+')');
+   ok(sf.pkg&&sf.has===''&&sf.wall&&sf.inbox&&sf.g&&sf.lock&&sf.lock3&&sf.n,'Play-сборка: «🛟 Инструменты безопасности» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒, и закрытые помещения, PSC, расписание тоже ('+JSON.stringify(sf)+')');
    const pl=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['pln','wov','lrg','pix','ntm','tcy'],T=['wov','lrg','pix','ntm','tcy'],r={};W.classList.remove('on');
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
     uxP.pln.b.click();r.wall=W.classList.contains('on');r.inbox=g('pln').parentNode===g('mn');W.classList.remove('on');
