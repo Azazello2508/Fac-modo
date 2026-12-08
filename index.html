@@ -9490,7 +9490,7 @@ function bnkS(o){var t=o.t||0,h=rc(0,0,320,200,"bg"),wx=(t/40)%24,T=o.L||[],N=Ma
  if(o.plug)for(var p=0;p<3;p++)h+=rc(150+p*50,54,10,6,"g",0.9);
  if(o.sample)h+=rc(124,30,10,18,"bg",1,"a")+rc(125,38,8,10,"i",0.6)+tx(138,40,L("проба","sample","проба"),"a","start",11);
  if(o.sopep)h+=rc(140,36,34,18,"g",0.25,"g")+tx(157,49,"SOPEP","g","middle",11);
- if(o.orb)h+=rc(208,16,58,30,"bg",1,"a")+tx(237,30,"ORB H","a","middle",12)+tx(237,42,"BDN","i","middle",11);
+ if(o.orb)h+=rc(208,8,58,32,"bg",1,"a")+tx(237,22,"ORB H","a","middle",12)+tx(237,36,"BDN","i","middle",11);
  var H={flag:[290,4,30,26],scup:[104,50,212,14],man:[94,42,32,26],hose:[52,46,62,66],barge:[2,100,96,62],tank:[110,86,N?(184-(N-1)*6)/N+4:40,68],deck:[104,40,212,26],sample:[120,26,50,26]};
  if(o.hl&&H[o.hl])h+=hlr.apply(null,H[o.hl]);
  if(o.stop)h+=badge(190,34,"STOP!","r");if(o.man!=null)h+=man(o.man,56,"i",{pose:o.man>140&&o.man<160?"walk":"stand",t:(o.man-140)/10});return h}
@@ -9931,7 +9931,7 @@ function busSvg(R,o,t){return busP(R,o,t).join("")}
 function busP(R,o,t){var N=Math.max(1,R.length),x0=18,x1=200,w=(x1-x0)/N,fi=o.found,ci0=o.cur,rm=isFinite(o.rm)?o.rm:0.05,T=5200,u=t===Infinity?(fi>=0?0.8:0.3):(t%T)/T,off=fi>=0&&u>0.45,h="";
  h+=rc(x0-6,30,x1-x0+12,8,"a",0.9)+tx(x0-6,22,L("шины ГРЩ","busbars","шини ГРЩ"),"m","start",11,"m");
  R.forEach(function(r,i){var x=x0+w*i+w/2,bad=i==fi,cr=r.cr=="1",xx=r.x,c=bad?"r":xx=="n"?"g":xx=="p"?"y":"m",open=bad&&off;
-  h+=ln(x,38,x,62,c,2)+rc(x-5,62,10,12,open?"bg":c,open?1:0.8,c)+(open?ln(x-6,60,x+6,52,c,2):"")+ln(x,74,x,128,c,2)+tx(x,142,String(i+1),bad?"r":"i","middle",11)+(cr?tx(x,154,"⚠","y","middle",11):"");
+  h+=ln(x,38,x,62,c,2)+rc(x-5,62,10,12,open?"bg":c,open?1:0.8,c)+(open?ln(x-6,60,x+6,52,c,2):"")+ln(x,74,x,128,c,2)+tx(x,142,String(i+1),bad?"r":"i","middle",11)+(cr?tx(x,157,"⚠","y","middle",11):"");
   if(i==ci0&&fi<0)h+=tx(x,56,"?","y","middle",13)});
  var hy=170;h+=ln(x0-6,hy,x1+6,hy,"m",3);for(var j=0;j<10;j++)h+=ln(x0+j*19,hy,x0-7+j*19,hy+8,"m",1.5);h+=tx((x0+x1)/2,hy+22,L("корпус","hull","корпус"),"m","middle",11,"m");
  var lx=fi>=0?x0+w*fi+w/2:null;
@@ -10339,7 +10339,7 @@ function slTccP(B,Ik,t){var x0=46,x1=310,y0=14,y1=156,mi=Math.min.apply(null,B.m
   a=Math.floor(lg(mi*0.8)),e=Math.max(a+2,Math.ceil(lg(mx))),Imin=Math.pow(10,a),Imax=Math.pow(10,e),X=function(I){return x0+(x1-x0)*(lg(I)-a)/(e-a)},Y=function(tt){return y0+(y1-y0)*(3-lg(Math.max(0.01,Math.min(1000,tt))))/5},h="",j;
  for(j=a;j<=e;j++){var xx=X(Math.pow(10,j)),v=Math.pow(10,j);h+=ln(xx,y0,xx,y1,"l",1)+tx(xx,y1+13,v>=1000?(v/1000)+"k":v,"m","middle",11)}
  [0.01,0.1,1,10,100,1000].forEach(function(tt){h+=ln(x0,Y(tt),x1,Y(tt),"l",1)+tx(x0-4,Y(tt)+4,tt,"m","end",11)});
- h+=tx(x0,10,"t, "+S_(),"m","start",11)+tx(x1,y1+26,"I, "+A_(),"m","end",11);var h0=h;h="";
+ h+=tx(x0,11,"t, "+S_(),"m","start",11)+tx(x1,y1+26,"I, "+A_(),"m","end",11);var h0=h;h="";
  var ph=t===Infinity?99:(t%8000)/1000,rv=Math.min(1,ph/1.5),Ic=ph<1.5?NaN:ph<4?Imin*Math.pow(Ik/Imin,ease((ph-1.5)/2.5)):Ik,tm=Math.min.apply(null,B.map(function(b){return slT(b,Ik).t}));
  B.forEach(function(b,i){var c=SLC[i%3],P=[],L1=[],I;for(j=0;j<=70;j++)L1.push(1.051*b.Ir*Math.pow(Imax/(1.051*b.Ir),j/70));[b.Isd,b.Ii].forEach(function(x){if(x){L1.push(x*0.9999);L1.push(x)}});
   L1.sort(function(p,q2){return p-q2}).forEach(function(I2){if(I2<=Imax)P.push([X(I2),Y(slT(b,I2).t)])});P=P.slice(0,Math.max(2,Math.round(P.length*rv)));h+=pl(P,c,2.6);
@@ -10490,11 +10490,11 @@ var GN={t:["Как мерить изоляцию мегомметром","How to
   ["U","V","W"].forEach(function(p,j){var y=40+j*14,c=hot?"r":"l";h+=ln(88,y,196,y,c,2)+tx(120,y-3,p,"m","middle",11)});
   h+=ci(236,54,34,"bg",null,"l",2)+tx(236,59,"M 3~","i","middle",13)+ln(196,40,206,40,"l",2)+ln(196,54,202,54,"l",2)+ln(196,68,206,68,"l",2)+rc(196,32,10,42,"bg",null,"l");
   if(i==2){var j=Math.min(2,Math.floor(k*3));h+=rc(150,92,50,18,"a",0.15,"a")+tx(175,105,"0 "+L("В","V","В"),"i","middle",12)+ln(175,92,120,40+j*14,"a",1.5,"3 3")}
-  if(i==3)h+=op(1-k*0.8,box(120,96,58,22,L("плата","PCB","плата"),"y"))+op(k,tx(150,112,"✂ "+L("отсоединено","disconnected","від’єднано"),"y","middle",11));
+  if(i==3)h+=op(1-k,box(120,96,58,22,L("плата","PCB","плата"),"y"))+op(k,tx(150,112,"✂ "+L("отсоединено","disconnected","від’єднано"),"y","middle",11));
   /* мегомметр */
   var mv=i<4?null:i==4?(k<0.5?"0":"∞"):i==5?f(lp(0,85,k),0)+" "+Mn:i==6?f(lp(0,140,k),0)+" "+Mn:i==7?f(lp(85,212,k),0)+" "+Mn:i==8?f(lp(500,0,k),0)+" "+L("В","V","В"):"85 "+Mn;
-  if(i>=4){h+=box(14,124,110,58,"",i>=4&&i<=8?"a":"l")+tx(69,140,L("Мегомметр 500 В","Megger 500 V","Мегомметр 500 В"),"m","middle",11)+tx(69,166,mv,"i","middle",15);
-   if(i==5||i==7)h+=tx(69,178,(i==5?f(k*60,0)+" "+L("с","s","с"):f(lp(1,10,k),0)+" "+L("мин","min","хв")),"m","middle",11)}
+  if(i>=4){h+=box(14,124,110,58,"",i>=4&&i<=8?"a":"l")+tx(69,140,L("Мегомметр 500 В","Megger 500 V","Мегомметр 500 В"),"m","middle",11)+tx(69,162,mv,"i","middle",15);
+   if(i==5||i==7)h+=tx(69,179,(i==5?f(k*60,0)+" "+L("с","s","с"):f(lp(1,10,k),0)+" "+L("мин","min","хв")),"m","middle",11)}
   if(i==5)h+=ln(124,140,200,40,"a",1.5)+ln(124,170,236,92,"i",1.5,"4 3")+tx(206,112,"L → U  E → ⏚","m","start",11);
   if(i==6){var pr=[["U–V",40,54],["V–W",54,68],["W–U",40,68]][Math.min(2,Math.floor(k*3))];h+=ln(206,pr[1],206,pr[2],"a",4)+tx(214,124,pr[0],"a","start",12)}
   if(i==7)h+=op(k>0.8?1:0,tx(210,124,"PI = 212/85 ≈ 2,5 ✓","g","middle",12));
@@ -13555,10 +13555,10 @@ function sc(ly,x,hl,t){x=x||{};var T=t===Infinity?1900:t,h='',P=ly.p;if(hl&&type
  return h}
 /* приборы под схемой: [подпись, значение, доля шкалы 0…1, цвет g/y/r] */
 function gauges(G,T,y0){if(!G||!G.length)return'';var h='',n=G.length,e=T===Infinity?1:Math.min(1,T/1300);e=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;
- G.forEach(function(g,i){var cx=300*(i+.5)/n,cy=y0+30,r=21,a=Math.PI*(1-g[2]*e);
+ G.forEach(function(g,i){var cx=300*(i+.5)/n,cy=y0+28,r=21,a=Math.PI*(1-g[2]*e);
   h+='<path d="M'+f1(cx-r)+' '+f1(cy)+' A'+r+' '+r+' 0 0 1 '+f1(cx+r)+' '+f1(cy)+'" style="fill:none;stroke:'+cl("l")+';stroke-width:5"/>';
   h+='<path d="M'+f1(cx-r)+' '+f1(cy)+' A'+r+' '+r+' 0 0 1 '+f1(cx+r*Math.cos(Math.PI*(1-g[2]*e)))+' '+f1(cy-r*Math.sin(Math.PI*(1-g[2]*e)))+'" style="fill:none;stroke:'+cl(g[3]||"g")+';stroke-width:5"/>';
-  h+=ln(cx,cy,cx+(r-4)*Math.cos(a),cy-(r-4)*Math.sin(a),"i",2)+ci(cx,cy,2.5,"i")+tx(cx,cy+13,q(g[0]),"m","middle",10.5)+tx(cx,cy+26,q(g[1]),g[3]=="g"?"i":g[3],"middle",12,1)});
+  h+=ln(cx,cy,cx+(r-4)*Math.cos(a),cy-(r-4)*Math.sin(a),"i",2)+ci(cx,cy,2.5,"i")+tx(cx,cy+13,q(g[0]),"m","middle",10.5)+tx(cx,cy+27,q(g[1]),g[3]=="g"?"i":g[3],"middle",12,1)});
  return h}
 var FG=[];
 function figH(fn,vb,cap,lab){FG.push(fn);return'<figure class="e2f" data-e2f="'+(FG.length-1)+'"><svg viewBox="'+vb+'" role="img" aria-label="'+q(lab||cap||"")+'"><g></g></svg>'+(cap?'<figcaption>'+cap+'</figcaption>':'')+'</figure>'}
@@ -15485,8 +15485,8 @@ function figTr(){var c=[160,92],draw=function(d){var A=-d,R=function(p){return r
   return rc(0,104,320,60,"var(--tkB)",0.12)+ln(0,104,320,104,"var(--tkB)",1.5)+pg(hull,"bg",1,"i",2)+pg(lq,"var(--tkB)",0.55)+pg(tk,"bg",0,"i",1.6)+ln(pt[0],pt[1],pb[0],pb[1],"m",5)
    +ln(pb[0],pb[1],pm[0],pm[1],"a",3.5)+ln(cb[0],cb[1],cm[0],cm[1],"g",2.5,"4 3")+tx(pt[0],pt[1]-6,L("труба","pipe","труба"),"a","middle",11.5)
    +tx(cb[0]+8,cm[1]-6,L("в центре","at centre","у центрі"),"g","start",11)+tx(pm[0]-8,(pm[1]+pb[1])/2,L("замер","reading","замір"),"a","end",11.5)
-   +tx(14,182,L("корма","stern","корма"),"m","start",11,"m")+tx(306,182,L("нос","bow","ніс"),"m","end",11,"m")
-   +tx(160,182,d>0.3?L("дифферент на корму: по трубе больше","trim by the stern: the pipe reads more","диферент на корму: по трубі більше"):L("ровный киль: замер = уровню","even keel: reading = level","рівний кіль: замір = рівню"),"i","middle",12)};
+   +tx(14,176,L("корма","stern","корма"),"m","start",11,"m")+tx(306,176,L("нос","bow","ніс"),"m","end",11,"m")
+   +tx(160,189,d>0.3?L("дифферент на корму: по трубе больше","trim by the stern: the pipe reads more","диферент на корму: по трубі більше"):L("ровный киль: замер = уровню","even keel: reading = level","рівний кіль: замір = рівню"),"i","middle",12)};
  return{h:fig(L("Замер по трубе при дифференте","Pipe reading with trim","Замір по трубі при диференті"),"0 0 320 192",'<g data-tkg="1">'+draw(0)+'</g>',L("Корпус наклоняется, а жидкость остаётся горизонтальной. Труба в корме танка показывает больше, чем уровень в центре, — поэтому поправка с минусом. Наклон увеличен.","The hull tilts but the liquid stays level. A pipe at the aft end reads more than the level at the centre — so the correction is negative. Tilt exaggerated.","Корпус нахиляється, а рідина лишається горизонтальною. Труба в кормі танка показує більше, ніж рівень у центрі, — тому поправка з мінусом. Нахил збільшено.")),
   an:function(fg){var g=fg.querySelector("[data-tkg]");live(fg,function(tm){var d=tm===Infinity?6:6*(0.5-0.5*Math.cos(tm/4200*2*Math.PI));g.innerHTML=draw(d);return tm!==Infinity})}}}
 function figSU(){var h=rc(60,36,190,104,"bg",0,"i")+rc(61,86,188,53,"var(--tkB)",0.35)+ln(60,86,250,86,"var(--tkB)",2)+ln(150,16,150,139,"m",5)+ln(140,16,160,16,"i",2)
@@ -16977,7 +16977,7 @@ function scDv(i,k,t){var e=ease(k),bx=i<2?212:i==2?lerp(212,166,e):i<8?166:i==8?
  if(i==3)for(j=0;j<4;j++){var mk=seg(k,j*0.2,j*0.2+0.35);s+=man(lerp(230+j*12,bx-10+j*7,mk),lerp(56,by,mk),"x",1-mk*0.6)}
  if(i==4)s+=tx(bx,by-28,"✔ "+L("ремни, люки","belts, hatches","паски, люки"),"g","middle",11);
  if(i==5)s+=tx(110,80,"↓ "+L("ровно, без рывков","smooth, no jerks","рівно, без ривків"),"i","middle",11.5);
- if(i==6){var lk=seg(k,0.2,0.5);s+=rc(20,48,88,26,"bg",1,lk>0.99?"g":"r")+tx(64,60,L("гидростат","hydrostat","гідростат"),"m","middle",10.5)+tx(64,71,lk>0.99?L("на плаву ✔","afloat ✔","на плаву ✔"):L("ждём…","wait…","чекаємо…"),lk>0.99?"g":"r","middle",11)}
+ if(i==6){var lk=seg(k,0.2,0.5);s+=rc(20,48,88,28,"bg",1,lk>0.99?"g":"r")+tx(64,59,L("гидростат","hydrostat","гідростат"),"m","middle",10.5)+tx(64,72,lk>0.99?L("на плаву ✔","afloat ✔","на плаву ✔"):L("ждём…","wait…","чекаємо…"),lk>0.99?"g":"r","middle",11)}
  if(i>=4&&i<=9)s+=puffs(bx+24,by-2,t);
  if(i>=5&&i<=7){var pf=i==7?1-e:1;s+='<g style="opacity:'+pf.toFixed(2)+'">'+ln(bx-24,by-2,192,120,"m",1.3,"4 3")+'</g>'}
  if(i==9){s+=raft(26,124,0.8)+ln(36,126,bx-26,126,"m",1.2,"3 2")+ln(bx+4,by-20,bx+4,by-34,"i",1.5)+ci(bx+4,by-36,3,"r");var p=((t||0)/900)%1;s+=ph("M"+(bx+4-10*p)+" "+(by-36-10*p)+" A"+(14*p)+" "+(14*p)+" 0 0 1 "+(bx+4+10*p)+" "+(by-36-10*p),null,null,"r",1.2)}
