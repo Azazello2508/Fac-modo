@@ -851,6 +851,54 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    r.shape=(()=>{const o=st.otr;st.otr=[];fmHeal(st);const ok=!('otr' in st);st.otr=o;return ok})();
    if(window.fmClose)try{fmClose()}catch(e){}if(sv==='null')delete st.otr;else st.otr=JSON.parse(sv);save();return r});
   ok(Object.values(otr).every(v=>v===true),'Тренажёры вахтенного помощника: УКВ (SMCP) и судовой журнал — данные, «читать»/«ответь», «Найди ошибку», лучший счёт, «Моя должность» ('+JSON.stringify(otr)+')');
+  /* 🎯 Тренажёр радиолокационной прокладки (rpp-js, OTX.rpp, RPPTEST). Ручной счёт:
+     A: свой 000° 12 уз; цель 045° 8.0 → 045° 7.0 за 6 мин: Vотн = 1 миля / 0.1 ч = 10 уз к центру = (−7.071, −7.071); Vц = (−7.071, 4.929) → 304.9°, 8.62 уз; CPA 0, TCPA 7/10·60 = 42 мин;
+      цель справа (П 045°), курсы не встречные (ΔК 55°) — пр. 15, уступаю я. Вправо 30° сразу: V′ = (6, 10.392), Vотн′ = (−13.071, −5.463), |Vотн′| = 14.167, P2 = (4.950, 4.950):
+      CPA′ = 4.950·(13.071 − 5.463)/14.167 = 2.658 ≥ 2; ход вдвое: Vотн′ = (−7.071, −1.071), |…| = 7.152, CPA′ = 4.950·6/7.152 = 4.153. В тумане — пр. 19, действуют оба.
+     B: свой 090° 15 уз; цель 090° 10.0 → 090° 7.0: Vотн = 30 уз на W, Vц = (−15, 0) → 270°, 15 уз; CPA 0, TCPA 7/30·60 = 14 мин; встречные — пр. 14, оба.
+     C: свой 000° 14 уз; цель 000° 6.0 → 000° 5.2: Vотн = (0, −8), Vц = (0, 6) → 000°, 6 уз; TCPA 5.2/8·60 = 39 мин; с цели я за кормой (180°) — я обгоняю, пр. 13, уступаю я.
+     E: свой 000° 10 уз; цель 090° 3.0 → 180° 3.0: Vотн = (−30, −30), из P2 = (0, −3) цель уже уходит (t < 0) → CPA = 3, риска нет, «никто»; Vц = (−30, −20) → 236.3°, 36.06 уз.
+     Допуски: CPA ±0.2 мили или ±15 %, TCPA ±2 мин, курс ±5°, скорость ±1 уз. */
+  const rpp=await p.evaluate(async()=>{const T=RPPTEST,w=t=>new Promise(r=>setTimeout(r,t)),near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),r={},so=JSON.stringify(st.otr||null),pv=st.lang;
+   const A=T.solve(T.ex);r.A=near(A.cpa,0,1e-6)&&near(A.tcpa,42)&&near(A.crs,304.88)&&near(A.spd,8.62)&&A.rule===15&&A.who==='own'&&near(T.man(T.ex,'r30'),2.658,0.001)&&near(T.man(T.ex,'sl'),4.153,0.001);
+   const AF=T.solve(Object.assign({},T.ex,{fog:1}));r.fog=AF.rule===19&&AF.who==='both';
+   const B=T.solve({c:90,v:15,b1:90,d1:10,b2:90,d2:7,dt:6,t1:0});r.B=near(B.crs,270)&&near(B.spd,15)&&near(B.tcpa,14)&&B.rule===14&&B.who==='both';
+   const C=T.solve({c:0,v:14,b1:0,d1:6,b2:0,d2:5.2,dt:6,t1:0});r.C=near(C.crs,0)&&near(C.spd,6)&&near(C.tcpa,39)&&C.rule===13&&C.who==='own';
+   const E=T.solve({c:0,v:10,b1:90,d1:3,b2:180,d2:3,dt:6,t1:0});r.E=near(E.cpa,3)&&!E.risk&&E.who==='none'&&near(E.crs,236.31)&&near(E.spd,36.06);
+   const ck=a=>T.check(T.ex,a).ok;r.tol=ck({cpa:'0,2',tcpa:44})&&!ck({cpa:0.25,tcpa:42})&&!ck({cpa:0,tcpa:44.5})&&ck({crs:309.8,spd:9.6})&&!ck({crs:310,spd:8.6})&&!ck({crs:305,spd:9.7})&&ck({rule:15,who:'own'})&&!ck({rule:14,who:'own'})&&ck({man:'r30'})&&!ck({man:'x'})&&!ck({});
+   r.det=JSON.stringify(T.gen(4242,2))===JSON.stringify(T.gen(4242,2))&&JSON.stringify(T.gen(1,3))!==JSON.stringify(T.gen(2,3));
+   let n=0,lo=0,bad=0,fb=0,l1=true,l3=true,pl=true,op=true;
+   for(let i=0;i<200;i++){const lv=1+i%3,t=T.gen(i*7919+13,lv),S=T.solve(t);n++;
+    if(![S.cpa,S.tcpa,S.crs,S.spd,t.b1,t.d1,t.b2,t.d2].every(Number.isFinite)||T.bad(t,S)||S.rs<3||S.spd<3||S.tcpa<4||S.tcpa>60||t.d2<2||t.d1>11.5)bad++;
+    if(t.c===0&&t.b1===45&&t.d1===8)fb++;if(S.cpa<2)lo++;if(lv===1&&(t.fog||[14,15].indexOf(S.rule)<0))l1=false;
+    if(lv===3){const M=T.MV.map(m=>T.man(t,m));if(!S.risk||['own','both'].indexOf(S.who)<0||!M.some(x=>x>=2)||!M.some(x=>x<2))l3=false}
+    if(window.PL2TEST){const P1=[t.d1*Math.sin(t.b1*Math.PI/180),t.d1*Math.cos(t.b1*Math.PI/180)],P2=[t.d2*Math.sin(t.b2*Math.PI/180),t.d2*Math.cos(t.b2*Math.PI/180)],e=PL2TEST.cpa(P2,[(P2[0]-P1[0])*10,(P2[1]-P1[1])*10]);if(!near(e.cpa,S.cpa,1e-9)||!near(e.t*60,S.tcpa,1e-9))pl=false}
+    if(lv===1)['cpa','cv'].forEach(k=>{const o=T.opts(t,k);if(o.o.length!==4||o.i<0||o.o.filter(x=>T.check(t,x).ok).length!==1||!T.check(t,o.o[o.i]).ok)op=false})}
+   r.gen=bad===0&&fb===0&&lo>=n/2&&l1&&l3;r.pl2=pl&&!!window.PL2TEST;r.opts=op;r.lo=lo;
+   r.otx=!!window.OTX&&OTX.rpp&&OTX.rpp.k==='rpp'&&OTX.rpp.n.length===3&&OTX.rpp.s.length===3&&typeof OTX.rpp.r==='function';
+   delete st.otr;T.gs.s=0;T.gs.n=0;const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:390px;height:844px;overflow:auto;z-index:99999;background:var(--bg)';document.body.appendChild(d);OTX.rpp.r(d);
+   const q=s=>d.querySelector(s);r.ui=!!q('.rpp svg')&&d.querySelectorAll('[data-rpl]').length===3&&!!q('[data-rpm]')&&/Учебная задача/.test(d.textContent)&&!!q('[translate="no"]');
+   q('[data-rpl="1"]').click();let c=T.cur();const bt=d.querySelectorAll('[data-rpa]');r.l1=c.lv===1&&c.n===3&&bt.length===4;
+   bt[c.op.i].click();c=T.cur();d.querySelectorAll('[data-rpa]')[(c.op.i+1)%4].click();c=T.cur();
+   q('[data-rpr="'+c.S.rule+'"]').click();q('[data-rpw="'+c.S.who+'"]').click();q('[data-rpc]').click();
+   r.l1b=d.querySelectorAll('.rpr').length===3&&d.querySelectorAll('.rpr.rpok').length===2&&T.gs.s===2&&T.gs.n===3&&!!st.otr&&st.otr.b.rpp.s===2&&st.otr.b.rpp.n===3&&!!q('.mtst');
+   q('[data-rpl="3"]').click();c=T.cur();const S=c.S;r.l3=c.lv===3&&c.n===4&&!!q('#rp_cpa')&&st.otr.rpv.l===3;
+   q('#rp_cpa').value=S.cpa.toFixed(2).replace('.',',');q('#rp_tcpa').value=String(Math.round(S.tcpa));q('[data-rpc]').click();
+   q('#rp_crs').value=String(Math.round(S.crs));q('#rp_spd').value=S.spd.toFixed(1);q('[data-rpc]').click();
+   q('[data-rpr="'+S.rule+'"]').click();q('[data-rpw="'+S.who+'"]').click();q('[data-rpc]').click();
+   const mv=T.MV.find(m=>T.man(c.T,m)>=2);q('[data-rpv="'+mv+'"]').click();
+   r.l3b=d.querySelectorAll('.rpr.rpok').length===4&&T.gs.s===6&&T.gs.n===7&&st.otr.b.rpp.s===6&&st.otr.b.rpp.n===7&&d.querySelectorAll('.rpx table tr').length===5;
+   const fg=q('.mtst');fg.scrollIntoView();const cap=()=>q('.mtsc').textContent,c0=cap();q('[data-mts=n]').click();const c1=cap();q('[data-mts=n]').click();q('[data-mts=n]').click();const c3=cap();await w(700);const g0=q('.mtst g').innerHTML;await w(500);
+   r.lesson=/1 \/ 7/.test(c0)&&/2 \/ 7/.test(c1)&&/4 \/ 7/.test(c3)&&/W/.test(c3)&&!/NaN/.test(g0);
+   d.scrollTop=0;await w(200);const sw=q('[data-rpsw]'),a0=sw.getAttribute('transform');await w(400);r.sweep=a0!==sw.getAttribute('transform');
+   r.big=[...d.querySelectorAll('button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=40);r.hs=d.scrollWidth<=d.clientWidth+1;
+   q('[data-rpm]').click();r.hu=st.otr.rpv.m==='h'&&/Курс вверх/.test(d.textContent);q('[data-rpm]').click();
+   st.lang='en';q('[data-rpn]').click();r.en=!/[А-яЁё]/.test(d.textContent);st.lang='uk';q('[data-rpn]').click();r.uk=!/[ыэъЫЭЪ]/.test(d.textContent)&&/Нова задача/.test(d.textContent);st.lang=pv;
+   r.nan=!/NaN|undefined/.test(d.innerHTML);
+   const fp=window.fmPro;let wl='';window.fmPro={on:()=>true,has:()=>false,wall:k=>{wl=k}};const d2=document.createElement('div');document.body.appendChild(d2);OTX.rpp.r(d2);
+   const lk=d2.querySelector('[data-rppl]');if(lk)lk.click();r.lock=!!lk&&wl==='rpp'&&!d2.querySelector('svg');window.fmPro=fp;d2.remove();d.remove();
+   st.otr=JSON.parse(so);if(!st.otr)delete st.otr;save();return r});
+  ok(Object.entries(rpp).every(([k,v])=>k==='lo'||v===true),'Тренажёр радиолокационной прокладки — CPA/TCPA, курс и скорость цели, правило МППСС, манёвр, разбор W-O-A по шагам, 200 задач без вырожденных, лучший счёт, 🔒 ('+JSON.stringify(rpp)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;

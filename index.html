@@ -11587,6 +11587,265 @@ window.OTRTEST={keys:keys,D:D,ERR:ERR,SMP:SMP,MK:MK,QS:QS,v:function(){return V}
 R();setTimeout(R,0);
 })();
 </script>
+<style id="rpp-css">/* 🎯 Тренажёр радиолокационной прокладки (rpp-js, OTX.rpp): всё под .rpp — раздел-хозяин (#otr) кладёт его в свой контейнер */
+.rpp{font-size:15px;line-height:1.45;--mtr:#e5484d;--mty:#f5a524;--mtb:#3b82f6}
+.rpp .rph{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}.rpp .rph b{font-size:13px;color:var(--mute);font-weight:600}
+.rpp button{min-height:40px;min-width:40px;padding:4px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card,var(--bg));color:var(--ink);font:inherit;font-size:14px;line-height:1.25;cursor:pointer}
+.rpp button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}.rpp button.rpb{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.rpp .rpsc{width:100%;font-size:13px;color:var(--mute)}
+.rpp .rptk{padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin:6px 0;font-size:14px}.rpp .rptk p{margin:3px 0}
+.rpp figure{margin:6px auto;max-width:420px}.rpp svg{width:100%;height:auto;display:block}.rpp figcaption{font-size:12.5px;color:var(--mute);text-align:center}
+.rpp .rpq{padding:8px 10px;border-radius:10px;border:1px solid var(--acc);margin:8px 0}.rpp .rpq>p{margin:0 0 6px}
+.rpp .rpf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.rpp .rpf label{flex:1 1 130px;display:flex;flex-direction:column;gap:3px;font-size:13px}
+.rpp input{min-height:40px;font:inherit;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);box-sizing:border-box;width:100%}
+.rpp .rpo{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.rpp .rpo button{text-align:left}
+.rpp .rpr{margin:6px 0;padding:7px 10px;border-radius:8px;border-left:4px solid var(--mtr);background:var(--card,var(--bg));font-size:14px}.rpp .rpr.rpok{border-left-color:var(--ok)}
+.rpp .rpx{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line);font-size:14px}.rpp .rpx p{margin:4px 0}
+.rpp table{border-collapse:collapse;font-size:13.5px;margin:4px 0}.rpp td{padding:3px 8px;border-bottom:1px solid var(--line)}
+.rpp .rpnt{font-size:12.5px;color:var(--mute);margin:10px 0 0}.rpp .rplk{text-align:center;padding:14px 8px}
+</style>
+<script id="rpp-js">/* 🎯 Радиолокационная прокладка (ключ rpp) — тренажёр для начинающего 3-го помощника: не калькулятор, а задача с проверкой ответа.
+ Встаёт в раздел «🎓 Тренажёры вахтенного помощника» (#otr) по контракту: window.OTX.rpp = {n:[ru,en,uk], s:[ru,en,uk], r(div), k:"rpp"} — раздел зовёт r(контейнер).
+ Лучший счёт — st.otr.b.rpp = {s, n} (верных шагов / всех шагов за сессию, как st.srt.b); уровень и вид экрана — st.otr.rpv {l, m}.
+ Задача (gen(seed, уровень), детерминированно по seed): своё судно курс c / ход v; цель — два замера П/D через dt = 6 мин (t1, t2); безопасная CPA cl = 2 мили.
+  Уровень 1 — встречные и пересекающиеся курсы; 2 — ещё обгон и туман (пр. 19); 3 — то же, но ты обязан действовать: выбрать манёвр (вправо 30/45/60/90° или ход вдвое) с новой CPA ≥ cl.
+  Генератор строит ситуацию от задуманной CPA (≈ 60 % задач — CPA < 2 миль), округляет замеры (1°, 0,1 мили) и отбрасывает вырожденные (|Vотн| < 3 уз, цель < 3 уз, TCPA вне 4–60 мин,
+  D1 > 11,5 или D2 < 2 мили) и спорные (на границе 112,5° обгона, почти встречные, CPA в ±0,25 мили от безопасной, при манёвре — CPA′ в ±0,1 мили от безопасной). Правильный ответ — solve() по округлённым замерам.
+ Математика — как в pl2-js (манёвр расхождения avd, cpaF): P = D·(sin П, cos П) (E, N), Vотн = (P2 − P1)·60/dt, Vц = Vотн + Vс; t = −(P2·Vотн)/|Vотн|², CPA = |P2 + Vотн·t|, TCPA = t·60 мин от t2.
+  Правило: |пеленг на тебя с цели − её курс| > 112,5° — ты обгоняешь (пр. 13, уступаешь ты); цель > 22,5° позади твоего траверза — обгоняет она (пр. 13, уступает она);
+  курсы почти встречные (|ΔК − 180| ≤ 10°) и цель в ±20° от носа — пр. 14 (оба вправо); иначе пр. 15 (цель справа — уступаешь ты, слева — она); туман — пр. 19 (действуют оба). CPA ≥ 2 миль или цель расходится — «никто».
+  Манёвр — сразу в t2: Vотн′ = Vц − V′, CPA′ из P2. Допуски: CPA ±0,2 мили или ±15 %, TCPA ±2 мин, курс ±5°, скорость ±1 уз.
+ Разбор — урок K.step (mtl-js): O и A → ЛОД → CPA и TCPA → W (своё перемещение назад от O, вид приближается) → WA (истинное движение цели) → правило → (ур. 3) манёвр.
+ Экран радара: относительное движение, «север вверх» / «курс вверх», кольца, развёртка крутится только пока видна (K.live), prefers-reduced-motion — неподвижная.
+ Проверка: window.RPPTEST (gen, solve, check, man, opts, ex, cur), тест «Тренажёр радиолокационной прокладки» в tests/e2e.js (ручной счёт в комментарии). */
+(function(){var Rd=Math.PI/180,CL=2,DT=6,MV=["r30","r45","r60","r90","sl"],RING={3:0.5,6:1,12:2};
+var L=function(r,e,u){return window.fmL?fmL(r,e,u):r};
+function nz(a){a%=360;return a<0?a+360:a}
+function sg(a){a=nz(a);return a>180?a-360:a}
+function vec(a,s){return[s*Math.sin(a*Rd),s*Math.cos(a*Rd)]}
+function len(v){return Math.hypot(v[0],v[1])}
+function dir(v){return nz(Math.atan2(v[0],v[1])/Rd)}
+function cpaF(P,V){var s=V[0]*V[0]+V[1]*V[1];if(s<1e-12)return{cpa:len(P),t:-1};var t=-(P[0]*V[0]+P[1]*V[1])/s;return t<0?{cpa:len(P),t:t}:{cpa:len([P[0]+V[0]*t,P[1]+V[1]*t]),t:t}}
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function r1(x){return Math.round(x*10)/10}
+function f1(x){var r=r1(x);return(r===0?0:r).toFixed(1)}
+function p3(a){return("00"+(Math.round(nz(a))%360)).slice(-3)}
+function hm(m){m=((Math.round(m)%1440)+1440)%1440;return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function num(x){x=String(x==null?"":x).replace(",",".").replace(/\s+/g,"").replace(/^[−–]/,"-");return x===""?NaN:+x}
+/* ---------- решение задачи по замерам ---------- */
+function solve(T){var P1=vec(T.b1,T.d1),P2=vec(T.b2,T.d2),k=60/(T.dt||DT),Vr=[(P2[0]-P1[0])*k,(P2[1]-P1[1])*k],Vo=vec(T.c,T.v),Vt=[Vr[0]+Vo[0],Vr[1]+Vo[1]],e=cpaF(P2,Vr),
+ cl=T.cl||CL,crs=dir(Vt),spd=len(Vt),risk=e.t>0&&e.cpa<cl,rbs=sg(T.b2-T.c),rbo=sg(T.b2+180-crs),cd=Math.abs(sg(crs-T.c)),kind,rule,who;
+ if(Math.abs(rbo)>112.5)kind="oo";else if(Math.abs(rbs)>112.5)kind="to";else if(Math.abs(cd-180)<=10&&Math.abs(rbs)<=20)kind="ho";else kind=rbs>0?"cs":"cp";
+ rule=T.fog?19:kind=="oo"||kind=="to"?13:kind=="ho"?14:15;
+ who=!risk?"none":T.fog?"both":kind=="oo"||kind=="cs"?"own":kind=="ho"?"both":"tgt";
+ return{P1:P1,P2:P2,Vr:Vr,Vo:Vo,Vt:Vt,t:e.t,cpa:e.cpa,tcpa:e.t*60,crs:crs,spd:spd,rc:dir(Vr),rs:len(Vr),risk:risk,rbs:rbs,rbo:rbo,cd:cd,kind:kind,rule:rule,who:who,cl:cl}}
+function manE(T,m,S){S=S||solve(T);var c=T.c,v=T.v;if(m=="sl")v=v/2;else c=T.c+(+String(m).slice(1)||0);var Vn=vec(c,v),Vr=[S.Vt[0]-Vn[0],S.Vt[1]-Vn[1]],e=cpaF(S.P2,Vr);e.Vr=Vr;e.Vn=Vn;e.c=nz(c);e.v=v;return e}
+function man(T,m){return manE(T,m).cpa}
+function check(T,a){var S=solve(T),r={},b=true,k;a=a||{};
+ if(a.cpa!=null)r.cpa=Math.abs(num(a.cpa)-S.cpa)<=Math.max(0.2,0.15*S.cpa)+1e-9;
+ if(a.tcpa!=null)r.tcpa=Math.abs(num(a.tcpa)-S.tcpa)<=2+1e-9;
+ if(a.crs!=null)r.crs=Math.abs(sg(num(a.crs)-S.crs))<=5+1e-9;
+ if(a.spd!=null)r.spd=Math.abs(num(a.spd)-S.spd)<=1+1e-9;
+ if(a.rule!=null)r.rule=+a.rule===S.rule;
+ if(a.who!=null)r.who=a.who===S.who;
+ if(a.man!=null)r.man=MV.indexOf(a.man)>=0&&man(T,a.man)>=S.cl-1e-9;
+ var n=0;for(k in r){n++;if(!r[k])b=false}r.ok=b&&n>0;return r}
+/* спорные и вырожденные задачи генератор не выдаёт */
+function bad(T,S){var a=Math.abs,c=S.cd-180;
+ if(![S.cpa,S.tcpa,S.crs,S.spd,S.rs].every(isFinite))return 1;
+ if(S.rs<3||S.spd<3||S.tcpa<4||S.tcpa>60||T.d1>11.5||T.d2<2)return 1;
+ if(a(a(S.rbo)-112.5)<6||a(a(S.rbs)-112.5)<6)return 1;
+ if(a(c)>10&&a(c)<=22&&a(S.rbs)<=32)return 1;if(a(c)<=10&&a(S.rbs)>20&&a(S.rbs)<=32)return 1;
+ if((S.kind=="cs"||S.kind=="cp")&&a(S.rbs)<4)return 1;
+ if(a(S.cpa-S.cl)<0.25)return 1;return 0}
+/* пример с ручным счётом — запасной, если генератор не нашёл задачу */
+var EXA={seed:0,lv:3,c:0,v:12,b1:45,d1:8,b2:45,d2:7,dt:6,t1:600,cl:2,fog:0,ty:"cr"};
+function gen(seed,lv){lv=lv==3?3:lv==2?2:1;seed=(+seed||0)>>>0;var R=rng(seed),U=function(a,b){return a+(b-a)*R()},I=function(a,b){return Math.floor(U(a,b+1-1e-9))};
+ for(var at=0;at<600;at++){var c=I(0,71)*5,v=I(10,18),tys=lv==1?["ho","cr","cr"]:["ho","cr","cr","ov"],ty=tys[I(0,tys.length-1)],tc,ts,fog=0;
+  if(ty=="ho"){tc=c+180+U(-6,6);ts=I(8,18)}else if(ty=="cr"){tc=c+(R()<.5?-1:1)*U(45,150);ts=I(6,18)}else{tc=c+U(-12,12);ts=Math.max(3,v-I(4,8))}
+  if(lv>=2&&ty!="ov"&&R()<.3)fog=1;
+  var Vt=vec(tc,ts),Vo=vec(c,v),Vr=[Vt[0]-Vo[0],Vt[1]-Vo[1]],vr=len(Vr);if(vr<4)continue;
+  var cp=R()<(lv==3?.8:.62)?U(0.2,1.6):U(2.4,4.2),sd=R()<.5?1:-1,s=U(4.5,9),Tm=s/vr*60;if(Tm>45){Tm=45;s=vr*0.75}if(Tm<8){Tm=8;s=vr*8/60}
+  var u=[Vr[0]/vr,Vr[1]/vr],C=[u[1]*sd*cp,-u[0]*sd*cp],P2=[C[0]-u[0]*s,C[1]-u[1]*s],P1=[P2[0]-Vr[0]*DT/60,P2[1]-Vr[1]*DT/60];
+  var T={seed:seed,lv:lv,c:c,v:v,b1:Math.round(dir(P1))%360,d1:r1(len(P1)),b2:Math.round(dir(P2))%360,d2:r1(len(P2)),dt:DT,t1:I(0,1439),cl:CL,fog:fog,ty:ty},S=solve(T);
+  if(bad(T,S))continue;if(lv==1&&S.rule!=14&&S.rule!=15)continue;
+  if(lv==3){if(!S.risk||(S.who!="own"&&S.who!="both"))continue;var M=MV.map(function(m){return manE(T,m,S).cpa});if(!M.some(function(x){return x>=S.cl})||!M.some(function(x){return x<S.cl})||M.some(function(x){return Math.abs(x-S.cl)<0.1}))continue}
+  return T}
+ var E=JSON.parse(JSON.stringify(EXA));E.seed=seed;E.lv=lv;return E}
+/* варианты ответа для уровня 1 (4 штуки, один верный) */
+function opts(T,kd){var S=solve(T),R=rng(((T.seed||0)^0x5bd1e995)+(kd=="cv"?17:3)),o=[],same,right,C;
+ if(kd=="cpa"){right={cpa:r1(S.cpa),tcpa:Math.round(S.tcpa)};same=function(a,b){return Math.abs(a.cpa-b.cpa)<0.3&&Math.abs(a.tcpa-b.tcpa)<3};
+  C=[[1.2,0],[2.3,9],[-1.1,12],[0.8,-8],[3,5],[0,10],[1.6,-6],[0,-9],[4,14]].map(function(d){return{cpa:r1(Math.max(0,S.cpa+d[0])),tcpa:Math.max(2,Math.round(S.tcpa+d[1]))}})}
+ else{right={crs:Math.round(S.crs)%360,spd:r1(S.spd)};same=function(a,b){return Math.abs(sg(a.crs-b.crs))<8&&Math.abs(a.spd-b.spd)<1.5};
+  C=[{crs:S.rc,spd:S.rs},{crs:S.crs+180,spd:S.spd},{crs:S.crs+35,spd:S.spd+3},{crs:S.crs-40,spd:S.spd},{crs:S.crs,spd:S.spd+4},{crs:T.c,spd:T.v},{crs:S.crs+90,spd:Math.max(2,S.spd-3)},{crs:S.crs-120,spd:S.spd+6}]
+   .map(function(a){return{crs:Math.round(nz(a.crs))%360,spd:r1(a.spd)}})}
+ o.push(right);C.forEach(function(a){if(o.length<4&&!check(T,a).ok&&o.every(function(b){return!same(a,b)}))o.push(a)});
+ for(var i=o.length-1;i>0;i--){var j=Math.floor(R()*(i+1)),x=o[i];o[i]=o[j];o[j]=x}
+ return{o:o,i:o.indexOf(right)}}
+/* ---------- тексты ---------- */
+function MI(){return L("мили","nm","милі")}function KN(){return L("уз","kn","вуз")}function MN(){return L("мин","min","хв")}
+var RU={13:function(){return L("Пр. 13 — обгон","Rule 13 — overtaking","Пр. 13 — обгін")},14:function(){return L("Пр. 14 — встречные курсы","Rule 14 — head-on","Пр. 14 — зустрічні курси")},
+ 15:function(){return L("Пр. 15 — пересечение курсов","Rule 15 — crossing","Пр. 15 — перетин курсів")},19:function(){return L("Пр. 19 — ограниченная видимость","Rule 19 — restricted visibility","Пр. 19 — обмежена видимість")}};
+var WH={own:function(){return L("Уступаю я","I give way","Поступаюся я")},tgt:function(){return L("Уступает цель","The target gives way","Поступається ціль")},
+ both:function(){return L("Действуют оба","Both act","Діють обидва")},none:function(){return L("Никто — риска нет","Nobody — no risk","Ніхто — ризику немає")}};
+function mvN(m){return m=="sl"?L("Снизить ход вдвое","Halve the speed","Зменшити хід удвічі"):L("Вправо ","Starboard ","Праворуч ")+m.slice(1)+"°"}
+function why(T,S){var k=S.kind,t;
+ if(T.fog)t=L("Туман, цель только на радаре — пр. 19: «привилегированных» нет, при опасном сближении манёвр делает каждый. Цель впереди траверза — не отворачивай влево (19(d)(i)); к цели на траверзе и позади — не отворачивай в её сторону (19(d)(ii)).",
+  "Fog, the target is on radar only — Rule 19: nobody is stand-on, each vessel acts when a close-quarters situation develops. Target forward of the beam — do not alter to port (19(d)(i)); target abeam or abaft — do not alter towards it (19(d)(ii)).",
+  "Туман, ціль лише на радарі — пр. 19: «привілейованих» немає, при небезпечному зближенні маневрує кожен. Ціль попереду траверзу — не відвертай ліворуч (19(d)(i)); до цілі на траверзі й позаду — не відвертай у її бік (19(d)(ii)).");
+ else if(k=="oo")t=L("Ты догоняешь цель и находишься больше чем на 22,5° позади её траверза — обгон, пр. 13: уступает обгоняющий, то есть ты, любым бортом, пока не пройдёшь чисто.","You are coming up on the target from more than 22.5° abaft her beam — overtaking, Rule 13: the overtaking vessel (you) keeps clear on either side until finally past and clear.","Ти наздоганяєш ціль і перебуваєш більше ніж на 22,5° позаду її траверзу — обгін, пр. 13: поступається той, хто обганяє, тобто ти, будь-яким бортом, доки не пройдеш чисто.");
+ else if(k=="to")t=L("Цель догоняет тебя с кормовых углов (больше 22,5° позади твоего траверза) — пр. 13: уступает она; ты по пр. 17 держишь курс и скорость, но готов действовать.","The target is coming up from more than 22.5° abaft your beam — Rule 13: she keeps clear; under Rule 17 you keep course and speed but stay ready to act.","Ціль наздоганяє тебе з кормових кутів (більше 22,5° позаду траверзу) — пр. 13: поступається вона; ти за пр. 17 тримаєш курс і швидкість, але готовий діяти.");
+ else if(k=="ho")t=L("Курсы встречные или почти встречные, цель почти прямо по носу — пр. 14: оба отворачивают вправо и расходятся левыми бортами.","Reciprocal or nearly reciprocal courses, target nearly ahead — Rule 14: both alter to starboard and pass port to port.","Курси зустрічні або майже зустрічні, ціль майже прямо по носу — пр. 14: обидва відвертають праворуч і розходяться лівими бортами.");
+ else if(k=="cs")t=L("Курсы пересекаются, цель у тебя справа — пр. 15: уступаешь ты, по возможности не пересекая её курс по носу; по пр. 16 — заблаговременно и решительно.","Courses cross and the target is on your starboard side — Rule 15: you keep out of the way and avoid crossing ahead of her; Rule 16 — early and substantial action.","Курси перетинаються, ціль у тебе праворуч — пр. 15: поступаєшся ти, по можливості не перетинаючи її курс по носу; за пр. 16 — завчасно й рішуче.");
+ else t=L("Курсы пересекаются, цель у тебя слева — пр. 15: уступает она; ты по пр. 17 держишь курс и скорость, а если она не действует — маневрируешь сам (не влево к судну слева).","Courses cross and the target is on your port side — Rule 15: she gives way; under Rule 17 you keep course and speed, and if she does not act you manoeuvre yourself (not to port for a vessel on your port side).","Курси перетинаються, ціль у тебе ліворуч — пр. 15: поступається вона; ти за пр. 17 тримаєш курс і швидкість, а якщо вона не діє — маневруєш сам (не ліворуч до судна ліворуч).");
+ if(!S.risk)t+=" "+L("Но сейчас CPA "+f1(S.cpa)+" "+MI()+(S.t>0?" ≥ безопасной ("+S.cl+")":", цель уже расходится")+" — риска столкновения нет: продолжай наблюдение (пр. 5, 7).",
+  "But now CPA is "+f1(S.cpa)+" "+MI()+(S.t>0?" ≥ the safe one ("+S.cl+")":", the target is already opening")+" — no risk of collision: keep watching (Rules 5, 7).",
+  "Але зараз CPA "+f1(S.cpa)+" "+MI()+(S.t>0?" ≥ безпечної ("+S.cl+")":", ціль уже розходиться")+" — ризику зіткнення немає: продовжуй спостереження (пр. 5, 7).");
+ return t}
+/* ---------- рисование: SVG 300×300, цвета — переменные темы ---------- */
+var CO={i:"var(--ink)",m:"var(--mute)",l:"var(--line)",g:"var(--ok)",r:"var(--mtr,#e5484d)",y:"var(--mty,#f5a524)",b:"var(--mtb,#3b82f6)",a:"var(--acc)",bg:"var(--bg)"};
+function fx(x){return(+x).toFixed(1)}
+function tx(x,y,t,c,a,s,w){return'<text x="'+fx(x)+'" y="'+fx(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+CO[c||"i"]+';font-size:'+(s||12.5)+'px'+(w?';font-weight:700':'')+'">'+t+'</text>'}
+function ln(a,b,c,w,da,op){return'<line x1="'+fx(a[0])+'" y1="'+fx(a[1])+'" x2="'+fx(b[0])+'" y2="'+fx(b[1])+'" style="stroke:'+CO[c]+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(op!=null?';opacity:'+op:'')+'"/>'}
+function ci(p,r,c,op,sk){return'<circle cx="'+fx(p[0])+'" cy="'+fx(p[1])+'" r="'+fx(r)+'" style="fill:'+(c?CO[c]:"none")+(op!=null?';fill-opacity:'+op:'')+(sk?';stroke:'+CO[sk]+';stroke-width:1.4':'')+'"/>'}
+function ar(a,b,c,w){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<1)return"";var ux=dx/l,uy=dy/l,h=Math.min(9,l*.5);
+ return ln(a,b,c,w)+'<polygon points="'+fx(b[0])+','+fx(b[1])+' '+fx(b[0]-ux*h-uy*h*.45)+','+fx(b[1]-uy*h+ux*h*.45)+' '+fx(b[0]-ux*h+uy*h*.45)+','+fx(b[1]-uy*h-ux*h*.45)+'" style="fill:'+CO[c]+'"/>'}
+function mix(a,b,k){return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k]}
+function rgOf(T){var m=Math.max(T.d1,T.d2);return m<=2.7?3:m<=5.5?6:12}
+function fullV(T){var RG=rgOf(T);return{c:[0,0],k:135/RG,RG:RG}}
+function rot(G){return G.m=="h"?G.T.c:0}
+function Rp(G,p){var r=rot(G)*Rd,cs=Math.cos(r),sn=Math.sin(r);return[p[0]*cs-p[1]*sn,p[1]*cs+p[0]*sn]}
+function zoomV(G){var S=G.S,W=wPt(G),P=[S.P1,S.P2,W].map(function(p){return Rp(G,p)}),c=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],e=0.25,F=fullV(G.T);
+ P.forEach(function(p){e=Math.max(e,Math.hypot(p[0]-c[0],p[1]-c[1]))});return{c:c,k:Math.max(F.k,Math.min(95/e,F.k*8)),RG:F.RG}}
+function lerpV(a,b,k){return{c:mix(a.c,b.c,k),k:a.k*Math.pow(b.k/a.k,k),RG:a.RG}}
+function wPt(G){var S=G.S,d=(G.T.dt||DT)/60;return[S.P1[0]-S.Vo[0]*d,S.P1[1]-S.Vo[1]*d]}
+/* plot(G, o): o.v вид {c, k, RG}; o.O/A/W/lod/cpa/wa/mv — 0…1 (сколько нарисовано); o.lab — подписи O/A/W; o.tm — время у отметок */
+function plot(G,o){var T=G.T,S=G.S,v=o.v,r=rot(G),X=function(p){var q=Rp(G,p);return[150+v.k*(q[0]-v.c[0]),150-v.k*(q[1]-v.c[1])]},
+ o0=X([0,0]),rr=v.k*v.RG,h='',RS=RING[v.RG],a,i,full=v.k*v.RG<=136;
+ h+=ci(o0,rr,"bg",1,"l");for(i=RS;i<v.RG-1e-9;i+=RS)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*i)+'" style="fill:none;stroke:'+CO.l+';stroke-width:1;stroke-dasharray:3 4"/>';
+ if(full)h+=tx(o0[0]+3,o0[1]-v.k*RS+12,RS+" "+MI(),"m","start",11);
+ for(a=0;a<360;a+=10){var s=Math.sin(a*Rd),c=Math.cos(a*Rd),l=a%30?5:9;h+=ln([o0[0]+s*rr,o0[1]-c*rr],[o0[0]+s*(rr-l),o0[1]-c*(rr-l)],"m",1);
+  if(!(a%30)&&full)h+=tx(o0[0]+s*(rr-20),o0[1]-c*(rr-20)+4,p3(a),"m","middle",11)}
+ var hd=(T.c-r)*Rd;h+=ln(o0,[o0[0]+Math.sin(hd)*rr,o0[1]-Math.cos(hd)*rr],"i",1.3,"6 4",.6);
+ if(r){var nd=-r*Rd;h+=tx(o0[0]+Math.sin(nd)*(rr-22),o0[1]-Math.cos(nd)*(rr-22)+4,"N","a","middle",13,1)}
+ if(o.safe)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*S.cl)+'" style="fill:'+CO.r+';fill-opacity:.07;stroke:'+CO.r+';stroke-width:1.2;stroke-dasharray:4 3"/>';
+ var sp=function(p,ang,sz,cl){var c=Math.cos(ang),s=Math.sin(ang),Q=[[0,-sz],[sz*.5,sz*.7],[-sz*.5,sz*.7]].map(function(z){return fx(p[0]+z[0]*c-z[1]*s)+","+fx(p[1]+z[0]*s+z[1]*c)});return'<polygon points="'+Q.join(" ")+'" style="fill:'+CO[cl]+'"/>'};
+ h+=sp(o0,hd,8,"b");
+ var O=X(S.P1),A=X(S.P2),W=X(wPt(G)),Cp=X([S.P2[0]+S.Vr[0]*Math.max(S.t,0),S.P2[1]+S.Vr[1]*Math.max(S.t,0)]),E=X([S.P2[0]+S.Vr[0]*(Math.max(S.t,0)*1.3+0.12),S.P2[1]+S.Vr[1]*(Math.max(S.t,0)*1.3+0.12)]);
+ if(o.lod)h+=ln(A,mix(A,E,o.lod),"a",1.8,"7 4");
+ if(o.cpa){h+=ln(o0,mix(o0,Cp,o.cpa),S.risk?"r":"g",2.2);if(o.cpa>=1){h+=ci(Cp,3.5,S.risk?"r":"g");h+=tx(Cp[0]+6,Cp[1]-6,"CPA "+f1(S.cpa),S.risk?"r":"g","start",12.5,1)}}
+ if(o.W){var Wn=mix(O,W,o.W);h+=ar(Wn,O,"b",2.2);if(o.W>=1&&o.lab)h+=tx(W[0]-6,W[1]+4,"W","b","end",13,1)}
+ if(o.wa)h+=ar(W,mix(W,A,o.wa),"g",2.6);
+ if(o.mv){var M=o.mv,En=X([S.P2[0]+M.Vr[0]*(Math.max(M.t,0)*1.3+0.12),S.P2[1]+M.Vr[1]*(Math.max(M.t,0)*1.3+0.12)]),ok=M.cpa>=S.cl-1e-9;
+  h+=ln(A,mix(A,En,o.mv.k),ok?"g":"r",2.2,"7 4");if(o.mv.k>=1)h+=tx(En[0],En[1]+(En[1]>150?-8:15),"CPA′ "+f1(M.cpa),ok?"g":"r","middle",12.5,1)}
+ var ux=O[0]-A[0],uy=O[1]-A[1],ul=Math.hypot(ux,uy);if(ul<1){ux=1;uy=0}else{ux/=ul;uy/=ul}
+ var lb=function(P,sx,t1,t2,c2){var x=P[0]+sx*ux*13,y=P[1]+sx*uy*13,an=sx*ux<-0.3?"end":sx*ux>0.3?"start":"middle";return(t1?tx(x,y-2,t1,"a",an,13,1):"")+(t2?tx(x,y+(t1?12:4),t2,c2,an,11):"")};
+ if(o.O){h+=ln(O,A,"a",3,null,.3*o.O);h+=ci(O,4.2,"a",.5*o.O);h+=lb(O,1,o.lab?"O":"",o.tm?hm(T.t1):"","m")}
+ if(o.A){h+=ci(A,5,"a",o.A);h+=lb(A,-1,o.lab?"A":"",o.tm?hm(T.t1+T.dt):"","i")}
+ return h}
+/* ---------- состояние ---------- */
+var GS={s:0,n:0},LG=null;
+function SO(){var o=window.st;if(!o)return{b:{}};if(!o.otr||typeof o.otr!="object"||Array.isArray(o.otr))o.otr={};if(!o.otr.b||typeof o.otr.b!="object"||Array.isArray(o.otr.b))o.otr.b={};return o.otr}
+function best(){var b=SO().b.rpp;return b&&b.n?b:null}
+function fin(){var b=best(),nb=!b||GS.s/GS.n>b.s/b.n||(GS.s/GS.n==b.s/b.n&&GS.n>b.n);if(nb&&GS.n){SO().b.rpp={s:GS.s,n:GS.n};try{if(window.save)save()}catch(e){}}}
+function pref(){var o=SO(),p=o.rpv;if(!p||typeof p!="object"||Array.isArray(p))p=o.rpv={};p.l=p.l==2||p.l==3?+p.l:1;p.m=p.m=="h"?"h":"n";return p}
+function newT(G,seed){G.T=gen(seed==null?Math.floor(Math.random()*2147483647):seed,G.lv);G.S=solve(G.T);G.i=0;G.ans=[];G.sel={};G.stp=["cpa","cv","rule"].concat(G.lv==3?["man"]:[]);G.done=0}
+function locked(){try{return!!(window.fmPro&&fmPro.on&&fmPro.on()&&!fmPro.has("rpp"))}catch(e){return false}}
+/* ---------- отрисовка тренажёра ---------- */
+function draw(G){var el=G.el,T=G.T,S=G.S,h='',b=best(),K=window.MTK&&MTK.K;LG=G;
+ h+='<div class="rpp" translate="no"><div class="rph"><b>'+L("Уровень","Level","Рівень")+'</b>'+[1,2,3].map(function(i){return'<button type="button" data-rpl="'+i+'" aria-pressed="'+(G.lv==i)+'">'+i+'</button>'}).join("")
+  +'<button type="button" data-rpm="1" aria-pressed="'+(G.m=="h")+'">'+(G.m=="h"?L("🧭 Курс вверх","🧭 Head-up","🧭 Курс угору"):L("🧭 Север вверх","🧭 North-up","🧭 Північ угору"))+'</button>'
+  +'<button type="button" data-rpn="1">🎲 '+L("Новая задача","New task","Нова задача")+'</button>'
+  +'<span class="rpsc">'+L("Счёт","Score","Рахунок")+': '+GS.s+' / '+GS.n+(b?' · '+L("лучший","best","найкращий")+': '+b.s+' / '+b.n:'')+'</span></div>';
+ h+='<div class="rptk"><p>🚢 '+L("Своё судно: курс","Own ship: course","Своє судно: курс")+' <b>'+p3(T.c)+'°</b>, '+L("ход","speed","хід")+' <b>'+T.v+' '+KN()+'</b>. '+L("Безопасная CPA","Safe CPA","Безпечна CPA")+' — <b>'+S.cl+' '+MI()+'</b>.</p>'
+  +'<p>🎯 '+L("Цель","Target","Ціль")+': <b>'+hm(T.t1)+'</b> — '+L("П","B","П")+' '+p3(T.b1)+'°, D '+f1(T.d1)+' '+MI()+'; <b>'+hm(T.t1+T.dt)+'</b> — '+L("П","B","П")+' '+p3(T.b2)+'°, D '+f1(T.d2)+' '+MI()+'.</p>'
+  +(T.fog?'<p>🌫️ '+L("Туман, видимость 0,5 мили — цель видна только на радаре.","Fog, visibility 0.5 nm — the target is seen on radar only.","Туман, видимість 0,5 милі — ціль видно лише на радарі.")+'</p>':'')+'</div>';
+ h+='<figure><svg viewBox="0 0 300 300" role="img" aria-label="'+L("Экран радара","Radar screen","Екран радара")+'">'+plot(G,{v:fullV(T),O:1,A:1,tm:1})+'<g data-rpsw="1"><line x1="150" y1="150" x2="150" y2="15" style="stroke:'+CO.g+';stroke-width:2;opacity:.55"/></g></svg>'
+  +'<figcaption>'+L("Относительное движение, своё судно в центре. ","Relative motion, own ship in the centre. ","Відносний рух, своє судно в центрі. ")+(G.m=="h"?L("Курс вверх: шкала — курсовые углы.","Head-up: the scale shows relative bearings.","Курс угору: шкала — курсові кути."):L("Север вверх: шкала — истинные пеленги.","North-up: the scale shows true bearings.","Північ угору: шкала — істинні пеленги."))+' '+L("Кольца через","Rings every","Кільця через")+' '+RING[rgOf(T)]+' '+MI()+'.</figcaption></figure>';
+ G.ans.forEach(function(x){h+='<div class="rpr'+(x.ok?' rpok':'')+'">'+(x.ok?'✅ ':'❌ ')+x.t+'</div>'});
+ if(G.i<G.stp.length)h+=ask(G);else h+='<div class="rpx" data-rpx="1"></div>';
+ h+='<p class="rpnt">'+L("Учебная задача. На вахте — САРП, визуальное наблюдение и МППСС.","A training task. On watch — ARPA, visual lookout and COLREGs.","Навчальна задача. На вахті — САРП, візуальне спостереження і МППЗС.")+'</p></div>';
+ el.innerHTML=h;
+ var sw=el.querySelector("[data-rpsw]"),fg=el.querySelector("figure");
+ if(sw&&K&&K.live)K.live(fg,function(t){if(t===Infinity){sw.setAttribute("transform","rotate(45 150 150)");return false}sw.setAttribute("transform","rotate("+((t/1000*72)%360).toFixed(1)+" 150 150)");return true});
+ if(G.i>=G.stp.length)debrief(G,el.querySelector("[data-rpx]"))}
+function ask(G){var k=G.stp[G.i],T=G.T,h='<div class="rpq" data-rpq="'+k+'"><p><b>'+L("Шаг","Step","Крок")+' '+(G.i+1)+' / '+G.stp.length+'.</b> ',O;
+ if(k=="cpa"){h+=L("Оцени CPA (мили) и TCPA (минуты от второго замера).","Estimate CPA (nm) and TCPA (minutes from the second plot).","Оціни CPA (милі) і TCPA (хвилини від другого заміру).")+'</p>';
+  if(G.lv==1){O=opts(T,"cpa");G.op=O;h+='<div class="rpo">'+O.o.map(function(a,i){return'<button type="button" data-rpa="'+i+'">CPA '+f1(a.cpa)+' '+MI()+' · TCPA '+a.tcpa+' '+MN()+'</button>'}).join("")+'</div>'}
+  else h+='<div class="rpf"><label>CPA, '+MI()+'<input id="rp_cpa" inputmode="decimal" autocomplete="off"></label><label>TCPA, '+MN()+'<input id="rp_tcpa" inputmode="decimal" autocomplete="off"></label></div><button type="button" class="rpb" data-rpc="1">'+L("Проверить","Check","Перевірити")+'</button>'}
+ else if(k=="cv"){h+=L("Найди истинный курс и скорость цели.","Find the target's true course and speed.","Знайди істинний курс і швидкість цілі.")+'</p>';
+  if(G.lv==1){O=opts(T,"cv");G.op=O;h+='<div class="rpo">'+O.o.map(function(a,i){return'<button type="button" data-rpa="'+i+'">'+L("Курс","Course","Курс")+' '+p3(a.crs)+'° · '+f1(a.spd)+' '+KN()+'</button>'}).join("")+'</div>'}
+  else h+='<div class="rpf"><label>'+L("Курс цели, °","Target course, °","Курс цілі, °")+'<input id="rp_crs" inputmode="decimal" autocomplete="off"></label><label>'+L("Скорость, уз","Speed, kn","Швидкість, вуз")+'<input id="rp_spd" inputmode="decimal" autocomplete="off"></label></div><button type="button" class="rpb" data-rpc="1">'+L("Проверить","Check","Перевірити")+'</button>'}
+ else if(k=="rule"){h+=L("Какое правило МППСС здесь главное и кто уступает?","Which COLREGs rule applies and who gives way?","Яке правило МППЗС тут головне і хто поступається?")+'</p><div class="rpo">'
+  +[13,14,15,19].map(function(r){return'<button type="button" data-rpr="'+r+'" aria-pressed="'+(G.sel.rule==r)+'">'+RU[r]()+'</button>'}).join("")+'</div><div class="rpo">'
+  +["own","tgt","both","none"].map(function(w){return'<button type="button" data-rpw="'+w+'" aria-pressed="'+(G.sel.who==w)+'">'+WH[w]()+'</button>'}).join("")+'</div>'
+  +'<button type="button" class="rpb" data-rpc="1"'+(G.sel.rule&&G.sel.who?'':' disabled')+'>'+L("Проверить","Check","Перевірити")+'</button>'}
+ else{h+=L("Манёвр сейчас (во время второго замера). Выбери такой, чтобы новая CPA была не меньше безопасной ("+G.S.cl+" мили).","Manoeuvre now (at the second plot). Choose one that makes the new CPA at least the safe one ("+G.S.cl+" nm).","Маневр зараз (під час другого заміру). Обери такий, щоб нова CPA була не менша за безпечну ("+G.S.cl+" милі).")+'</p><div class="rpo">'
+  +MV.map(function(m){return'<button type="button" data-rpv="'+m+'">'+mvN(m)+'</button>'}).join("")+'</div>'}
+ return h+'</div>'}
+function answer(G,a){var k=G.stp[G.i],T=G.T,S=G.S,r=check(T,a),t;
+ if(k=="cpa")t='CPA '+f1(S.cpa)+' '+MI()+', TCPA '+Math.round(S.tcpa)+' '+MN()+' · '+L("твой ответ","your answer","твоя відповідь")+': '+q(a.cpa)+' / '+q(a.tcpa);
+ else if(k=="cv")t=L("Курс цели","Target course","Курс цілі")+' '+p3(S.crs)+'°, '+f1(S.spd)+' '+KN()+' · '+L("твой ответ","your answer","твоя відповідь")+': '+q(a.crs)+'° / '+q(a.spd);
+ else if(k=="rule")t=RU[S.rule]()+' · '+WH[S.who]()+(r.ok?'':' · '+L("твой ответ","your answer","твоя відповідь")+': '+RU[a.rule]()+' / '+WH[a.who]());
+ else{var M=manE(T,a.man,S);t=mvN(a.man)+' → CPA′ '+f1(M.cpa)+' '+MI()+(r.ok?' ≥ '+S.cl:' < '+S.cl)}
+ G.ans.push({k:k,ok:r.ok,t:t,a:a});GS.n++;if(r.ok)GS.s++;G.i++;if(G.i>=G.stp.length){G.done=1;fin()}draw(G)}
+function q(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* ---------- разбор: урок «по шагам» с треугольником W-O-A ---------- */
+function debrief(G,box){if(!box)return;var T=G.T,S=G.S,K=window.MTK&&MTK.K,F=fullV(T),Z=zoomV(G),d=T.dt||DT,OA=S.rs*d/60,AC=S.rs*Math.max(S.t,0),wo=T.v*d/60,wa=S.spd*d/60,last=G.ans[G.ans.length-1],mv=null,
+ base={O:1,A:1,lab:1,safe:1};
+ if(G.lv==3&&last&&last.k=="man")mv=manE(T,last.a.man,S);
+ function o(x){var r={};for(var k in base)r[k]=base[k];for(k in x)r[k]=x[k];return r}
+ var stp=[
+  {cap:L("Отметки цели: <b>O</b> в "+hm(T.t1)+" (П "+p3(T.b1)+"°, D "+f1(T.d1)+") и <b>A</b> в "+hm(T.t1+d)+" (П "+p3(T.b2)+"°, D "+f1(T.d2)+"). Своё судно — в центре.","Target plots: <b>O</b> at "+hm(T.t1)+" (B "+p3(T.b1)+"°, R "+f1(T.d1)+") and <b>A</b> at "+hm(T.t1+d)+" (B "+p3(T.b2)+"°, R "+f1(T.d2)+"). Own ship is in the centre.","Відмітки цілі: <b>O</b> о "+hm(T.t1)+" (П "+p3(T.b1)+"°, D "+f1(T.d1)+") і <b>A</b> о "+hm(T.t1+d)+" (П "+p3(T.b2)+"°, D "+f1(T.d2)+"). Своє судно — в центрі."),
+   d:function(k){return plot(G,o({v:F,O:Math.min(1,k*2),A:Math.max(0,k*2-1),safe:0}))}},
+  {cap:L("Соедини O и A и продли — это линия относительного движения (ЛОД). За "+d+" мин цель прошла по ней "+f1(OA)+" мили: Vотн = "+f1(OA)+" · 60 / "+d+" = "+f1(S.rs)+" уз.","Join O and A and extend — this is the relative motion line (RML). In "+d+" min the target moved "+f1(OA)+" nm along it: Vrel = "+f1(OA)+" · 60 / "+d+" = "+f1(S.rs)+" kn.","З'єднай O і A та продовж — це лінія відносного руху (ЛВР). За "+d+" хв ціль пройшла нею "+f1(OA)+" милі: Vвідн = "+f1(OA)+" · 60 / "+d+" = "+f1(S.rs)+" вуз."),
+   d:function(k){return plot(G,o({v:F,lod:k}))}},
+  {cap:S.t>0?L("Перпендикуляр из центра на ЛОД — <b>CPA = "+f1(S.cpa)+" мили</b> (пунктирный круг — безопасные "+S.cl+"). От A до точки CPA — "+f1(AC)+" мили: <b>TCPA = "+f1(AC)+" / "+f1(S.rs)+" · 60 = "+Math.round(S.tcpa)+" мин</b>.","A perpendicular from the centre to the RML — <b>CPA = "+f1(S.cpa)+" nm</b> (dashed circle — the safe "+S.cl+"). From A to the CPA point is "+f1(AC)+" nm: <b>TCPA = "+f1(AC)+" / "+f1(S.rs)+" · 60 = "+Math.round(S.tcpa)+" min</b>.","Перпендикуляр із центра на ЛВР — <b>CPA = "+f1(S.cpa)+" милі</b> (пунктирне коло — безпечні "+S.cl+"). Від A до точки CPA — "+f1(AC)+" милі: <b>TCPA = "+f1(AC)+" / "+f1(S.rs)+" · 60 = "+Math.round(S.tcpa)+" хв</b>.")
+   :L("Цель уже расходится: ближе, чем сейчас ("+f1(S.cpa)+" мили), она не подойдёт.","The target is already opening: it will not come closer than now ("+f1(S.cpa)+" nm).","Ціль уже розходиться: ближче, ніж зараз ("+f1(S.cpa)+" милі), вона не підійде."),
+   d:function(k){return plot(G,o({v:F,lod:1,cpa:k}))}},
+  {cap:L("Приблизим. От O отложи назад своё перемещение за "+d+" мин: "+T.v+" · "+d+" / 60 = "+f1(wo)+" мили против курса "+p3(T.c)+"° — точка <b>W</b>. Стрелка WO — твой вектор.","Zoom in. From O lay back your own run for "+d+" min: "+T.v+" · "+d+" / 60 = "+f1(wo)+" nm against course "+p3(T.c)+"° — point <b>W</b>. Arrow WO is your vector.","Наблизимо. Від O відклади назад своє переміщення за "+d+" хв: "+T.v+" · "+d+" / 60 = "+f1(wo)+" милі проти курсу "+p3(T.c)+"° — точка <b>W</b>. Стрілка WO — твій вектор."),
+   d:function(k){return plot(G,o({v:lerpV(F,Z,k),lod:1,cpa:1,W:k}))}},
+  {cap:L("<b>WA</b> — истинное перемещение цели за "+d+" мин: "+f1(wa)+" мили → <b>курс "+p3(S.crs)+"°, скорость "+f1(wa)+" · 60 / "+d+" = "+f1(S.spd)+" уз</b>. Частая ошибка — взять курс ЛОД ("+p3(S.rc)+"°, "+f1(S.rs)+" уз) за курс цели.","<b>WA</b> is the target's true run for "+d+" min: "+f1(wa)+" nm → <b>course "+p3(S.crs)+"°, speed "+f1(wa)+" · 60 / "+d+" = "+f1(S.spd)+" kn</b>. A common mistake is to take the RML ("+p3(S.rc)+"°, "+f1(S.rs)+" kn) for the target's course.","<b>WA</b> — істинне переміщення цілі за "+d+" хв: "+f1(wa)+" милі → <b>курс "+p3(S.crs)+"°, швидкість "+f1(wa)+" · 60 / "+d+" = "+f1(S.spd)+" вуз</b>. Часта помилка — взяти курс ЛВР ("+p3(S.rc)+"°, "+f1(S.rs)+" вуз) за курс цілі."),
+   d:function(k){return plot(G,o({v:Z,lod:1,cpa:1,W:1,wa:k}))}},
+  {cap:'<b>'+RU[S.rule]()+' · '+WH[S.who]()+'.</b> '+why(T,S),d:function(k){return plot(G,o({v:lerpV(Z,F,k),lod:1,cpa:1,W:1,wa:1}))}}];
+ if(mv)stp.push({cap:L("Манёвр «"+mvN(last.a.man)+"»: новый свой вектор, цель теперь идёт относительно тебя по новой ЛОД из A — <b>CPA′ = "+f1(mv.cpa)+" мили</b>"+(mv.cpa>=S.cl?" ≥ "+S.cl+" — расходимся.":" < "+S.cl+" — мало, нужен манёвр решительнее (пр. 8)."),
+  "Manoeuvre “"+mvN(last.a.man)+"”: a new own vector, the target now moves relative to you along a new RML from A — <b>CPA′ = "+f1(mv.cpa)+" nm</b>"+(mv.cpa>=S.cl?" ≥ "+S.cl+" — we pass clear.":" < "+S.cl+" — not enough, a bolder manoeuvre is needed (Rule 8)."),
+  "Маневр «"+mvN(last.a.man)+"»: новий свій вектор, ціль тепер іде відносно тебе новою ЛВР з A — <b>CPA′ = "+f1(mv.cpa)+" милі</b>"+(mv.cpa>=S.cl?" ≥ "+S.cl+" — розходимося.":" < "+S.cl+" — замало, потрібен рішучіший маневр (пр. 8).")),
+  d:function(k){return plot(G,o({v:F,lod:1,cpa:1,mv:{Vr:mv.Vr,Vn:mv.Vn,t:mv.t,cpa:mv.cpa,k:k}}))}});
+ var h='<p><b>'+L("Разбор","Debrief","Розбір")+'</b> · '+GS.s+' / '+GS.n+'</p><div data-rpls="1"></div>';
+ if(G.lv==3){h+='<p>'+L("Все варианты манёвра (CPA′, мили):","All manoeuvre options (CPA′, nm):","Усі варіанти маневру (CPA′, милі):")+'</p><table>'+MV.map(function(m){var c=man(T,m);return'<tr><td>'+mvN(m)+'</td><td><b>'+f1(c)+'</b> '+(c>=S.cl?'✅':'❌')+'</td></tr>'}).join("")+'</table>'}
+ h+='<button type="button" class="rpb" data-rpn="1">🎲 '+L("Новая задача","New task","Нова задача")+'</button>';box.innerHTML=h;
+ var m=box.querySelector("[data-rpls]");if(K&&K.step)K.step(m,{t:L("Треугольник скоростей W-O-A","The W-O-A triangle","Трикутник швидкостей W-O-A"),vb:"0 0 300 300",steps:stp,dur:1300,fc:L("Синий — своё судно, точки O и A — цель, зелёный — её истинное движение, красный круг — безопасная CPA.","Blue — own ship, dots O and A — the target, green — her true motion, red circle — the safe CPA.","Синій — своє судно, точки O і A — ціль, зелений — її істинний рух, червоне коло — безпечна CPA.")});
+ else m.innerHTML='<svg viewBox="0 0 300 300">'+stp[stp.length-1].d(1)+'</svg>'}
+/* ---------- вход: OTX.rpp.r(div) ---------- */
+function r(div){if(!div)return;
+ if(locked()){div.innerHTML='<div class="rpp" translate="no"><div class="rplk"><p>🔒 '+L("Тренажёр радиолокационной прокладки — в «Полном доступе».","The radar plotting trainer is part of Full access.","Тренажер радіолокаційної прокладки — у «Повному доступі».")+'</p><button type="button" class="rpb" data-rppl="1">💎 '+L("Открыть","Unlock","Відкрити")+'</button></div></div>';
+  if(!div._rppL){div._rppL=1;div.addEventListener("click",function(e){if(e.target.closest("[data-rppl]")&&window.fmPro&&fmPro.wall)fmPro.wall("rpp")})}return}
+ var p=pref(),G=div._rpp;if(!G||G.el!==div){G=div._rpp={el:div,lv:p.l,m:p.m};newT(G)}
+ if(!div._rppH){div._rppH=1;div.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!div.contains(b)||!div._rpp)return;var G=div._rpp,d=b.dataset;
+  if(d.rppl){if(window.fmPro&&fmPro.wall)fmPro.wall("rpp");return}
+  if(locked()){if(window.fmPro&&fmPro.wall)fmPro.wall("rpp");return}
+  if(d.rpl){G.lv=+d.rpl;pref().l=G.lv;try{if(window.save)save()}catch(x){}newT(G);draw(G)}
+  else if(d.rpm){G.m=G.m=="h"?"n":"h";pref().m=G.m;try{if(window.save)save()}catch(x){}draw(G)}
+  else if(d.rpn){newT(G);draw(G)}
+  else if(d.rpa!=null&&G.op){var a=G.op.o[+d.rpa];if(a)answer(G,G.stp[G.i]=="cpa"?{cpa:a.cpa,tcpa:a.tcpa}:{crs:a.crs,spd:a.spd})}
+  else if(d.rpr){G.sel.rule=+d.rpr;draw(G)}
+  else if(d.rpw){G.sel.who=d.rpw;draw(G)}
+  else if(d.rpv){if(G.stp[G.i]=="man")answer(G,{man:d.rpv})}
+  else if(d.rpc){var k=G.stp[G.i],v=function(id){var x=div.querySelector("#"+id);return x?x.value.trim():""};
+   if(k=="cpa"){if(v("rp_cpa")===""||v("rp_tcpa")==="")return;answer(G,{cpa:v("rp_cpa"),tcpa:v("rp_tcpa")})}
+   else if(k=="cv"){if(v("rp_crs")===""||v("rp_spd")==="")return;answer(G,{crs:v("rp_crs"),spd:v("rp_spd")})}
+   else if(k=="rule"&&G.sel.rule&&G.sel.who)answer(G,{rule:G.sel.rule,who:G.sel.who})}})}
+ draw(G)}
+window.OTX=window.OTX||{};
+OTX.rpp={k:"rpp",n:["🎯 Радиолокационная прокладка","🎯 Radar plotting","🎯 Радіолокаційна прокладка"],
+ s:["Два замера цели — найди CPA, TCPA, её курс и скорость, правило МППСС и манёвр","Two target plots — find CPA, TCPA, her course and speed, the COLREGs rule and a manoeuvre","Два заміри цілі — знайди CPA, TCPA, її курс і швидкість, правило МППЗС і маневр"],r:r};
+window.RPPTEST={gen:gen,solve:solve,check:check,man:man,opts:opts,MV:MV,ex:EXA,bad:bad,
+ cur:function(){return LG?{T:LG.T,S:LG.S,k:LG.stp[LG.i],i:LG.i,n:LG.stp.length,op:LG.op,lv:LG.lv,el:LG.el}:null},
+ set:function(div,T){var G=div&&div._rpp;if(!G)return;G.lv=T.lv;G.T=T;G.S=solve(T);G.i=0;G.ans=[];G.sel={};G.stp=["cpa","cv","rule"].concat(T.lv==3?["man"]:[]);draw(G)},gs:GS};
+if(window.otrR)try{otrR()}catch(e){}
+})();
+</script>
 <style id="prv-css">#prv .add{display:flex;flex-wrap:wrap;gap:8px}#prv .add a{display:inline-flex;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}</style>
 <script id="prv-js">/* Конфиденциальность и поддержка (#prv, Опции): ссылки на privacy.html и support.html на сайте приложения — нужны для App Store и Google Play */
 (function(){var el=document.getElementById("prv");if(!el)return;var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},lg=(window.st&&st.lang)||"ru",B="https://azazello2508.github.io/Fac-modo/";
