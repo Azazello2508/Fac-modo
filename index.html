@@ -3124,7 +3124,7 @@ show('<h3>📷 '+(XF()?L("Покажи этот код старому телеф
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gn]");if(!b||!b.closest("#gnet"))return;var a=b.dataset.gn;
 if(a=="host")host();else if(a=="join")join();else if(a=="again")start();else if(a=="cancel"){reset();hide()}
 else if(a=="scanA"){var v=$("gnv");if(v)v.hidden=false;b.hidden=true;scan("a",gotAnswer)}
-else if(a=="copy"){var t=$("gnmy");t.select();try{navigator.clipboard.writeText(t.value)}catch(x){document.execCommand("copy")}toast("📋 "+L("Скопировано","Copied","Скопійовано"))}
+else if(a=="copy"){var t=$("gnmy");t.select();try{navigator.clipboard.writeText(t.value).catch(function(){try{document.execCommand("copy")}catch(y){}})}catch(x){document.execCommand("copy")}toast("📋 "+L("Скопировано","Copied","Скопійовано"))}
 else if(a=="paste"){var c=($("gnin").value||"").trim(),o=dec(c);if(!o)return toast(L("Код не похож на код игры","This does not look like a game code","Код не схожий на код гри"));if(o.k=="o"&&!GN.pc)gotOffer(c);else if(o.k=="a")gotAnswer(c);else gotOffer(c)}});
 
 addEventListener("message",function(e){var m=e.data,f=frame();if(!m||typeof m!="object"||!m.fm||!f||e.source!==f.contentWindow)return;
