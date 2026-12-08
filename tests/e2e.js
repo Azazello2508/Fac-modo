@@ -1803,6 +1803,60 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   ok(Object.values(hd).every(v=>v===true)&&errs.length===0,'Как посчитано: штурман и безопасность — один блок без NaN у 8 старых инструментов, перехода и ветра, не дублируется и остаётся открытым, числа как в ручном счёте, подсказки у остойчивости, сюрвея, поправки компаса и UKC, how у «Человека за бортом» и «Выживания» ('+JSON.stringify(hd)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
+ /* 🧮 «Как посчитано у всех». 1) Каждый инструмент реестров MTX, ETX, PLX, SFX, CGX с примером (D.ex): run() даёт how ≥ 1 шага без NaN/undefined/Infinity,
+    и после открытия инструмента блок .fmhow реально стоит под ответом. Новый инструмент без how этот тест не пройдёт. Не расчёты (исключены): sfr — текст сигнала
+    бедствия по шаблону, fxt — викторина «чем тушить»; без D.ex (pss — чек-лист PSC, mus — расписание по тревогам, stb/dsv — свои вкладки, проверены в части C).
+    SNX (вкладки «Инструментов штурмана») — часть D, ECL/MCL — тест «электрика и калькуляторы» (там каждый расчёт и счётчик 25).
+    2) Разделы вне реестров (hwe-js). Ручной счёт (node, отдельно от приложения):
+    «Расчёты»: 1 морская миля = 1 · 1852 / 1 = 1852 м; 240 миль / 12 уз = 20 ч, топливо 20 · 20 / 24 = 16,67 т; P = √3 · 440 · 100 · 0,8 / 1000 = 60,968 кВт, S = 76,210 кВА; I = 220 / 10 = 22 А; 100 °C = 212 °F.
+    «Часы отдыха» (работа 08–12 и 20–24 оба дня): отдых 24 − 8 = 16 ч, периоды 8 + 8, подряд 4 ч, всё 🟢.
+    «Деньги»: баланс 3000 − 1200 = 1800; накоплено 5000 + 1800 = 6800 = 34 % от 20 000; темп 1800 / 3 = 600 в мес.; ⌈13 200 / 600⌉ = 22 мес.
+    «Зал» (75 кг, 178 см, 30 лет, м., k 1,55): BMR = 750 + 1112,5 − 150 + 5 = 1717,5; 1717,5 · 1,55 = 2662,1 → 2660 ккал; белки 135, жиры round(67,5) = 68; углеводы (2660 − 540 − 612) / 4 = 377 г; вода 0,033 · 75 = 2,475 → 2,5 л = 10 стаканов.
+    Уровень: 275 XP = 100 + 150 + 25 → уровень 3, 25 / 200. Штраф за квест 5 XP: ⌈2,5⌉ = 3. Серия 8 дн. с наградами 3 и 7: 30 + 70 = 100 XP, до 14 дн. ещё 6. «Где я побывал»: 3 · 20 + 2 · 5 = 70 XP. */
+ {const {ctx,p,errs}=await open({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const ha=await p.evaluate(async()=>{const W=ms=>new Promise(r=>setTimeout(r,ms));const r={tools:0,noHow:[],bad:[],noDom:[],err:[],sec:{}};
+   const EXCL=['sfr','fxt'];
+   const REG=[['MTX','mtl','mtxw',k=>mtlGo(k)],['ETX','etl','etxw',k=>etlGo(k)],['PLX','pln','plxw',k=>plnGo(k)],['SFX','sft','sfxw',k=>sftGo(k)],['CGX','cgo','cgxw',k=>{st.cgo=st.cgo||{};st.cgo.t=k;cgoR()}]];
+   for(const [R,sec,w,go] of REG){const X=window[R]||{};if(!Object.keys(X).length){r.err.push(R+': пусто');continue}
+    if(uxP[sec])uxP[sec].b.click();await W(200);
+    for(const k of Object.keys(X)){const x=X[k];if(!x||!x.D||!x.D.ex||EXCL.indexOf(k)>=0)continue;r.tools++;
+     const ex=JSON.parse(JSON.stringify(x.D.ex));st[k]={p:'c',v:ex.v||{},r:ex.r||[],qa:{}};
+     let a=null;try{a=x.run()}catch(e){r.err.push(k+': '+e.message);continue}
+     if(!a||!Array.isArray(a.how)||!a.how.length){r.noHow.push(k);continue}
+     const h=fmHow(a.how,a.sym,a.howT);if(!h||HOWTEST.bad(h)||/NaN|undefined|Infinity/.test(JSON.stringify(a.how)))r.bad.push(k);
+     try{go(k)}catch(e){r.err.push(k+' go: '+e.message)}await W(30);
+     const box=document.getElementById(w),d=box&&box.querySelector('.fmhow');if(!d||HOWTEST.bad(d.outerHTML))r.noDom.push(k)}
+    if(window.fmClose)fmClose();await W(150)}
+   const S=r.sec,tx=e=>e?e.textContent.replace(/\s+/g,' '):'',set=(id,v)=>{const e=document.getElementById(id);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))};
+   /* «🧮 Расчёты» */
+   uxP.cvm.b.click();await W(250);const c=document.getElementById('cvm');
+   S.cvU=/1 · 1852 \/ 1/.test(tx(c.querySelector('.fmhow')))&&/1852 м/.test(tx(c.querySelector('.fmhow')));
+   c.querySelector('[data-cvt="v"]').click();await W(80);set('cvd','240');set('cvs','12');set('cvq','20');await W(120);
+   S.cvV=/240 \/ 12/.test(tx(c.querySelector('.fmhow')))&&/16\.66667 т/.test(tx(c.querySelector('.fmhow')))&&/20 ч 0 мин/.test(tx(c.querySelector('.fmhow')));
+   c.querySelector('[data-cvt="e"]').click();await W(80);set('cvi','100');set('cvou','220');set('cvor','10');await W(120);const ce=tx(c.querySelector('.fmhow'));
+   S.cvE=/60\.96819 кВт/.test(ce)&&/76\.21024 кВА/.test(ce)&&/220 \/ 10/.test(ce)&&/22 A/.test(ce)&&!/широта/.test(ce);
+   c.querySelector('[data-cvt="u"]').click();await W(80);const cs=document.getElementById('cvc');cs.value='Температура';cs.dispatchEvent(new Event('change',{bubbles:true}));await W(80);set('cvx','100');await W(120);
+   S.cvT=/212 °F/.test(tx(c.querySelector('.fmhow')));if(window.fmClose)fmClose();await W(150);
+   /* «🕐 Часы отдыха»: «Как решено» и раскрытый блок остаётся раскрытым после перерисовки */
+   st.rh=st.rh||{};st.rh[rhA(today,-1)]='000000001111000000001111';st.rh[today]='000000001111000000001111';save();uxP.rh.b.click();await W(200);rhD=today;rhr();await W(50);
+   let rd=document.querySelector('#rh details.fmhow');const rt=tx(rd);S.rh=!!rd&&/Как решено/.test(rt)&&/24 − 8/.test(rt)&&/8 \+ 8 ч/.test(rt)&&/4 ч 🟢/.test(rt)&&!HOWTEST.bad(rd.outerHTML);
+   rd.open=true;rd.dispatchEvent(new Event('toggle'));await W(30);rhr();await W(30);rd=document.querySelectorAll('#rh details.fmhow');S.rhKeep=rd.length===1&&rd[0].open;if(window.fmClose)fmClose();await W(150);
+   /* «💰 Деньги» */
+   st.fn={c:'USD',e:[{id:'a',d:today,t:'in',c:'x',a:3000},{id:'b',d:today,t:'out',c:'y',a:1200}],g:{n:'Дом',a:20000,s:5000}};save();uxP.fnm.b.click();await W(200);fnr();await W(50);
+   const ft=tx(document.querySelector('#fnm .fmhow'));S.fn=/3 000 USD − 1 200 USD/.test(ft)&&/34 %/.test(ft)&&/1 800 USD \/ 3/.test(ft)&&/22 мес/.test(ft);if(window.fmClose)fmClose();await W(150);
+   /* «⚖️ Штрафы», «🔥 Серия», «🗺️ Где я побывал» — блок есть, числа по формулам */
+   for(const k of ['pnl','stk','vis']){uxP[k].b.click();await W(200);const d=document.querySelector('#'+k+' .fmhow');S[k]=!!d&&!HOWTEST.bad(d.outerHTML);if(window.fmClose)fmClose();await W(150)}
+   const lv=HWETEST.lv(275);S.lv=lv.l===3&&lv.r===25&&lv.n===200;
+   const pn=HWETEST.pn({miss:[{x:5}],x:3},false);S.pn=/⌈5 · 0.5⌉ = 3/.test(JSON.stringify(pn));
+   const sk=HWETEST.sk(8,{3:30,7:70},[[3,30],[7,70],[14,150],[30,300],[60,600],[100,1000]]);S.sk=sk[1][3]==='100 XP'&&sk[2][3].indexOf('6 ')===0;
+   S.vs=HWETEST.vs(3,2)[0][3]==='70 XP';
+   /* «Зал» → «Питание» */
+   uxP.gym.b.click();await W(200);const nb=document.querySelector('#gym [data-gy="nu"]');if(nb)nb.click();await W(200);const gt=tx(document.querySelector('#gym .fmhow'));
+   S.gy=/1717,5 ккал/.test(gt)&&/2660 ккал/.test(gt)&&/135 \/ 68 г/.test(gt)&&/= 377 г/.test(gt)&&/2,5 л = 10/.test(gt);if(window.fmClose)fmClose();
+   return r});
+  const okS=Object.values(ha.sec).every(v=>v===true);
+  ok(ha.tools>=45&&!ha.noHow.length&&!ha.bad.length&&!ha.noDom.length&&!ha.err.length&&okS&&errs.length===0,'Как посчитано у всех: '+ha.tools+' инструментов реестров и разделы вне реестров ('+JSON.stringify(ha)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
