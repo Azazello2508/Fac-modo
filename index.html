@@ -571,12 +571,12 @@ o.el1=[function(){return sx('<defs><radialGradient id="hg"><stop offset="0" stop
 o.el2=[function(){return sx(box(8,30,78,48,"Катушка","слабый сигнал 24 В")+ar(86,54,108,54,A)+box(108,30,78,48,"Электромагнит","тянет якорь")+ar(186,54,208,54,A)+box(208,30,84,48,"Контакты","сильный ток 400 В",G)
 +ln(47,78,47,100,M,1.4)+tx(47,112,"кнопка, ПЛК, реле",M,"middle",8.5)+ln(250,78,250,100,G,1.6)+tx(250,112,"двигатель, насос",M,"middle",8.5)+tx(150,16,"Реле и контактор: принцип один, токи разные",I,"middle",8.5),"Слабый сигнал управления включает катушку, она замыкает силовые контакты")},
 "Маленький ток катушки управляет большим током нагрузки: так включают двигатели и насосы.","contactor relay cutaway"];
-o.el3=[function(){return sx(box(8,22,56,38,"Сеть","~ 400 В")+ar(64,41,82,41,A)+box(82,22,66,38,"Выпрямитель","переменный → пост.")+ar(148,41,166,41,A)+box(166,22,56,38,"Инвертор","пост. → ~")+ar(222,41,238,41,A)+box(238,22,54,38,"Нагрузка","не гаснет",O)
+o.el3=[function(){return sx(box(4,22,48,38,"Сеть","~ 400 В")+ar(52,41,60,41,A)+box(60,22,92,38,"Выпрямитель","переменный → пост.")+ar(152,41,160,41,A)+box(160,22,62,38,"Инвертор","пост. → ~")+ar(222,41,230,41,A)+box(230,22,64,38,"Нагрузка","не гаснет",O)
 +rc(100,84,30,18,K,3,X)+rc(130,89,4,8,X)+tx(115,96,"АКБ",I,"middle",8.5)+ln(115,60,115,84,X,1.8)+ln(200,60,200,76,X,1.4,"3 3")+tx(168,114,"при пропадании сети нагрузку держит аккумулятор",M,"middle",8.5),"Сеть, выпрямитель, аккумулятор, инвертор и нагрузка")},
 "ИБП держит нагрузку от аккумулятора, пока не запустится резервный генератор.","uninterruptible power supply diagram"];
 o.sh0=[function(){var cx=150,cy=84,a=.2,p=[[98,60],[202,60],[186,102],[114,102]].map(function(q){return rot(q[0],q[1],cx,cy,a)}),Gp=rot(150,72,cx,cy,a),Bp=rot(158,94,cx,cy,a),Mp=rot(150,40,cx,cy,a),d="M"+p.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join("L")+"z";
 return sx(rc(0,84,300,46,"#2a7fb8",0)+pth(d,I,K,1.6)+ln(Mp[0],Mp[1],Bp[0],Bp[1],M,1,"3 3")+ci(Gp[0],Gp[1],4,G)+ci(Bp[0],Bp[1],4,A)+ci(Mp[0],Mp[1],4,X)
-+tx(Gp[0]-9,Gp[1]-5,"G",G)+tx(Bp[0]+10,Bp[1]+3,"B",A)+tx(Mp[0]-9,Mp[1]-1,"M",X)+ar(Gp[0],Gp[1],Gp[0],Gp[1]+22,G)+ar(Bp[0],Bp[1],Bp[0],Bp[1]-22,A)+ln(Gp[0],Gp[1]+14,Bp[0],Gp[1]+14,I,1.2)+tx((Gp[0]+Bp[0])/2,Gp[1]+34,"GZ",I,"middle",9)
++tx(Gp[0]-9,Gp[1]-5,"G",G)+tx(Bp[0]+10,Bp[1]+3,"B",A)+tx(Mp[0]+8,Mp[1]+5,"M",X,"start")+ar(Gp[0],Gp[1],Gp[0],Gp[1]+22,G)+ar(Bp[0],Bp[1],Bp[0],Bp[1]-22,A)+ln(Gp[0],Gp[1]+14,Bp[0],Gp[1]+14,I,1.2)+tx((Gp[0]+Bp[0])/2,Gp[1]+34,"GZ",I,"middle",9)
 +tx(196,22,"G: центр тяжести",G,"start",8.5)+tx(196,34,"B: центр плавучести",A,"start",8.5)+tx(196,46,"M: метацентр",X,"start",8.5)+tx(30,22,"Чем выше M над G,",I,"start",8.5)+tx(30,34,"тем крепче судно держится",I,"start",8.5),"Судно на крене: силы тяжести и плавучести создают момент, возвращающий в прямое положение")},
 "При крене центр плавучести B смещается, и пара сил G и B возвращает судно. Груз ниже, значит GM больше.","ship stability metacentric height diagram"];
 o.sh1=[function(){return sx(box(8,14,84,40,"Генераторы","дизельные 3–4")+ar(92,34,112,34,A)+box(112,14,76,40,"Главный щит","ГРЩ")+ar(188,34,208,34,A)+box(208,14,84,40,"Преобразователь","частота и ток")
@@ -647,7 +647,7 @@ o.el6=[function(){return sx(ci(110,66,44,K,M)+ci(110,66,30,B,M)+ci(110,66,5,M)+r
 o.el7=[function(){var d="";for(var i=0;i<7;i++)d+=pth("M"+(60+i*14)+" 98q4-6 0-12t0-12",O==0?M:G,"none",1.8);
 return sx(rc(40,34,150,56,K,12,M)+pth("M56 62h118",M,"none",1.2)+d.replace(/stroke:var\(--ok\)/g,"")+tx(115,112,"подогрев обмоток",G,"middle",9)+ci(220,40,3,A)+ci(232,54,2.6,A)+ci(212,60,2.4,A)+tx(212,24,"конденсат",A,"middle",8.5)+rc(256,26,10,52,K,5,M)+ci(261,84,9,G)+rc(259,48,4,34,G,1)+tx(261,108,"выше",M,"middle",8)+tx(261,118,"точки росы",M,"middle",8)+tx(115,24,"двигатель стоит",I,"middle",9),"Остановленный двигатель с подогревом обмоток, капли конденсата и термометр")},
 "Тёплые обмотки не покрываются росой, значит изоляция остаётся сухой и двигатель запускается без риска пробоя.","motor space heater condensation"];
-o.el8=[function(){return sx(ln(36,104,36,16,M,1)+ln(36,104,280,104,M,1)+pth("M44 20Q70 52 110 78Q140 88 150 90L150 104",A,"none",2.6)+pth("M150 90H170V104",G,"none",2.6)+rc(150,20,130,12,"rgba(255,93,102,.15)",0)+tx(160,29,"короткое замыкание",G,"start",8.5)+tx(48,16,"время",M,"start",8)+tx(278,116,"ток, кратность",M,"end",8.5)+tx(100,60,"перегрузка:",A,"start",8.5)+tx(100,71,"отключит не сразу",M,"start",8.5)+tx(170,76,"КЗ: за доли секунды",G,"start",8.5),"Времятоковая характеристика автомата: при перегрузке отключение с задержкой, при коротком замыкании мгновенно")},
+o.el8=[function(){return sx(ln(36,104,36,16,M,1)+ln(36,104,280,104,M,1)+pth("M44 20Q70 52 110 78Q140 88 150 90L150 104",A,"none",2.6)+pth("M150 90H170V104",G,"none",2.6)+rc(150,20,130,12,"rgba(255,93,102,.15)",0)+tx(160,29,"короткое замыкание",G,"start",8.5)+tx(48,16,"время",M,"start",8)+tx(278,116,"ток, кратность",M,"end",8.5)+tx(100,60,"перегрузка:",A,"start",8.5)+tx(100,71,"отключит не сразу",M,"start",8.5)+tx(296,48,"КЗ: за доли секунды",G,"end",8.5),"Времятоковая характеристика автомата: при перегрузке отключение с задержкой, при коротком замыкании мгновенно")},
 "Автомат должен отключать самый большой ток КЗ в своей точке. Поменяли схему питания, значит пересчитывай.","circuit breaker time current curve"];
 o.el9=[function(){var b="";for(var r=0;r<3;r++)for(var c=0;c<6;c++)b+=rc(40+c*38,28+r*30,28,20,"#2a3f8a",3);
 return sx('<defs><radialGradient id="th"><stop offset="0" stop-color="#fff27a"/><stop offset=".4" stop-color="#ff7a3a" stop-opacity=".9"/><stop offset="1" stop-color="#ff3a5d" stop-opacity="0"/></radialGradient></defs>'+rc(30,18,216,98,"#171b3a",8)+b+ci(116,68,26,"url(#th)")+ci(116,68,4,"#fff27a")+rc(260,20,16,92,"#2a3f8a",3)+rc(260,20,16,30,"#ff7a3a",3)+rc(260,20,16,12,"#fff27a",3)+tx(268,122,"°C",M,"middle",8.5)+tx(150,10,"Однотипные соединения: один цвет",I,"middle",8.5)+tx(116,108,"горячая точка",X,"middle",8.5),"Тепловое изображение щита, одно соединение заметно горячее остальных")},
@@ -1788,6 +1788,8 @@ var L=function(r,e,u){return window.fmL?fmL(r,e,u):r},LA=function(a){return L(a[
 I="var(--ink)",M="var(--mute)",A="var(--acc)",X="var(--xp)",G="var(--gym)",O="var(--ok)",B="var(--bg)",K="var(--card)",N="var(--line)",
 SEA="rgba(76,195,255,.13)",WA="rgba(76,195,255,.5)",
 rd=Math.PI/180,r=function(v){return Math.round(v*10)/10},
+/* графика 08.12.2026: подписи не мельче 11 (≈13 px на 390, ≈11 px на 320), линии не тоньше 1.3 (≥ 1.5 px на 390) */
+FZ=function(s){return Math.max(s||11.3,11.3)},LW=function(w,d){return Math.max(w||d,1.3)},
 RM=function(){try{return!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}},
 now=function(){return window.performance&&performance.now?performance.now():Date.now()},
 en=function(){return!!(window.st&&st.lang=="en")},
@@ -1795,21 +1797,22 @@ nf=function(x,d){var s=(Math.round(x*Math.pow(10,d==null?1:d))/Math.pow(10,d==nu
 dg3=function(x){x=Math.round(((x%360)+360)%360)%360;return("00"+x).slice(-3)+"°"},
 cl=function(v,a,b){return Math.max(a,Math.min(b,v))},sm=function(x){x=cl(x,0,1);return x*x*(3-2*x)};
 function q(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
-function T(x,y,t,c,a,s,w,o){return'<text x="'+r(x)+'" y="'+r(y)+'" text-anchor="'+(a||"middle")+'" style="fill:'+(c||I)+';font-size:'+(s||10)+'px'+(w?';font-weight:700':'')+(o!=null?';opacity:'+r(o*100)/100:'')+'">'+q(t)+'</text>'}
-function T2(x,y,t,c,a,s,w,lh){return String(t).split("|").map(function(z,i){return T(x,y+i*(lh||(s||10)*1.25),z,c,a,s,w)}).join("")}
-function Ln(x1,y1,x2,y2,c,w,d,o){return'<path d="M'+r(x1)+' '+r(y1)+'L'+r(x2)+' '+r(y2)+'" style="stroke:'+(c||I)+';stroke-width:'+(w||1.6)+';fill:none;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
-function P(d,s,f,w,x){return'<path d="'+d+'" style="fill:'+(f||"none")+';stroke:'+(s||"none")+';stroke-width:'+(w||1.6)+';stroke-linejoin:round;stroke-linecap:round'+(x||"")+'"/>'}
-function Rc(x,y,w,h,f,rx,s,sw,o){return'<rect x="'+r(x)+'" y="'+r(y)+'" width="'+r(w)+'" height="'+r(h)+'" rx="'+(rx||0)+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+(sw||1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
-function Ci(x,y,rr,f,s,sw,o){return'<circle cx="'+r(x)+'" cy="'+r(y)+'" r="'+r(Math.max(0,rr))+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+(sw||1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function T(x,y,t,c,a,s,w,o){return'<text x="'+r(x)+'" y="'+r(y)+'" text-anchor="'+(a||"middle")+'" style="fill:'+(c||I)+';font-size:'+FZ(s)+'px'+(w?';font-weight:700':'')+(o!=null?';opacity:'+r(o*100)/100:'')+'">'+q(t)+'</text>'}
+function W2(x,y,t,c,s,w,n){t=String(t);if(t.length<=(n||40))return T(x,y,t,c,"middle",s,w);var m=t.length/2,i,b=-1;for(i=0;i<t.length;i++)if(t[i]==" "&&(b<0||Math.abs(i-m)<Math.abs(b-m)))b=i;return b<0?T(x,y,t,c,"middle",s,w):T(x,y-13,t.slice(0,b),c,"middle",s,w)+T(x,y,t.slice(b+1),c,"middle",s,w)}
+function T2(x,y,t,c,a,s,w,lh){return String(t).split("|").map(function(z,i){return T(x,y+i*(lh||FZ(s)*1.2),z,c,a,s,w)}).join("")}
+function Ln(x1,y1,x2,y2,c,w,d,o){return'<path d="M'+r(x1)+' '+r(y1)+'L'+r(x2)+' '+r(y2)+'" style="stroke:'+(c||I)+';stroke-width:'+LW(w,1.6)+';fill:none;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function P(d,s,f,w,x){return'<path d="'+d+'" style="fill:'+(f||"none")+';stroke:'+(s||"none")+';stroke-width:'+LW(w,1.6)+';stroke-linejoin:round;stroke-linecap:round'+(x||"")+'"/>'}
+function Rc(x,y,w,h,f,rx,s,sw,o){return'<rect x="'+r(x)+'" y="'+r(y)+'" width="'+r(w)+'" height="'+r(h)+'" rx="'+(rx||0)+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+LW(sw,1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
+function Ci(x,y,rr,f,s,sw,o){return'<circle cx="'+r(x)+'" cy="'+r(y)+'" r="'+r(Math.max(0,rr))+'" style="fill:'+(f||"none")+(s?';stroke:'+s+';stroke-width:'+LW(sw,1.4):'')+(o!=null?';opacity:'+r(o*100)/100:'')+'"/>'}
 function Ar(x1,y1,x2,y2,c,w){var a=Math.atan2(y2-y1,x2-x1),h=function(d){return r(x2-6*Math.cos(a+d))+" "+r(y2-6*Math.sin(a+d))};return Ln(x1,y1,x2,y2,c,w)+'<path d="M'+r(x2)+' '+r(y2)+'L'+h(.45)+'L'+h(-.45)+'z" style="fill:'+(c||I)+'"/>'}
-function Bx(x,y,w,h,t1,t2,c,sw){return Rc(x,y,w,h,K,6,c||A,sw||1.3)+T(x+w/2,y+h/2+(t2?-1.5:3.5),t1,I,"middle",9.5)+(t2?T2(x+w/2,y+h/2+9.5,t2,M,"middle",8.5):"")}
-function pl(p,c,w,d,o){return'<path d="M'+p.map(function(z){return r(z[0])+" "+r(z[1])}).join("L")+'" style="fill:none;stroke:'+(c||I)+';stroke-width:'+(w||1.6)+';stroke-linejoin:round;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+o:'')+'"/>'}
+function Bx(x,y,w,h,t1,t2,c,sw){return Rc(x,y,w,h,K,6,c||A,sw||1.3)+T(x+w/2,y+h/2+(t2?-2.5:4),t1,I,"middle",11)+(t2?T2(x+w/2,y+h/2+10.5,t2,M,"middle",11):"")}
+function pl(p,c,w,d,o){return'<path d="M'+p.map(function(z){return r(z[0])+" "+r(z[1])}).join("L")+'" style="fill:none;stroke:'+(c||I)+';stroke-width:'+LW(w,1.6)+';stroke-linejoin:round;stroke-linecap:round'+(d?';stroke-dasharray:'+d:'')+(o!=null?';opacity:'+o:'')+'"/>'}
 /* поток: пунктир бежит по линии (offset в px) */
 function fl(p,c,w,off){return pl(p,c,w||2.6,"5 7").replace('"/>',';stroke-dashoffset:'+r(-off)+'"/>')}
 /* точка на угле (по часовой от «вверх») */
 function pt(cx,cy,R,a){return[cx+R*Math.sin(a*rd),cy-R*Math.cos(a*rd)]}
 function arc(cx,cy,R,a0,a1){var p=pt(cx,cy,R,a0),e=pt(cx,cy,R,a1);return"M"+r(p[0])+" "+r(p[1])+"A"+R+" "+R+" 0 "+(Math.abs(a1-a0)>180?1:0)+" "+(a1>a0?1:0)+" "+r(e[0])+" "+r(e[1])}
-function wedge(cx,cy,R,a0,a1,f,s,o){return'<path d="M'+cx+" "+cy+"L"+arc(cx,cy,R,a0,a1).slice(1)+'Z" style="fill:'+f+';stroke:'+(s||"none")+';stroke-width:1'+(o!=null?';opacity:'+o:'')+'"/>'}
+function wedge(cx,cy,R,a0,a1,f,s,o){return'<path d="M'+cx+" "+cy+"L"+arc(cx,cy,R,a0,a1).slice(1)+'Z" style="fill:'+f+';stroke:'+(s||"none")+';stroke-width:1.3'+(o!=null?';opacity:'+o:'')+'"/>'}
 /* судно сверху: нос по курсу a (° по часовой от вверх) */
 function hull(x,y,a,c,sc){sc=sc||1;var s=Math.sin(a*rd),co=Math.cos(a*rd);return'<path d="M'+[[0,-11],[4.5,-4],[4.5,9],[-4.5,9],[-4.5,-4]].map(function(p){var px=p[0]*sc,py=p[1]*sc;return r(x+px*co-py*s)+" "+r(y+px*s+py*co)}).join("L")+'z" style="fill:'+c+';stroke:var(--bg);stroke-width:1"/>'}
 function along(p,f){var i,seg=[],tot=0,d,s,k,a,b;for(i=1;i<p.length;i++){d=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);seg.push(d);tot+=d}s=cl(f,0,1)*tot;
@@ -1817,6 +1820,43 @@ for(i=0;i<seg.length;i++){if(s<=seg[i]||i==seg.length-1){k=seg[i]?cl(s/seg[i],0,
 function dots(p,n,f,c,rr,o){var h="",i,z;for(i=0;i<n;i++){z=along(p,((f+i/n)%1+1)%1);h+=Ci(z[0],z[1],rr||2.4,c,null,null,o)}return h}
 /* волны звука/радио: кольца от точки */
 function rings(x,y,t,per,R,c,n){var h="",i,k;for(i=0;i<(n||3);i++){k=((t/per+i/(n||3))%1+1)%1;h+=Ci(x,y,6+k*R,"none",c,1.6,(1-k)*.85)}return h}
+
+/* графика 08.12.2026: старые схемы IMGX библиотеки (el, sh, fi, ho, mo, ps — неподвижные) — подписи крупнее без правки самих схем.
+ fitA(svg) разбирает строку: каждая подпись растёт до FA (11.5 в единицах viewBox ≈ 13.7 px на 390, ≈ 11.3 на 320), пока не выйдет за рамку схемы,
+ за свою рамку-плашку (наименьший rect, в котором она была) и не наедет на другую подпись (пересечения, которых не было раньше). Ширина — canvas measureText.
+ Линии тоньше 1.3 → 1.3. Результат кэшируется по исходной строке. Проверка: LBXTEST.fit(строка). */
+var FA=11.5,FC={},MC=null;
+function tw(t,z){try{MC=MC||document.createElement("canvas").getContext("2d");MC.font="600 "+z+"px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif";
+ t=t.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&amp;/g,"&");var w=MC.measureText(t).width,u;
+ /* в en/uk подпись потом переведёт словарь — меряем и перевод */
+ if(window.trEN&&window.st&&st.lang&&st.lang!="ru"){u=trEN(t);if(u&&u!=t)w=Math.max(w,MC.measureText(u).width)}return w*1.04}catch(e){return t.length*z*.6}}
+function fbox(o,z){var w=tw(o.t,z),x=o.a=="start"?o.x:o.a=="end"?o.x-w:o.x-w/2;return[x-1,o.y-.86*z,x+w+1,o.y+.3*z]}
+function fx(A,B){return A[0]<B[2]&&B[0]<A[2]&&A[1]<B[3]&&B[1]<A[3]}
+function fin(A,B){return A[0]>=B[0]-1&&A[2]<=B[2]+1&&A[1]>=B[1]-1&&A[3]<=B[3]+1}
+function fitA(svg){var key=((window.st&&st.lang)||"ru")+svg;if(FC[key])return FC[key];var H=+((svg.match(/viewBox="0 0 300 ([\d.]+)"/)||[])[1]||130),R=[],T=[],m,re=/<rect x="([\d.-]+)" y="([\d.-]+)" width="([\d.]+)" height="([\d.]+)"/g;
+ while(m=re.exec(svg))R.push([+m[1],+m[2],+m[1]+ +m[3],+m[2]+ +m[4]]);
+ var rt=/<text x="([\d.-]+)" y="([\d.-]+)" text-anchor="(\w+)" style="fill:([^;"]+);font-size:([\d.]+)px">([^<]*)<\/text>/g;
+ while(m=rt.exec(svg))T.push({s:m[0],x:+m[1],y:+m[2],a:m[3],z0:+m[5],z:+m[5],t:m[6]});
+ T.forEach(function(o){var b0=fbox(o,o.z0),c=null;o.b0=b0;R.forEach(function(r){if(r[2]-r[0]<299&&fin(b0,r)&&(!c||(r[2]-r[0])*(r[3]-r[1])<(c[2]-c[0])*(c[3]-c[1])))c=r});o.c=c});
+ T.forEach(function(o){o.ov=T.map(function(p){return fx(o.b0,p.b0)})});
+ function ok(o,i,z){var b=fbox(o,z);if(b[0]<2||b[2]>298||b[1]<1||b[3]>H-1)return false;if(o.c&&!fin(b,[o.c[0]+1.5,o.c[1]+.5,o.c[2]-1.5,o.c[3]-.5]))return false;
+  for(var j=0;j<T.length;j++)if(j!=i&&!o.ov[j]&&fx(b,fbox(T[j],T[j].z)))return false;return true}
+ for(var pass=0;pass<2;pass++)T.forEach(function(o,i){if(o.z0>=FA)return;for(var z=FA;z>o.z;z-=.25)if(ok(o,i,z)){o.z=z;break}});
+ /* столбик подписей (тот же x и выравнивание, строки рядом) — один размер; вылез за край (длинный перевод) — столбик сдвигается внутрь */
+ var gi=T.map(function(_,i){return i});function gf(i){return gi[i]==i?i:(gi[i]=gf(gi[i]))}
+ T.forEach(function(o,i){T.forEach(function(q,j){if(j>i&&q.x==o.x&&q.a==o.a&&q.z0==o.z0&&Math.abs(q.y-o.y)<=17)gi[gf(j)]=gf(i)})});
+ var GG={};T.forEach(function(o,i){(GG[gf(i)]=GG[gf(i)]||[]).push(o)});
+ Object.keys(GG).forEach(function(k){var g=GG[k],z=Math.min.apply(null,g.map(function(o){return o.z})),dx=0;g.forEach(function(o){o.z=z});
+  while(z>7&&g.some(function(o){var q=fbox(o,z);return q[2]-q[0]>295})){z-=.25;g.forEach(function(o){o.z=z})}
+  g.forEach(function(o){var q=fbox(o,o.z);if(q[2]>298)dx=Math.min(dx,298-q[2]);if(q[0]<2)dx=Math.max(dx,2-q[0])});if(!dx)return;dx=Math.round(dx);
+  /* сдвиг наехал бы на чужую подпись — тогда столбик мельче, пока не влезет на месте */
+  var hit=g.some(function(o){var q=fbox(o,o.z);q=[q[0]+dx,q[1],q[2]+dx,q[3]];return T.some(function(r){return g.indexOf(r)<0&&!fx(o.b0,r.b0)&&fx(q,fbox(r,r.z))})});
+  if(!hit){g.forEach(function(o){o.dx=dx});return}
+  while(z>7&&g.some(function(o){var q=fbox(o,z);return q[0]<2||q[2]>298})){z-=.25;g.forEach(function(o){o.z=z})}});
+ var out=svg;T.forEach(function(o){if(o.z!=o.z0||o.dx)out=out.replace(o.s,o.s.replace("font-size:"+o.z0+"px","font-size:"+o.z+"px").replace(/^<text x="[\d.-]+"/,'<text x="'+(o.x+(o.dx||0))+'"'))});
+ out=out.replace(/stroke-width:(0?\.\d+|1(\.[0-2]\d*)?)(?=[;"])/g,"stroke-width:1.3");
+ return FC[key]=out}
+Object.keys(IMGX).forEach(function(k){var e=IMGX[k];if(!e||typeof e[0]!="function"||e[0]._fa)return;var f=e[0];e[0]=function(){return fitA(f.apply(this,arguments))};e[0]._fa=1});
 
 var D={};
 function def(k,o){D[k]=o;IMGX[k]=[function(){return fig(k)},{toString:function(){return LA(o.c)}},o.q]}
@@ -1844,9 +1884,9 @@ h+=Ln(32,22,32,60,I,2.4)+Ln(32,70,32,84,I,2.4)+Ln(88,22,88,60,I,2.4)+Ln(88,70,88
 h+=Rc(28,12,64,10,K,2,I,1.4)+P("M60 12V4H104",M,"none",5);
 h+=Ln(32,86,55,86,M,2)+Ln(65,86,88,86,M,2)+Rc(55,83,10,6,M,1);
 h+=Ln(50,90,50,138,M,1)+Ln(70,90,70,138,M,1)+Ci(60,153,21,"none",N,1,null)+Ci(60,153,4,M)+Ln(20,177,100,177,M,1.4);
-h+=T(98,20,L("клапан","valve","клапан"),M,"start",9)+T(102,68,L("окна","ports","вікна"),M,"start",9)+T(94,90,L("сальник","gland","сальник"),M,"start",9)+T(76,114,L("крейцкопф","crosshead","крейцкопф"),M,"start",9)+T(86,160,L("кривошип","crank","кривошип"),M,"start",9)+T(106,8,L("газы","gas","гази"),M,"start",8.5)+T(4,48,L("воздух","air","повітря"),A,"start",8.5);
+h+=T(98,27,L("клапан","valve","клапан"),M,"start",9)+T(102,68,L("окна","ports","вікна"),M,"start",9)+T(94,90,L("сальник","gland","сальник"),M,"start",9)+T(76,114,L("крейцкопф","crosshead","крейцкопф"),M,"start",9)+T(86,160,L("кривошип","crank","кривошип"),M,"start",9)+T(110,11,L("газы","gas","гази"),M,"start")+T(4,45,L("воздух","air","повітря"),A,"start");
 h+=Ci(232,62,36,K,N,1)+P(arc(232,62,30,110,255),M,"none",5)+P(arc(232,62,36,140,220),A,"none",5)+P(arc(232,62,36,355,380),G,"none",5)+T(232,21,L("ВМТ","TDC","ВМТ"),M,"middle",8.5)+T(232,110,L("НМТ","BDC","НМТ"),M,"middle",8.5);
-h+=T(232,174,L("1 оборот = 1 рабочий ход","1 revolution = 1 power stroke","1 оберт = 1 робочий хід"),M,"middle",9);
+h+=T(296,174,L("1 оборот = 1 рабочий ход","1 revolution = 1 power stroke","1 оберт = 1 робочий хід"),M,"end",9);
 return h},
 d:function(t){var th=((t/4800*360)%360+360)%360,s=Math.sin(th*rd),c=Math.cos(th*rd),pin=153-(21*c+Math.sqrt(44*44-21*21*s*s)),yp=pin-58,cx=60+21*s,cy=153-21*c,ph=me0ph(th),h="",ev=th>110&&th<255?Math.sin((th-110)/145*Math.PI):0,
 gas=(th>=355||th<110)?[G,.55-.3*cl(((th+5)%360)/115,0,1)]:th<140?[G,.18]:th<255?[A,.3]:[X,.15+.3*(th-255)/100];
@@ -1856,8 +1896,8 @@ if(ev>.2)h+=Ar(60,10,60,4.5,G,1.6);
 if(yp>60){var op=cl((yp-60)/10,0,1);h+=Ar(30,65,40,58,A,1.6)+Ar(90,65,80,58,A,1.6);if(op>.5)h+=Ar(60,yp-6,60,Math.max(30,yp-24),A,1.4)}
 if(th>=355||th<20)h+=P("M40 23L52 40L46 42Z",X,X,1,";opacity:.9")+Ci(40,22,2.5,X);
 h+=Rc(34,yp,52,10,M,2,I,1)+Ln(34,yp+3,86,yp+3,B,1)+Ln(60,yp+10,60,pin,I,3)+Rc(52,pin-4,16,8,K,2,I,1.4)+Ln(60,pin,cx,cy,I,3.4)+Ln(60,153,cx,cy,M,6)+Ci(cx,cy,3,I);
-h+=Ln(232,62,232+30*s,62-30*c,ph[1],2.6)+Ci(232,62,3,ph[1])+T(232,67,Math.round(th)+"°",I,"middle",9);
-h+=T2(226,128,LA(ph[2]),ph[1],"middle",9.8,1,14);
+h+=Ln(232,62,232+30*s,62-30*c,ph[1],2.6)+Ci(232,62,14,K,ph[1],1.6)+T(232,66,Math.round(th)+"°",I,"middle",11);
+h+=T2(214,128,LA(ph[2]),ph[1],"middle",11,1,14);
 return h}});
 
 /* me1: сепаратор — центрифуга с пакетом тарелок; цикл 9 с: 7 с копится шлам, 1 с сброс */
@@ -1869,7 +1909,7 @@ h+=Rc(146,0,8,48,K,1,X,1.4)+Ln(150,128,150,148,I,3)+Rc(136,148,28,8,M,2);
 h+=T(8,12,L("грязное топливо","dirty fuel","брудне паливо"),X,"start",9)+T(8,24,L("подогрев ≈ 98 °C","heated ≈ 98 °C","підігрів ≈ 98 °C"),M,"start",8.5)+Ar(140,10,146,16,X,1.2);
 h+=T(292,12,L("чистое топливо","clean fuel","чисте паливо"),O,"end",9)+Ar(140,40,140,20,O,1.6)+Ar(160,40,160,20,O,1.6);
 h+=T(8,64,L("тарелки","discs","тарілки"),M,"start",9)+Ln(48,62,102,66,M,.8,"2 2");
-h+=T(292,80,L("вода и грязь —","water and dirt","вода і бруд —"),G,"end",9)+T(292,91,L("к стенке","to the wall","до стінки"),G,"end",9)+T(176,146,L("тысячи об/мин","thousands of rpm","тисячі об/хв"),M,"start",9);
+h+=T(292,77,L("вода и грязь —","water and dirt","вода і бруд —"),G,"end",9)+T(292,92,L("к стенке","to the wall","до стінки"),G,"end",9)+T(176,146,L("тысячи об/мин","thousands of rpm","тисячі об/хв"),M,"start",9);
 return h},
 d:function(t){var tc=(t%9000+9000)%9000,h="",i,k=0,sd,a,f,x,y,e,n=12,dis=tc>=7000&&tc<8000;
 for(i=0;i<n;i++){a=i*560;sd=i%2?1:-1;f=(tc-a)/1300;if(tc<a)continue;
@@ -1885,14 +1925,14 @@ return h}});
 var ME2H=[[80,52],[122,52],[160,52]],ME2C=[[160,98],[118,98],[80,98]],ME2BP=[[128,52],[128,98]],ME2S=[[240,150],[240,100],[206,100]],ME2O=[[206,50],[270,50],[270,140]];
 def("me2",{h:160,rt:0,c:["Охлаждение: пресная вода по замкнутому кругу, забортная только охлаждает её в теплообменнике","Cooling: fresh water runs in a closed loop, sea water only cools it in the heat exchanger","Охолодження: прісна вода по замкненому колу, забортна лише охолоджує її в теплообміннику"],
 q:"marine engine central cooling system",
-b:function(){var h=Rc(210,140,90,20,WA,0,null,null,.7)+T(286,155,L("море","sea","море"),B,"end",9);
+b:function(){var h=Rc(210,140,90,20,WA,0,null,null,.7)+T(290,155,L("море","sea","море"),I,"end",11,1);
 h+=Rc(14,40,66,64,K,8,I,1.6)+T(47,66,L("двигатель","engine","двигун"),I,"middle",9.5)+T(47,80,L("рубашки","jackets","сорочки"),M,"middle",8.5);
 h+=pl(ME2H,G,4,null,.25)+pl(ME2C,X,4,null,.25)+pl(ME2BP,X,3,null,.2)+pl(ME2S,A,4,null,.25)+pl(ME2O,A,4,null,.25);
 h+=Rc(160,40,46,70,K,4,I,1.6);for(var i=0;i<6;i++)h+=Ln(166+i*7,46,166+i*7,104,M,1);h+=T(183,122,L("охладитель","cooler","охолоджувач"),I,"middle",9);
 h+=P("M122 46L134 58V46L122 58Z",I,K,1.2)+T(118,40,L("термоклапан","thermostat","термоклапан"),M,"middle",8.5)+T(124,80,L("в обход","bypass","в обхід"),M,"end",8.5);
 h+=Ci(104,98,8,K,I,1.4)+P("M100 94L110 98L100 102Z",I,I,1)+Ci(240,118,8,K,I,1.4)+P("M236 122L240 112L244 122Z",I,I,1);
-h+=Rc(96,4,40,14,K,3,M,1.2)+T(116,14,L("расшир.","exp. tank","розшир."),M,"middle",8)+P("M136 11H154V46A6 6 0 0 1 154 58V98",M,"none",1.2)+Ar(270,128,270,140,A,1.6);
-h+=T(102,64,"≈ 85 °C",G,"middle",8.5)+T(100,114,"≈ 75 °C",X,"middle",8.5)+T(236,138,"≈ 25 °C",A,"end",8.5)+T(238,44,L("≈ 40 °C, за борт","≈ 40 °C, overboard","≈ 40 °C, за борт"),A,"middle",8.5);
+h+=Rc(88,3,56,17,K,3,M,1.3)+T(116,15.5,L("расшир.","exp. tank","розшир."),M,"middle",11)+P("M144 11H154V46A6 6 0 0 1 154 58V98",M,"none",1.2)+Ar(270,128,270,140,A,1.6);
+h+=T(102,64,"≈ 85 °C",G,"middle",8.5)+T(100,114,"≈ 75 °C",X,"middle",8.5)+T(236,138,"≈ 25 °C",A,"end",8.5)+T(296,34,L("≈ 40 °C, за борт","≈ 40 °C, overboard","≈ 40 °C, за борт"),A,"end",8.5);
 h+=T(8,134,L("Пресная вода: замкнутый контур","Fresh water: closed loop","Прісна вода: замкнений контур"),G,"start",9)+T(8,148,L("Забортная — только в охладитель","Sea water: cooler only","Забортна — тільки в охолоджувач"),A,"start",9);
 return h},
 d:function(t){var o=t/1000*22;return fl(ME2H,G,2.6,o)+fl(ME2C,X,2.6,o)+fl(ME2BP,X,2,o*.5)+fl(ME2S,A,2.6,o)+fl(ME2O,A,2.6,o)+Ln(104,98,104+6*Math.cos(t/90),98+6*Math.sin(t/90),M,1)+Ln(240,118,240+6*Math.cos(t/90),118+6*Math.sin(t/90),M,1)}});
@@ -1906,7 +1946,7 @@ s:[["Утечка: распылённое топливо попадает на �
 ["Если загорелось: тревога, остановить топливные насосы и вентиляцию, закрыть быстрозапорные клапаны цистерн","If it burns: raise the alarm, stop fuel pumps and ventilation, close the quick-closing tank valves","Якщо зайнялося: тривога, зупинити паливні насоси й вентиляцію, закрити швидкозапірні клапани цистерн"],
 ["Объёмное тушение (CO₂): все вышли, людей пересчитали, двери и заслонки закрыты — только потом пуск","Fixed system (CO₂): everyone out, people counted, doors and dampers shut — only then release","Об'ємне гасіння (CO₂): усі вийшли, людей перерахували, двері й заслінки закриті — лише потім пуск"]],
 b:function(){var h=Rc(16,78,124,46,K,6,I,1.6)+T(78,106,L("двигатель","engine","двигун"),M,"middle",9.5);
-h+=Rc(14,60,136,12,"rgba(255,93,102,.25)",6,G,1.4)+Ci(160,64,12,K,G,1.6)+T(82,140,L("коллектор горячий: выше 220 °C","manifold: hotter than 220 °C","колектор гарячий: понад 220 °C"),G,"middle",9);
+h+=Rc(14,60,136,12,"rgba(255,93,102,.25)",6,G,1.4)+Ci(160,64,12,K,G,1.6)+T(8,140,L("коллектор горячий: выше 220 °C","manifold: hotter than 220 °C","колектор гарячий: понад 220 °C"),G,"start",9);
 h+=Ln(6,32,104,32,X,2.4)+Ln(104,32,104,60,X,2.4)+Ln(160,4,160,52,N,1);
 return h},
 d:function(t,s){var h="",i,fire=s!=1;
@@ -1914,40 +1954,41 @@ if(s==0||s==2||s==3)for(i=0;i<7;i++)h+=Ci(62+i*3-(i%2)*4,38+i*3,1.6,X);
 if(s==0)h+=T(52,26,L("утечка","leak","витік"),X,"middle",9,1);
 if(fire)h+=flame(40,60,1)+flame(64,60,1.3)+flame(92,60,1)+flame(120,60,.8);
 if(s==1){h+=Rc(10,56,144,20,"none",6,M,2.2,null)+P("M18 56l10 20M34 56l10 20M50 56l10 20M66 56l10 20M82 56l10 20M98 56l10 20M114 56l10 20M130 56l10 20",M,"none",1)+Ln(6,28,100,28,X,1,"3 2")+Ln(6,36,100,36,X,1,"3 2");
-h+=T(178,24,L("✓ двойные трубки","✓ double-wall pipes","✓ подвійні трубки"),O,"start",9.5)+T(178,40,L("✓ датчик утечки","✓ leak alarm","✓ датчик витоку"),O,"start",9.5)+T(178,56,L("✓ изоляция, экраны","✓ lagging, shields","✓ ізоляція, екрани"),O,"start",9.5)+T(178,72,L("✓ нет масла в изоляции","✓ no oil in lagging","✓ без олії в ізоляції"),O,"start",9.5)}
+h+=T(178,24,L("✓ двойные трубки","✓ double-wall pipes","✓ подвійні трубки"),O,"start",9.5)+T(178,40,L("✓ датчик утечки","✓ leak alarm","✓ датчик витоку"),O,"start",9.5)+T(178,56,L("✓ изоляция, экраны","✓ lagging, shields","✓ ізоляція, екрани"),O,"start",9.5)+T(178,72,L("✓ нет масла","✓ no oil","✓ без олії"),O,"start",9.5)+T(188,85,L("в изоляции","in lagging","в ізоляції"),O,"start",9.5)}
 if(s==0)h+=T(178,30,L("Распылённое","Sprayed fuel","Розпилене"),I,"start",10)+T(178,44,L("топливо + горячее","+ hot surface","паливо + гаряче"),I,"start",10)+T(178,62,L("= пожар","= fire","= пожежа"),G,"start",12,1);
 if(s==2)h+=T(178,24,L("🔔 тревога","🔔 alarm","🔔 тривога"),G,"start",10)+T(178,42,L("⛔ насосы — стоп","⛔ pumps — stop","⛔ насоси — стоп"),I,"start",10)+T(178,60,L("⛔ вентиляция — стоп","⛔ fans — stop","⛔ вентиляція — стоп"),I,"start",10)+T(178,78,L("🔧 быстрозапорные","🔧 quick-closing","🔧 швидкозапірні"),I,"start",10)+T(192,90,L("клапаны — закрыть","valves — shut","клапани — закрити"),I,"start",10);
 if(s==3){for(i=0;i<4;i++)h+=Rc(240+i*13,72,10,46,M,4,I,1)+Rc(242+i*13,68,6,5,I,1);h+=T(255,128,"CO₂",I,"middle",10,1);
-h+=T(176,24,L("✓ все вышли","✓ all out","✓ усі вийшли"),O,"start",9.5)+T(176,40,L("✓ людей пересчитали","✓ people counted","✓ людей перераховано"),O,"start",9.5)+T(176,56,L("✓ двери, заслонки","✓ doors, dampers","✓ двері, заслінки"),O,"start",9.5)+T(186,68,L("закрыты","shut","закриті"),O,"start",9.5)}
+h+=T(176,24,L("✓ все вышли","✓ all out","✓ усі вийшли"),O,"start",9.5)+T(176,40,L("✓ людей пересчитали","✓ people counted","✓ людей пораховано"),O,"start",9.5)+T(176,56,L("✓ двери, заслонки","✓ doors, dampers","✓ двері, заслінки"),O,"start",9.5)+T(186,68,L("закрыты","shut","закриті"),O,"start",9.5)}
 return h}});
 
 /* me4: топливная система — путь топлива; точка внимания идёт 8 с и стоит 1,5 с у двигателя */
 var ME4P=[[37,31],[111,31],[186,31],[262,31],[262,101],[178,101],[48,101]],ME4C=[0,74,149,225,379,509],
 ME4T=[["Бункерная: запас топлива","Bunker tank: the fuel stock","Бункерна: запас палива"],["Отстойная: подогрев, вода и грязь оседают","Settling tank: heated, water and dirt settle","Відстійна: підігрів, вода й бруд осідають"],["Сепаратор: центрифуга чистит топливо","Separator: a centrifuge cleans the fuel","Сепаратор: центрифуга чистить паливо"],["Расходная: чистое топливо для двигателя","Service tank: clean fuel for the engine","Видаткова: чисте паливо для двигуна"],["Модуль: насосы, подогрев по вискозиметру, фильтр","Module: pumps, heater set by viscosity, filter","Модуль: насоси, підігрів за віскозиметром, фільтр"],["Двигатель: впрыск, излишек — обратно в модуль","Engine: injection, the surplus returns","Двигун: впорскування, надлишок — назад у модуль"]];
-var ME4N,ME4B=[[4,14,66,34],[78,14,66,34],[152,14,68,34],[228,14,68,34],[118,84,120,34],[6,84,84,34]];
-def("me4",{h:152,rt:5600,c:["Топливная система: бункерная → отстойная → сепаратор → расходная → топливный модуль → двигатель","Fuel system: bunker → settling → separator → service tank → fuel module → engine","Паливна система: бункерна → відстійна → сепаратор → видаткова → паливний модуль → двигун"],
+var ME4N,ME4B=[[4,14,66,34],[78,14,66,34],[152,14,68,34],[228,14,68,34],[112,80,132,46],[6,84,84,34]];
+def("me4",{h:176,rt:5600,c:["Топливная система: бункерная → отстойная → сепаратор → расходная → топливный модуль → двигатель","Fuel system: bunker → settling → separator → service tank → fuel module → engine","Паливна система: бункерна → відстійна → сепаратор → видаткова → паливний модуль → двигун"],
 q:"marine fuel oil system diagram",
-b:function(){var h=pl(ME4P,N,5,null,.9)+P("M48 118V128H178V118",M,"none",1.2,";stroke-dasharray:3 3")+T(113,137,L("обратно","return","назад"),M,"middle",8.5),n=[["Бункерная","Bunker","Бункерна"],["Отстойная","Settling","Відстійна"],["Сепаратор","Separator","Сепаратор"],["Расходная","Service","Видаткова"],["Модуль","Fuel module","Модуль"],["Двигатель","Engine","Двигун"]],sub=[["",""],["подогрев","heated","підігрів"],["центрифуга","centrifuge","центрифуга"],["чистое","clean","чисте"],["насосы, подогрев,|вискозиметр, фильтр","pumps, heater,|viscometer, filter","насоси, підігрів,|віскозиметр, фільтр"],["",""]];
+b:function(){var h=pl(ME4P,N,5,null,.9)+P("M48 118V132H178V126",M,"none",1.3,";stroke-dasharray:3 3")+T(100,143,L("обратно","return","назад"),M,"middle",8.5),n=[["Бункерная","Bunker","Бункерна"],["Отстойная","Settling","Відстійна"],["Сепаратор","Separator","Сепаратор"],["Расходная","Service","Видаткова"],["Модуль","Fuel module","Модуль"],["Двигатель","Engine","Двигун"]],sub=[["",""],["подогрев","heated","підігрів"],["центрифуга","centrifuge","центрифуга"],["чистое","clean","чисте"],["насосы, подогрев,|вискозиметр, фильтр","pumps, heater,|viscometer, filter","насоси, підігрів,|віскозиметр, фільтр"],["",""]];
 ME4N=[n,sub];return h},
 d:function(t){var tc=(t%9500+9500)%9500,f=Math.min(1,tc/8000),s=f*509,st=0,i,h="";for(i=0;i<6;i++)if(s>=ME4C[i]-8)st=i;
 h+=dots(ME4P.slice(0,3),5,t/5000,X,2.2,.9)+dots(ME4P.slice(2),8,t/9000,O,2.2,.9);
-ME4B.forEach(function(b,i){var n=ME4N[0],sub=ME4N[1],s=sub[i][0]?LA(sub[i]):"";h+=Rc(b[0],b[1],b[2],b[3],K,6,i<2?X:i==2?A:O,1.3)+T(b[0]+b[2]/2,b[1]+(s?13:21),LA(n[i]),I,"middle",9.5)+(s?T2(b[0]+b[2]/2,b[1]+25,s,M,"middle",8):"")});
+ME4B.forEach(function(b,i){var n=ME4N[0],sub=ME4N[1],s=sub[i][0]?LA(sub[i]):"";h+=Rc(b[0],b[1],b[2],b[3],K,6,i<2?X:i==2?A:O,1.3)+T(b[0]+b[2]/2,b[1]+(s?14:22),LA(n[i]),I,"middle",11)+(s?T2(b[0]+b[2]/2,b[1]+27,s,M,"middle",11,0,13):"")});
 var b=ME4B[st];h+=Rc(b[0]-1,b[1]-1,b[2]+2,b[3]+2,"none",7,I,2.6);
-h+=T(150,148,LA(ME4T[st]),I,"middle",9.8,1);return h}});
+h+=W2(150,166,LA(ME4T[st]),I,11,1,40);return h}});
 
 /* me5: смазка — масляный клин в подшипнике и круг масла */
-def("me5",{h:170,rt:0,c:["Смазка: масляный клин держит вал на плёнке, масло ходит по кругу через насос, фильтр и охладитель","Lubrication: an oil wedge carries the shaft on a film; oil circulates via pump, filter and cooler","Змащення: масляний клин тримає вал на плівці, олива ходить по колу через насос, фільтр і охолоджувач"],
+var ME5B=[[124,14,["Цистерна","Sump tank","Цистерна"]],[216,14,["Насос","Pump","Насос"]],[216,64,["Фильтр,|охладитель","Filter,|cooler","Фільтр,|охолоджувач"]],[124,64,["Подшипники","Bearings","Підшипники"]]];
+def("me5",{h:206,rt:0,c:["Смазка: масляный клин держит вал на плёнке, масло ходит по кругу через насос, фильтр и охладитель","Lubrication: an oil wedge carries the shaft on a film; oil circulates via pump, filter and cooler","Змащення: масляний клин тримає вал на плівці, олива ходить по колу через насос, фільтр і охолоджувач"],
 q:"journal bearing oil wedge hydrodynamic",
 b:function(){var h=Ci(70,62,46,K,M,1.4)+Ci(70,62,38,"rgba(255,200,61,.55)",null)+Ci(67.5,64.5,33,K,I,1.6),i,a,p,q2,k;
 for(i=0;i<7;i++){a=150+i*22;k=Math.exp(-Math.pow((a-215)/40,2));p=pt(70,62,52+18*k,a);q2=pt(70,62,47,a);h+=Ar(p[0],p[1],q2[0],q2[1],G,1.3)}
-h+=T(70,10,L("плёнка масла — доли мм","oil film: fractions of a mm","плівка оливи — частки мм"),M,"middle",8.5)+T(2,126,L("масляный клин","oil wedge","масляний клин"),G,"start",9)+T(70,142,L("металл не касается металла","no metal-to-metal contact","метал не торкається металу"),I,"middle",9);
-[[168,14,["Цистерна","Sump tank","Цистерна"]],[236,14,["Насос","Pump","Насос"]],[236,64,["Фильтр,|охладитель","Filter,|cooler","Фільтр,|охолоджувач"]],[168,64,["Подшипники","Bearings","Підшипники"]]].forEach(function(b){var s=LA(b[2]),two=s.indexOf("|")>0;h+=Rc(b[0],b[1],58,26,K,5,A,1.2)+T2(b[0]+29,b[1]+(two?11:16.5),s,I,"middle",two?8.5:9,0,10)});
-h+=Ar(226,27,235,27,M,1.4)+Ar(265,41,265,63,M,1.4)+Ar(235,77,228,77,M,1.4)+Ar(197,63,197,41,M,1.4);h+=T(231,106,L("сепаратор чистит постоянно","a separator cleans it all the time","сепаратор чистить постійно"),M,"middle",8.5);
-h+=T(8,155,L("Анализ: Fe ↑ — износ; Na и вода — забортная вода;","Analysis: Fe ↑ — wear; Na and water — sea water;","Аналіз: Fe ↑ — знос; Na і вода — забортна вода;"),I,"start",8.6)+T(8,166,L("топливо в масле — неполадки впрыска","fuel in oil — injection trouble","паливо в оливі — негаразди впорскування"),I,"start",8.6);
+h+=T(4,11,L("плёнка масла — доли мм","oil film: fractions of a mm","плівка оливи — частки мм"),M,"start",8.5)+T(4,134,L("масляный клин","oil wedge","масляний клин"),G,"start",9)+T(4,149,L("металл не касается металла","no metal-to-metal contact","метал не торкається металу"),I,"start",9);
+ME5B.forEach(function(b){var s=LA(b[2]),two=s.indexOf("|")>0;h+=Rc(b[0],b[1],76,32,K,5,A,1.3)+T2(b[0]+38,b[1]+(two?13:20),s,I,"middle",11,0,12)});
+h+=Ar(200,30,216,30,M,1.4)+Ar(254,46,254,64,M,1.4)+Ar(216,80,200,80,M,1.4)+Ar(162,64,162,46,M,1.4);h+=T(296,116,L("сепаратор чистит постоянно","a separator cleans it all the time","сепаратор чистить постійно"),M,"end",8.5);
+h+=T2(4,170,L("Анализ: Fe ↑ — износ;|Na и вода — забортная вода;|топливо в масле — неполадки впрыска","Analysis: Fe ↑ — wear;|Na and water — sea water;|fuel in oil — injection trouble","Аналіз: Fe ↑ — знос;|Na і вода — забортна вода;|паливо в оливі — негаразди впорскування"),I,"start",11,0,13);
 return h},
 d:function(t){var a=t/1000*200,h="",i,p,q2,b;p=pt(67.5,64.5,30,a);q2=pt(67.5,64.5,8,a);h+=Ln(q2[0],q2[1],p[0],p[1],M,3)+Ci(67.5,64.5,4,M);
 for(i=0;i<10;i++){b=a*.5+i*36;p=pt(70,62,35.5,b);h+=Ci(p[0],p[1],1.6,X)}
-var c=[[168,14],[236,14],[236,64],[168,64]][Math.floor(t/1100)%4];h+=Rc(c[0]-1,c[1]-1,60,28,"none",6,X,2.4);return h}});
+var c=ME5B[Math.floor(t/1100)%4];h+=Rc(c[0]-1,c[1]-1,78,34,"none",6,X,2.4);return h}});
 
 /* me6: турбонагнетатель — турбина и компрессор на одном валу */
 var ME6G=[[230,118],[262,118],[262,52],[212,52]],ME6E=[[188,28],[188,4]],ME6A=[[4,52],[88,52]],ME6H=[[112,76],[112,82],[58,82],[58,88]],ME6C=[[58,116],[58,126],[120,126]];
@@ -1956,16 +1997,16 @@ def("me6",{h:150,rt:0,c:["Турбонагнетатель: выпускные �
 q:"marine turbocharger cutaway",
 b:function(){var h=Rc(120,104,110,28,K,6,I,1.6)+T(175,122,L("двигатель","engine","двигун"),I,"middle",9.5);
 h+=pl(ME6G,G,5,null,.25)+pl(ME6E,G,5,null,.25)+pl(ME6A,A,5,null,.25)+pl(ME6H,X,5,null,.25)+pl(ME6C,A,5,null,.25);
-h+=Ln(112,52,188,52,M,5)+Rc(20,88,76,28,K,6,A,1.3)+T(58,100,L("охладитель","charge air","охолоджувач"),I,"middle",8.5)+T(58,111,L("воздуха","cooler","повітря"),M,"middle",8.5);
+h+=Ln(112,52,188,52,M,5)+Rc(20,86,76,34,K,6,A,1.3)+T(58,100,L("охладитель","charge air","охолоджувач"),I,"middle",8.5)+T(58,114,L("воздуха","cooler","повітря"),M,"middle",8.5);
 h+=T(112,20,L("компрессор","compressor","компресор"),A,"middle",9)+T(218,40,L("турбина","turbine","турбіна"),G,"start",9)+T(150,94,L("общий вал","one shaft","спільний вал"),M,"middle",8.5);
-h+=T(6,44,L("воздух","air","повітря"),A,"start",9)+T(196,10,L("в трубу","to funnel","у трубу"),G,"start",9)+T(256,86,"≈ 400 °C",G,"end",8.5)+T(64,74,"≈ 180 °C",X,"end",8.5)+T(64,142,"≈ 40 °C",A,"start",8.5);
+h+=T(6,44,L("воздух","air","повітря"),A,"start",9)+T(196,13,L("в трубу","to funnel","у трубу"),G,"start",9)+T(256,86,"≈ 400 °C",G,"end",8.5)+T(64,74,"≈ 180 °C",X,"end",8.5)+T(64,142,"≈ 40 °C",A,"start",8.5);
 return h},
 d:function(t){var a=t/1000*540,o=t/1000*26,h="";
 h+=fl(ME6G,G,2.4,o)+fl(ME6E,G,2.4,o)+fl(ME6A,A,2.4,o)+fl(ME6H,X,2.4,o)+fl(ME6C,A,2.4,o);
 h+=wheel(112,52,-a,A)+wheel(188,52,a,G);return h}});
 
 /* me7: сжатый воздух — по шагам, внутри шага течёт воздух */
-var ME7F=[[66,38],[98,38]],ME7S=[[144,42],[178,42]],ME7S2=[[222,42],[240,42]],ME7S3=[[268,54],[268,88],[208,88]],ME7R=[[121,70],[121,103],[112,103]],ME7R2=[[62,103],[54,103]],ME7R3=[[29,114],[29,132]];
+var ME7F=[[76,38],[98,38]],ME7S=[[144,43],[160,43]],ME7S2=[[222,43],[226,43]],ME7S3=[[261,60],[261,88],[208,88]],ME7R=[[121,70],[121,103],[118,103]],ME7R2=[[64,103],[58,103]],ME7R3=[[29,114],[29,132]];
 def("me7",{h:160,rt:1e9,c:["Сжатый воздух: компрессор, баллоны 30 бар, пуск двигателя и осушенный воздух для автоматики","Compressed air: compressor, 30 bar receivers, engine starting and dried air for controls","Стиснене повітря: компресор, балони 30 бар, пуск двигуна й осушене повітря для автоматики"],
 q:"starting air receiver marine engine",
 s:[["Компрессор (две ступени, охладитель между ними) накачивает баллоны до ≈ 30 бар","The compressor (two stages, cooler in between) fills the receivers to ≈ 30 bar","Компресор (два ступені, охолоджувач між ними) накачує балони до ≈ 30 бар"],
@@ -1973,33 +2014,33 @@ s:[["Компрессор (две ступени, охладитель межд�
 ["Пуск: главный пусковой клапан → воздухораспределитель → воздух в цилиндры на такте расширения, пока не пойдёт топливо","Start: main starting valve → air distributor → air into cylinders on the expansion stroke until fuel fires","Пуск: головний пусковий клапан → повітророзподільник → повітря в циліндри на такті розширення, поки не піде паливо"],
 ["Для автоматики: редукционный клапан снижает давление (≈ 7 бар), осушитель убирает влагу","For controls: a reducing valve lowers the pressure (≈ 7 bar), a dryer removes moisture","Для автоматики: редукційний клапан знижує тиск (≈ 7 бар), осушувач прибирає вологу"],
 ["Запас: баллоны держат полными — правила требуют обычно 12 пусков реверсивного ГД подряд без подкачки (6 — нереверсивного)","Reserve: keep receivers full — rules usually ask for 12 consecutive starts of a reversible main engine without refilling (6 non-reversible)","Запас: балони тримають повними — правила вимагають зазвичай 12 пусків реверсивного ГД поспіль без підкачування (6 — нереверсивного)"]],
-b:function(){var h=Bx(6,20,60,36,L("компрессор","compressor","компресор"),L("2 ступени","2 stages","2 ступені"),A);
+b:function(){var h=Bx(4,20,72,36,L("компрессор","compressor","компресор"),L("2 ступени","2 stages","2 ступені"),A);
 h+=pl(ME7F,N,4)+pl(ME7S,N,4)+pl(ME7S2,N,4)+pl(ME7S3,N,4)+pl(ME7R,N,3)+pl(ME7R2,N,3)+pl(ME7R3,N,3);
-h+=Rc(98,14,20,56,K,9,I,1.4)+Rc(124,14,20,56,K,9,I,1.4)+Ln(118,40,124,40,I,2)+T(121,84,L("баллоны","receivers","балони"),M,"middle",8.5)+Ci(108,73,2.5,M)+Ci(134,73,2.5,M);
-h+=Bx(178,30,44,24,L("пуск. кл.","start v.","пуск. кл."),"",G)+Bx(240,30,56,24,L("воздухорасп.","distributor","розподільник"),"",G);
+h+=Rc(98,14,20,56,K,9,I,1.4)+Rc(124,14,20,56,K,9,I,1.4)+Ln(118,40,124,40,I,2)+T(95,84,L("баллоны","receivers","балони"),M,"end",8.5)+Ci(108,73,2.5,M)+Ci(134,73,2.5,M);
+h+=Bx(160,30,62,26,L("пуск. кл.","start v.","пуск. кл."),"",G)+Bx(226,26,70,34,L("воздухо-","air","повітро-"),L("распредел.","distributor","розподільн."),G);
 for(var i=0;i<4;i++)h+=Rc(204+i*22,92,16,30,K,3,M,1.2);h+=T(248,136,L("цилиндры","cylinders","циліндри"),M,"middle",8.5);
-h+=Bx(62,92,50,22,L("редукц.","reducer","редукц."),"",X)+Bx(4,92,50,22,L("осушит.","dryer","осушув."),"",X)+T(6,146,L("→ автоматика","→ controls","→ автоматика"),M,"start",9);
-h+=Ci(164,20,11,K,M,1.2);return h},
+h+=Bx(64,92,54,22,L("редукц.","reducer","редукц."),"",X)+Bx(4,92,54,22,L("осушит.","dryer","осушув."),"",X)+T(6,146,L("→ автоматика","→ controls","→ автоматика"),M,"start",9);
+h+=Ci(150,14,10,K,M,1.3);return h},
 d:function(t,s){var h="",p,f=Math.min(1,t/4000),o=t/1000*24,i,fill=s==0?f:1,pr=s==0?30*f:s==2?30-3*Math.min(1,t/3000):s==4?30-12*Math.min(1,t/6000):30,cnt;
 h+=Rc(100,16+52*(1-fill),16,52*fill,A,7,null,null,.35)+Rc(126,16+52*(1-fill),16,52*fill,A,7,null,null,.35);
-p=pt(164,20,9,-120+240*pr/30);h+=Ln(164,20,p[0],p[1],G,1.6)+T(180,14,nf(pr,0)+L(" бар"," bar"," бар"),I,"start",9,1);
+p=pt(150,14,8,-120+240*pr/30);h+=Ln(150,14,p[0],p[1],G,1.6)+T(165,19,nf(pr,0)+L(" бар"," bar"," бар"),I,"start",9,1);
 if(s==0)h+=fl(ME7F,A,2.4,o);
 if(s==1)for(i=0;i<3;i++){var k=((t/900+i/3)%1);h+=Ci([108,134,36][i],[78,78,60][i]+k*14,2,A,null,null,1-k)}
 if(s==2){h+=fl(ME7S,A,2.4,o)+fl(ME7S2,A,2.4,o)+fl(ME7S3,A,2.4,o);var c=Math.floor(t/500)%4;h+=Rc(204+[0,2,1,3][c]*22,92,16,30,G,3,null,null,.55)}
-if(s==3)h+=fl(ME7R,A,2,o)+fl(ME7R2,A,2,o)+fl(ME7R3,A,2,o)+T(87,126,"30 → 7 "+L("бар","bar","бар"),X,"middle",9,1);
+if(s==3)h+=fl(ME7R,A,2,o)+fl(ME7R2,A,2,o)+fl(ME7R3,A,2,o)+T(91,128,"30 → 7 "+L("бар","bar","бар"),X,"middle",9,1);
 if(s==4){cnt=Math.min(12,Math.floor(t/500)+1);if(RM())cnt=12;h+=T(196,74,L("пусков: ","starts: ","пусків: ")+cnt+" / 12",G,"start",10,1)}
 return h}});
 
 /* me8: насосы — центробежный и шестерённый */
 function gear(x,y,a,n,ro,ri){var p=[],i,k;for(i=0;i<n*4;i++){k=Math.floor(i/2)%2;p.push(pt(x,y,k?ri:ro,a+i*90/n))}return'<path d="M'+p.map(function(z){return r(z[0])+" "+r(z[1])}).join("L")+'Z" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3"/>'+Ci(x,y,3,M)}
-def("me8",{h:152,rt:0,c:["Насосы: центробежный отбрасывает жидкость к краю колеса, объёмный перекладывает одну и ту же порцию за оборот","Pumps: a centrifugal one throws liquid to the impeller rim, a positive displacement one moves a fixed volume per turn","Насоси: відцентровий відкидає рідину до краю колеса, об'ємний переносить ту саму порцію за оберт"],
+def("me8",{h:166,rt:0,c:["Насосы: центробежный отбрасывает жидкость к краю колеса, объёмный перекладывает одну и ту же порцию за оборот","Pumps: a centrifugal one throws liquid to the impeller rim, a positive displacement one moves a fixed volume per turn","Насоси: відцентровий відкидає рідину до краю колеса, об'ємний переносить ту саму порцію за оберт"],
 q:"centrifugal pump impeller volute",
 b:function(){var d="",th,rr,x,y;for(th=0;th<=360;th+=10){rr=28+10*th/360;x=74+rr*Math.cos(th*rd);y=64-rr*Math.sin(th*rd);d+=(th?"L":"M")+r(x)+" "+r(y)}
 var h=P(d+"L112 14H102V64",I,K,1.6)+Ar(108,30,108,10,O,1.6)+T(118,16,L("выход","out","вихід"),O,"start",9)+Ar(8,64,40,64,A,1.6)+T(8,56,L("вход","in","вхід"),A,"start",9);
 h+=P("M182 44H258Q266 44 266 52V72Q266 80 258 80H182Q174 80 174 72V52Q174 44 182 44Z",I,"none",1.6)+Ln(220,44,220,16,I,6)+Ar(220,30,220,10,O,1.6)+Ln(220,80,220,104,I,6)+Ar(220,104,220,86,A,1.6);
-h+=P("M223 22H282V34M282 52V96H226",G,"none",1.4,";stroke-dasharray:3 2")+Rc(274,34,16,18,K,2,G,1.2)+P("M276 38l12 3l-12 3l12 3l-12 3",G,"none",1)+T(272,39,L("пред. клапан","relief valve","запоб. клапан"),G,"end",8);
-h+=T(74,118,L("Центробежный","Centrifugal","Відцентровий"),I,"middle",10,1)+T(74,131,L("подача зависит от сети","flow depends on the system","подача залежить від мережі"),M,"middle",8.6)+T(74,143,L("сам не всасывает","not self-priming","сам не всмоктує"),M,"middle",8.6);
-h+=T(226,118,L("Объёмный (шестерённый)","Positive displacement","Об'ємний (шестеренний)"),I,"middle",10,1)+T(226,131,L("свой объём за оборот","fixed volume per turn","свій об'єм за оберт"),M,"middle",8.6)+T(226,143,L("закрыл выход — нужен клапан","closed outlet needs a relief","закрив вихід — потрібен клапан"),M,"middle",8.6);
+h+=P("M223 22H282V34M282 52V96H226",G,"none",1.4,";stroke-dasharray:3 2")+Rc(274,34,16,18,K,2,G,1.2)+P("M276 38l12 3l-12 3l12 3l-12 3",G,"none",1)+T(297,12,L("пред. клапан","relief valve","запоб. клапан"),G,"end",8);
+h+=T(74,120,L("Центробежный","Centrifugal","Відцентровий"),I,"middle",11,1)+T(74,134,L("подача зависит от сети","flow depends on the system","подачу задає мережа"),M,"middle",8.6)+T(74,148,L("сам не всасывает","not self-priming","сам не всмоктує"),M,"middle",8.6);
+h+=T(224,120,L("Объёмный (шестерённый)","Positive displacement","Об'ємний (шестеренний)"),I,"middle",11,1)+T(224,134,L("свой объём за оборот","fixed volume per turn","свій об'єм за оберт"),M,"middle",8.6)+T2(224,148,L("закрыл выход —|нужен клапан","closed outlet —|needs a relief valve","закрив вихід —|потрібен клапан"),M,"middle",11,0,13);
 return h},
 d:function(t){var a=t/1000*200,h=Ci(74,64,24,K,M,1),i,p,q2,b,k;
 for(i=0;i<6;i++){b=-a+i*60;p=pt(74,64,6,b);q2=pt(74,64,22,b-40);h+=P("M"+r(p[0])+" "+r(p[1])+"Q"+r(pt(74,64,16,b-8)[0])+" "+r(pt(74,64,16,b-8)[1])+" "+r(q2[0])+" "+r(q2[1]),I,"none",2)}
@@ -2013,20 +2054,20 @@ var ME9Q=[[2,0,0],[15.1,0,35],[3,35,35],[28,35,-30],[3,-30,-30],[12.9,-30,0],[2,
 function me9at(sim){var i,acc=0,q2;for(i=0;i<ME9Q.length;i++){q2=ME9Q[i];if(sim<acc+q2[0]){var k=(sim-acc)/q2[0];return{a:q2[1]+(q2[2]-q2[1])*k,mv:q2[1]!=q2[2],tm:q2[1]!=q2[2]?sim-acc:null,i:i}}acc+=q2[0]}return{a:0,mv:false,tm:null,i:6}}
 def("me9",{h:160,rt:1e9,c:["Рулевая машина: команда с мостика, два насоса от двух фидеров, гидроцилиндры поворачивают баллер руля","Steering gear: bridge order, two pumps on two feeders, rams turn the rudder stock","Стернова машина: команда з містка, два насоси від двох фідерів, гідроциліндри повертають баллер стерна"],
 q:"electro-hydraulic steering gear ram",
-b:function(){var h=Bx(6,8,84,24,L("Мостик","Bridge","Місток"),"",A)+Ar(48,32,48,46,M,1.4)+Bx(6,46,84,24,L("Управление","Control","Керування"),"",A)+Ar(28,70,28,84,M,1.4)+Ar(68,70,68,84,M,1.4);
-h+=T(25,132,L("фидер 1","feeder 1","фідер 1"),M,"middle",8.5)+T(71,132,L("фидер 2","feeder 2","фідер 2"),M,"middle",8.5)+Ln(25,112,25,124,M,1,"2 2")+Ln(71,112,71,124,M,1,"2 2");
-h+=P("M90 100H120V38H163M120 100V110H163",M,"none",1.4)+Rc(163,26,14,22,K,3,I,1.4)+Rc(163,98,14,22,K,3,I,1.4);
+b:function(){var h=Bx(6,8,84,24,L("Мостик","Bridge","Місток"),"",A)+Ar(48,32,48,46,M,1.4)+Bx(6,46,84,24,L("Управление","Control","Керування"),"",A)+Ar(24,70,24,84,M,1.4)+Ar(72,70,72,84,M,1.4);
+h+=T(24,133,L("фидер 1","feeder 1","фідер 1"),M,"middle",8.5)+T(72,133,L("фидер 2","feeder 2","фідер 2"),M,"middle",8.5)+Ln(24,112,24,122,M,1.3,"2 2")+Ln(72,112,72,122,M,1.3,"2 2");
+h+=P("M95 100H120V38H163M120 100V110H163",M,"none",1.4)+Rc(163,26,14,22,K,3,I,1.4)+Rc(163,98,14,22,K,3,I,1.4);
 var i,p,q2;for(i=-40;i<=40;i+=10){p=pt(206,72,74,90+i);q2=pt(206,72,79,90+i);h+=Ln(p[0],p[1],q2[0],q2[1],M,i%30?1:1.8)}
 p=pt(206,72,88,125);h+=T(p[0],p[1]+3,"35°",M,"middle",8.5);p=pt(206,72,88,55);h+=T(p[0],p[1]+3,"35°",M,"middle",8.5);
 h+=T(140,138,L("← нос","← bow","← ніс"),M,"middle",8.5)+T(8,152,L("СОЛАС: 35° → 30° другого борта ≤ 28 с","SOLAS: 35° → 30° other side ≤ 28 s","СОЛАС: 35° → 30° іншого борту ≤ 28 с"),I,"start",8.5);
 return h},
 d:function(t){var sim=t>=1e8?54:(t/1000*4)%66,z=me9at(sim),a=z.a,c=Math.cos(a*rd),s=Math.sin(a*rd),h="",tx=206-34*c,ty=72-34*s,m=z.mv;
 if(t>=1e8)z={a:-30,mv:false,tm:28};a=z.a;c=Math.cos(a*rd);s=Math.sin(a*rd);tx=206-34*c;ty=72-34*s;
-h+=Bx(6,88,38,24,L("Насос 1","Pump 1","Насос 1"),"",m?G:A,m?2.6:1.3)+Bx(52,88,38,24,L("Насос 2","Pump 2","Насос 2"),"",A);
+h+=Bx(1,88,46,24,L("Насос 1","Pump 1","Насос 1"),"",m?G:A,m?2.6:1.3)+Bx(49,88,46,24,L("Насос 2","Pump 2","Насос 2"),"",A);
 h+=Ln(170,48,tx,ty,I,2.4)+Ln(170,98,tx,ty,I,2.4)+Ln(206,72,tx,ty,I,4)+P("M"+r(206+6*s)+" "+r(72-6*c)+"L"+r(206+64*c)+" "+r(72+64*s)+"L"+r(206-6*s)+" "+r(72+6*c)+"Z",I,M,1.2)+Ci(206,72,6,K,I,1.6);
 var lab=Math.abs(a)<.5?"0°":Math.round(Math.abs(a))+"° "+(a>0?L("лев.","port","лів."):L("пр.","stbd","прав."));
-h+=T(294,16,L("Руль: ","Rudder: ","Стерно: ")+lab,I,"end",10,1);
-if(z.tm!=null)h+=T(104,18,"t = "+Math.round(z.tm)+L(" с"," s"," с"),z.i==3?G:M,"start",9.5,1);
+h+=T(102,15,L("Руль: ","Rudder: ","Стерно: ")+lab,I,"start",11,1);
+if(z.tm!=null)h+=T(102,31,"t = "+Math.round(z.tm)+L(" с"," s"," с"),z.i==3?G:M,"start",9.5,1);
 return h}});
 
 /* ================= НАВИГАЦИЯ ================= */
@@ -2043,7 +2084,7 @@ b:function(){return Rc(0,0,300,160,SEA,10)},
 d:function(t,s){var sc=NA0[s],f=t>=1e8?(s?0.62:sc.e):Math.min(sc.e,((t%7000)+7000)%7000/5500),
 a=along(sc.o,f),b=along(sc.x,f),h="";
 h+=pl(sc.o,A,1,"3 4",.6)+pl(sc.x,X,1,"3 4",.6);
-if(s==0){h+=Ln(a[0],a[1],b[0],b[1],G,1.4,"4 3")+T((a[0]+b[0])/2+10,(a[1]+b[1])/2+12,L("пеленг 045° — не меняется","bearing 045° — steady","пеленг 045° — не змінюється"),G,"start",9.5,1)}
+if(s==0){h+=Ln(a[0],a[1],b[0],b[1],G,1.4,"4 3")+T(150,22,L("пеленг 045° — не меняется","bearing 045° — steady","пеленг 045° — не змінюється"),G,"middle",9.5,1)}
 h+=hull(a[0],a[1],a[2],A,1.5)+hull(b[0],b[1],b[2],X,1.5)+T(a[0]-16,a[1]+4,L("ты","you","ти"),A,"end",10,1);
 if(s==1)h+=T(196,40,L("вправо","to starboard","праворуч"),A,"start",9.5)+T(104,120,L("вправо","to starboard","праворуч"),X,"end",9.5);
 if(s==2)h+=T(160,140,L("уступает","gives way","поступається"),A,"start",9.5,1)+T(288,48,L("держит курс","stands on","тримає курс"),X,"end",9.5,1);
@@ -2054,13 +2095,13 @@ return h}});
 var NA1K=70/6,NA1U=[-Math.SQRT1_2,-Math.SQRT1_2],NA1P=[.4*Math.SQRT1_2,-.4*Math.SQRT1_2],NA1C=[[-.6,.5,.4],[.9,-.3,.6],[.2,1,.5],[-1,-.6,.3],[.5,.9,.5],[-.3,-1.1,.4],[1.1,.4,.3],[-.8,.2,.5]];
 function na1xy(x,y){return[84+x*NA1K,80-y*NA1K]}
 function na1A(tm){var d=20*tm/60,x=NA1P[0]-5.4*NA1U[0]+NA1U[0]*d,y=NA1P[1]-5.4*NA1U[1]+NA1U[1]*d;return{x:x,y:y,d:d}}
-def("na1",{h:160,rt:6000,c:["Радар и САРП: эхо целей, относительная линия движения, CPA и TCPA","Radar and ARPA: echoes, relative motion line, CPA and TCPA","Радар і САРП: відлуння цілей, відносна лінія руху, CPA і TCPA"],
+def("na1",{h:214,rt:6000,c:["Радар и САРП: эхо целей, относительная линия движения, CPA и TCPA","Radar and ARPA: echoes, relative motion line, CPA and TCPA","Радар і САРП: відлуння цілей, відносна лінія руху, CPA і TCPA"],
 q:"ARPA radar display CPA",
 b:function(){var h=Ci(84,80,70,"rgba(76,195,255,.08)",M,1.2)+Ci(84,80,46.7,"none",N,1,null)+Ci(84,80,23.3,"none",N,1)+Ln(84,80,84,10,I,1,"2 2",.7)+hull(84,80,0,A,.9);
 var s=na1xy(NA1P[0]-6*NA1U[0],NA1P[1]-6*NA1U[1]),e=na1xy(NA1P[0]+2*NA1U[0],NA1P[1]+2*NA1U[1]),c=na1xy(NA1P[0],NA1P[1]);
-h+=Ln(s[0],s[1],e[0],e[1],G,1,"3 3",.8)+Ci(c[0],c[1],2.6,"none",G,1.4)+T(c[0]+5,c[1]+12,"CPA",G,"start",8.5,1)+T(84,158,L("шкала 6 миль, кольца через 2","6 mile range, rings 2 mi","шкала 6 миль, кільця через 2"),M,"middle",8.5);
+h+=Ln(s[0],s[1],e[0],e[1],G,1,"3 3",.8)+Ci(c[0],c[1],2.6,"none",G,1.4)+T(c[0]+5,c[1]+12,"CPA",G,"start",8.5,1)+T(8,168,L("шкала 6 миль, кольца через 2","6 mile range, rings 2 mi","шкала 6 миль, кільця через 2"),M,"start",8.5);
 h+=Rc(166,8,128,94,K,8,N,1)+T(174,24,L("Цель 1 (САРП)","Target 1 (ARPA)","Ціль 1 (САРП)"),I,"start",10,1)+T(174,40,"CPA 0"+(en()?".":",")+"4 "+L("мили","nm","милі"),G,"start",10,1);
-h+=T(166,122,L("X (3 см) — чётче","X-band (3 cm): sharper","X (3 см) — чіткіше"),M,"start",8.8)+T(166,136,L("S (10 см) — лучше в дождь","S-band (10 cm): better in rain","S (10 см) — краще в дощ"),M,"start",8.8)+T(166,150,L("Векторы: истинные / относит.","Vectors: true / relative","Вектори: істинні / відносні"),M,"start",8.8);
+h+=T(8,182,L("X (3 см) — чётче, S (10 см) — лучше в дождь","X-band (3 cm): sharper; S-band (10 cm): rain","X (3 см) — чіткіше, S (10 см) — краще в дощ"),M,"start",8.8)+T(8,196,L("Векторы: истинные / относительные","Vectors: true / relative","Вектори: істинні / відносні"),M,"start",8.8);
 return h},
 d:function(t){var sw=((t/3000*360)%360+360)%360,tm=((t%12000)+12000)%12000/12000*20,a=na1A(tm),p=na1xy(a.x,a.y),h="",i,k,br,al,e,tc=16.2-tm,rg=Math.hypot(a.x,a.y),pb;
 for(i=0;i<8;i++){k=pt(84,80,70,sw-i*4);h+=Ln(84,80,k[0],k[1],O,i?1.6:2,null,i?.4-i*.045:.9)}
@@ -2077,7 +2118,7 @@ var NA2R=[[20,142],[150,128],[290,124]],NA2T=[[20,142],[110,120],[165,104],[205,
 function na2in(x,y){return Math.pow((x-190)/52,2)+Math.pow((y-70)/30,2)<1}
 def("na2",{h:160,rt:5900,c:["ЭКНИС: контур безопасности по осадке и запасу, вектор упреждения и тревога о мелководье","ECDIS: safety contour from draught and margin, look-ahead vector and shallow water alarm","ЕКНІС: контур безпеки за осадкою і запасом, вектор випередження та тривога про мілководдя"],
 q:"ECDIS safety contour display",
-b:function(){var h=Rc(0,0,300,160,"rgba(76,195,255,.10)",10)+'<ellipse cx="190" cy="70" rx="70" ry="40" style="fill:rgba(76,195,255,.18);stroke:var(--mute);stroke-width:1"/>'+'<ellipse cx="190" cy="70" rx="52" ry="30" style="fill:rgba(76,195,255,.34);stroke:var(--xp);stroke-width:2.6"/>'+'<ellipse cx="190" cy="70" rx="26" ry="14" style="fill:var(--mute);opacity:.45;stroke:var(--mute);stroke-width:1"/>';
+b:function(){var h=Rc(0,0,300,160,"rgba(76,195,255,.10)",10)+'<ellipse cx="190" cy="70" rx="70" ry="40" style="fill:rgba(76,195,255,.18);stroke:var(--mute);stroke-width:1.3"/>'+'<ellipse cx="190" cy="70" rx="52" ry="30" style="fill:rgba(76,195,255,.34);stroke:var(--xp);stroke-width:2.6"/>'+'<ellipse cx="190" cy="70" rx="26" ry="14" style="fill:var(--mute);opacity:.45;stroke:var(--mute);stroke-width:1.3"/>';
 h+=T(190,27,"20",M,"middle",8.5)+T(190,48,L("10 м","10 m","10 м"),X,"middle",9,1)+T(190,74,"5",I,"middle",8.5);
 h+=pl(NA2R,O,1.6,"6 4")+Ci(150,128,3,"none",O,1.4)+T(8,156,L("Контур безопасности 10 м: осадка + запас под килем","Safety contour 10 m: draught + under-keel margin","Контур безпеки 10 м: осадка + запас під кілем"),I,"start",8.8);
 return h},
@@ -2104,7 +2145,7 @@ h+='<ellipse cx="184" cy="114" rx="30" ry="12" style="fill:rgba(255,93,102,.15);
 h+=T(184,118,L("запретно","no-go","заборонено"),G,"middle",8.5)+T(112,60,L("мелко","shallow","мілко"),G,"middle",8.5);
 h+=pl(NA3R,O,2);NA3R.forEach(function(p,i){if(i&&i<4)h+=Ci(p[0],p[1],3.4,K,O,1.4)+T(p[0],p[1]-7,"WP"+i,O,"middle",8.5)});
 if(s==1)h+=T(150,140,L("запас под килем ≥ нормы","UKC ≥ the limit","запас під кілем ≥ норми"),I,"middle",9);
-if(s>=2){h+=P("M"+(210-5)+" "+(60+6)+"L"+(210+5)+" "+(60+6)+"L210 "+(60-3)+"Z",G,G,1)+T(218,74,L("точка невозврата","abort point","точка неповернення"),G,"start",8.5)+T(262,58,L("лоцман","pilot","лоцман"),A,"start",8.5)+Ci(254,42,3,A)}
+if(s>=2){h+=P("M"+(210-5)+" "+(60+6)+"L"+(210+5)+" "+(60+6)+"L210 "+(60-3)+"Z",G,G,1)+T2(218,76,L("точка|невозврата","abort|point","точка|неповернення"),G,"start",8.5,0,13)+T(296,58,L("лоцман","pilot","лоцман"),A,"end",8.5)+Ci(254,42,3,A)}
 if(s==3){h+=pl(na3off(NA3R,9),M,1,"3 3")+pl(na3off(NA3R,-9),M,1,"3 3")+T(40,80,L("коридор","XTD","коридор"),M,"start",8.5)}
 if(s>=2){var f=t>=1e8?.55:((t%9000)+9000)%9000/8000;z=along(NA3R,Math.min(1,f));
 if(s==3){for(i=1;i<5;i++){var w=along(NA3R,Math.min(1,f)*i/5);h+=P("M"+r(w[0]-4)+" "+r(w[1]+3)+"L"+r(w[0]+4)+" "+r(w[1]+3)+"L"+r(w[0])+" "+r(w[1]-4)+"Z",I,"none",1.2)}h+=T(150,140,L("△ место по 2–3 способам","△ fixes by 2–3 methods","△ місце 2–3 способами"),I,"middle",9)}
@@ -2114,19 +2155,19 @@ return h}});
 /* na4: огни — секторы видимости и что видит наблюдатель, обходящий судно */
 var NA4S=[0,45,90,135,180,225,270,315];
 function na4v(b){b=((b+540)%360)-180;return{m:Math.abs(b)<=112.5,g:b>=-2&&b<=112.5,r:b<=2&&b>=-112.5,s:Math.abs(b)>=112.5}}
-def("na4",{h:160,rt:4000,c:["Огни судна на ходу: топовый 225°, бортовые по 112,5°, кормовой 135° — и что видно с разных сторон","Lights underway: masthead 225°, sidelights 112.5° each, sternlight 135° — and what you see from each side","Вогні судна на ходу: топовий 225°, бортові по 112,5°, кормовий 135° — і що видно з різних боків"],
+def("na4",{h:190,rt:4000,c:["Огни судна на ходу: топовый 225°, бортовые по 112,5°, кормовой 135° — и что видно с разных сторон","Lights underway: masthead 225°, sidelights 112.5° each, sternlight 135° — and what you see from each side","Вогні судна на ходу: топовий 225°, бортові по 112,5°, кормовий 135° — і що видно з різних боків"],
 q:"navigation lights arcs COLREG",
 b:function(){var h=wedge(84,84,62,-112.5,112.5,I,M,.12)+wedge(84,84,46,0,112.5,O,null,.35)+wedge(84,84,46,-112.5,0,G,null,.35)+wedge(84,84,46,112.5,247.5,I,null,.18)+hull(84,84,0,K,2.4)+P("M84 84V18",M,"none",1,";stroke-dasharray:2 2");
 h+=T(100,26,"225°",I,"start",8.5)+T(130,66,"112,5°".replace(",",en()?".":","),O,"start",8.5)+T(38,66,"112,5°".replace(",",en()?".":","),G,"end",8.5)+T(84,146,"135°",M,"middle",8.5);
 h+=Rc(166,6,128,98,K,8,N,1)+T(230,20,L("Что видишь","What you see","Що бачиш"),M,"middle",9);
-h+=T(166,118,L("Топовый — 225°","Masthead: 225°","Топовий — 225°"),I,"start",8.8)+T(166,130,L("Бортовые — по 112,5°","Sidelights: 112.5° each","Бортові — по 112,5°"),I,"start",8.8)+T(166,142,L("Кормовой — 135°","Sternlight: 135°","Кормовий — 135°"),I,"start",8.8)+T(166,154,L("≥ 50 м — второй топовый","≥ 50 m: 2nd masthead","≥ 50 м — другий топовий"),M,"start",8.8);
+h+=T(8,168,L("Топовый — 225°","Masthead: 225°","Топовий — 225°"),I,"start",8.8)+T(8,182,L("Бортовые — по 112,5°","Sidelights: 112.5° each","Бортові — по 112,5°"),I,"start",8.8)+T(160,168,L("Кормовой — 135°","Sternlight: 135°","Кормовий — 135°"),I,"start",8.8)+T(160,182,L("≥ 50 м — 2-й топовый","≥ 50 m: 2nd masthead","≥ 50 м — 2-й топовий"),M,"start",8.8);
 return h},
 d:function(t){var tc=((t%24000)+24000)%24000,i=Math.floor(tc/3000),ph=tc-i*3000,b=NA4S[i]+(ph>2200?45*sm((ph-2200)/800):0),h="",v,p,txt;
 v=na4v(b);p=pt(84,84,72,b);h+=Ln(p[0],p[1],84,84,I,1,"2 3",.5)+Ci(p[0],p[1],6,K,I,1.4)+Ci(p[0],p[1],2.4,I);
 function lt(x,y,c,on){return on?Ci(x,y,9,c,null,null,.25)+Ci(x,y,4.6,c):Ci(x,y,3,"none",M,1,.5)}
 h+=lt(230,40,I,v.m);if(v.r&&v.g){h+=lt(214,64,O,1)+lt(246,64,G,1)}else{h+=lt(230,64,v.r?G:O,v.r||v.g)}if(v.s)h+=lt(230,64,I,1);
-txt=v.r&&v.g?["Идёт прямо на тебя","Coming straight at you","Іде прямо на тебе"]:v.g&&v.m?["Ты справа от него","You are on its starboard side","Ти праворуч від нього"]:v.r&&v.m?["Ты слева от него","You are on its port side","Ти ліворуч від нього"]:["Ты у него за кормой","You are astern of it","Ти в нього за кормою"];
-h+=T(230,90,LA(txt),I,"middle",9,1);return h}});
+txt=v.r&&v.g?["Идёт прямо|на тебя","Coming straight|at you","Іде прямо|на тебе"]:v.g&&v.m?["Ты справа|от него","You are on its|starboard side","Ти праворуч|від нього"]:v.r&&v.m?["Ты слева|от него","You are on its|port side","Ти ліворуч|від нього"]:["Ты у него|за кормой","You are|astern of it","Ти в нього|за кормою"];
+h+=T2(230,84,LA(txt),I,"middle",11,1,13);return h}});
 
 /* na5: ограниченная видимость — по шагам */
 function snd(x1,y1,n){var h="",i;for(i=0;i<n;i++)h+=Rc(x1+i*30,y1,24,6,I,3);return h}
@@ -2185,32 +2226,32 @@ h+=hull(ship[0],ship[1],30,A,1.4);
 if(s==1){h+=Rc(140,60,112,34,K,6,G,1.6)+T(196,74,"DISTRESS",G,"middle",10,1)+T(196,87,L("УКВ 70 / ПВ 2187,5","VHF 70 / MF 2187.5","УКХ 70 / ПХ 2187,5"),I,"middle",8.5);for(var i=0;i<3;i++){e=((t/1400+i/3)%1);var x=ship[0]-e*(ship[0]-20),y=ship[1]+e*(110-ship[1]);h+=Ci(x,y,3,G,null,null,1-e*.5)}}
 if(s==2)h+=rings(ship[0],ship[1],t,1500,40,G,3)+T(160,62,"MAYDAY ×3",G,"start",11,1)+T(160,76,L("УКВ 16 / 2182 кГц","VHF 16 / 2182 kHz","УКХ 16 / 2182 кГц"),I,"start",9);
 if(s==3){var bx=150,by=132+2*Math.sin(t/300);h+=P("M"+(bx-3)+" "+(by+6)+"V"+(by-8)+"H"+(bx+3)+"V"+(by+6)+"Z",G,G,1)+Ln(bx,by-8,bx,by-16,I,1.2)+T(250,40,"🛰",I,"middle",16);
-for(i=0;i<3;i++){e=((t/1600+i/3)%1);h+=Ci(bx+e*(250-bx),by-16+e*(36-by+16),2.6,X,null,null,1-e*.5)}h+=T(186,100,L("406 МГц → КОСПАС-САРСАТ","406 MHz → COSPAS-SARSAT","406 МГц → КОСПАС-САРСАТ"),I,"start",8.6)+T(160,150,L("всплывает и включается сам","floats free, switches on","спливає й вмикається сам"),M,"start",8.6)}
+for(i=0;i<3;i++){e=((t/1600+i/3)%1);h+=Ci(bx+e*(250-bx),by-16+e*(36-by+16),2.6,X,null,null,1-e*.5)}h+=T2(190,98,L("406 МГц →|КОСПАС-САРСАТ","406 MHz →|COSPAS-SARSAT","406 МГц →|КОСПАС-САРСАТ"),I,"start",8.6,0,13)+T(296,152,L("всплывает и включается сам","floats free, switches on","спливає й вмикається сам"),M,"end",8.6)}
 if(s==4){h+=Ci(70,138,6,O,I,1)+T(80,142,"SART",O,"start",9,1)+Ci(234,96,40,"rgba(76,195,255,.1)",M,1.2)+Ci(234,96,2,A);for(i=0;i<12;i++)h+=Ci(234+(i+2)*2.6*Math.cos(-.6),96+(i+2)*2.6*Math.sin(-.6),1.8,X);
 h+=T(234,148,L("12 точек на радаре","12 dots on radar","12 точок на радарі"),I,"middle",8.6)+T(150,11,L("Навтекс 518 кГц: предупреждения","NAVTEX 518 kHz: warnings","Навтекс 518 кГц: попередження"),I,"middle",9)}
 return h}});
 
 /* na8: гирокомпас приходит в меридиан (период ≈ 84 мин, затухание за часы); три севера: d = +15°, δ = −5°, КК 50° → ИК = 50 − 5 + 15 = 60° */
 function na8a(h0){return 40*Math.exp(-h0/1.6)*Math.cos(2*Math.PI*h0/1.4)}
-def("na8",{h:160,rt:1e9,c:["Компасы: гирокомпас сам приходит в меридиан за часы; магнитный исправляют на девиацию и склонение","Compasses: a gyro settles on the meridian within hours; a magnetic one is corrected for deviation and variation","Компаси: гірокомпас сам приходить у меридіан за години; магнітний виправляють на девіацію і схилення"],
+def("na8",{h:212,rt:1e9,c:["Компасы: гирокомпас сам приходит в меридиан за часы; магнитный исправляют на девиацию и склонение","Compasses: a gyro settles on the meridian within hours; a magnetic one is corrected for deviation and variation","Компаси: гірокомпас сам приходить у меридіан за години; магнітний виправляють на девіацію і схилення"],
 q:"gyrocompass repeater bridge",
 b:function(){var h=Ci(70,80,50,K,M,1.2),i,p,q2;for(i=0;i<12;i++){p=pt(70,80,50,i*30);q2=pt(70,80,44,i*30);h+=Ln(p[0],p[1],q2[0],q2[1],M,1)}
-h+=Ln(70,24,70,136,O,1,"3 3")+T(70,20,L("N истинный","true N","N істинний"),O,"middle",8.5)+T(70,10,L("Гирокомпас","Gyrocompass","Гірокомпас"),I,"middle",10,1);
+h+=Ln(70,30,70,136,O,1.3,"3 3")+T(70,27,L("N истинный","true N","N істинний"),O,"middle",8.5)+T(70,13,L("Гирокомпас","Gyrocompass","Гірокомпас"),I,"middle",11,1);
 var o=[176,148];p=pt(o[0],o[1],124,0);h+=Ln(o[0],o[1],p[0],p[1],O,1.8)+T(p[0],p[1]-3,L("Nи","TN","Nі"),O,"middle",9,1);
 p=pt(o[0],o[1],128,15);h+=Ln(o[0],o[1],p[0],p[1],X,1.8)+T(p[0]+4,p[1]-2,L("Nм","MN","Nм"),X,"start",9,1);
 p=pt(o[0],o[1],106,10);h+=Ln(o[0],o[1],p[0],p[1],G,1.8)+T(p[0]-4,p[1]+2,L("Nк","CN","Nк"),G,"end",9,1);
-p=pt(o[0],o[1],100,60);h+=Ar(o[0],o[1],p[0],p[1],A,2)+T(p[0]+4,p[1]-4,L("курс","course","курс"),A,"start",9,1);
+p=pt(o[0],o[1],100,60);h+=Ar(o[0],o[1],p[0],p[1],A,2)+T(p[0],p[1]-9,L("курс","course","курс"),A,"middle",9,1);
 h+=P(arc(o[0],o[1],62,0,15),X,"none",1.6)+P(arc(o[0],o[1],84,10,15),G,"none",1.6);
-h+=T(212,58,L("d склонение (карта)","Var (from chart)","d схилення (карта)"),X,"start",8.5)+T(212,71,L("δ девиация (таблица)","Dev (from table)","δ девіація (таблиця)"),G,"start",8.5);
-h+=T(296,128,L("ИК = КК + δ + d","TC = CC + Dev + Var","ІК = КК + δ + d"),I,"end",10,1)+T(296,142,"60° = 50° − 5° + 15°",I,"end",9.5);
+h+=T(296,190,L("d — склонение (карта)","Var — from the chart","d — схилення (карта)"),X,"end",8.5)+T(296,204,L("δ — девиация (таблица)","Dev — from the table","δ — девіація (таблиця)"),G,"end",8.5);
+h+=T(296,162,L("ИК = КК + δ + d","TC = CC + Dev + Var","ІК = КК + δ + d"),I,"end",11,1)+T(296,176,"60° = 50° − 5° + 15°",I,"end",11);
 return h},
 d:function(t){var hr=t>=1e8?7:Math.min(7,((t%14500)+14500)%14500/12000*7),a=na8a(hr),p=pt(70,80,42,a),q2=pt(70,80,42,a+180),ok=Math.abs(a)<1.5&&hr>4,h="";
 h+=Ln(q2[0],q2[1],p[0],p[1],ok?O:A,3)+P("M"+r(p[0])+" "+r(p[1])+"L"+r(pt(70,80,32,a-8)[0])+" "+r(pt(70,80,32,a-8)[1])+"L"+r(pt(70,80,32,a+8)[0])+" "+r(pt(70,80,32,a+8)[1])+"Z",ok?O:A,ok?O:A,1)+Ci(70,80,3.5,I);
-h+=T(70,146,L("после включения: ","after start: ","після ввімкнення: ")+nf(hr,1)+L(" ч"," h"," год"),I,"middle",9.5,1)+T(70,158,ok?L("в меридиане ✓","on the meridian ✓","у меридіані ✓"):L("отклонение ","off by ","відхилення ")+Math.round(Math.abs(a))+"°",ok?O:M,"middle",9.5);
+h+=T(4,162,L("после включения: ","after start: ","після ввімкнення: ")+nf(hr,1)+L(" ч"," h"," год"),I,"start",9.5,1)+T(4,176,ok?L("в меридиане ✓","on the meridian ✓","у меридіані ✓"):L("отклонение ","off by ","відхилення ")+Math.round(Math.abs(a))+"°",ok?O:M,"start",9.5);
 return h}});
 
 /* na9: АИС — динамические данные каждые 2–10 с, статические и рейсовые раз в 6 мин (класс A) */
-def("na9",{h:152,rt:1300,c:["АИС: судно само передаёт по УКВ место, курс и скорость, а реже — название, размеры и рейс","AIS: a ship broadcasts position, course and speed on VHF, and less often its name, size and voyage","АІС: судно саме передає по УКХ місце, курс і швидкість, а рідше — назву, розміри й рейс"],
+def("na9",{h:168,rt:1300,c:["АИС: судно само передаёт по УКВ место, курс и скорость, а реже — название, размеры и рейс","AIS: a ship broadcasts position, course and speed on VHF, and less often its name, size and voyage","АІС: судно саме передає по УКХ місце, курс і швидкість, а рідше — назву, розміри й рейс"],
 q:"AIS transponder ship",
 b:function(){var h=Rc(0,0,300,92,SEA,10)+Ln(276,92,276,64,I,1.4)+P("M271 92H281L276 82Z",I,I,1)+T(276,58,L("берег","shore","берег"),M,"middle",8.5);
 h+=T(8,12,L("место, курс — каждые 2–10 с","position, course: every 2–10 s","місце, курс — кожні 2–10 с"),A,"start",8.8)+T(8,24,L("имя, рейс — раз в 6 мин","name, voyage: every 6 min","назва, рейс — раз на 6 хв"),O,"start",8.8);
@@ -2218,7 +2259,7 @@ return h},
 d:function(t){var h="",tc=((t%12000)+12000)%12000,k=tc%2000/1600,big=tc<2000,i,rx,d2=Math.hypot(232-60,40-56),got=k<1&&k*140>d2;
 h+=hull(60,56,90,A,1.6)+hull(232,40,270,X,1.5);if(k<1)h+=Ci(60,56,6+k*140,"none",big?O:A,big?2.4:1.6,(1-k)*.9);
 if(got)h+=T(232,24,L("получено ✓","received ✓","отримано ✓"),O,"middle",9,1);
-[[4,["Статические","Static","Статичні"],["имя, позывной,","name, call sign,","назва, позивний,"],["IMO, размеры","IMO, size","IMO, розміри"],O,big],[102,["Динамические","Dynamic","Динамічні"],["место, курс,","position, course,","місце, курс,"],["скорость, ROT","speed, ROT","швидкість, ROT"],A,!big&&k<.5],[200,["Рейсовые","Voyage","Рейсові"],["осадка, груз,","draught, cargo,","осадка, вантаж,"],["порт, ETA (вручную)","port, ETA (typed in)","порт, ETA (вручну)"],O,big]].forEach(function(c){h+=Rc(c[0],98,96,50,K,7,c[4],c[5]?2.6:1.2)+T(c[0]+48,113,LA(c[1]),I,"middle",9.5,1)+T(c[0]+48,127,LA(c[2]),M,"middle",8.5)+T(c[0]+48,139,LA(c[3]),M,"middle",8.5)});
+[[4,["Статические","Static","Статичні"],["имя, позывной,","name, call sign,","назва, позивний,"],["IMO, размеры","IMO, size","IMO, розміри"],O,big],[102,["Динамические","Dynamic","Динамічні"],["место, курс,","position, course,","місце, курс,"],["скорость, ROT","speed, ROT","швидкість, ROT"],A,!big&&k<.5],[200,["Рейсовые","Voyage","Рейсові"],["осадка, груз,","draught, cargo,","осадка, вантаж,"],["порт, ETA|(вручную)","port, ETA|(typed in)","порт, ETA|(вручну)"],O,big]].forEach(function(c){h+=Rc(c[0],98,96,66,K,7,c[4],c[5]?2.6:1.3)+T(c[0]+48,114,LA(c[1]),I,"middle",11,1)+T(c[0]+48,129,LA(c[2]),M,"middle",11)+T2(c[0]+48,143,LA(c[3]),M,"middle",11,0,13)});
 return h}});
 
 /* ---------- движок: оживление, шаги ---------- */
@@ -2235,7 +2276,7 @@ var lib=document.getElementById("lib");
 if(lib){lib.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("[data-lbxa]");if(!b)return;var el=b.closest(".lbx");if(!el)return;ev.stopPropagation();ev.preventDefault();step(el,b.getAttribute("data-lbxa"))},true);
 if(window.MutationObserver)new MutationObserver(function(){scan(lib)}).observe(lib,{childList:true,subtree:true});scan(lib)}
 document.addEventListener("visibilitychange",go);
-window.LBXTEST={keys:function(){return Object.keys(D)},steps:function(k){return D[k]&&D[k].s?D[k].s.length:0},frame:function(k,t,s){return D[k].d(t,s||0)},fig:fig,step:step,live:function(){return F.length},me9:me9at,na1:na1A,na4:na4v,na6:na6sim};
+window.LBXTEST={fit:fitA,keys:function(){return Object.keys(D)},steps:function(k){return D[k]&&D[k].s?D[k].s.length:0},frame:function(k,t,s){return D[k].d(t,s||0)},fig:fig,step:step,live:function(){return F.length},me9:me9at,na1:na1A,na4:na4v,na6:na6sim};
 })();
 </script>
 <style id="fm3-css">
@@ -6549,11 +6590,11 @@ function seg(k,a,b){return cl((k-a)/(b-a),0,1)}
 function sn(a){return Math.sin(a*Rd)}function cs(a){return Math.cos(a*Rd)}
 function q(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function tx(x,y,s,k,a,z,o,b){return'<text x="'+f1(x)+'" y="'+f1(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+c(k||"i")+(z?';font-size:'+z+'px':'')+(b?';font-weight:800':'')+(o!=null?';opacity:'+o2(cl(o,0,1)):'')+'">'+s+'</text>'}
-function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
-function ci(x,y,r,f,s,w,o,da){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5):'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
-function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(sw||1.5):'')+'"/>'}
-function pa(d,s,w,f,o,da){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||2)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
-function pl(P,k,w,da,o){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
+function ci(x,y,r,f,s,w,o,da){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(w||1.5,1.4):'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(sw||1.5,1.4):'')+'"/>'}
+function pa(d,s,w,f,o,da){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function pl(P,k,w,da,o){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o2(o):'')+'"/>'}
 function pg(P,f,o,s,w){return'<polygon points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:'+c(f)+(o!=null?';fill-opacity:'+o2(o):'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5)+';stroke-linejoin:round':'')+'"/>'}
 function ar(x1,y1,x2,y2,k,w,o){var a=Math.atan2(y2-y1,x2-x1),h=8,p=function(s){return f1(x2-h*Math.cos(a+s))+","+f1(y2-h*Math.sin(a+s))};if(Math.hypot(x2-x1,y2-y1)<1)return"";
  return ln(x1,y1,x2,y2,k,w,null,o)+'<polygon points="'+p(.45)+" "+f1(x2)+","+f1(y2)+" "+p(-.45)+'" style="fill:'+c(k)+(o!=null?';fill-opacity:'+o2(o):'')+'"/>'}
@@ -6625,12 +6666,12 @@ function drD(i,k){var r=drC(),O=[58,204],py=2.5,px=py*cs(r.am),X=function(o){ret
  for(j=0;j<4;j++){var xo=DR.o+j*.5;h+=ln(X(xo),24,X(xo),214,"l",1)+tx(X(xo),226,dm(xo).replace(".0′","′"),"m","middle",11.5)}
  for(j=0;j<3;j++){var ya=DR.a+j*.5;h+=ln(20,Y(ya),296,Y(ya),"l",1)+tx(296,Y(ya)-4,dm(ya).replace(".0′","′"),"m","end",11.5)}
  var E=[X(r.o2),Y(r.a2)],kk=i==0?k:1;h+=ci(O[0],O[1],5*kk,"b")+tx(O[0]-8,O[1]+4,L("выход","start","вихід"),"b","end");
- if(i>=1){var k1=i==1?k:1,far=[O[0]+(E[0]-O[0])*1.35,O[1]+(E[1]-O[1])*1.35];h+=pl(part([O,far],k1),"a",2,"8 5")+arcC(O[0],O[1],40,0,DR.K*k1,"a",2)+tx(O[0]+20,O[1]-46,FC(DR.K*k1),"a",null,13,null,1)}
+ if(i>=1){var k1=i==1?k:1,far=[O[0]+(E[0]-O[0])*1.35,O[1]+(E[1]-O[1])*1.35];h+=pl(part([O,far],k1),"a",2,"8 5")+arcC(O[0],O[1],40,0,DR.K*k1,"a",2)+tx(O[0]-6,O[1]-38,FC(DR.K*k1),"a","end",13,null,1)}
  if(i>=2){var k2=i==2?k:1;h+=pl(part([O,E],k2),"b",3);for(j=1;j<=DR.T;j++){var fr=j/DR.T;if(fr<=k2+1e-6){var P=[lp(O[0],E[0],fr),lp(O[1],E[1],fr)];h+=ci(P[0],P[1],3.5,"b")+tx(P[0]+7,P[1]+12,"+"+j+L(" ч"," h"," год"),"m",null,11.5)}}
   if(i==2){var sp=[lp(O[0],E[0],k2),lp(O[1],E[1],k2)];h+=ci(sp[0],sp[1],6,"y","i",1.5)}}
  if(i>=3){var k3=i==3?k:1,Q=[O[0],E[1]];h+=pl(part([O,Q],seg(k3,0,.5)),"g",2.5)+pl(part([Q,E],seg(k3,.5,1)),"y",2.5);
-  h+=tx(O[0]+5,(O[1]+Q[1])/2+20,"Δφ "+F(r.da,1)+"′","g",null,null,null,1)+(k3>.5?tx((Q[0]+E[0])/2,Q[1]-6,"w "+F(r.w,1)+" "+U.nm(),"y","middle",null,seg(k3,.5,.7),1):"")}
- if(i>=4){var k4=i==4?k:1;h+=ci(E[0],E[1],6*k4,"r","i",1.5)+tx(E[0]-12,E[1]-14,dm(r.a2,"NS")+" "+dm(r.o2,"EW"),"r",null,13,k4,1)}
+  h+=tx(O[0]+6,Q[1]+30,"Δφ "+F(r.da,1)+"′","g",null,null,null,1)+(k3>.5?tx((Q[0]+E[0])/2,Q[1]-6,"w "+F(r.w,1)+" "+U.nm(),"y","middle",null,seg(k3,.5,.7),1):"")}
+ if(i>=4){var k4=i==4?k:1;h+=ci(E[0],E[1],6*k4,"r","i",1.5)+tx(296,E[1]-22,dm(r.a2,"NS")+" "+dm(r.o2,"EW"),"r","end",13,k4,1)}
  return h}
 function drS(){var r=drC();return[L("Выход: 41°00′N 29°00′E. Это сетка морской карты: параллели (широта) и меридианы (долгота).","Start: 41°00′N 29°00′E. This is a chart grid: parallels (latitude) and meridians (longitude).","Вихід: 41°00′N 29°00′E. Це сітка морської карти: паралелі (широта) і меридіани (довгота)."),
  L("Курс — угол от меридиана (север) по часовой стрелке. Ведём линию курса 045°.","The course is the angle from the meridian (north), clockwise. Draw the course line 045°.","Курс — кут від меридіана (північ) за годинниковою стрілкою. Ведемо лінію курсу 045°."),
@@ -13180,7 +13221,7 @@ function why(T,S){var k=S.kind,t;
 var CO={i:"var(--ink)",m:"var(--mute)",l:"var(--line)",g:"var(--ok)",r:"var(--mtr,#e5484d)",y:"var(--mty,#f5a524)",b:"var(--mtb,#3b82f6)",a:"var(--acc)",bg:"var(--bg)"};
 function fx(x){return(+x).toFixed(1)}
 function tx(x,y,t,c,a,s,w){return'<text x="'+fx(x)+'" y="'+fx(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+CO[c||"i"]+';font-size:'+(s||12.5)+'px'+(w?';font-weight:700':'')+'">'+t+'</text>'}
-function ln(a,b,c,w,da,op){return'<line x1="'+fx(a[0])+'" y1="'+fx(a[1])+'" x2="'+fx(b[0])+'" y2="'+fx(b[1])+'" style="stroke:'+CO[c]+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(op!=null?';opacity:'+op:'')+'"/>'}
+function ln(a,b,c,w,da,op){return'<line x1="'+fx(a[0])+'" y1="'+fx(a[1])+'" x2="'+fx(b[0])+'" y2="'+fx(b[1])+'" style="stroke:'+CO[c]+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(op!=null?';opacity:'+op:'')+'"/>'}
 function ci(p,r,c,op,sk){return'<circle cx="'+fx(p[0])+'" cy="'+fx(p[1])+'" r="'+fx(r)+'" style="fill:'+(c?CO[c]:"none")+(op!=null?';fill-opacity:'+op:'')+(sk?';stroke:'+CO[sk]+';stroke-width:1.4':'')+'"/>'}
 function ar(a,b,c,w){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);if(l<1)return"";var ux=dx/l,uy=dy/l,h=Math.min(9,l*.5);
  return ln(a,b,c,w)+'<polygon points="'+fx(b[0])+','+fx(b[1])+' '+fx(b[0]-ux*h-uy*h*.45)+','+fx(b[1]-uy*h+ux*h*.45)+' '+fx(b[0]-ux*h+uy*h*.45)+','+fx(b[1]-uy*h-ux*h*.45)+'" style="fill:'+CO[c]+'"/>'}
@@ -13196,13 +13237,13 @@ function wPt(G){var S=G.S,d=(G.T.dt||DT)/60;return[S.P1[0]-S.Vo[0]*d,S.P1[1]-S.V
 /* plot(G, o): o.v вид {c, k, RG}; o.O/A/W/lod/cpa/wa/mv — 0…1 (сколько нарисовано); o.lab — подписи O/A/W; o.tm — время у отметок */
 function plot(G,o){var T=G.T,S=G.S,v=o.v,r=rot(G),X=function(p){var q=Rp(G,p);return[150+v.k*(q[0]-v.c[0]),150-v.k*(q[1]-v.c[1])]},
  o0=X([0,0]),rr=v.k*v.RG,h='',RS=RING[v.RG],a,i,full=v.k*v.RG<=136;
- h+=ci(o0,rr,"bg",1,"l");for(i=RS;i<v.RG-1e-9;i+=RS)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*i)+'" style="fill:none;stroke:'+CO.l+';stroke-width:1;stroke-dasharray:3 4"/>';
+ h+=ci(o0,rr,"bg",1,"l");for(i=RS;i<v.RG-1e-9;i+=RS)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*i)+'" style="fill:none;stroke:'+CO.l+';stroke-width:1.4;stroke-dasharray:3 4"/>';
  if(full)h+=tx(o0[0]+3,o0[1]-v.k*RS+12,RS+" "+MI(),"m","start",11);
- for(a=0;a<360;a+=10){var s=Math.sin(a*Rd),c=Math.cos(a*Rd),l=a%30?5:9;h+=ln([o0[0]+s*rr,o0[1]-c*rr],[o0[0]+s*(rr-l),o0[1]-c*(rr-l)],"m",1);
+ for(a=0;a<360;a+=10){var s=Math.sin(a*Rd),c=Math.cos(a*Rd),l=a%30?5:9;h+=ln([o0[0]+s*rr,o0[1]-c*rr],[o0[0]+s*(rr-l),o0[1]-c*(rr-l)],"m",a%30?1.4:1.8);
   if(!(a%30)&&full)h+=tx(o0[0]+s*(rr-20),o0[1]-c*(rr-20)+4,p3(a),"m","middle",11)}
  var hd=(T.c-r)*Rd;h+=ln(o0,[o0[0]+Math.sin(hd)*rr,o0[1]-Math.cos(hd)*rr],"i",1.3,"6 4",.6);
  if(r){var nd=-r*Rd;h+=tx(o0[0]+Math.sin(nd)*(rr-22),o0[1]-Math.cos(nd)*(rr-22)+4,"N","a","middle",13,1)}
- if(o.safe)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*S.cl)+'" style="fill:'+CO.r+';fill-opacity:.07;stroke:'+CO.r+';stroke-width:1.2;stroke-dasharray:4 3"/>';
+ if(o.safe)h+='<circle cx="'+fx(o0[0])+'" cy="'+fx(o0[1])+'" r="'+fx(v.k*S.cl)+'" style="fill:'+CO.r+';fill-opacity:.07;stroke:'+CO.r+';stroke-width:1.6;stroke-dasharray:4 3"/>';
  var sp=function(p,ang,sz,cl){var c=Math.cos(ang),s=Math.sin(ang),Q=[[0,-sz],[sz*.5,sz*.7],[-sz*.5,sz*.7]].map(function(z){return fx(p[0]+z[0]*c-z[1]*s)+","+fx(p[1]+z[0]*s+z[1]*c)});return'<polygon points="'+Q.join(" ")+'" style="fill:'+CO[cl]+'"/>'};
  h+=sp(o0,hd,8,"b");
  var O=X(S.P1),A=X(S.P2),W=X(wPt(G)),Cp=X([S.P2[0]+S.Vr[0]*Math.max(S.t,0),S.P2[1]+S.Vr[1]*Math.max(S.t,0)]),E=X([S.P2[0]+S.Vr[0]*(Math.max(S.t,0)*1.3+0.12),S.P2[1]+S.Vr[1]*(Math.max(S.t,0)*1.3+0.12)]);
@@ -19583,6 +19624,9 @@ srfR()})();
 </script>
 <style id="srt-css">/* Тренажёры МППСС и МАМС в «📘 Справочнике моряка» (#srf, тема «🎯 Тренажёры»): кто уступает, какие огни, какой это буй */
 #srf{--srtr:#d8433a;--srtg:#1f9d55}
+/* графика 08.12.2026: в схемах тренажёров концы линий круглые, тонкие линии не тоньше 1.4 (было 1 и меньше — на телефоне еле видно) */
+#srtw svg line,#srtw svg path,#srtw svg polyline,#srtw svg polygon,#srtw svg rect,#srtw svg circle,#srtw svg ellipse{stroke-linecap:round;stroke-linejoin:round}
+#srtw svg [stroke]:not([stroke-width]):not([style*="stroke-width"]),#srtw svg [stroke-width="1"],#srtw svg [stroke-width="1.2"],#srtw svg [stroke-width=".6"]{stroke-width:1.4}
 #srf .srtM{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 8px}
 #srf .srtM button{display:flex;gap:10px;align-items:center;min-height:64px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 #srf .srtM i{font-style:normal;font-size:26px;line-height:1;flex:none}#srf .srtM b{display:block;font-size:15px}#srf .srtM small{display:block;font-size:12.5px;color:var(--mute);line-height:1.35;margin-top:2px}
@@ -19772,7 +19816,17 @@ function hull(k,a){var c=LTY[k],lg=c.lg,col="#1a2840",s="";
 var lN=0;function ltSvg(k,a,sm){var id="srtg"+(++lN),h='<svg viewBox="0 0 300 140" role="img" aria-label="'+q(L("Огни судна ночью","Vessel lights at night","Вогні судна вночі"))+'"><defs><radialGradient id="'+id+'"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
  h+='<rect width="300" height="140" fill="#070d1a"/><rect y="118" width="300" height="22" fill="#0b1830"/><line x1="0" y1="118" x2="300" y2="118" stroke="#1d2c44"/>';
  h+='<g fill="#9fb3d1" opacity=".5"><circle cx="24" cy="16" r=".9"/><circle cx="70" cy="34" r=".7"/><circle cx="262" cy="22" r=".9"/><circle cx="230" cy="48" r=".6"/><circle cx="40" cy="60" r=".6"/></g>';
- h+=hull(k,a);lights(k,a).forEach(function(z){var c=LC[z[2]];h+='<circle cx="'+z[0]+'" cy="'+z[1]+'" r="11" fill="'+c+'" opacity=".22"/><circle cx="'+z[0]+'" cy="'+z[1]+'" r="'+(sm?4.6:4)+'" fill="'+c+'"/>';if(z[2]!="w")h+='<circle cx="'+z[0]+'" cy="'+z[1]+'" r="1.5" fill="#fff" opacity=".7"/>'});
+ h+=hull(k,a);var LS=lights(k,a),gd="";
+ /* графика 08.12.2026: огонь светится — ореол радиальным градиентом своего цвета, горячая середина, блик и отражение на воде (было: плоский полупрозрачный круг) */
+ Object.keys(LC).forEach(function(z){var c=LC[z];gd+='<radialGradient id="'+id+z+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".9"/><stop offset=".22" stop-color="'+c+'" stop-opacity=".55"/><stop offset=".55" stop-color="'+c+'" stop-opacity=".16"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'
+  +'<linearGradient id="'+id+z+'v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c+'" stop-opacity=".5"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></linearGradient>'});
+ h=h.replace('</defs>',gd+'</defs>');
+ LS.forEach(function(z){var c=LC[z[2]],x=z[0],y=z[1],r=sm?4.6:4.2;
+  h+='<rect x="'+(x-1.6)+'" y="121" width="3.2" height="'+(12+(118-y)*.08)+'" rx="1.6" fill="url(#'+id+z[2]+'v)" opacity=".75"/>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="'+(r*3.6)+'" fill="url(#'+id+z[2]+')"/>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.55)+'" fill="#fff" opacity="'+(z[2]=="w"?1:.75)+'"/>'
+   +'<circle cx="'+(x-r*.35)+'" cy="'+(y-r*.4)+'" r="'+(r*.28)+'" fill="#fff"/>'});
  return h+'<rect y="124" width="300" height="16" fill="url(#'+id+')" opacity=".08"/></svg>'}
 function hasAsp(k){return!LTY[k].an}
 function ltRound(){var ks=shuf(LK).concat(shuf(LK).slice(0,3)),A=["b","s","p","t"];return ks.map(function(k){var a=hasAsp(k)?A[Math.floor(Math.random()*4)]:(Math.random()<.5?"s":"p");return{k:k,a:a}})}
@@ -19813,7 +19867,7 @@ var BQ=[
 {t:"pl",r:"A",by:0,n:1,lc:"R",ft:"Fl R 4s",fr:[.5,3.5]}];
 var RG={A:["Регион A: Европа, Африка, большая часть Азии, Австралия","Region A: Europe, Africa, most of Asia, Australia","Регіон A: Європа, Африка, більша частина Азії, Австралія"],B:["Регион B: Америка, Япония, Корея, Филиппины","Region B: the Americas, Japan, Korea, the Philippines","Регіон B: Америка, Японія, Корея, Філіппіни"]};
 function bySvg(it){var h='<svg viewBox="0 0 300 150" role="img" aria-label="'+q(L("Знак МАМС","IALA mark","Знак МАМС"))+'">';
- if(it.n){h+='<rect width="300" height="150" fill="#070d1a"/><rect y="112" width="300" height="38" fill="#0b1830"/><g id="srtBl"><circle cx="150" cy="70" r="26" fill="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" opacity=".25"/><circle cx="150" cy="70" r="7" fill="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'"/></g><path d="M140 112l4-30h12l4 30z" fill="#16233a"/><text x="150" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#cfe0ff">'+q(it.ft)+'</text>'}
+ if(it.n){h+='<rect width="300" height="150" fill="#070d1a"/><rect y="112" width="300" height="38" fill="#0b1830"/><defs><radialGradient id="srtBg"><stop offset="0" stop-color="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" stop-opacity=".9"/><stop offset=".25" stop-color="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" stop-opacity=".5"/><stop offset=".6" stop-color="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" stop-opacity=".14"/><stop offset="1" stop-color="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" stop-opacity="0"/></radialGradient></defs><g id="srtBl"><rect x="147" y="114" width="6" height="26" rx="3" fill="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'" opacity=".22"/><circle cx="150" cy="70" r="34" fill="url(#srtBg)"/><circle cx="150" cy="70" r="7" fill="'+({W:"#fff",R:"#ff3b30",G:"#2ecc71"})[it.lc]+'"/><circle cx="150" cy="70" r="3.6" fill="#fff" opacity=".85"/><circle cx="147.6" cy="67.4" r="1.8" fill="#fff"/></g><path d="M140 112l4-30h12l4 30z" fill="#16233a"/><text x="150" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#cfe0ff">'+q(it.ft)+'</text>'}
  else{h+='<rect width="300" height="150" fill="var(--bg)"/>'+bPic(it).replace(/^<svg width="60" height="72"/,'<svg x="105" y="8" width="90" height="108"')+'<path d="M0 122q15-6 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0" stroke="#3a7bd5" stroke-width="2" fill="none" opacity=".6"/>'}
  return h+'</svg>'}
 /* схема прохода сверху: буй в центре, опасность, путь судна (по направлению «с моря» — снизу вверх) */
@@ -20879,11 +20933,11 @@ function c(k){return C[k]||k}function f1(x){return(+x).toFixed(1)}function lp(a,
 function ea(x){x=cl(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
 function q(s){return String(s==null?"":s).replace(/[&<>"']/g,function(z){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[z]})}
 function tx(x,y,s,k,a,z,b){return'<text x="'+f1(x)+'" y="'+f1(y)+'"'+(a?' text-anchor="'+a+'"':'')+' style="fill:'+c(k||"i")+(z?';font-size:'+z+'px':'')+(b?';font-weight:800':'')+'">'+q(s)+'</text>'}
-function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o:'')+'"/>'}
-function ci(x,y,r,f,s,w,o){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||1.5):'')+'"/>'}
-function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+(sw||1.5):'')+'"/>'}
-function pa(d,s,w,f,o,da){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+(w||2)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
-function pl(P,k,w,da){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+(w||2)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function ln(x1,y1,x2,y2,k,w,da,o){return'<line x1="'+f1(x1)+'" y1="'+f1(y1)+'" x2="'+f1(x2)+'" y2="'+f1(y2)+'" style="stroke:'+c(k)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+(o!=null?';stroke-opacity:'+o:'')+'"/>'}
+function ci(x,y,r,f,s,w,o){return'<circle cx="'+f1(x)+'" cy="'+f1(y)+'" r="'+f1(Math.max(0,r))+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(w||1.5,1.4):'')+'"/>'}
+function rc(x,y,w,h,f,o,s,sw,rx){return'<rect x="'+f1(x)+'" y="'+f1(y)+'" width="'+f1(Math.max(0,w))+'" height="'+f1(Math.max(0,h))+'"'+(rx?' rx="'+rx+'"':'')+' style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(sw||1.5,1.4):'')+'"/>'}
+function pa(d,s,w,f,o,da){return'<path d="'+d+'" style="fill:'+(f?c(f):"none")+(o!=null?';fill-opacity:'+o:'')+(s?';stroke:'+c(s)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linecap:round;stroke-linejoin:round':'')+(da?';stroke-dasharray:'+da:'')+'"/>'}
+function pl(P,k,w,da){return'<polyline points="'+P.map(function(p){return f1(p[0])+","+f1(p[1])}).join(" ")+'" style="fill:none;stroke:'+c(k)+';stroke-width:'+Math.max(w||2,1.4)+';stroke-linejoin:round;stroke-linecap:round'+(da?';stroke-dasharray:'+da:'')+'"/>'}
 function ar(x1,y1,x2,y2,k,w){var a=Math.atan2(y2-y1,x2-x1),h=7,p=function(s){return f1(x2-h*Math.cos(a+s))+","+f1(y2-h*Math.sin(a+s))};
  return ln(x1,y1,x2,y2,k,w||2)+'<polygon points="'+f1(x2)+","+f1(y2)+" "+p(.45)+" "+p(-.45)+'" style="fill:'+c(k)+'"/>'}
 /* часть ломаной: доля fr от длины */
@@ -20898,7 +20952,10 @@ function stn(o){return function(i,k){var P=o.p,h=o.bg(i,k)+(o.ex?o.ex(i,k):""),a
  P.forEach(function(p,j){var s=sc(j,i);if(j==i)h+=ci(p[0],p[1],10,null,"a",2.5,null).replace("<circle",'<circle class="dulp"');
   h+=ci(p[0],p[1],10,j<=i?s:"cd",s,2)+tx(p[0],p[1]+4.5,j<i?"✓":String(j+1),j<=i?"cd":"m","middle",12.5,1).replace("font-weight:800","font-weight:800;stroke:none")});
  h+=man(mx-15,my+2);
- var lb=A(o.lb[i]),w=lb.length*7.1+14,lx=cl(b[0],w/2+3,297-w/2),ly=b[1]<70?b[1]+30:b[1]-30;
+ var lb=A(o.lb[i]),w=lb.length*7.1+14,lx=cl(b[0],w/2+3,297-w/2),ly=b[1]<70?b[1]+30:b[1]-30,
+  /* графика 08.12.2026: плашка не ложится на кружки других пунктов — пробуем ниже/выше дальше */
+  dc=function(y){return P.some(function(p){var nx=cl(p[0],lx-w/2,lx+w/2),ny=cl(p[1],y-12,y+7);return Math.hypot(p[0]-nx,p[1]-ny)<12})||y-12<2||y+7>168};
+ if(dc(ly))[b[1]<70?-30:30,40,-40,52,-52,64,-64].some(function(d){if(!dc(b[1]+d)){ly=b[1]+d;return true}});
  h+=rc(lx-w/2,ly-12,w,19,"cd",.94,"a",1.5,9)+tx(lx,ly+2.5,lb,"a","middle",12.5,1);return h}}
 /* ---------- уроки ---------- */
 var LS={};
