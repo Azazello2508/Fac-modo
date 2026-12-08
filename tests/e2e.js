@@ -1501,6 +1501,48 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   ok(Object.entries(hw).every(([k,v])=>k==='err'||k==='badHow'||k==='withHow'||k==='n'?(k==='err'||k==='badHow'?v==='':true):v===true)&&/mix/.test(hw.withHow)&&errs.length===0,'Как посчитано: fmHow и словарь обозначений, все инструменты с примером дают ответ, how без NaN/undefined, закон Ома и смешивание топлив раскрываются, 320 px ('+JSON.stringify(hw)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
+ /* 🧮 «Как посчитано»: электрика, механика и калькуляторы (ecl-js, fm4-js). Ручной счёт:
+    sl: 60 Гц, 4 полюса: 120·60/4 = 1800 об/мин; при 1764 об/мин скольжение (1800−1764)/1800 = 2 %.
+    rpm (clc): 60 Гц, 2 пары: 60·60/2 = 1800 об/мин. pf: P 80, Q 60: S = 100, cos φ = 0,8.
+    Ручной пересчёт в node отдельно от приложения (rr 60 и 5,4545; rw 1,4 Ом; ti 50 МОм; mt 43,657 Н·м и КПД 82,3 %; tr 8,748/131,216 А; cc 69,152 квар; ab 3,456 ч; vy 3,472 сут; mv 975,39 кг/м³; vs 76,2 сСт и 134,4 °C; pm 11,68 кВт; ht 931,1 кВт; cy 392,7 л и 7068,6 кВт; co 153,6 кг) — числа в массиве ниже.
+    ktr: 2020-01-01…2020-01-31, 3000 в месяц: дней 31 (включительно), в день 3000·12/365 = 98,63, за контракт 98,63·31 = 3057,53 ≈ 3 058. */
+ {const {ctx,p,errs}=await open({viewport:{width:320,height:640},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const hx=await p.evaluate(async()=>{const r={},q=s=>document.querySelector(s),w=ms=>new Promise(z=>setTimeout(z,ms)),bad=h=>HOWTEST.bad(h);
+   const V={ecl:{om:{u:230,r:10},rr:{r1:10,r2:20,r3:30},rc:{},rw:{l:100,a:2.5,t:20,i:10},vd:{u:24,a:1000,b:2000},ci:{c1:10,c2:20},ti:{r:100,t:30,u:440},pi:{a:500,b:800,c:2400},mt:{p:8,n:1750,u:440,i:15,c:0.85},sl:{f:60,n:1764},st:{i:50,k:6},tr:{s:100,a:6600,b:440},ts:{p:80,q:60},cc:{p:100,a:0.7,b:0.95,u:440,f:60},gp:{p:300,g1:200,g2:400},ab:{c:100,u:24,w:500,d:80,e:90,h:4}},
+    mcl:{fc:{p:5000,s:180,h:24},vy:{a:1000,v:12,c:25,r:15,f:200},mv:{v:100,d:991,t:40},vs:{a:380,ta:50,b:35,tb:100,tx:80,vx:13},vk:{mu:300,r:900},pm:{q:100,h:30,r:1000,e:70},ht:{q:100,t:8,c:4.19,r:1000},cy:{d:500,s:2000,n:100,z:6,p:18,c:10},co:{p:8000,f:0.8,h:24,r:920}}};
+   const K=CALTEST.keys();let n=0;const noHow=[],badH=[],noHint=[],noRes=[];
+   for(const sec of ['ecl','mcl']){for(const k of K[sec]){n++;const v=V[sec][k];if(!v){noRes.push(k+':нет значений');continue}
+    const a=CALTEST.full(sec,k,v);if(!a||!a.rows||!a.rows.length){noRes.push(k);continue}
+    if(!Array.isArray(a.how)||!a.how.length||a.how.some(s=>!Array.isArray(s)||s.filter(x=>x!==''&&x!=null).length<3))noHow.push(k);
+    else{const h=fmHow(a.how,a.sym);if(!h||bad(h))badH.push(k)}
+    CALTEST.fields(sec,k).forEach(f=>{if(!f[1])noHint.push(k+'.'+f[0])})}}
+   /* независимый ручной пересчёт (node без кода приложения) совпадает с ответом приложения */
+   const near=(a,b)=>Math.abs(a-b)<=Math.max(2e-3,Math.abs(b)*2e-3);const badM=[];[['ecl','om',1,23],['ecl','om',3,5290],['ecl','rr',0,60],['ecl','rr',1,5.4545],['ecl','rc',0,1000],['ecl','rw',0,1.4],['ecl','rw',1,14],['ecl','rw',2,140],['ecl','vd',0,16],['ecl','ci',0,30],['ecl','ci',1,6.6667],['ecl','ti',0,50],['ecl','ti',1,1.44],['ecl','pi',0,1.6],['ecl','pi',1,3],['ecl','mt',0,43.657],['ecl','mt',2,82.332],['ecl','sl',0,1800],['ecl','sl',1,2],['ecl','st',0,300],['ecl','st',1,100],['ecl','tr',0,8.748],['ecl','tr',1,131.216],['ecl','tr',2,15],['ecl','ts',2,100],['ecl','ts',3,0.8],['ecl','cc',0,69.152],['ecl','cc',1,947.476],['ecl','cc',2,315.825],['ecl','cc',3,187.451],['ecl','cc',4,138.122],['ecl','gp',0,100],['ecl','gp',1,200],['ecl','gp',2,50],['ecl','ab',0,3.456],['ecl','ab',1,115.741],['mcl','fc',2,900],['mcl','fc',3,21.6],['mcl','vy',0,3.472],['mcl','vy',1,86.806],['mcl','vy',2,99.826],['mcl','vy',3,8],['mcl','vy',4,2304],['mcl','mv',0,975.392],['mcl','mv',1,97.539],['mcl','vs',0,76.231],['mcl','vs',1,134.448],['mcl','vk',0,333.333],['mcl','pm',1,8.175],['mcl','pm',2,11.679],['mcl','ht',0,931.111],['mcl','cy',0,392.699],['mcl','cy',1,2356.194],['mcl','cy',2,6.667],['mcl','cy',3,40.27],['mcl','cy',4,7068.583],['mcl','co',0,153.6],['mcl','co',1,166.957]].forEach(([s,k,i,e])=>{const a=CALTEST.full(s,k,V[s][k]);if(!a.rows||!near(a.rows[i][2],e))badM.push(k+'['+i+']')});r.manBad=badM.join(',');
+   r.n=n===25;r.noRes=noRes.join(',');r.noHow=noHow.join(',');r.badH=badH.join(',');r.noHint=noHint.join(',');
+   /* обороты: «число полюсов», 4 полюса = 2 пары, 120·60/4 = 1800 */
+   const s=CALTEST.full('ecl','sl',{n:1764});r.sl=s.rows[0][2]===1800&&Math.abs(s.rows[1][2]-2)<1e-9&&/1800/.test(JSON.stringify(s.how))&&/2 пар/.test(JSON.stringify(s.how));
+   /* калькуляторы ЭМ */
+   const sc=localStorage.getItem('fm_clc'),set=(id,v)=>{const e=q('#'+id);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}};
+   const tab=async t=>{const b=q('#clc [data-cl="'+t+'"]');if(b)b.click();await w(60)};
+   const chk=async(t,vals,re,steps)=>{await tab(t);for(const [id,v] of Object.entries(vals))set(id,v);await w(60);const d=q('#clo details.fmhow');if(!d)return false;
+    const hint=document.querySelectorAll('#clc .mth').length>=2;d.querySelector('summary').click();await w(40);const tx=d.textContent;
+    return hint&&d.open&&d.querySelectorAll('.fmhs>li').length>=steps&&re.test(tx)&&!bad(d.innerHTML)&&d.getBoundingClientRect().right<=innerWidth+1};
+   r.clMot=await chk('mot',{cl_mp:'10',cl_mu:'440',cl_mc:'0.85',cl_me:'90'},/17[,.][12]/,3);
+   r.clPf=await chk('pf',{cl_pp:'80',cl_pq:'60'},/100/,2);
+   r.clCab=await chk('cab',{cl_ki:'100',cl_kl:'30',cl_ku:'440',cl_kd:'5',cl_kf:'0.85'},/0,7/,3);
+   r.clRpm=await chk('rpm',{cl_rf:'60',cl_rp:'2',cl_rn:'1764'},/1800/,2);
+   r.clRpmTxt=/4 полюса = 2 пары/.test(q('#clc').textContent);
+   r.clKeep=await(async()=>{const d=q('#clo details.fmhow');if(!d||!d.open)return false;set('cl_rn','1700');await w(60);const d2=q('#clo details.fmhow');return !!d2&&d2.open&&/1800/.test(d2.textContent)})();
+   if(sc==null)localStorage.removeItem('fm_clc');else localStorage.setItem('fm_clc',sc);
+   /* «До дома» */
+   const so=JSON.stringify({kt:st.kt||null,fam:st.fam||null});st.kt={a:'2020-01-01',b:'2020-01-31',s:'3000',c:'$',p:'20'};st.fam=st.fam||{};st.fam.d='2020-01-31';save();render();await w(100);
+   const dk=q('#ktr details.fmhow');r.kt=!!dk&&!dk.open&&document.querySelectorAll('#ktr .mth').length>=4;
+   if(dk){dk.querySelector('summary').click();await w(40);const tx=dk.textContent;r.ktOpen=dk.open&&/31/.test(tx)&&/98,63/.test(tx)&&/3 058/.test(tx)&&!bad(dk.innerHTML)&&dk.getBoundingClientRect().right<=innerWidth+1}
+   const o=JSON.parse(so);if(o.kt)st.kt=o.kt;else delete st.kt;if(o.fam)st.fam=o.fam;else delete st.fam;save();
+   return r});
+  ok(Object.entries(hx).every(([k,v])=>k==='manBad'||k==='noRes'||k==='noHow'||k==='badH'||k==='noHint'?v==='':v===true)&&errs.length===0,'Как посчитано: электрика и калькуляторы (ECL/MCL — how без NaN и подсказка у каждого поля, обороты 4 полюса = 2 пары, «Калькуляторы ЭМ», «До дома») ('+JSON.stringify(hx)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
+
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
