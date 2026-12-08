@@ -1007,6 +1007,41 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const lk=d2.querySelector('[data-rppl]');if(lk)lk.click();r.lock=!!lk&&wl==='rpp'&&!d2.querySelector('svg');window.fmPro=fp;d2.remove();d.remove();
    st.otr=JSON.parse(so);if(!st.otr)delete st.otr;save();return r});
   ok(Object.entries(rpp).every(([k,v])=>k==='lo'||v===true),'Тренажёр радиолокационной прокладки — CPA/TCPA, курс и скорость цели, правило МППСС, манёвр, разбор W-O-A по шагам, 200 задач без вырожденных, лучший счёт, 🔒 ('+JSON.stringify(rpp)+')');
+  /* 🎓 Тренажёры механика: цвета труб, знаки схем, английский (etr3-js, ETRX.epc / ETRX.een, ETR3TEST). Раздела #etr может не быть — r(div) на временном div.
+     check(): у каждого вопроса (цвет ↔ среда, знак ↔ значение, номер на схеме, диалог, словарь, телеграф — по 120 на каждом языке + все знаки и все реплики) ровно один верный, варианты разные, рисунки и уроки без NaN.
+     Раунд: 10 верных ответов → счёт и лучший 10 / 10 (etrBest или st.etr.b.epc); неверный ответ — ❌, верный подсвечен, пояснение; урок «▶ По шагам» листается (шаг 1 → 3 из 7);
+     поток в трубе и стрелка телеграфа движутся (K.live); en — без кириллицы, uk — без ы/э/ъ; без доступа — 🔒 и fmPro.wall(ключ). */
+  const e3=await p.evaluate(async()=>{const T=ETR3TEST,w=t=>new Promise(r=>setTimeout(r,t)),r={},so=JSON.stringify(st.etr||null),pv=st.lang;
+   r.keys=JSON.stringify(T.keys())==='["epc","een"]'&&['epc','een'].every(k=>ETRX[k]&&ETRX[k].k===k&&ETRX[k].n.length===3&&ETRX[k].s.length===3&&typeof ETRX[k].r==='function');
+   const bad=T.check();r.check=bad.length===0||bad.slice(0,3).join('; ');r.data=T.PC.length>=10&&T.SY.length>=25&&T.D.length>=12&&T.VOC.length>=60;
+   let got=null;const eb=window.etrBest;if(eb)window.etrBest=(k,s,n)=>{got={k,s,n}};
+   delete st.etr;const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:390px;height:844px;overflow:auto;z-index:99999;background:var(--bg)';document.body.appendChild(d);
+   const x=document.createElement('div');d.appendChild(x);ETRX.epc.r(x);const q=s=>x.querySelector(s);
+   r.ui=x.querySelectorAll('[data-e3m]').length===4&&!!q('.e3[translate="no"]')&&!!q('.e3q');
+   q('[data-e3m="col"]').click();for(let i=0;i<10;i++){const c=T.cur('epc');x.querySelectorAll('[data-e3a]')[c.i].click();if(i<9)q('[data-e3n]').click()}
+   const c10=T.cur('epc'),b=got||(st.etr&&st.etr.b&&st.etr.b.epc);r.round=c10.s===10&&c10.n===10&&!!b&&b.s===10&&b.n===10&&(!got||got.k==='epc');q('[data-e3n]').click();r.done=!!q('.e3st')&&T.cur('epc').done;
+   q('[data-e3m="sym"]').click();let c=T.cur('epc');x.querySelectorAll('[data-e3a]')[(c.i+1)%4].click();c=T.cur('epc');r.wrong=!!q('.e3o button.no')&&!!q('.e3o button.ok')&&!!q('.e3w.no')&&c.s===0&&c.n===1;
+   q('[data-e3m="sch"]').click();const cap=()=>q('.mtsc').textContent,c0=cap();q('[data-mts=n]').click();q('[data-mts=n]').click();r.lesson=/1 \/ 7/.test(c0)&&/3 \/ 7/.test(cap())&&T.cur('epc').t==='sch'&&!/NaN/.test(q('.mtst g').innerHTML);
+   q('[data-e3m="col"]').click();for(let i=0;i<60&&T.cur('epc').t!=='col0';i++)q('[data-e3r]').click();d.scrollTop=0;await w(150);
+   const fl=q('[data-e3fl]'),f0=fl&&fl.innerHTML;await w(450);r.flow=!!fl&&f0!==fl.innerHTML&&!/NaN/.test(fl.innerHTML);
+   q('[data-e3m="th"]').click();r.th=x.querySelectorAll('details').length>=5&&!!q('.mtst')&&!!q('[data-e3lv="pipes"]');
+   const y=document.createElement('div');d.appendChild(y);x.remove();ETRX.een.r(y);const Y=s=>y.querySelector(s);
+   Y('[data-e3m="dlg"]').click();Y('[data-e3s="r"]').click();Y('[data-e3dl="0"]').click();const n1=y.querySelectorAll('.e3ln').length;Y('[data-e3ln]').click();const n2=y.querySelectorAll('.e3ln').length;Y('[data-e3la]').click();
+   r.read=n1===1&&n2===2&&y.querySelectorAll('.e3ln').length===T.D[0].l.length&&!!Y('.e3ln.me .tr');
+   Y('[data-e3s="a"]').click();c=T.cur('een');const ob=y.querySelectorAll('[data-e3a]');r.reply=c.t==='dlg'&&ob.length===3;ob[c.i].click();r.reply=r.reply&&!!Y('.e3w.ok')&&T.cur('een').s===1;
+   Y('[data-e3m="voc"]').click();Y('[data-e3s="r"]').click();r.voc=y.querySelectorAll('.e3vc svg').length===T.VOC.length;Y('[data-e3s="a"]').click();r.voc=r.voc&&/^voc/.test(T.cur('een').t);
+   Y('[data-e3m="tel"]').click();d.scrollTop=0;await w(100);const tg=Y('[data-e3tg]'),t0=tg.innerHTML;await w(300);r.tel=T.cur('een').t==='tel'&&t0!==tg.innerHTML&&y.querySelectorAll('[data-e3a]').length===4;
+   Y('[data-e3m="th"]').click();r.th2=!!Y('[data-e3lv="tel"]')&&!!Y('.mtst');
+   r.big=[...d.querySelectorAll('button')].filter(e=>e.offsetParent).every(e=>e.getBoundingClientRect().height>=40);r.hs=d.scrollWidth<=d.clientWidth+1;
+   const lang=(l,re)=>{st.lang=l;let ok=true;const z=document.createElement('div');d.appendChild(z);
+    for(const [k,ms] of [['epc',['col','sym','sch','th']],['een',['dlg','voc','tel','th']]]){z.innerHTML='';const v=document.createElement('div');z.appendChild(v);ETRX[k].r(v);
+     for(const m of ms){v.querySelector('[data-e3m="'+m+'"]').click();if(m==='dlg'||m==='voc')for(const s of ['r','a']){v.querySelector('[data-e3s="'+s+'"]').click();if(m==='dlg'&&s==='r'){const l1=v.querySelector('[data-e3dl="-1"]');if(l1)l1.click();v.querySelector('[data-e3dl="1"]').click()}if(re.test(v.textContent))ok=false}
+      else if(re.test(v.textContent))ok=false}}z.remove();return ok};
+   r.en=lang('en',/[А-яЁёІіЇїЄє]/);r.uk=lang('uk',/[ыэъЫЭЪ]/);st.lang=pv;r.nan=!/NaN|undefined/.test(d.innerHTML);
+   const fp=window.fmPro;let wl='';window.fmPro={on:()=>true,has:()=>false,wall:k=>{wl=k}};const d2=document.createElement('div');document.body.appendChild(d2);ETRX.een.r(d2);
+   const lk=d2.querySelector('[data-e3l]');if(lk)lk.click();r.lock=!!lk&&wl==='een'&&!d2.querySelector('svg');window.fmPro=fp;d2.remove();
+   d.remove();if(eb)window.etrBest=eb;st.etr=JSON.parse(so);if(!st.etr)delete st.etr;save();return r});
+  ok(Object.values(e3).every(v=>v===true),'Тренажёры механика: цвета труб, знаки, английский — вопросы с одним верным ответом, раунд и лучший счёт, ❌ с пояснением, урок по шагам, живые схемы, en/uk, 🔒 ('+JSON.stringify(e3)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
