@@ -1007,6 +1007,43 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const lk=d2.querySelector('[data-rppl]');if(lk)lk.click();r.lock=!!lk&&wl==='rpp'&&!d2.querySelector('svg');window.fmPro=fp;d2.remove();d.remove();
    st.otr=JSON.parse(so);if(!st.otr)delete st.otr;save();return r});
   ok(Object.entries(rpp).every(([k,v])=>k==='lo'||v===true),'Тренажёр радиолокационной прокладки — CPA/TCPA, курс и скорость цели, правило МППСС, манёвр, разбор W-O-A по шагам, 200 задач без вырожденных, лучший счёт, 🔒 ('+JSON.stringify(rpp)+')');
+  /* 🎓 Тренажёры механика «🔧 Найди причину» и «📒 Машинный журнал и ORB» (etr2-js, ETRX.etb / ETRX.orb, ETR2TEST). Раздела #etr в этой ветке может не быть — тренажёры рисуются в свой div.
+     check(): у каждого вопроса ровно один верный ответ и варианты разные; в каждой записи «Найди ошибку» ошибка реально есть (код C ≠ D, дата не ДД-МЕС-ГГГГ, 12.5 m3 > ёмкости 10.0, стоп 0945 раньше старта 1030, нет Psn при 15.1…);
+     деревья: каждая ветка доходит до причины, циклов и «висячих» узлов нет, подсвечиваемые детали есть на схеме. Сессия: 10 случаев × 2 ответа = 20; ORB — 10 заданий. */
+  const etr2=await p.evaluate(async()=>{const T=window.ETR2TEST,w=t=>new Promise(r=>setTimeout(r,t)),r={};if(!T)return{no:false};const so=JSON.stringify(st.etr||null),pv=st.lang,B=k=>(st.etr&&st.etr.b&&st.etr.b[k])||{};
+   r.keys=JSON.stringify(T.keys())==='["etb","orb"]'&&['etb','orb'].every(k=>ETRX[k]&&ETRX[k].k===k&&ETRX[k].n.length===3&&ETRX[k].s.length===3&&typeof ETRX[k].r==='function');
+   const bad=T.check();r.check=bad.length===0||bad.join(',');const tr=T.trees();r.trees=tr.length>=6&&tr.every(x=>x.bad.length===0&&x.leaves>=4);
+   r.n=T.FB.length>=31&&T.CQ.length+T.EE.length>=25&&T.SE.length>=8&&T.SO.length>=4&&T.RU.length>=8&&Object.keys(T.CODES).join('')==='ABCDEFGHI';
+   r.cq=T.CQ.every(x=>{const o=[x.a].concat(T.CC[x.a].split(''));return o.length===4&&new Set(o).size===4&&o.filter(c=>c===x.a).length===1});
+   const mk=()=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:390px;height:844px;overflow:auto;z-index:99999;background:var(--bg)';document.body.appendChild(d);return d};
+   delete st.etr;let d=mk();ETRX.etb.r(d);let q=s=>d.querySelector(s);
+   r.ui=!!q('.etr2[translate="no"] svg')&&d.querySelectorAll('[data-e2a]').length===4&&d.querySelectorAll('[data-e2m]').length===3;
+   const g=q('figure[data-e2f] g'),g0=g.innerHTML;await w(450);r.anim=g0!==g.innerHTML&&!/NaN|undefined/.test(g.innerHTML);
+   let okAll=true;for(let i=0;i<10;i++){const E=T.eb();q('[data-e2a="'+E.p1.indexOf(0)+'"]').click();if(!q('.e2w.ok'))okAll=false;q('[data-e2c="'+T.eb().p2.indexOf(0)+'"]').click();if(d.querySelectorAll('.e2w.ok').length!==2)okAll=false;q('[data-e2n]').click()}
+   r.etb=okAll&&T.eb().sc===20&&T.eb().n===20&&!!q('.e2st')&&(!!window.etrBest||(B('etb').s===20&&B('etb').n===20));
+   q('[data-e2z]').click();const E0=T.eb();q('[data-e2a="'+((E0.p1.indexOf(0)+1)%4)+'"]').click();r.wrong=!!q('.e2w.no')&&!!q('.e2q button.ok')&&T.eb().sc===0&&T.eb().n===1;
+   q('[data-e2m="t"]').click();r.tlist=d.querySelectorAll('[data-e2t]').length===T.TREES.length;
+   let tok=true;for(let t=0;t<T.TREES.length;t++){q('[data-e2m="t"]').click();q('[data-e2tl]')&&q('[data-e2tl]').click();q('[data-e2t="'+t+'"]').click();let n=0;
+    while(q('[data-e2y]')&&n<20){q('[data-e2y="'+(n%2?'y':'n')+'"]').click();n++}const lf=q('.e2w.ok');if(!lf||!/🎯/.test(lf.textContent))tok=false;
+    if(n){q('[data-e2tb]').click();if(!q('[data-e2y]'))tok=false}}
+   await w(50);const hl=d.querySelector('figure[data-e2f] g');r.tree=tok&&!!hl&&/var\(--mty\)/.test(hl.innerHTML);
+   q('[data-e2m="h"]').click();await w(50);const st0=q('.mtst');if(st0){st0.scrollIntoView();const c0=q('.mtsc').textContent;q('[data-mts=n]').click();const c1=q('.mtsc').textContent;await w(700);r.lesson=/1 \/ 7/.test(c0)&&/2 \/ 7/.test(c1)&&!/NaN/.test(q('.mtst g').innerHTML)}else r.lesson=!window.MTK;
+   d.scrollTop=0;r.big=[...d.querySelectorAll('button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=40);r.hs=d.scrollWidth<=d.clientWidth+1;d.remove();
+   d=mk();q=s=>d.querySelector(s);ETRX.orb.r(d);r.osmp=/Engine Log Book/.test(d.textContent)&&d.querySelectorAll('.e2e').length===T.SE.length&&d.querySelectorAll('table.e2t').length===T.SO.length;
+   q('[data-e2om="r"]').click();r.orul=d.querySelectorAll('ol.e2r li').length===T.RU.length&&/MEPC\.1\/Circ\.736\/Rev\.2/.test(d.textContent);
+   q('[data-e2om="c"]').click();let cok=true;for(let i=0;i<10;i++){const c=T.ob().c,Q=T.CQ[c.o[c.i]];q('[data-e2k="'+c.op.indexOf(Q.a)+'"]').click();if(!q('.e2w.ok'))cok=false;q('[data-e2on]').click()}
+   r.ocode=cok&&T.ob().c.sc===10&&!!q('.e2st');
+   q('[data-e2om="f"]').click();let fok=true;for(let i=0;i<10;i++){const f=T.ob().f,x=T.EE[f.o[f.i]];q('[data-e2p="'+x.b+'"]').click();if(!q('.e2w.ok'))fok=false;q('[data-e2on]').click()}
+   r.oerr=fok&&T.ob().f.sc===10&&(!!window.etrBest||(B('orb').s===10&&B('orb').n===10));
+   q('[data-e2oz="f"]').click();const f0=T.ob().f,x0=T.EE[f0.o[0]];q('[data-e2p="'+((x0.b+1)%x0.p.length)+'"]').click();r.owrong=!!q('.e2w.no')&&T.ob().f.sc===0;
+   q('[data-e2om="h"]').click();await w(50);const og2=q('figure[data-e2f] g'),o0=og2.innerHTML;await w(450);r.oanim=o0!==og2.innerHTML&&d.querySelectorAll('.e2t tr').length===9&&(!window.MTK||/1 \/ 7/.test((q('.mtsc')||{}).textContent||''));
+   r.obig=[...d.querySelectorAll('button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=40);r.ohs=d.scrollWidth<=d.clientWidth+1;d.remove();
+   const lang=(lg,re)=>{st.lang=lg;let good=true;[['etb','data-e2m',['q','t','h']],['orb','data-e2om',['s','r','c','f','h']]].forEach(([k,a,ms])=>{const z=mk();ETRX[k].r(z);ms.forEach(m=>{z.querySelector('['+a+'="'+m+'"]').click();if(m==='t'){const t=z.querySelector('[data-e2t]');if(t)t.click()}if(re.test(z.textContent))good=false});z.remove()});return good};
+   r.en=lang('en',/[А-яЁёІіЇїЄєҐґ]/);r.uk=lang('uk',/[ыэъЫЭЪёЁ]/);st.lang=pv;
+   const fp=window.fmPro;let wl='';window.fmPro={on:()=>true,has:()=>false,wall:k=>{wl=k}};const d2=mk();ETRX.orb.r(d2);const lk=d2.querySelector('[data-e2l]');if(lk)lk.click();r.lock=!!lk&&wl==='orb'&&!d2.querySelector('svg');
+   const d3=mk();ETRX.etb.r(d3);const lk3=d3.querySelector('[data-e2l]');if(lk3)lk3.click();r.lock2=!!lk3&&wl==='etb';window.fmPro=fp;d2.remove();d3.remove();
+   st.etr=JSON.parse(so);if(!st.etr)delete st.etr;save();return r});
+  ok(Object.values(etr2).every(v=>v===true),'Тренажёры механика: найди причину, журнал и ORB — данные (один верный ответ, ошибка в каждой записи, все ветки деревьев к причине), сессии и лучший счёт, анимация, урок по шагам, en/uk, 🔒 ('+JSON.stringify(etr2)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
