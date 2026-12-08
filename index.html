@@ -1632,7 +1632,7 @@ f=f.filter(Boolean);if(!f.length||f.some(function(x){return x.value.trim()}))ret
 e.stopPropagation();e.preventDefault();toast("Сначала впиши: "+(f[0].placeholder||"текст").replace(/\s*\(.*\)$/,"").toLowerCase());f[0].focus()},true);
 
 /* Игры (Танчики, Самолётики): открываются поверх приложения и полностью закрываются при выходе */
-function fmGame(src,title){var w=$("tkw"),f=document.createElement("iframe"),b=atob($(src).textContent.trim()),u=new Uint8Array(b.length);
+function fmGame(src,title){if(!$(src)){if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",function(){if($(src))fmGame(src,title)},{once:true});return}var w=$("tkw"),f=document.createElement("iframe"),b=atob($(src).textContent.trim()),u=new Uint8Array(b.length);
 for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);f.title=title;var gh=new TextDecoder().decode(u);if(/^(t[rmseok]|sm|dr|db|cs|cr|nd|mb|su|p15|kw|g2)-src$/.test(src)&&window.st&&st.lang&&st.lang!="ru")gh=gh.replace("<head>","<head><script>window.FM_LANG="+JSON.stringify(st.lang)+"<\/script>");if(src=="to-src"&&window.st){var fmRk=st.dut&&st.dut.r||{na:"o3",me:"e4",el:"eto"}[st.ux&&st.ux.r]||"";if(/^[a-z0-9]{2,4}$/.test(fmRk))gh=gh.replace("<head>","<head><script>window.FM_RANK="+JSON.stringify(fmRk)+"<\/script>")}if(window.fmGbx&&fmFlag("gamebox"))gh=fmGbx(f,src,gh);f.srcdoc=gh;
 w.appendChild(f);w.hidden=false;document.body.style.overflow="hidden";f.onload=function(){try{f.contentWindow.focus()}catch(e){}}}
 $("tkgo").onclick=function(){fmGame("tk-src","Танчики")};
