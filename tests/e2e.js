@@ -419,7 +419,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const kw=window.uxKW?uxKW('mtl'):'',srch=/бункеровк/.test(kw)&&/цилиндр/.test(kw);
    const o=JSON.parse(sv);['mtl','tnk','cyl'].forEach((k,i)=>{const v=[o.m,o.t,o.c][i];if(v)st[k]=v;else delete st[k]});save();mtlR();
    return{vc,ip,tnk,col,cyl,diag,room,gr,go,ui1,fpb,fu,ui2,add,del,thf,qa,pvb,pvc,all,note,hs,th,srch,free:['tnk','cyl','mtl'].every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools')}});
-  ok(Object.entries(mtl).every(([k,v])=>k==='gr'?/^fuel,eng(,sys)?,oil$/.test(v):v===true),'Инструменты механика: VCF 54B и замер танков, баланс цилиндров сходятся с ручным счётом, цвета, группы, пример, теория и живые схемы ('+JSON.stringify(mtl)+')');
+  ok(Object.entries(mtl).every(([k,v])=>k==='gr'?/^fuel,eng(,sys)?,oil(,|$)/.test(v):v===true),'Инструменты механика: VCF 54B и замер танков, баланс цилиндров сходятся с ручным счётом, цвета, группы, пример, теория и живые схемы ('+JSON.stringify(mtl)+')');
   /* 🎖️ Моя должность (#dut, dut-js): плитка на палубе, «Мои инструменты» по чину, должность по мастеру (na → o3, me → e4, el → eto), погоны, чек-листы и XP
      (+5 за пункт, повторное нажатие не удваивает, не больше 50 в день), срок отметки (неделя Пн–Вс: 23.11.2026 — понедельник, живёт до вс 29.11), свои пункты, ярлыки в разделы и вкладки */
   const dut=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),T=DUTTEST,fmc=document.getElementById('fmc'),
@@ -557,7 +557,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const hs=document.documentElement.scrollWidth<=innerWidth+1;if(window.fmClose)fmClose();
    const o=JSON.parse(sv);[['mtl','m'],['slp','a'],['hex','b'],['pmp','c']].forEach(([k,x])=>{if(o[x])st[k]=o[x];else delete st[k]});save();mtlR();
    return{slp,slpc,hex,hexc,pmp,pv,pmpc,gr,go1,ui1,anim,go2,ui2,anim2,ui3,slid,thf,cav,th0,th3,pf,th,srch,hs,free:['slp','hex','pmp'].every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools')}});
-  ok(Object.entries(mt2).every(([k,v])=>k==='gr'?/^fuel,eng,sys(,oil)?$/.test(v):v===true),'Инструменты механика: скольжение винта, теплообменник, насос и кавитация сходятся с ручным счётом, цвета, пример, живые схемы, ползунок, теория ('+JSON.stringify(mt2)+')');
+  ok(Object.entries(mt2).every(([k,v])=>k==='gr'?/^fuel,eng,sys(,oil)?(,|$)/.test(v):v===true),'Инструменты механика: скольжение винта, теплообменник, насос и кавитация сходятся с ручным счётом, цвета, пример, живые схемы, ползунок, теория ('+JSON.stringify(mt2)+')');
   /* 🔧 Инструменты механика, этап 3 (mt3-js). Ручной счёт примеров:
      mix: 300 т при 989.0 → 303.337 м³, 100 т при 940.0 → 106.383 м³; ρ = 400/409.720·1000 = 976.28 кг/м³.
       VBI(500) = 14.534·ln(ln 500.8) + 10.975 = 14.534·ln 6.2162 + 10.975 = 37.531; VBI(80) = 14.534·ln(ln 80.8) + 10.975 = 32.482;
@@ -598,7 +598,42 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.free=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');
    const kw=window.uxKW?uxKW('mtl'):'';r.srch=/сепаратор/.test(kw)&&/котлов/.test(kw)&&/SFOC/.test(kw);
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);Object.keys(o).forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();mtlR();return r});
-  ok(Object.entries(mt3).every(([k,v])=>k==='ui'?/^(mix|sep|sfc|sta|oil|bw):1(,(mix|sep|sfc|sta|oil|bw):1){5}$/.test(v):k==='gr'?/oil$/.test(v)&&/sys/.test(v):v===true),'Инструменты механика, этап 3: смешивание, сепаратор, SFOC, пусковой воздух, анализ масла, котловая вода — ручной счёт, цвета, пример, теория, живые схемы, группа «Масло и вода» ('+JSON.stringify(mt3)+')');
+  ok(Object.entries(mt3).every(([k,v])=>k==='ui'?/^(mix|sep|sfc|sta|oil|bw):1(,(mix|sep|sfc|sta|oil|bw):1){5}$/.test(v):k==='gr'?/(^|,)oil(,|$)/.test(v)&&/sys/.test(v):v===true),'Инструменты механика, этап 3: смешивание, сепаратор, SFOC, пусковой воздух, анализ масла, котловая вода — ручной счёт, цвета, пример, теория, живые схемы, группа «Масло и вода» ('+JSON.stringify(mt3)+')');
+  /* 🛡️ Механик: безопасность и MARPOL (mts-js, группа saf в #mtl). Ручной счёт:
+     obw, пример: 12 м³ / 2,5 м³/ч = 4,8 ч (4 ч 48 мин, 08:00 → 12:48); нефть 12·6/1000 = 0,072 л; 🟢; запись D 13 12.0 m3, D 14 stop 12:48, D 15.1.
+      22 ppm → 🔴; Арктика → 🔴; в порту → 🔴; не в пути → 🔴; шлам → 🔴; ОВС не работает → 🔴; без автоостановки вне особого района → 🟡, в особом районе (≥ 400 GT) → 🔴;
+      5 миль до берега → 🟡; нет ppm → 🟡; автозапуск → E 16 / E 18 12:48; нельзя → D 15.2 (на берег).
+     scf: 46 48 47 92 49 47 → средняя 329/6 = 54,833; цилиндр 4: +37,167, 92 ≥ 80 → 🔴 пожар; OMD 1,2/2,5 = 48 % 🟢; подшипник 58 (обычно 55, аларм 65) 🟢.
+      цилиндр 4 = 60, искр нет: средняя 297/6 = 49,5, +10,5 > 10 → 🟡; цилиндр 4 = 50: всё 🟢; OMD 2,6 → 104 % 🔴; подшипник 66 → 🔴, 61 (55 + 6) → 🟡.
+     bnk: свободно 300·0,9 − 45 = 225, 270 − 60 = 210, 54 − 38 = 16 → 451; план 200 + 200 + 15 = 415 = заказ → 🟢; медленно 30 + 30 + 6 = 66, быстро 349;
+      время 349/200 + 66/60 = 1,745 + 1,1 = 2,845 ч (2 ч 51 мин); после «stop» 60·30/3600 + 0,6 = 1,1 м³ → «stop» при 243,9 / 258,9 / 51,9 м³; 415·0,975 = 404,6 т.
+      заказ 460 > 451 → 🔴; план 20 в танк с 16 свободными → 🔴; заказ 420 → 🟡 (не распределено 5); пустой план → весь свободный 225. */
+  const mts=await p.evaluate(async()=>{const T=MTSTEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),f1=x=>x.toFixed(1),K=['obw','scf','bnk'],sv=JSON.stringify(Object.fromEntries(['mtl'].concat(K).map(k=>[k,st[k]||null]))),q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),E=k=>{st[k]=JSON.parse(JSON.stringify(T.ex[k]))},L=k=>T.last(k),lv=(k,fn)=>{E(k);fn(st[k]);return T.run(k).lv};
+   const r={};
+   E('obw');let a=T.run('obw'),m=L('obw');r.obw=a.lv==='G'&&near(m.h,4.8)&&near(m.oil,0.072,1e-6)&&/D 13 +12\.0 m3/.test(m.txt)&&/stop 12:48/.test(m.txt)&&/D 15\.1/.test(m.txt)&&/<svg/.test(a.fig)&&/4 ч 48/.test(a.h);
+   r.obwc=lv('obw',s=>s.v.pp='22')==='R'&&lv('obw',s=>s.v.ar='p')==='R'&&lv('obw',s=>s.v.ar='h')==='R'&&lv('obw',s=>s.v.un='0')==='R'&&lv('obw',s=>s.v.sr='o')==='R'&&lv('obw',s=>s.v.ow='0')==='R'
+    &&lv('obw',s=>s.v.ow='a')==='Y'&&lv('obw',s=>{s.v.ow='a';s.v.ar='s'})==='R'&&lv('obw',s=>s.v.ds='5')==='Y'&&lv('obw',s=>s.v.pp='')==='Y';
+   E('obw');st.obw.v.md='a';T.run('obw');r.orbE=/E 16/.test(L('obw').txt)&&/E 18 +12:48/.test(L('obw').txt);E('obw');st.obw.v.pp='22';T.run('obw');r.orbR=/D 15\.2/.test(L('obw').txt);
+   E('scf');a=T.run('scf');m=L('scf');r.scf=a.lv==='R'&&near(m.M,54.833,0.001)&&near(m.C[3].d,37.167,0.001)&&m.C[3].c==='R'&&m.C.filter(c=>c.c!=='G').length===1&&near(m.mr,0.48,1e-6)&&m.mc==='G'&&m.bc==='G'&&m.D.map(d=>d.k).join()==='fire'&&/<svg/.test(a.fig);
+   r.scfc=lv('scf',s=>{s.r[3].t='60';s.v.smk='0'})==='Y'&&near(L('scf').C[3].d,10.5)&&L('scf').D[0].k==='warm'&&lv('scf',s=>{s.r[3].t='50';s.v.smk='0'})==='G'&&lv('scf',s=>{s.r[3].t='50';s.v.smk='0';s.v.om='2.6'})==='R'&&L('scf').D.some(d=>d.k==='mist')
+    &&lv('scf',s=>{s.r[3].t='50';s.v.smk='0';s.v.bt='66'})==='R'&&lv('scf',s=>{s.r[3].t='50';s.v.smk='0';s.v.bt='61'})==='Y';
+   E('bnk');a=T.run('bnk');m=L('bnk');r.bnk=a.lv==='G'&&near(m.SF,451)&&near(m.SP,415)&&near(m.tt,2.845,1e-6)&&near(m.af,1.1,1e-9)&&m.T.map(t=>f1(t.ca)).join()==='243.9,258.9,51.9'&&/404\.6/.test(a.h)&&/2 ч 51/.test(a.h)&&/<svg/.test(a.fig);
+   r.bnkc=lv('bnk',s=>s.v.or='460')==='R'&&lv('bnk',s=>s.r[2].pl='20')==='R'&&lv('bnk',s=>s.v.or='420')==='Y'&&(()=>{E('bnk');st.bnk.r[0].pl='';T.run('bnk');return near(L('bnk').T[0].pn,225)})();
+   /* интерфейс: группа «Безопасность и MARPOL», пример, цветной итог, живые схемы под ответом и в теории (уроки по шагам), подсказки, копирование записи ORB */
+   st.mtl={};K.forEach(k=>delete st[k]);if(window.uxP&&uxP.mtl&&q('#mtl').parentNode===q('#mn'))uxP.mtl.b.click();await w(300);mtlR();r.gr=[...document.querySelectorAll('#mtl .mtgr [data-mtg]')].map(x=>x.dataset.mtg).includes('saf');
+   const ui=[];for(const k of K){mtlGo(k);const c=q('#mtl [data-mtp=c]');if(c)c.click();q('#mtl [data-mtex]').click();await w(30);const f=q('#mtl #mto figure.mtf svg');if(f)f.scrollIntoView({block:'center'});await w(120);const h1=f?f.innerHTML:'';await w(450);
+    const lvv=T.run(k).lv,cls=q('#mtl .mto.mto'+lvv),grp=st.mtl.g==='saf';q('#mtl [data-mtp=t]').click();const ds=[...document.querySelectorAll('#mtl details.mtth')].filter(d=>d.querySelector('.mtlvf'));
+    let thf=0,stp=0;for(const d of ds){d.open=true;await w(80);const g=d.querySelector('.mtlvf svg');if(g){g.scrollIntoView({block:'center'});await w(120);const x1=g.innerHTML,nb=d.querySelector('[data-mts=n]');if(nb){stp++;nb.click();await w(60)}await w(400);if(g.innerHTML!==x1)thf++}}
+    ui.push(k+':'+(!!f&&f.innerHTML!==h1&&!!cls&&grp&&ds.length>=3&&thf>=3&&stp>=1&&document.querySelectorAll('#mtl details.mtth').length===7&&!/NaN|undefined/.test(q('#mtl').innerHTML)?1:0));q('#mtl [data-mtp=c]').click()}
+   r.ui=ui.join(',');r.hint=K.every(k=>{mtlGo(k);return document.querySelectorAll('#mtl .mth').length>=6});
+   r.th=K.map(k=>MTX[k].th()).every(x=>x.t===6&&x.q===5&&x.w);
+   mtlGo('obw');await w(30);const cb=q('#mtl [data-mtb="cp:obw"]');if(cb)cb.click();await w(400);r.cp=!!cb&&/✓|вручную/.test((q('#mscpm')||{}).textContent||'');
+   r.hs=document.documentElement.scrollWidth<=innerWidth+1;r.paid=K.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');
+   const kw=window.uxKW?uxKW('mtl'):'';r.srch=/льяла/.test(kw)&&/OMD/.test(kw)&&/бункеровка/.test(kw);
+   r.dut=['e4','e3','e2'].every(x=>DUTDTL[x].some(g=>['obw','bnk','scf'].every(z=>g[1].includes(z))))&&['obw','bnk'].every(z=>DUTDTL.ce.some(g=>g[1].includes(z)))&&['obw','scf','bnk'].every(z=>DUTTL[z]&&DUTTL[z][2]==='mtl'&&DUTTL[z][3]===z);
+   r.how=DULTEST.how('e4.arr.1')==='t:bnk'&&DULTEST.how('e2.w.2')==='t:obw'&&DULTEST.how('e2.q.1')==='t:scf'&&DULTEST.how('ce.w.0')==='t:obw';
+   if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);Object.keys(o).forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();mtlR();return r});
+  ok(Object.entries(mts).every(([k,v])=>k==='ui'?v==='obw:1,scf:1,bnk:1':v===true),'Механик: льялы MARPOL, пожар в подпоршневом, бункеровка — ручной счёт, цвета, запись ORB и копирование, пример, теория (уроки по шагам, живые схемы), группа «Безопасность и MARPOL», «Моя должность» ('+JSON.stringify(mts)+')');
   /* ⚡ Инструменты электромеханика (#etl, etl-js на общей обвязке MTK.section). Ручной счёт:
      gpar, пример (кВт и кВАр): Qном = Pном / 0.8 × 0.6 → 600 / 600 / 750 кВАр.
       G1 560/800 = 70.0 %, 380/600 = 63.33 %; G2 440/800 = 55.0 %, 350/600 = 58.33 %; G3 730/1000 = 73.0 %, 510/750 = 68.0 %.
@@ -1257,6 +1292,10 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');r.g=K.map(k=>MTX[k].g()).join(',')==='false,false,false,false,false,false'&&W.classList.contains('on');W.classList.remove('on');
     const x=document.createElement('div');MTX.oil.r(x);r.lock=!!x.querySelector('[data-mtwl]')&&!x.querySelector('[data-mtv]');return r});
    ok(m3.pkg&&m3.has===''&&m3.g&&m3.lock,'Play-сборка: шесть инструментов механика этапа 3 закрыты (🔒, окно покупки) ('+JSON.stringify(m3)+')');
+   const msp=await q.evaluate(()=>{const W=document.getElementById('fpw'),K=['obw','scf','bnk'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');r.g=K.map(k=>MTX[k].g()).join(',')==='false,false,false'&&W.classList.contains('on');W.classList.remove('on');
+    const x=document.createElement('div');MTX.bnk.r(x);r.lock=!!x.querySelector('[data-mtwl]')&&!x.querySelector('[data-mtv]');return r});
+   ok(msp.pkg&&msp.has===''&&msp.g&&msp.lock,'Play-сборка: «Можно ли откачать льялы», «Пожар в подпоршневом», «Бункеровка» закрыты (🔒, окно покупки) ('+JSON.stringify(msp)+')');
    const et=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['etl','gpar','gnd','mst','ebat','sel'],r={};W.classList.remove('on');
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
     uxP.etl.b.click();r.wall=W.classList.contains('on');r.inbox=g('etl').parentNode===g('mn');W.classList.remove('on');
