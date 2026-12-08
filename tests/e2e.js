@@ -764,6 +764,44 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    st.srv.p='c';sftR();await w(80);q('#sft [data-mtex]').click();await w(150);r.srvui=/3\.4 ч/.test(q('#sfo').textContent)&&/6\.3 сут/.test(q('#sfo').textContent)&&!!q('#sfo figure.mtf svg *');
    if(window.fmClose)fmClose();await w(80);['lbl','srv','sft'].forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();sftR();return r});
   ok(Object.entries(sf4).every(([k,v])=>k==='bad'?v==='':v===true),'Безопасность: оставление судна — спуск шлюпки и плота (время, крен, высота сброса, фалинь, уроки по шагам, «Найди ошибку»), выживание в воде и запасы в плоту ('+JSON.stringify(sf4)+')');
+  /* 🔥 Безопасность: пожар (sf2-js в #sft, группа fire, SF2TEST). Ручной счёт:
+     sca (пример): худший баллон 280 бар, 6,8 л, остаток 10: воздух 6,8 × 270 = 1836 л; 60 л/мин → 30,6 мин; до свистка 6,8 × (280 − 55)/60 = 25,5 мин, после 6,8 × 45/60 = 5,1;
+      вход 3 × 60 = 180 л, запас на выход 3 × 60 × 1,5 = 270 л → работа 1836 − 180 − 270 = 1386 л = 23,1 мин 🟢; давление возврата 10 + 270/6,8 = 49,71 бар (< 55, свисток раньше).
+      Тяжёлая работа 90 л/мин: работа (1836 − 270 − 405)/90 = 12,9 мин, возврат 10 + 405/6,8 = 69,56 > 55 → 🟡; путь 15 + 15 мин: 1836 − 900 − 1350 < 0 → 🔴; второй баллон 250 < 270 (90 %) → 🟡.
+     co2 (пример): ① 0,40 × (3200 − 700)/0,56 = 1785,71 кг; ② 0,35 × 3200/0,56 = 2000 кг → нужно 2000 (35 %), баллонов ≥ 45; есть 48 × 45 = 2160 кг = 108 % 🟢;
+      85 % = 1700 кг за 120 с = 14,17 кг/с; газ 2160 × 0,56 = 1209,6 м³ = 37,8 %, концентрация 1 − e^(−0,378) = 31,5 %, O₂ 20,9 × e^(−0,378) = 14,32 %.
+      46 баллонов = 2070 кг = 103,5 % 🟡; 44 = 1980 кг 🔴; верх кожуха 200: ① 0,40 × 3000/0,56 = 2142,86 > 2000 → правило 40 %, 2160/2142,86 = 100,8 % 🟡.
+     fxt: 28 ситуаций, в каждой ровно один годный огнетушитель из 4 разных (OKM); партия 10, верный ответ +1, лучший счёт сохраняется. */
+  const sf2=await p.evaluate(async()=>{const T=SF2TEST,near=(a,b,e)=>Math.abs(a-b)<=(e||0.01),K=['sft','sca','fxt','co2'],sv=JSON.stringify(Object.fromEntries(K.map(k=>[k,st[k]||null]))),q=s=>document.querySelector(s),w=ms=>new Promise(r=>setTimeout(r,ms)),cl=o=>JSON.parse(JSON.stringify(o)),r={};
+   const lv=(k,f)=>{const s=cl(T.ex[k]);f(s);st[k]=s;return T.run(k).lv};
+   st.sca=cl(T.ex.sca);const a1=T.run('sca'),a=T.last('sca');r.sca=a1.lv==='G'&&near(a.air,1836)&&near(a.T,30.6)&&near(a.tW,25.5)&&near(a.tA,5.1)&&near(a.Ai,180)&&near(a.Ax,270)&&near(a.tw,23.1)&&near(a.pt,49.706,0.001)&&a.Pm===280&&/<svg/.test(a1.fig)&&/23\.1/.test(a1.h);
+   r.scaLv=[lv('sca',s=>s.v.ld='h'),lv('sca',s=>{s.v.ti='15';s.v.to='15'}),lv('sca',s=>s.v.p2='250'),lv('sca',s=>s.v.p1='50')].join('')==='YRYR'&&near(T.sca({v:Object.assign(cl(T.ex.sca.v),{ld:'h'})}).pt,69.559,0.001)&&near(T.sca({v:Object.assign(cl(T.ex.sca.v),{p2:''})}).T,32.867,0.001);
+   st.co2=cl(T.ex.co2);const c1=T.run('co2'),c=T.last('co2');r.co2=c1.lv==='G'&&near(c.ma,1785.714)&&near(c.need,2000)&&c.rule===35&&c.nreq===45&&c.have===2160&&near(c.r,1.08)&&near(c.m85,1700)&&near(c.rate,14.167,0.001)&&near(c.conc,0.31479,1e-4)&&near(c.o2,14.316,0.01)&&/<svg/.test(c1.fig);
+   r.co2Lv=[lv('co2',s=>s.v.nb='46'),lv('co2',s=>s.v.nb='44'),lv('co2',s=>s.v.vc='200')].join('')==='YRY'&&T.co2({v:Object.assign(cl(T.ex.co2.v),{vc:'200'})}).rule===40&&!!T.co2({v:{vg:'100',vc:'100'}}).err&&!!T.co2({v:{}}).miss;
+   /* тренажёр: данные — ровно один верный; партия из 10 */
+   r.data=T.SQ.length>=25&&T.chk().length===0&&T.SQ.every(x=>T.ans(x)&&x[4].includes(T.ans(x)));
+   r.eff=T.eff('w','F')==='flare'&&T.eff('w','E')==='shock'&&T.eff('c','A')==='back'&&T.eff('k','F')==='ok'&&T.eff('','A')==='wait';
+   st.fxt={p:'c',v:{m:'q'}};T.run('fxt');const g=st.fxt.g;r.game=g.o.length===10&&new Set(g.o).size===10&&g.i===0;
+   for(let i=0;i<10;i++){const x=T.SQ[g.o[g.i]],ans=i<7?T.ans(x):x[4].split('').find(o=>o!==T.ans(x));T.btn('a',ans,st.fxt);if(i===0)r.twice=T.btn('a',ans,st.fxt)===0&&g.s===1;T.btn('nx',1,st.fxt)}
+   const fe=T.run('fxt');r.end=g.i===10&&g.s===7&&st.fxt.b.s===7&&st.fxt.b.n===10&&fe.lv==='Y'&&/7 \/ 10/.test(fe.h);T.btn('nw',1,st.fxt);r.nw=st.fxt.g.i===0&&st.fxt.g.s===0&&st.fxt.b.s===7;
+   /* регистрация */
+   r.reg=['sca','fxt','co2'].every(k=>SFX[k]&&SFX[k].grp==='fire'&&fmPro.has(k)&&fmPro.pkg(k)==='tools'&&DUTTL[k]&&DUTTL[k][2]==='sft'&&DUTTL[k][3]===k)&&DUTDTL.o3[1][1].join()==='sca,fxt,co2'
+    &&(()=>{const o={sca:[],fxt:'x',co2:1};fmHeal(o);return!o.sca&&!o.fxt&&!o.co2})()&&/дыхательный/.test(window.uxKW?uxKW('sft'):'')&&DULTEST.how('o3.w.s0_4')==='t:sca'&&DULTEST.how('o3.m.s1_3')==='t:fxt'&&DULTEST.how('o3.w.s0_3')==='t:co2';
+   /* интерфейс: группа «Пожар», пример → цвет и живая схема, кнопки ответа, теория 6 тем / 5 вопросов, ≥ 3 живых схем, урок по шагам */
+   K.slice(1).forEach(k=>delete st[k]);st.sft={};if(window.uxP&&uxP.sft)uxP.sft.b.click();await w(300);sftGo('fire');r.grp=st.sft.g==='fire'&&[...document.querySelectorAll('#sft [data-mtt]')].map(b=>b.dataset.mtt).join()==='sca,fxt,co2';
+   const ui={};for(const k of ['sca','fxt','co2']){sftGo(k);const nh=document.querySelectorAll('#sft .mth').length;q('#sft [data-mtex]').click();await w(60);
+    const o=q('#sft #sfo'),fg=o&&o.querySelector('figure.mtf'),gg=fg&&fg.querySelector('svg > g');fg&&fg.scrollIntoView();await w(80);const h0=gg&&gg.innerHTML;await w(500);
+    ui[k]=nh>=(k==='fxt'?1:5)&&!!o.querySelector('.mto.mto'+(k==='fxt'?'G':'G'))&&!!gg&&gg.innerHTML!==h0&&!/NaN|undefined/.test(q('#sft').textContent)}
+   sftGo('fxt');const ms=q('#sft [data-mtv=m]');ms.value='q';ms.dispatchEvent(new Event('change',{bubbles:true}));await w(80);const ob=[...document.querySelectorAll('#sft .s2o button')];
+   ui.btn=ob.length===4&&ob.every(b=>b.offsetHeight>=40);if(ob[0]){ob[0].click();await w(80);ui.ans=document.querySelectorAll('#sft .s2o button.ok').length===1&&!!q('#sft [data-mtb="nx:1"]')&&!!q('#sft .mto.mtoG,#sft .mto.mtoR')&&st.fxt.g.n===1}
+   r.ui=Object.values(ui).every(Boolean)||JSON.stringify(ui);
+   const th={};for(const k of ['sca','fxt','co2']){sftGo(k);q('#sft [data-mtp=t]').click();await w(100);const t=T.th(k),ds=[...document.querySelectorAll('#sft details.mtth[data-mti]')];ds.forEach(x=>x.open=true);await w(400);
+    const fs=document.querySelectorAll('#sft .mtlvf figure.mtf').length,sp=q('#sft figure.mtst'),nx=sp&&sp.querySelector('[data-mts=n]');if(nx){nx.scrollIntoView();nx.click()}await w(80);
+    const bt=sp&&[...sp.querySelectorAll('[data-mts]')].every(b=>b.offsetHeight>=40);th[k]=t.t===6&&t.q===5&&t.w&&ds.length===6&&fs>=4&&!!sp&&/(Шаг|Step|Крок) 2 \//.test(sp.textContent)&&bt&&!/NaN|undefined/.test(q('#sft').textContent);
+    q('#sft [data-mtp=c]').click();await w(50)}
+   r.th=Object.values(th).every(Boolean)||JSON.stringify(th);r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   if(window.fmClose)try{fmClose()}catch(e){}const sb=JSON.parse(sv);K.forEach(k=>{if(sb[k])st[k]=sb[k];else delete st[k]});save();sftR();return r});
+  ok(Object.values(sf2).every(v=>v===true),'Безопасность: пожар — дыхательный аппарат, чем тушить (28 ситуаций, один верный), CO₂ в машинном; числа сходятся с ручным счётом, 🟢🟡🔴, живые схемы, теория с уроком по шагам ('+JSON.stringify(sf2)+')');
   /* 🗺️ Прокладка и погода (#pln, pln-js на общей обвязке MTK.section). Ручной счёт:
      wov: 12 уз, Δ 60°, R 0.5 мили, 30 с, XTL 1.5 кбт: ROT = 0.955·12/0.5 = 22.92 °/мин; R·tg30° = 0.5·0.57735 = 0.28868; V·t = 12·30/3600 = 0.1 → WO за 0.38868 мили;
       дуга 0.5·π/3 = 0.5236; Δ/ROT = 2.618 мин; запас τ = 0.15/(12·0.86603)·3600 = 51.96 с → 🟡. ROT 15 °/мин на 10 уз → R = 0.955·10/15 = 0.63667 🟢; Δ 120° → 🟡; 5 кбт, XTL 0.5 кбт → τ 17.3 с 🔴.
@@ -1129,6 +1167,12 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools'&&!fmPro.has(k));r.g=K.every(k=>SFX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
     r.lock=K.every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')&&!y.querySelector('.sf4tr')});return r});
    ok(sf4p.pkg&&sf4p.g&&sf4p.lock,'Play-сборка: «🚤 Спуск шлюпки и плота» и «🌊 Выживание в воде и в плоту» — 🔒 и окно покупки ('+JSON.stringify(sf4p)+')');
+   const sf3=await q.evaluate(()=>{const W=document.getElementById('fpw'),K=['sca','fxt','co2'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    r.g=K.every(k=>SFX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=K.every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
+    sftR();r.n=K.every(k=>{const b=document.querySelector('#sft [data-mtt='+k+']');return!b||/🔒/.test(b.textContent)});return r});
+   ok(sf3.pkg&&sf3.has===''&&sf3.g&&sf3.lock&&sf3.n,'Play-сборка: «🔥 Пожар» (дыхательный аппарат, чем тушить, CO₂ в машинном) закрыт — 🔒 и окно покупки ('+JSON.stringify(sf3)+')');
    const pl=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['pln','wov','lrg','pix','ntm','tcy'],T=['wov','lrg','pix','ntm','tcy'],r={};W.classList.remove('on');
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
     uxP.pln.b.click();r.wall=W.classList.contains('on');r.inbox=g('pln').parentNode===g('mn');W.classList.remove('on');
