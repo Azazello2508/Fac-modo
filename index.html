@@ -3630,7 +3630,7 @@ function bolt(x0,y0,x1,y1,w){g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);var n=1
 
 /* ---------- Кадр ---------- */
 var FORCE=0,last=0,t0=performance.now(),RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,vis=1,vt=0;
-function frame(n){requestAnimationFrame(frame);if(document.hidden)return;if(n-vt>1000){vt=n;vis=getComputedStyle(sea).display!="none"}if(!vis)return;var tk=document.getElementById("tkw");if(tk&&!tk.hidden)return;
+function frame(n){requestAnimationFrame(frame);if(document.hidden)return;if(n-vt>1000){vt=n;vis=getComputedStyle(sea).display!="none"}if(!vis)return;var tk=document.getElementById("tkw");if(tk&&!tk.hidden||document.documentElement.classList.contains("fmOv"))return;
  var cf=window.st&&st.cfg||{},am=cf.anim==null?(RM?0:2):+cf.anim,gp=am==0?60000:am==1?66:33;if(!FORCE&&n-last<gp)return;FORCE=0;var dt=Math.min(.1,(n-last)/1000);last=n;draw((n-t0)/1000,dt)}
 window.SEA_TEST=function(k,x,l){WHL.push({t:TN,k:k,x:x*W,l:l,d:1})};var TN=0;
 function draw(t,dt){TN=t;
@@ -5120,8 +5120,8 @@ K.dev={init:function(f,s){s.hd=s.rm?90:0;s.full=s.rm?1:0;s.auto=!s.rm;s.t0=null;
  rng:function(f,s,a,v){s.auto=false;s.full=1;s.hd=v}};
 
 /* ================= запуск, кадры, видимость ================= */
-var live=[],raf=0,io=null;
-function loop(t){raf=0;var any=0;live=live.filter(function(f){return f.isConnected});
+var live=[],raf=0,io=null,lt=0;
+function loop(t){raf=0;if(lt&&t-lt<30&&t>lt){raf=requestAnimationFrame(loop);return}lt=t;var any=0;live=live.filter(function(f){return f.isConnected});
  live.forEach(function(f){var s=f._dga,c=K[s.k];if(!s.vis||!c.tick)return;try{if(c.tick(f,s,t)){c.draw(f,s);any=1}}catch(e){}});if(any)kick()}
 function kick(){if(!raf&&!RM())raf=requestAnimationFrame(loop)}
 try{io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){var f=e.target,s=f._dga;
@@ -6482,7 +6482,7 @@ var AN=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function
 function kick(){if(raf||document.hidden)return;for(var j=0;j<AN.length;j++)if(AN[j].run&&AN[j].f._v&&AN[j].f.isConnected){raf=requestAnimationFrame(loop);return}}
 function draw(A){var D=A.D,t=A.run?A.t:null;try{A.g.innerHTML=D.d(A.i,t==null?1:ea(t/(D.ms||1200)),t,A.o)}catch(e){A.run=false}
  if(t!=null&&D.n&&t>=(D.ms||1200)+40&&!(D.lp&&D.lp(A.i)))A.run=false}
-function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt;draw(A)});
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,150):0;A.last=ts;A.t+=dt;draw(A)});
  AN=AN.filter(function(A){if(A.f.isConnected)return true;if(io)io.unobserve(A.f);return false});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
 function restart(A){A.t=0;A.last=0;A.run=!RM();draw(A);kick()}
@@ -6771,7 +6771,7 @@ var Fg={
 var AN=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){x.target._v=x.isIntersecting});kick()}):null;
 function kick(){if(raf||document.hidden)return;for(var j=0;j<AN.length;j++)if(AN[j].run&&AN[j].f._v&&AN[j].f.isConnected){raf=requestAnimationFrame(loop);return}}
 function draw(A){var D=A.D,t=A.run?A.t:null,ms=D.ms||1200;try{A.g.innerHTML=D.d(A.i,t==null?1:ea(t/ms),t,A.o,A.v,A)}catch(e){A.run=false}if(t!=null&&t>=ms+40)A.run=false}
-function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt;draw(A)});
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,150):0;A.last=ts;A.t+=dt;draw(A)});
  AN=AN.filter(function(A){if(A.f.isConnected)return true;if(io)io.unobserve(A.f);return false});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
 function restart(A){A.t=0;A.last=0;A.run=!RM();draw(A);kick()}
@@ -6886,7 +6886,7 @@ function mv(s,id,x,y,a){var e=s.querySelector('[data-a="'+id+'"]');if(e)e.setAtt
 /* ---------- анимация: одна петля на все схемы, только видимые ---------- */
 var AN=[],FS=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){x.target._v=x.isIntersecting;x.target.classList.toggle("snfp",!x.isIntersecting)});kick()}):null;
 function kick(){if(raf||document.hidden)return;for(var i=0;i<AN.length;i++)if(AN[i].run&&AN[i].f._v&&AN[i].f.isConnected){raf=requestAnimationFrame(loop);return}}
-function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt/1000;
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,150):0;A.last=ts;A.t+=dt/1000;
   try{if(A.fn(A.s,A.t)===false){A.run=false}}catch(e){A.run=false}});
  AN=AN.filter(function(A){return A.f.isConnected});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
@@ -7728,7 +7728,7 @@ window.mtlGo=MS.go;
 /* ---------- анимация: одна петля на все схемы раздела, только видимые; prefers-reduced-motion — сразу последний кадр ---------- */
 var AN=[],raf=0,io=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(x){x.target._v=x.isIntersecting});kick()}):null;
 function kick(){if(raf||document.hidden)return;for(var i=0;i<AN.length;i++)if(AN[i].run&&AN[i].f._v&&AN[i].f.isConnected){raf=requestAnimationFrame(loop);return}}
-function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,60):0;A.last=ts;A.t+=dt;
+function loop(ts){raf=0;var go=0;AN.forEach(function(A){if(!A.run||!A.f._v||!A.f.isConnected)return;go=1;if(A.last&&ts-A.last<30)return;var dt=A.last?Math.min(ts-A.last,150):0;A.last=ts;A.t+=dt;
   try{if(A.fn(A.t)===false)A.run=false}catch(e){A.run=false}});
  AN=AN.filter(function(A){if(A.f.isConnected)return true;if(io)io.unobserve(A.f);return false});if(go&&!document.hidden)raf=requestAnimationFrame(loop)}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)kick()});
@@ -18644,8 +18644,8 @@ html body #hud{padding-right:54px}
 html body #lgb{top:calc(env(safe-area-inset-top,0px) + 7px);right:10px;width:34px;height:34px;font-size:17px;border-width:1.5px}
 html body #lgb small{font-size:8px;padding:2px 3px;bottom:-5px;right:-6px}
 html body #lgm{top:calc(env(safe-area-inset-top,0px) + 48px);right:10px}
-body:has(#tkw:not([hidden])) #lgb,body:has(#bkrd:not([hidden])) #lgb,body:has(#gnet:not([hidden])) #lgb,body:has(#uxc.on) #lgb,
-body:has(#tkw:not([hidden])) #lgm,body:has(#bkrd:not([hidden])) #lgm,body:has(#gnet:not([hidden])) #lgm,body:has(#uxc.on) #lgm{display:none!important}
+html.fmFull #lgb,html.fmUx #lgb,
+html.fmFull #lgm,html.fmUx #lgm{display:none!important}
 #fstsh{margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--card);font-size:13.5px;line-height:1.45}
 #fstsh .add{margin:8px 0 0}
 </style>
@@ -18781,7 +18781,7 @@ html.nv::after{content:"";position:fixed;inset:0;z-index:2147483600;pointer-even
 html body #hud{padding-right:92px}
 #nvb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 7px);right:50px;z-index:2147483000;width:34px;height:34px;padding:0;min-width:0;border-radius:50%;border:1.5px solid #fff8;background:#0b2a4acc;color:#fff;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px #0007;backdrop-filter:blur(6px);cursor:pointer}
 html.nv #nvb{border-color:#ff5a5a;background:#3a0000cc}
-body:has(#tkw:not([hidden])) #nvb,body:has(#bkrd:not([hidden])) #nvb,body:has(#gnet:not([hidden])) #nvb,body:has(#uxc.on) #nvb,html.uxwo #nvb{display:none!important}
+html.fmFull #nvb,html.fmUx #nvb,html.uxwo #nvb{display:none!important}
 </style>
 <script id="nv-js">/* Ночной режим: включается кнопкой 🔴/☀️ в шапке, запоминается в localStorage fm_nv. Работает и в играх, и в читалке (накладка поверх всего экрана). */
 (function(){var de=document.documentElement,K="fm_nv";function on(){try{return localStorage.getItem(K)=="1"}catch(e){return false}}
@@ -18824,7 +18824,7 @@ ul.addEventListener("change",function(e){var x=e.target;if(!x||x.type!="checkbox
 #qam{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 132px);z-index:20;display:none;flex-direction:column;gap:8px;align-items:flex-end}#qam.on{display:flex}
 #mn::after{content:"";display:block;grid-column:1/-1;height:64px}
 #qam button{min-height:46px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:700;box-shadow:0 4px 14px #0008;cursor:pointer;white-space:nowrap}
-html:has(#fmm.on) #qab,html:has(#fmm.on) #qam,html.uxo #qab,html.uxo #qam,html.uxwo #qab,html.uxwo #qam,body:has(#tkw:not([hidden])) #qab,body:has(#bkrd:not([hidden])) #qab,body:has(#gnet:not([hidden])) #qab{display:none!important}
+html.fmM #qab,html.fmM #qam,html.uxo #qab,html.uxo #qam,html.uxwo #qab,html.uxwo #qam,html.fmFull #qab{display:none!important}
 </style>
 <script id="qa-js">/* Быстрые действия: «＋» внизу справа открывает короткое меню — добавить квест, запись о ремонте, запись в дневник, расход, документ, часы отдыха.
  Пункт открывает нужный раздел (через его плитку) и ставит курсор в первое поле. Разделы, скрытые профилем, в меню не попадают. */
@@ -21095,8 +21095,8 @@ function cap(key){var D=LS[key],i=ST[key]||0;return'<b>'+L("Шаг ","Step ","К
 function draw(fg,key,k){var sv2=fg.querySelector("svg");if(sv2)sv2.innerHTML=LS[key].f(ST[key]||0,k)}
 function btns(fg,key){var i=ST[key]||0,n=LS[key].s.length,b=fg.querySelectorAll(".dulb button");if(b.length==3){b[0].disabled=i<=0;b[1].disabled=i>=n-1}}
 /* анимация перехода: только для схем на экране; иначе — сразу последний кадр */
-var RAF=0;function loop(){RAF=0;var now=Date.now(),more=false;Object.keys(AN).forEach(function(key){var a=AN[key],fg=el.querySelector('figure.dulf[data-dul="'+key+'"]');
-  if(!fg){delete AN[key];return}var k=(now-a)/700;if(k>=1||RM()||!fg.classList.contains("dulv")){draw(fg,key,1);delete AN[key]}else{draw(fg,key,k);more=true}});
+var RAF=0,DLT=0;function loop(){RAF=0;var now=Date.now(),more=false;if(now-DLT<30&&now>=DLT){RAF=requestAnimationFrame(loop);return}DLT=now;Object.keys(AN).forEach(function(key){var a=AN[key],fg=el.querySelector('figure.dulf[data-dul="'+key+'"]');
+  if(!fg){delete AN[key];return}var k=(now-a)/700;if(k>=1||RM()||!fg.classList.contains("dulv")){draw(fg,key,1);delete AN[key]}else{draw(fg,key,k*k*(3-2*k));more=true}});
  if(more)RAF=requestAnimationFrame(loop)}
 function go(key,i){var D=LS[key];if(!D)return;ST[key]=cl(i,0,D.s.length-1);var fg=el.querySelector('figure.dulf[data-dul="'+key+'"]');if(!fg)return;
  var c2=fg.querySelector(".dulc");if(c2)c2.innerHTML=cap(key);btns(fg,key);
@@ -21411,7 +21411,7 @@ c.addEventListener("change",function(e){if(e.target.id=="fmk"){kd=e.target.value
 c.addEventListener("keydown",function(e){if(e.target.id=="fmt"&&e.key=="Enter"){e.preventDefault();var b=c.querySelector("[data-fa]");if(b)b.click()}});
 draw()})();
 </script>
-<style id="flv-css">#flvp{position:fixed;inset:0;z-index:22;background:#000;color:#fff;display:flex;flex-direction:column}#flvp[hidden]{display:none}#flvp .flvh{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}#flvt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flvp button{flex:none;min-width:0;padding:7px 12px;border-radius:99px;border:1px solid #555;background:#222;color:#fff;font:inherit;font-size:14px;font-weight:700}#flvv{width:100%;max-height:62vh;background:#000}#flvl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(16px + env(safe-area-inset-bottom,0px))}#flvl .flvi{display:flex;gap:6px;margin:0 0 6px}#flvl .flvi button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}#flvl .flvi button.on{border-color:#f5c518;color:#f5c518}#flvl p{color:#aaa;font-size:13px;margin:8px 2px}body:has(#flvp:not([hidden])) #lgb,body:has(#flvp:not([hidden])) #lgm{display:none!important}</style>
+<style id="flv-css">#flvp{position:fixed;inset:0;z-index:22;background:#000;color:#fff;display:flex;flex-direction:column}#flvp[hidden]{display:none}#flvp .flvh{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px}#flvt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#flvp button{flex:none;min-width:0;padding:7px 12px;border-radius:99px;border:1px solid #555;background:#222;color:#fff;font:inherit;font-size:14px;font-weight:700}#flvv{width:100%;max-height:62vh;background:#000}#flvl{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 10px calc(16px + env(safe-area-inset-bottom,0px))}#flvl .flvi{display:flex;gap:6px;margin:0 0 6px}#flvl .flvi button:first-child{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}#flvl .flvi button.on{border-color:#f5c518;color:#f5c518}#flvl p{color:#aaa;font-size:13px;margin:8px 2px}html.fmFv #lgb,html.fmFv #lgm{display:none!important}</style>
 <div id="flvp" hidden><div class="flvh"><button type="button" id="flvx" aria-label="Закрыть">✕</button><b id="flvt" translate="no"></b></div><video id="flvv" controls playsinline preload="metadata"></video><div id="flvl"></div><input type="file" id="flvf" accept="video/*,.mp4,.m4v,.mov" multiple hidden></div>
 <script id="flv-js">
 /* Фильмы: свои видеофайлы смотреть без интернета. Файлы — IndexedDB fm-video, список — localStorage fm_flv {фильм:[[ключ,имя,размер]]}, место просмотра — fm_flvpos */
@@ -22294,9 +22294,9 @@ html.cmL #qab{right:auto;left:14px}html.cmL #qam{right:auto;left:14px;align-item
 #cmfp,#cmfx{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);right:80px;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;font-weight:800;box-shadow:0 6px 18px #0009;cursor:pointer;display:none;align-items:center}
 #cmfp{z-index:20}#cmfx{z-index:16;right:14px}
 html.cmL #cmfp{right:auto;left:80px}html.cmL #cmfx{right:auto;left:14px}
-html.cmOH.cmIn #cmfp,html.cmOH:has(#fmm.on) #cmfx{display:flex}
+html.cmOH.cmIn #cmfp,html.cmOH.fmM #cmfx{display:flex}
 html.cmOH #fmc::after{content:"";display:block;height:72px}
-html:has(#fmm.on) #cmfp,html.uxo #cmfp,html.uxwo #cmfp,html.uxo #cmfx,html.uxwo #cmfx,body:has(#tkw:not([hidden])) #cmfp,body:has(#bkrd:not([hidden])) #cmfp,body:has(#gnet:not([hidden])) #cmfp,body:has(#tkw:not([hidden])) #cmfx,body:has(#bkrd:not([hidden])) #cmfx,body:has(#gnet:not([hidden])) #cmfx{display:none!important}
+html.fmM #cmfp,html.uxo #cmfp,html.uxwo #cmfp,html.uxo #cmfx,html.uxwo #cmfx,html.fmFull #cmfp,html.fmFull #cmfx{display:none!important}
 html.cmOH.cmIn #mn::after{height:80px}
 main>.shph .cmn{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
 main>.shph .cmn button{min-height:40px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -22423,9 +22423,9 @@ run()});
  на iPhone с вырезом фон шапки заходит под часы, а строка — на одной высоте с кнопками 🔴 🌐 */
 @supports (overflow:clip){html,body{overflow-x:clip}}
 #hud{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
-html:has(#fmm.on) #nvb{display:none!important}
+html.fmM #nvb{display:none!important}
 /* пока вводишь текст, плавающие кнопки не закрывают поле */
-html:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=color]),textarea,select,[contenteditable=true]):focus) :is(#qab,#qam,#cmfx,#cmfp,#ovn){display:none!important}
+html.fmIn :is(#qab,#qam,#cmfx,#cmfp,#ovn){display:none!important}
 /* подсказка «Понятно» прячется, когда листаешь раздел вниз */
 #fmb.ovS #hnt{display:none}
 /* пример в пустом разделе — одна строка, остальное по нажатию */
@@ -22437,10 +22437,10 @@ html:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not(
 #ovn .ovs{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#ovn .ovs::-webkit-scrollbar{display:none}
 #ovn button{flex:0 0 auto;min-height:42px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
 #ovn button.on{background:var(--acc);border-color:var(--acc);color:#0e1424}#ovn .ovx{font-weight:800;box-shadow:0 2px 8px #0006}html.cmL #ovn .ovx{order:-1}
-html:has(#ovn:not([hidden])) #fmc{padding-bottom:12px}html:has(#ovn:not([hidden])) #fmc::after{display:none}
-html:has(#ovn:not([hidden])) #cmfx{display:none!important}
+html.fmOvn #fmc{padding-bottom:12px}html.fmOvn #fmc::after{display:none}
+html.fmOvn #cmfx{display:none!important}
 /* уведомление в открытом окне — внизу над нижней строкой */
-html:has(#fmm.on) #toast{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translate(-50%,30px)}html:has(#fmm.on) #toast.show{transform:translate(-50%,0)}
+html.fmM #toast{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 76px);transform:translate(-50%,30px)}html.fmM #toast.show{transform:translate(-50%,0)}
 </style>
 <script id="ovl-js">/* Окна разделов: подсказка прячется при прокрутке (#fmb.ovS), пример в пустом разделе раскрывается по нажатию (.gdx.op),
  внизу окна — соседние разделы того же помещения (#ovn): перейти, не возвращаясь в помещение. */
@@ -22543,8 +22543,8 @@ main>.vqb .vqc button{min-height:40px}#fmc #edgo,#fmc [data-fst]{min-height:42px
 #fmc .vs{grid-template-columns:minmax(0,1fr)}#fmc .vs .vb{display:flex;flex-wrap:wrap;gap:6px}
 </style>
 <style id="gv-css">/* 🧭 Путеводитель (#gv, блок gv-js): главы, «Главное», шаги, живой показ (#gvo) */
-#fmb:has(#fmc>#gv) #hnt{display:none!important}
-html:has(#fmc>#gv) #toast{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;max-width:calc(100vw - 130px);white-space:normal;text-align:center;pointer-events:none;transform:translate(-50%,-30px)}html:has(#fmc>#gv) #toast.show{transform:translate(-50%,0)}
+html.fmGv #hnt{display:none!important}
+html.fmGv.fmGv #toast{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;max-width:calc(100vw - 130px);white-space:normal;text-align:center;pointer-events:none;transform:translate(-50%,-30px)}html.fmGv.fmGv #toast.show{transform:translate(-50%,0)}
 #gv .gvp{display:flex;align-items:center;gap:10px;margin:4px 0 12px;font-size:14px;color:var(--mute)}#gv .gvp div{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}#gv .gvp i{display:block;height:100%;border-radius:8px;background:var(--ok)}
 #gv .gvi{margin:0 0 10px;font-size:14.5px;line-height:1.5}
 #gv .gvl,#gv .gvd,#gv .gvx,#gv .gvm{display:flex;flex-direction:column;gap:8px}
@@ -22899,8 +22899,8 @@ if(typeof save=="function"){var o=save;save=function(){var r=o.apply(this,argume
 #ed .nwbk ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px}#ed .nwbk li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:start;font-size:13.5px;line-height:1.4;padding:0;border:0;background:none}
 #ed .nwbk li i{width:12px;height:12px;margin-top:4px;border-radius:50%}#ed .nwbk li small{color:var(--xp);font-weight:800;white-space:nowrap}#ed .nwbk p{margin:0 0 10px;font-size:13px;color:var(--mute)}
 /* уведомление «Новый раздел: +5 XP» в открытом окне — вверху слева, не закрывает кнопки внизу и «Закрыть» справа */
-html:has(#fmm.on) #toast{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;left:12px;right:auto;max-width:calc(100vw - 150px);white-space:normal;text-align:left;transform:translate(0,-30px)}
-html:has(#fmm.on) #toast.show{transform:translate(0,0)}
+html.fmM #toast{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;left:12px;right:auto;max-width:calc(100vw - 150px);white-space:normal;text-align:left;transform:translate(0,-30px)}
+html.fmM #toast.show{transform:translate(0,0)}
 </style>
 <script id="nwb-js">/* Новичку понятнее (решение Кости 30.11.2026: без новых функций, только понятнее). Тексты — fmL(ru,en,uk), translate="no".
  1) Мастер #uxw (ux2-js): третий шаг «Как это работает» только при первом запуске — window.nwbHow() даёт разметку, живая схема по шагам (S: квест → XP → уровень → штраф −50 % в полночь → тяжёлый день → штрафы с завтра), кнопки data-nwbs.
@@ -23019,5 +23019,66 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 <button type="button" id="lgb" translate="no" aria-label="Язык / Language">🌐<small></small></button>
 <div id="lgm" translate="no"><button type="button" data-lang="ru">🇷🇺 Русский</button><button type="button" data-lang="en">🇬🇧 English</button><button type="button" data-lang="uk">🇺🇦 Українська</button></div>
 <script>(function(){var b=document.getElementById("lgb"),m=document.getElementById("lgm");function cur(){var l=(window.st&&st.lang)||"ru";b.querySelector("small").textContent=l=="uk"?"UA":l.toUpperCase();m.querySelectorAll("button").forEach(function(x){x.classList.toggle("cur",x.dataset.lang==l)})}cur();b.addEventListener("click",function(e){e.stopPropagation();cur();m.classList.toggle("on")});document.addEventListener("click",function(e){if(!e.target.closest("#lgm,#lgb"))m.classList.remove("on")})})();</script>
+<style id="gfx-css">/* Графика: общий вид схем, кнопок схем и уроков (блок gfx-js). Классы окон на <html> (fmM, fmFull…) ставит gfx-js — правил с :has() на html/body не писать. */
+/* линии схем — со скруглёнными концами и углами (пунктир не трогаем: у него круглые концы слипаются) */
+#fmc :is(figure svg,svg.art,svg.snotb) :is(path,line,polyline):not([stroke-dasharray]){stroke-linecap:round}
+#fmc :is(figure svg,svg.art,svg.snotb) :is(path,line,polyline,polygon,rect){stroke-linejoin:round}
+/* подписи: база инструментов на MTK крупнее (12 → 13, мелкие 11 → 12) */
+:is(#mtl,#etl,#sft,#pln,#cgo,#etr,#otr) .mtf text{font-size:13px}
+:is(#mtl,#etl,#sft,#pln,#cgo,#etr,#otr) .mtf text.m{font-size:12px}
+/* библиотека: тот же шрифт и ореол, что у схем инструментов; ореол — цвет карточки, на которой лежит схема */
+#lib :is(.lbx svg,svg.art) text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round}
+/* кнопки схем, уроков, вопросов и тренажёров: вместо серых системных — в цветах темы (как в уроках «Моей должности»).
+   :where — нулевая специфичность: всё, что раздел задал сам (выбранная, верно/неверно, акцентная), остаётся главнее */
+:where(#mtl,#etl,#sft,#pln,#cgo,#shn,#otr,#etr,#srf,#lib,#dut,#trs) :where(button){background-color:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:14px;line-height:1.25;padding:6px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(#mtl,#etl,#sft,#pln,#cgo,#shn,#otr,#etr,#srf,#lib,#dut,#trs) :where(button):disabled{opacity:.45;cursor:default}
+:where(#mtl,#etl,#sft,#pln,#cgo,#shn,#otr,#etr,#srf,#lib,#dut,#trs) :where(button):not(:disabled):active{filter:brightness(1.15)}
+/* светлая тема: жёлтый, оранжевый, красный и синий в схемах темнее — контраст с фоном схемы не меньше 3 */
+:root[data-theme="light"] #fmc :is(.mtf,.dg,.snl,.sl2,.snf,.dulf,.e2f,.e3dr,.lbx,.rpp,.srtF,.s2F,.s2E,.s2P){--mty:#a35f00;--mtr:#c8262c;--mtb:#1f5ed6;--sny:#a35f00;--snr:#c8262c;--snb:#1f5ed6;--dgr:#c8262c;--dgw:#1f5ed6;--xp:#a35f00}
+@media (prefers-color-scheme:light){:root:not([data-theme]) #fmc :is(.mtf,.dg,.snl,.sl2,.snf,.dulf,.e2f,.e3dr,.lbx,.rpp,.srtF,.s2F,.s2E,.s2P){--mty:#a35f00;--mtr:#c8262c;--mtb:#1f5ed6;--sny:#a35f00;--snr:#c8262c;--snb:#1f5ed6;--dgr:#c8262c;--dgw:#1f5ed6;--xp:#a35f00}}
+/* узкий экран: окно и карточка с меньшими полями, схемы в темах теории — на всю ширину карточки (на 320 px схема ≈ 290 px) */
+@media (max-width:400px){
+ #fmc{padding-left:6px;padding-right:6px}
+ #fmc>section.card{padding-left:10px;padding-right:10px}
+ #fmc details:is(.mtth,.sbth,.nxth,.snlt) :is(figure.mtf,figure.dg,figure.sl2,figure.snl,figure.snf),#fmc .e2cd figure{margin-left:-9px;margin-right:-9px}
+ #fmc details.nxth svg.snotb{width:calc(100% + 18px);max-width:none;margin-left:-9px;margin-right:-9px}
+ #dut .dulf{padding-left:2px;padding-right:2px}
+}
+@media (max-width:340px){
+ #fmc{padding-left:4px;padding-right:4px}
+ #fmc>section.card{padding-left:8px;padding-right:8px}
+}
+</style>
+<svg id="gfxdefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<radialGradient id="gfxGlow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="gfxSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".35"/></filter>
+<marker id="gfxArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="M0 0L10 5L0 10z" style="fill:var(--ink);stroke:none"/></marker>
+</defs></svg>
+<script id="gfx-js">/* Графика: классы состояния окон на <html> вместо :has() (дорогой пересчёт стилей на каждом кадре живых схем) + общие помощники window.GFX для схем.
+ Классы: fmM — открыто окно раздела #fmm; fmTk/fmBk/fmGn — игра, читалка, «по сети»; fmFull — любое из них; fmFv — плеер фильма; fmUx — «Все разделы»;
+ fmOvn — строка соседей #ovn видна; fmGv — путеводитель в окне; fmOv — открыто любое окно на весь экран (морской фон на паузе); fmIn — фокус в поле ввода. */
+(function(){var H=document.documentElement,$=function(i){return document.getElementById(i)},W={};
+var IN='input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=color]),textarea,select,[contenteditable=true]';
+function sh(i){var e=$(i);return!!e&&!e.hidden}function on(i){var e=$(i);return!!e&&e.classList.contains("on")}
+function tg(c,v){if(H.classList.contains(c)!==v)H.classList.toggle(c,v)}
+function inp(e){try{return!!e&&e.nodeType==1&&e.matches(IN)}catch(x){return false}}
+var mo=window.MutationObserver?new MutationObserver(function(){up()}):null;
+function watch(){if(!mo)return;["tkw","bkrd","gnet","flvp","uxc","fmm","ovn","fmc"].forEach(function(i){var e=$(i);if(!e||W[i]===e)return;W[i]=e;
+ mo.observe(e,i=="fmc"?{childList:true}:{attributes:true,attributeFilter:["hidden","class"]})})}
+function up(){var tk=sh("tkw"),bk=sh("bkrd"),gn=sh("gnet"),fv=sh("flvp"),ux=on("uxc"),m=on("fmm"),c=$("fmc"),gv=$("gv");
+ tg("fmTk",tk);tg("fmBk",bk);tg("fmGn",gn);tg("fmFull",tk||bk||gn);tg("fmFv",fv);tg("fmUx",ux);tg("fmM",m);tg("fmOvn",sh("ovn"));
+ tg("fmGv",!!(c&&gv&&gv.parentNode===c));tg("fmOv",tk||bk||gn||fv||ux||m);tg("fmIn",inp(document.activeElement));watch()}
+window.gfxUp=up;
+if(mo&&document.body)mo.observe(document.body,{childList:true});
+document.addEventListener("focusin",up,true);document.addEventListener("focusout",up,true);document.addEventListener("pointerdown",function(){setTimeout(up,0)},true);
+up();
+/* помощники для схем: плавность, переход значения, петля не чаще 30 кадров/с */
+function ease(k){k=k<0?0:k>1?1:k;return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2}
+function easeOut(k){k=k<0?0:k>1?1:k;return 1-Math.pow(1-k,3)}
+function tw(a,b,k){return a+(b-a)*k}
+/* fps30(шаг): обёртка для requestAnimationFrame — шаг(t) вызывается не чаще раза в 30 мс; шаг сам просит следующий кадр через ту же обёртку */
+function fps30(fn){var last=0;function w(t){if(last&&t-last<30&&t>=last){requestAnimationFrame(w);return}last=t;return fn(t)}return w}
+window.GFX={ease:ease,easeOut:easeOut,tw:tw,fps30:fps30,up:up,defs:{glow:"url(#gfxGlow)",shadow:"url(#gfxSh)",arrow:"url(#gfxArr)"}}})();
+</script>
 </body>
 </html>
