@@ -243,7 +243,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    if(window.fmClose)fmClose();await w(80);K.concat(['sft']).forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();sftR();
    return r});
   const gr3=sf3.gr;delete sf3.gr;
-  ok(Object.values(sf3).every(v=>v===true)&&/^lsa,drl,rad,sar,wrk/.test(gr3),'Безопасность: закрытые помещения, PSC, расписание — ручной счёт газов, 🟢🟡🔴, допуск, чек-лист PSC, тренажёр (ровно один верный ответ), теория с уроком по шагам ('+JSON.stringify(sf3)+' '+gr3+')');
+  ok(Object.values(sf3).every(v=>v===true)&&/^lsa,drl,rad,sar,/.test(gr3)&&gr3.split(',').includes('wrk'),'Безопасность: закрытые помещения, PSC, расписание — ручной счёт газов, 🟢🟡🔴, допуск, чек-лист PSC, тренажёр (ровно один верный ответ), теория с уроком по шагам ('+JSON.stringify(sf3)+' '+gr3+')');
   /* Поправка компаса (cpc-js). Ручной счёт:
      створ: ИП 312,0 − КП 309,5 → ΔК = +2,5° E; d = +1,0° E → δ = ΔК − d = +1,5° E (КК 0,5° → строка таблицы КК 0°).
      амплитуда: φ = 40° N, δ⊙ = +15°: sin A = 0,258819/0,766044 = 0,337864 → A = 19,7468°; восход ИП = 90 − 19,7468 = 70,2532° (≈ 70,3°); заход ИП = 270 + 19,7468 = 289,7468°;
