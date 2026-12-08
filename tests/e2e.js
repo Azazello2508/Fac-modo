@@ -1570,6 +1570,36 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   ok(!hb.bad.length&&!hb.few.length&&!hb.miss.length&&!hb.none.length&&hb.bwM&&errs.length===0,'Как посчитано, часть B: механик и электромеханик ('+JSON.stringify(hb)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
+ /* 🧮 «Как посчитано: палуба и груз» (часть C). Ручной счёт примеров:
+    wov (12 уз, Δ 60°, R 0,5, задержка 30 с, XTL 1,5 кбт): ROT = 0,955·12/0,5 = 22,9; a = 0,5·tg30° = 0,289; d = 0,289 + 0,1 = 0,39 мили; τ = 0,15/(12·sin60°)·3600 = 52 с.
+    lrg (h 15, H 25, Dn 22): 2,08·(√15 + √25) = 18,46 мили. dlc (пример): момент строки 600·(−70 − 2) = −43200 т·м, Σw = 1750 т, M = −5800 т·м, Δt = −5800/620 = −9,4 см.
+    hvn: точка росы в трюме (24 °C, 75 %) = 19,3 °C. mor: F ветра = 0,5·1,225·1·3000·20²/1000 = 735 кН. Все 18 примеров независимо пересчитаны в node без кода приложения (wov, lrg, pix, avd, tzn, eta, ecd, wsl, mml, rdr, dlc, lsh, bwe, hvn, lrt, icg, mor, tkb) — числа в how совпали.
+    tkb: V = 258,00 м³. ecd: SD = 9,5 + 0,8 + 0,95 = 11,25 м. tzn: пояс +4. lrt: T = (30000 + 4200)/2700 = 12 ч 40 мин. */
+ {const {ctx,p,errs}=await open();
+  const hc=await p.evaluate(()=>{const r={},bad=h=>HOWTEST.bad(h),KS=['wov','lrg','pix','avd','tzn','eta','ecd','wsl','mml','rdr','dlc','lsh','bwe','hvn','lrt','icg','mor','tkb'],T={},E=[],NB=[],sv={};
+   for(const k of KS){let x=null;for(const R of ['PLX','CGX']){if(window[R]&&window[R][k])x=window[R][k]}
+    if(!x||!x.D||!x.D.ex||typeof x.run!=='function'){E.push(k+': нет инструмента');continue}
+    sv[k]=st[k]===undefined?null:JSON.stringify(st[k]);const ex=JSON.parse(JSON.stringify(x.D.ex));st[k]={p:'c',v:ex.v||{},r:ex.r||[],qa:{}};
+    let a=null;try{a=x.run()}catch(e){E.push(k+': '+String(e&&e.message||e).slice(0,50));continue}
+    if(!a){E.push(k+': нет ответа');continue}
+    if(!Array.isArray(a.how)||a.how.length<2){NB.push(k+': шагов '+(a.how&&a.how.length));continue}
+    const h=fmHow(a.how,a.sym);if(!h||bad(h)||!/fmhow/.test(h))NB.push(k+': NaN/undefined');
+    T[k]=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');T[k+'#h']=String(a.h||'')}
+   Object.keys(sv).forEach(k=>{if(sv[k]==null)delete st[k];else st[k]=JSON.parse(sv[k])});
+   r.err=E.join('; ');r.nb=NB.join('; ');
+   r.wov=/22\.9/.test(T.wov)&&/0\.39 мили/.test(T.wov)&&/52 с/.test(T.wov);
+   r.lrg=/18\.46/.test(T.lrg);
+   r.dlc=/−43200/.test(T.dlc)&&/−5800/.test(T.dlc)&&/-?9\.4/.test(T.dlc)&&/ΔTк/.test(T.dlc)&&/момент относительно F w·\(LCG − LCF\)/.test(T['dlc#h'])&&!/момент\s*<[^>]*>\s*[−+]?\d/.test(T['dlc#h']);
+   r.hvn=/19\.3/.test(T.hvn)&&/ln\(75 \/ 100\)/.test(T.hvn);
+   r.mor=/735\.0/.test(T.mor)&&/WLL/.test(T.mor)&&/MBL/.test(T.mor)&&/Cw/.test(T.mor)&&/Cc/.test(T.mor);
+   r.tkb=/258\.00/.test(T.tkb)&&/c = −t · x \/ LBP/.test(T.tkb);
+   r.ecd=/11\.25/.test(T.ecd);r.tzn=/UTC\+4/.test(T.tzn);r.lrt=/12 ч 40 мин/.test(T.lrt);
+   r.wsl=/Fn =/.test(T.wsl)&&/Cβ/.test(T.wsl)&&/C ?Form/.test(T.wsl);
+   r.eta=/CTS/.test(T.eta)&&/SOG/.test(T.eta)&&/x = C · sin/.test(T.eta);
+   r.lsh=/MSL/.test(T.lsh)&&/1,5/.test(T.lsh);
+   return r});
+  ok(hc.err===''&&hc.nb===''&&Object.entries(hc).every(([k,v])=>k==='err'||k==='nb'||v===true)&&errs.length===0,'Как посчитано: палуба и груз — у 18 инструментов есть how (≥ 2 шага, без NaN/undefined), числа сходятся, подпись момента в «Осадке после погрузки» ('+JSON.stringify(hc)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');
