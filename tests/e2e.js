@@ -730,7 +730,40 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const kw=window.uxKW?uxKW('sft'):'';r.srch=/гидростат/.test(kw)&&/MAYDAY/.test(kw)&&/Вильямсон/.test(kw);
    r.dut=!!(window.DUTTL&&DUTTL.sfe&&DUTTL.sfm)&&DUTDTL.o3[0][1].join().startsWith('sfe,sfd,sfr,sfm');
    if(window.fmClose)try{fmClose()}catch(e){}const ob=JSON.parse(sv);K.forEach(k=>{if(ob[k])st[k]=ob[k];else delete st[k]});save();sftR();return r});
-  ok(Object.entries(sft).every(([k,v])=>k==='gr'?v==='lsa,drl,rad,sar':k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
+  ok(Object.entries(sft).every(([k,v])=>k==='gr'?v.startsWith('lsa,drl,rad,sar'):k==='ui'?v==='sfe:1,sfd:1,sfr:1,sfm:1':k==='th'?v==='sfe:1,sfd:1,sfr:1,sfm:1':v===true),'Инструменты безопасности: снабжение и сроки, журнал учений, сигнал бедствия, человек за бортом и поиск — ручной счёт, цвета, пример, теория, пошаговые и живые схемы, группы ('+JSON.stringify(sft)+')');
+  /* 🚣 Безопасность: оставление судна (sf4-js: lbl «Спуск шлюпки и плота», srv «Выживание в воде и в плоту» в #sft, группа abn). Ручной счёт:
+     lbl, шлюпка на шлюпбалках: H 18 м → vmin = 0,4 + 0,02·18 = 0,76 м/с; спуск 18/0,76 = 23,68 с; посадка 3 мин = 180 с; + 60 с гаки → 263,7 с (4:24) 🟢.
+      крен 17° → 🟡 (> 15°), 22° → 🔴 (> 20°); дифферент 11° → 🔴; посадка 9 мин → 540 + 23,7 + 60 = 623,7 > 600 → 🟡; скорость 0,5 < 0,76 → 🟡.
+      свободнопадающая: H 18, табличка 20 → падение √(2·18/9,81) = 1,916 с 🟢; табличка 16 → 🔴. Плот с выбросом: H 12 → фалинь ≥ max(22; 15) = 22; 20 м → 🔴, 25 м → 🟢; итого 30 + 60 + 180 = 270 с.
+      плот на кране: H 15 → vmin 0,7, спуск 21,43 с; 60 + 120 + 21,43 = 201,43 с.
+     srv: 8 °C, жилет: без защиты между 5 °C (1,5 ч) и 10 °C (3 ч) по логарифму: 1,5·2^0,6 = 2,2736 ч; ×1,5 = 3,41 ч → 🟡 (2–6 ч); гидрокостюм ×4 = 9,09 ч 🟢; 0 °C без защиты 0,75 ч → 🔴.
+      плот на 25, 20 человек, 2 раненых, 37,5 л: первые сутки 2·0,5 = 1 л; дальше 20·0,5 = 10 л/сут → 1 + 36,5/10 = 4,65 сут 🟢 (≥ 4); пища 250 000/(20·2000) = 6,25 сут.
+      27 человек в плоту на 25 → 🔴; воды 20 л: 1 + 19/10 = 2,9 сут → 🟡; пусто (вода и пища по местам) — 1,5·25 = 37,5 л, 10 000·25 = 250 000 кДж. */
+  const sf4=await p.evaluate(async()=>{const q=s=>document.querySelector(s),w=t=>new Promise(r=>setTimeout(r,t)),T=window.SF4TEST,r={};if(!T)return{none:true};
+   const sv={};['lbl','srv','sft'].forEach(k=>sv[k]=JSON.stringify(st[k]||null));
+   const L=v=>{st.lbl={p:'c',v};const x=T.run('lbl');return[x&&x.lv,T.last('lbl')]},S=v=>{st.srv={p:'c',v};const x=T.run('srv');return[x&&x.lv,T.last('srv')]},n=(a,b,e)=>Math.abs(a-b)<(e||0.01);
+   let a=L({m:'dv',h:'18',hl:'5',tr:'2',tb:'3'});r.dv=a[0]==='G'&&n(a[1].vmin,0.76)&&n(a[1].tl,23.684)&&n(a[1].tot,263.68);
+   r.dvl=[L({m:'dv',h:'18',hl:'17',tb:'3'})[0],L({m:'dv',h:'18',hl:'-22',tb:'3'})[0],L({m:'dv',h:'18',tr:'11',tb:'3'})[0],L({m:'dv',h:'18',tb:'9'})[0],L({m:'dv',h:'18',tb:'3',vs:'0.5'})[0]].join('')==='YRRYY';
+   a=L({m:'ff',h:'18',hc:'20',tb:'2'});r.ff=a[0]==='G'&&n(a[1].fall,1.916)&&L({m:'ff',h:'18',hc:'16'})[0]==='R';
+   a=L({m:'to',h:'12',pl:'20',tb:'3'});r.to=a[0]==='R'&&a[1].need===22&&n(a[1].tot,270)&&L({m:'to',h:'12',pl:'25',tb:'3'})[0]==='G';
+   a=L({m:'dr',h:'15',tb:'2'});r.dr=n(a[1].vmin,0.7)&&n(a[1].tot,201.43);r.miss=T.run('lbl')&&L({m:'dv',h:''})[1].miss===1;
+   a=S(JSON.parse(JSON.stringify(T.ex.srv.v)));r.srv=a[0]==='Y'&&n(a[1].h,3.41)&&n(a[1].wd,4.65)&&n(a[1].fdays,6.25);
+   r.srvl=[S({tw:'8',cl:'s'})[0],S({tw:'0',cl:'n'})[0],S({pb:'27',cap:'25'})[0],S({pb:'20',cap:'25',ij:'2',wl:'20'})[0]].join('')==='GRRY'&&n(S({pb:'20',cap:'25'})[1].W0,37.5)&&S({pb:'20',cap:'25'})[1].F0===250000&&n(T.surv(8,'n'),2.2736,0.001);
+   r.tr=T.tr.length>=10&&T.tr.every(x=>x[1].length===3&&x[2]>=0&&x[2]<3);r.bad=T.bad().join(',');const N=T.steps();r.steps=N.dv>=8&&N.ff>=8&&N.to>=8&&N.dr>=8&&N.raft>=8;
+   r.th=['lbl','srv'].map(k=>{const t=T.th(k);return t.t===6&&t.q===5&&t.w}).every(Boolean);
+   r.reg=SFX.lbl.grp==='abn'&&SFX.srv.grp==='abn'&&SFX.lfs.grp==='lsa'&&['lbl','srv'].every(k=>fmPro.pkg(k)==='tools'&&DUTTL[k]&&DUTTL[k][2]==='sft')&&DUTDTL.o3.some(g=>g[1].join()==='lbl,srv')&&DULTEST.how('o3.w.s0_0')==='t:lbl'
+    &&(()=>{const o={lbl:[],srv:'x'};fmHeal(o);return!o.lbl&&!o.srv})()&&/свободнопадающ/.test(window.uxKW?uxKW('sft'):'');
+   if(window.fmClose)fmClose();await w(150);uxP.sft.b.click();await w(300);st.lbl={p:'c',v:JSON.parse(JSON.stringify(T.ex.lbl.v))};sftGo('lbl');await w(200);
+   r.gr=[...document.querySelectorAll('#sft .mtgr [data-mtg]')].map(x=>x.dataset.mtg).includes('abn');
+   r.ui=/4:24/.test(q('#sfo').textContent)&&!!q('#sfo figure.mtf svg *')&&!!q('#sft .sf4L figure.mtst');
+   q('#sft .sf4L [data-mts="n"]').click();await w(50);r.step=/^Шаг 2 \/ 10/.test(q('#sft .sf4L .mtsc').textContent);q('#sft .sf4L [data-mts="r"]').click();await w(50);r.step=r.step&&/^Шаг 1 \/ 10/.test(q('#sft .sf4L .mtsc').textContent);
+   q('#sft [data-sf4t="r"]').click();await w(30);q('#sft [data-sf4t="o:1"]').click();await w(30);r.trui=/✅/.test(q('#sft .sf4tr').textContent)&&T.trS().sc===1;
+   st.lbl.v.m='to';sftR();await w(150);r.to2=!!q('#sft .sf4L figure.mtst')&&!!q('#sft [data-mtv="pl"]');
+   st.lbl.p='t';sftR();await w(80);[...document.querySelectorAll('#sft details.mtth[data-mti]')].forEach(d=>d.open=true);await w(300);r.thl=document.querySelectorAll('#sft .mtlvf figure').length>=6&&document.querySelectorAll('#sft .mtlvf figure.mtst').length>=1;
+   st.srv={p:'t',v:{}};sftGo('srv');await w(150);[...document.querySelectorAll('#sft details.mtth[data-mti]')].forEach(d=>d.open=true);await w(300);r.ths=document.querySelectorAll('#sft .mtlvf figure').length>=5&&document.querySelectorAll('#sft .mtlvf figure.mtst').length>=1;
+   st.srv.p='c';sftR();await w(80);q('#sft [data-mtex]').click();await w(150);r.srvui=/3\.4 ч/.test(q('#sfo').textContent)&&/6\.3 сут/.test(q('#sfo').textContent)&&!!q('#sfo figure.mtf svg *');
+   if(window.fmClose)fmClose();await w(80);['lbl','srv','sft'].forEach(k=>{const v=JSON.parse(sv[k]);if(v)st[k]=v;else delete st[k]});save();sftR();return r});
+  ok(Object.entries(sf4).every(([k,v])=>k==='bad'?v==='':v===true),'Безопасность: оставление судна — спуск шлюпки и плота (время, крен, высота сброса, фалинь, уроки по шагам, «Найди ошибку»), выживание в воде и запасы в плоту ('+JSON.stringify(sf4)+')');
   /* 🗺️ Прокладка и погода (#pln, pln-js на общей обвязке MTK.section). Ручной счёт:
      wov: 12 уз, Δ 60°, R 0.5 мили, 30 с, XTL 1.5 кбт: ROT = 0.955·12/0.5 = 22.92 °/мин; R·tg30° = 0.5·0.57735 = 0.28868; V·t = 12·30/3600 = 0.1 → WO за 0.38868 мили;
       дуга 0.5·π/3 = 0.5236; Δ/ROT = 2.618 мин; запас τ = 0.15/(12·0.86603)·3600 = 51.96 с → 🟡. ROT 15 °/мин на 10 уз → R = 0.955·10/15 = 0.63667 🟢; Δ 120° → 🟡; 5 кбт, XTL 0.5 кбт → τ 17.3 с 🔴.
@@ -1092,6 +1125,10 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=['sfe','sfd','sfr','sfm'].every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
     sftR();r.n=[...document.querySelectorAll('#sft [data-mtt]')].every(b=>/🔒/.test(b.textContent))&&!!document.querySelector('#sft [data-mtt]');return r});
    ok(sf.pkg&&sf.has===''&&sf.wall&&sf.inbox&&sf.g&&sf.lock&&sf.n,'Play-сборка: «🛟 Инструменты безопасности» закрыты целиком (пакет tools, окно покупки), инструменты — 🔒 ('+JSON.stringify(sf)+')');
+   const sf4p=await q.evaluate(()=>{const W=document.getElementById('fpw'),K=['lbl','srv'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools'&&!fmPro.has(k));r.g=K.every(k=>SFX[k].g()===false)&&W.classList.contains('on');W.classList.remove('on');
+    r.lock=K.every(k=>{const y=document.createElement('div');SFX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')&&!y.querySelector('.sf4tr')});return r});
+   ok(sf4p.pkg&&sf4p.g&&sf4p.lock,'Play-сборка: «🚤 Спуск шлюпки и плота» и «🌊 Выживание в воде и в плоту» — 🔒 и окно покупки ('+JSON.stringify(sf4p)+')');
    const pl=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['pln','wov','lrg','pix','ntm','tcy'],T=['wov','lrg','pix','ntm','tcy'],r={};W.classList.remove('on');
     r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
     uxP.pln.b.click();r.wall=W.classList.contains('on');r.inbox=g('pln').parentNode===g('mn');W.classList.remove('on');
