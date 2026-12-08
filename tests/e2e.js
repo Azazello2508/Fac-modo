@@ -1042,6 +1042,11 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=/🔒/.test(b[0].textContent)&&!/🔒/.test(b.find(x=>x.dataset.dtk==='rh').textContent);b[0].click();r.wall2=W.classList.contains('on');W.classList.remove('on');
     st.dut=JSON.parse(sv);if(!st.dut)delete st.dut;dutR();return r});
    ok(Object.values(du).every(v=>v===true),'Play-сборка: «🎖️ Моя должность» закрыта (пакет tools, окно покупки), платные ярлыки внутри — 🔒 и окно покупки ('+JSON.stringify(du)+')');
+   const sp=await q.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),W=document.getElementById('fpw'),r={};W.classList.remove('on');if(window.fmClose)fmClose();await w(80);
+    uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();
+    r.has=fmPro.has('srt')===false&&fmPro.pkg('srt')==='tools';r.lock=!!document.querySelector('#srtw [data-srtl]')&&!document.querySelector('#srtw [data-srtm]');
+    ['snd','dsh','int'].forEach(m=>{W.classList.remove('on');srtGo(m);r[m]=W.classList.contains('on')&&!document.querySelector('#srtw [data-sr2a]')});W.classList.remove('on');if(window.fmClose)fmClose();await w(80);return r});
+   ok(Object.values(sp).every(v=>v===true),'Play-сборка: тренажёры МППСС «📯 Звуковые сигналы», «⚫ Знаки днём», «🗺️ Знаки на карте» — 🔒 и окно покупки ('+JSON.stringify(sp)+')');
    const d=await q.evaluate(()=>{document.querySelector('#fpw [data-fp=buy]').click();return{ord:window.__ord,own:fmPro.owned(),ecl:fmPro.has('ecl')}});
    ok(a.on&&a.left===3&&a.ecl&&a.price==='9,99 $'&&a.ota&&a.pro,'Play-сборка: покупка включена, 3 дня пробы, цена из магазина, самообновление выключено ('+JSON.stringify(a)+')');
    ok(!c.tr&&!c.ecl&&c.qz&&c.sh4&&c.wall&&c.inbox&&/9,99/.test(c.btn),'Play-сборка: после пробы платный раздел закрыт окном покупки, бесплатное открыто ('+JSON.stringify(c)+')');
@@ -1140,7 +1145,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    let dist=true;for(let i=0;i<30;i++){T.ltRound().forEach(x=>{const o=T.ltOpts(x.k,x.a),s=o.map(k=>T.sig(k,x.a));if(new Set(s).size!==s.length||o.length<4)dist=false});T.lrRound().forEach(x=>{const s=x.o.map(z=>T.sig(z[0],z[1]));if(new Set(s).size!==s.length||x.o.length<4)dist=false})}r.dist=dist&&T.ltRound().length>=15;
    const Lg=(k,a)=>T.lights(k,a),hb=Lg('p1','b'),gL=hb.find(z=>z[2]==='g'),rL=hb.find(z=>z[2]==='r');
    r.facts=Lg('p2','t').length===1&&Lg('p2','t')[0][2]==='w'&&Lg('tw','t').some(z=>z[2]==='y')&&gL[0]<rL[0]&&Lg('p2','s').filter(z=>z[2]==='w').length===2&&Lg('ag','s').filter(z=>z[2]==='r').length===2&&Lg('nu','b').every(z=>z[2]!=='w');
-   if(window.fmClose)fmClose();await w(80);uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();r.menu=document.querySelectorAll('#srtw [data-srtm]').length===4;
+   if(window.fmClose)fmClose();await w(80);uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();r.menu=document.querySelectorAll('#srtw [data-srtm]').length===7;
    const play=(m,good,bad)=>{srtGo(m);for(let i=0;i<good+bad;i++){const bs=document.querySelectorAll('#srtw [data-srta]'),k=T.right();if(k<0)return 'нет ответа';bs[i<good?k:(k+1)%bs.length].click();if(!document.querySelector('#srtw .srtE'))return 'нет пояснения';document.querySelector('#srtw [data-srtn]').click()}const g=T.g();return g.sc+'/'+g.n};
    r.ry=play('ry',3,1)==='3/4';r.lt=play('lt',4,0)==='4/4';r.by=play('by',2,1)==='2/3';r.lr=play('lr',1,1)==='1/2';
    srtGo('ry');for(let i=0;i<T.RY.length;i++){document.querySelectorAll('#srtw [data-srta]')[T.right()].click();document.querySelector('#srtw [data-srtn]').click()}
@@ -1148,6 +1153,31 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    if(window.fmClose)fmClose();await w(80);st.dut=st.dut||{};st.dut.r='o3';dutR();uxP.dut.b.click();await w(150);const b=document.querySelector('#dut .dtb [data-dtk="byq"]');if(b){b.click();await w(700)}r.dut=!!b&&!!T.g()&&T.g().m==='by'&&!!document.querySelector('#fmc .dutbk');
    if(window.fmClose)fmClose();st.srt=JSON.parse(sv);if(!st.srt)delete st.srt;st.dut=JSON.parse(sd);if(!st.dut)delete st.dut;save();return r});
   ok(Object.values(srt).every(v=>v===true),'МППСС: тренажёры — «Кто уступает?» (20 ситуаций, суда расходятся по правилу), «Какие огни?» и наоборот, «Какой это буй?»; ответы проверяются, счёт растёт, лучший сохраняется, ярлык из «Моей должности» ('+JSON.stringify(srt)+')');
+  /* МППСС: звуки, знаки днём, знаки карты (srt2-js, через точку расширения window.SRTX в srt-js). Ручная проверка:
+     пр. 34(a): 1 короткий — вправо, 2 — влево, 3 — движители назад; 34(c): 2 дл + 1 кор — обгон по правому борту обгоняемого, 2 дл + 2 кор — по левому, согласие дл-кор-дл-кор; 34(d) — 5 коротких;
+     пр. 35: на ходу с ходом — 1 дл раз в 2 мин, без хода — 2 дл, NUC/RAM/CBD/парусное/рыболовное/буксирующее — дл + 2 кор, буксируемое — дл + 3 кор, якорь — колокол (≥ 100 м + гонг), мель — 3 удара + звон + 3 удара, лоцман — 4 кор.
+     Время «lss»: 2 + 0,45 + 0,5 + 0,45 + 0,5 = 3,9 с. Знаки днём: якорь — шар, мель — 3 шара, NUC — 2 шара, RAM — шар-ромб-шар, CBD — цилиндр, лов — два конуса вершинами вместе, парусник под мотором — конус вниз, буксир > 200 м — ромб, разминирование — 3 шара (топ + концы рея).
+     У каждого вопроса ровно один верный ответ, 4 различимых варианта (по звуку изгиб и туман — оба один продолжительный, вместе не попадаются). Счёт: 2 верно + 1 неверно → 2/3; весь раунд «Знаков днём» верно → лучший 10/10 в st.srt.b.dsh. */
+  const s2=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),T=SRT2TEST,sv=JSON.stringify(st.srt||null),sd=JSON.stringify(st.dut||null),r={};
+   const c=T.check();r.data=['snd','dsh','int'].every(m=>c[m].keys&&c[m].names&&c[m].pics&&c[m].opts&&!c[m].bad.length)&&c.int.n>=25&&c.int.n<=35&&c.snd.n>=15&&c.dsh.n>=10;
+   const f=k=>T.SN.find(x=>x.k===k),d=k=>T.DS.find(x=>x.k===k).c.map(x=>x.s.join('')).join('|');
+   r.facts=f('r1').s==='s'&&f('r2').s==='ss'&&f('r3').s==='sss'&&f('dn').s==='sssss'&&f('os').s==='lls'&&f('op').s==='llss'&&f('ag').s==='lsls'&&f('bd').s==='l'&&f('fw').s==='l'&&f('fw').v===2&&f('fs').s==='ll'&&f('fr').s==='lss'&&f('tw').s==='lsss'&&f('an').s==='b'&&f('al').s==='bg'&&f('gr').s==='kkkbkkk'&&f('pl').s==='ssss'
+    &&d('an')==='b'&&d('ag')==='bbb'&&d('nu')==='bb'&&d('ra')==='bdb'&&d('cb')==='c'&&d('fi')==='wu'&&d('fg')==='wu|u'&&d('sm')==='w'&&d('tw')==='d'&&d('mc')==='b|b|b'&&d('dr')==='bdb|bb|dd';
+   const q3=T.seq('lss');r.seq=q3.ev.length===3&&Math.abs(q3.T-3.9)<1e-6&&T.seq('kkkbkkk').ev.length===7;
+   if(window.fmClose)fmClose();await w(80);uxP.srf.b.click();await w(200);const sa=document.querySelector('#srf [data-srf=""]');if(sa)sa.click();document.querySelector('#srf [data-srf="tr"]').click();srtGo('');
+   r.menu=document.querySelectorAll('#srtw [data-srtm]').length===7&&['snd','dsh','int'].every(m=>!!document.querySelector('#srtw [data-srtm="'+m+'"]'));
+   const play=(m,good,bad)=>{srtGo(m);for(let i=0;i<good+bad;i++){const bs=document.querySelectorAll('#srtw [data-sr2a]'),k=T.right();if(k<0||bs.length!==4)return 'нет вариантов';bs[i<good?k:(k+1)%4].click();if(!document.querySelector('#srtw .srtE'))return 'нет пояснения';document.querySelector('#srtw [data-sr2n]').click()}const g=T.g();return g.sc+'/'+g.n};
+   r.snd=play('snd',2,1)==='2/3';r.dsh=play('dsh',2,1)==='2/3';r.int=play('int',3,0)==='3/3';
+   srtGo('int');T.g().qs[0].r=1;srtR();r.rev=document.querySelectorAll('#srtw .s2P [data-sr2a] svg').length===4;
+   srtGo('dsh');for(let i=0;i<T.g().qs.length;i++){document.querySelectorAll('#srtw [data-sr2a]')[T.right()].click();document.querySelector('#srtw [data-sr2n]').click()}
+   r.best=!!(st.srt.b.dsh&&st.srt.b.dsh.s===10&&st.srt.b.dsh.n===10)&&/10 \/ 10/.test(document.getElementById('srtw').textContent);
+   document.querySelector('#srtw [data-srtb]').click();r.back=document.querySelectorAll('#srtw [data-srtm]').length===7&&/10 \/ 10/.test(document.querySelector('#srtw [data-srtm="dsh"]').textContent);
+   window.SRT2_MUTE=1;srtGo('snd');T.g().qs[0].r=0;srtR();r.mute=!!document.querySelector('#srtw #s2Fig svg .s2t')&&!document.querySelector('#srtw [data-sr2p]');window.SRT2_MUTE=0;
+   srtGo('snd');T.g().qs[0].r=0;srtR();r.spk=!!document.querySelector('#srtw .s2S')&&!!document.querySelector('#srtw [data-sr2p]');document.querySelector('#srtw [data-sr2v]').click();r.show=!!document.querySelector('#srtw #s2Fig svg .s2t');
+   if(window.fmClose)fmClose();await w(80);st.dut=st.dut||{};st.dut.r='o3';dutR();uxP.dut.b.click();await w(150);const b=document.querySelector('#dut .dtb [data-dtk="sgq"]');if(b){b.click();await w(700)}
+   r.dut=!!b&&!!T.g()&&T.g().m==='snd'&&!!document.querySelector('#srtw [data-sr2a]')&&!!document.querySelector('#fmc .dutbk')&&['o3','o2','co'].every(k=>DUTDTL[k].some(x=>['sgq','dsq','inq'].every(z=>x[1].includes(z))))&&DUTTL.dsq[3]==='tr:dsh'&&DUTTL.inq[3]==='tr:int';
+   if(window.fmClose)fmClose();st.srt=JSON.parse(sv);if(!st.srt)delete st.srt;st.dut=JSON.parse(sd);if(!st.dut)delete st.dut;save();return r});
+  ok(Object.values(s2).every(v=>v===true),'МППСС: звуки, знаки днём, знаки карты — данные (один верный ответ, 4 различимых варианта, рисунки без NaN), правила 34–35 и 24–30, счёт, лучший результат, без звука — рисунок, ярлыки «Моей должности» ('+JSON.stringify(s2)+')');
   ok(errs.length===0,'E2E: нет ошибок в консоли'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 2. Мобильный браузер
  {const {ctx,p,errs}=await open({...devices['iPhone 13'],defaultBrowserType:undefined});await tabs(p);
