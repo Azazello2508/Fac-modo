@@ -411,7 +411,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    await tl('o3','ls');r.go3=fmc.contains(q('#srf'))&&/LSA/.test((q('#srf h4')||{}).textContent||'');
    await tl('e4','tnk');r.go4=st.mtl.t==='tnk'&&fmc.contains(q('#mtl'));await tl('co','tkb');r.go6=st.cgo.t==='tkb'&&fmc.contains(q('#cgo'))&&!!q('#cgo [data-cgt=tkb].cur')&&!!q('#cgo #tkbo');r.dtl=DUTDTL.co.some(g=>g[1].includes('tkb'))&&!DUTDTL.co.some(g=>g[1].includes('tnk'))&&DUTDTL.e4.some(g=>g[1].includes('tnk'))&&DUTDTL.o2.every(g=>!g[1].includes('tkb'));await tl('eto','ecl');r.go5=fmc.contains(q('#ecl'));if(window.fmClose)fmClose();await w(80);
    /* у каждого чина — свои инструменты, остальные — в «Другие инструменты»; плитки разделов-инструментов спрятаны из помещений (data-uxj), плитка «Моя должность» — на палубе */
-   const all=Object.keys(DUTTL).filter(k=>document.getElementById(DUTTL[k][2]));r.mine=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>T.mine(k).length>=8);
+   const all=Object.keys(DUTTL).filter(k=>document.getElementById(DUTTL[k][2])&&(DUTTL[k][2]!=='otr'||!!(window.OTX&&OTX[DUTTL[k][3]])));r.mine=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>T.mine(k).length>=8);
    st.dut.r='e2';dutR();r.other=document.querySelectorAll('#dut .dtb [data-dtk]').length===all.length&&!!q('#dut details.dto')&&!q('#dut .dsoon');
    r.hide=T.hide.every(k=>!uxP[k]||uxP[k].b.hasAttribute('data-uxj'))&&!uxP.dut.b.hasAttribute('data-uxj')&&uxP.dut.b.classList.contains('dutw')&&q('#mtl').dataset.t==='r-eng'&&q('#shn').dataset.t==='r-brg';
    r.kw=/старпом/.test(window.uxKW?uxKW('dut'):'')&&!!(window.gdDesc&&gdDesc('dut'));
@@ -830,6 +830,27 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    r.free=T.keys.every(k=>fmPro.has(k)&&fmPro.pkg(k)==='tools');r.shape=['avd','tzn','rdr','ecd','wsl','mml','eta'].every(k=>{st[k]=[];fmHeal(st);const ok=!(k in st);return ok});
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sv);K.forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();plnR();return r});
   ok(Object.entries(pl2).every(([k,v])=>k==='gr'?v==='rte,chr,wx,wch':k==='tb'?v==='avd,tzn,rdr':v===true),'Палуба: новые штурманские инструменты — манёвр расхождения, время и пояса, дальность радара, глубина ЭКНИС, потеря скорости, поправка лага, ETA с течением: ручной счёт, цвета, пример, теория, урок по шагам, живые схемы, «Моя должность» ('+JSON.stringify(pl2)+')');
+  /* 🎓 Тренажёры вахтенного помощника (#otr, otr-js): данные (у каждого вопроса ровно один верный ответ, каждая ошибка журнала есть в записи), реестр OTX,
+     «читать» → «ответь» (верный ответ даёт +1), «Найди ошибку» (нажатие на неверную часть), лучший счёт st.otr.b, «Моя должность» (o3: группа «🎓 Тренажёры вахты» второй), плитка спрятана. */
+  const otr=await p.evaluate(async()=>{const T=OTRTEST,q=s=>document.querySelector(s),w=t=>new Promise(r=>setTimeout(r,t)),sv=JSON.stringify(st.otr||null),r={};
+   r.data=T.check().length===0&&T.D.length>=10&&T.D.length<=14&&T.QS().length>=12&&T.ERR.length>=15&&T.SMP.length>=8&&T.MK.length===8;
+   r.keys=T.keys().slice(0,2).join()==='vhf,lgb'&&['vhf','lgb'].every(k=>OTX[k]&&OTX[k].n.length===3&&OTX[k].s.length===3&&typeof OTX[k].r==='function'&&OTX[k].k===k);
+   r.reg=['otr','vhf','lgb','rpp'].every(k=>fmPro.pkg(k)==='tools')&&!!uxP.otr&&uxP.otr.b.hasAttribute('data-uxj')&&q('#otr').dataset.t==='r-brg'&&DUTTEST.hide.includes('otr');
+   const D=window.DUTDTL||{};r.dut=DUTDTL.o3[0][1].join().startsWith('sfe,sfd,sfr,sfm')&&D.o3[1][1].join()==='vhf,rpp,lgb'&&DUTTL.vhf[2]==='otr'&&DUTTL.lgb[3]==='lgb'&&DUTTEST.mine('o3').includes('vhf')&&(!!window.OTX.rpp===DUTTEST.mine('o3').includes('rpp'));
+   st.otr={t:'vhf',b:{}};uxP.otr.b.click();await w(300);r.inbox=q('#otr').parentNode===q('#fmc');r.btn=[...document.querySelectorAll('#otr [data-otk]')].map(b=>b.dataset.otk).slice(0,2).join()==='vhf,lgb';
+   q('#otr [data-ovd="2"]').click();await w(30);const n0=document.querySelectorAll('#otr .otrl').length;q('#otr [data-ov=n]').click();await w(30);const n1=document.querySelectorAll('#otr .otrl').length;
+   r.read=n0===1&&n1===2&&/Ocean Pearl/.test(q('#otr').textContent)&&!!q('#otr .otrl .tr');
+   q('#otr [data-ov=a]').click();await w(30);const V=T.v();r.ask=document.querySelectorAll('#otr [data-ova]').length===3;q('#otr [data-ova="'+V.ok+'"]').click();await w(30);r.ok=V.sc===1&&V.n===1&&!!q('#otr .otrw.ok');
+   q('#otr [data-ov=q]').click();await w(30);const bad=[0,1,2].find(i=>i!==T.v().ok);q('#otr [data-ova="'+bad+'"]').click();await w(30);r.no=T.v().sc===1&&T.v().n===2&&!!q('#otr .otrw.no')&&!!q('#otr .otrq .ok');
+   q('#otr [data-ov=z]').click();await w(30);r.reset=T.v().n===0&&T.v().qi===0;
+   otrGo('lgb');await w(30);r.go=st.otr.t==='lgb'&&!!q('#otr [data-otk=lgb].cur');q('#otr [data-og=s]').click();await w(30);r.smp=document.querySelectorAll('#otr .otrcd').length===T.SMP.length;
+   q('#otr [data-og=f]').click();await w(30);const G=T.g();for(let i=0;i<G.o.length;i++){const x=T.ERR[G.o[G.i]];q('#otr [data-olp="'+(i===0?(x.b+1)%x.p.length:x.b)+'"]').click();await w(5);q('#otr [data-og=n]').click();await w(5)}
+   const N=G.o.length;r.fe=G.sc===N-1&&!!st.otr.b.lgb&&st.otr.b.lgb.s===N-1&&st.otr.b.lgb.n===N&&!!q('#otr .otrst');otrR();await w(30);r.best=/🏆/.test(q('#otr [data-otk=lgb]').textContent||'');
+   r.big=[...document.querySelectorAll('#otr button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=40);r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   const kw=window.uxKW?uxKW('otr'):'';r.srch=/SMCP/.test(kw)&&/журнал/.test(kw);
+   r.shape=(()=>{const o=st.otr;st.otr=[];fmHeal(st);const ok=!('otr' in st);st.otr=o;return ok})();
+   if(window.fmClose)try{fmClose()}catch(e){}if(sv==='null')delete st.otr;else st.otr=JSON.parse(sv);save();return r});
+  ok(Object.values(otr).every(v=>v===true),'Тренажёры вахтенного помощника: УКВ (SMCP) и судовой журнал — данные, «читать»/«ответь», «Найди ошибку», лучший счёт, «Моя должность» ('+JSON.stringify(otr)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
@@ -1036,6 +1057,15 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     r.lock=T.every(k=>{const y=document.createElement('div');PLX[k].r(y);return!!y.querySelector('[data-mtwl]')&&!y.querySelector('[data-mtv]')});
     plnGo('wch');plnR();r.n=T.every(k=>{const b=document.querySelector('#pln [data-mtt="'+k+'"]');return!b||/🔒/.test(b.textContent)})&&!!document.querySelector('#pln [data-mtt=avd]');return r});
    ok(pq2.pkg&&pq2.has===''&&pq2.g&&pq2.lock&&pq2.n,'Play-сборка: семь новых штурманских инструментов в «🗺️ Прокладке и погоде» — 🔒 и окно покупки ('+JSON.stringify(pq2)+')');
+   const ot=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['otr','vhf','lgb','rpp'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    uxP.otr.b.click();r.wall=W.classList.contains('on');r.inbox=g('otr').parentNode===g('mn');W.classList.remove('on');
+    otrR();r.n=['vhf','lgb'].every(k=>{const b=document.querySelector('#otr [data-otk="'+k+'"]');return!!b&&/🔒/.test(b.textContent)});
+    r.card=!!document.querySelector('#otr [data-otrl]')&&!document.querySelector('#otr [data-ov]');
+    document.querySelector('#otr [data-otk=lgb]').click();r.wall2=W.classList.contains('on')&&st.otr.t==='lgb'&&!document.querySelector('#otr [data-og]');W.classList.remove('on');
+    otrGo('vhf');r.go=W.classList.contains('on');W.classList.remove('on');
+    const y=document.createElement('div');OTX.vhf.r(y);r.r=!!y.querySelector('[data-otrl]')&&!y.querySelector('[data-ov]');return r});
+   ok(ot.pkg&&ot.has===''&&ot.wall&&ot.inbox&&ot.n&&ot.card&&ot.wall2&&ot.go&&ot.r,'Play-сборка: «🎓 Тренажёры вахтенного помощника» — 🔒 и окно покупки ('+JSON.stringify(ot)+')');
    const du=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),r={};W.classList.remove('on');
     r.pkg=fmPro.pkg('dut')==='tools'&&!fmPro.has('dut');uxP.dut.b.click();r.wall=W.classList.contains('on');r.inbox=g('dut').parentNode===g('mn');W.classList.remove('on');
     const sv=JSON.stringify(st.dut||null);st.dut={r:'co'};dutR();const b=[...document.querySelectorAll('#dut .dtb [data-dtk]')];
