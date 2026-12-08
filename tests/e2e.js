@@ -448,7 +448,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    await tl('o3','ls');r.go3=fmc.contains(q('#srf'))&&/LSA/.test((q('#srf h4')||{}).textContent||'');
    await tl('e4','tnk');r.go4=st.mtl.t==='tnk'&&fmc.contains(q('#mtl'));await tl('co','tkb');r.go6=st.cgo.t==='tkb'&&fmc.contains(q('#cgo'))&&!!q('#cgo [data-cgt=tkb].cur')&&!!q('#cgo #tkbo');r.dtl=DUTDTL.co.some(g=>g[1].includes('tkb'))&&!DUTDTL.co.some(g=>g[1].includes('tnk'))&&DUTDTL.e4.some(g=>g[1].includes('tnk'))&&DUTDTL.o2.every(g=>!g[1].includes('tkb'));await tl('eto','ecl');r.go5=fmc.contains(q('#ecl'));if(window.fmClose)fmClose();await w(80);
    /* у каждого чина — свои инструменты, остальные — в «Другие инструменты»; плитки разделов-инструментов спрятаны из помещений (data-uxj), плитка «Моя должность» — на палубе */
-   const all=Object.keys(DUTTL).filter(k=>document.getElementById(DUTTL[k][2])&&(DUTTL[k][2]!=='otr'||!!(window.OTX&&OTX[DUTTL[k][3]])));r.mine=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>T.mine(k).length>=8);
+   const all=Object.keys(DUTTL).filter(k=>document.getElementById(DUTTL[k][2])&&(DUTTL[k][2]!=='otr'||!!(window.OTX&&OTX[DUTTL[k][3]]))&&(DUTTL[k][2]!=='etr'||!!(window.ETRX&&ETRX[DUTTL[k][3]])));r.mine=['o3','o2','co','e4','e3','e2','ce','eto'].every(k=>T.mine(k).length>=8);
    st.dut.r='e2';dutR();r.other=document.querySelectorAll('#dut .dtb [data-dtk]').length===all.length&&!!q('#dut details.dto')&&!q('#dut .dsoon');
    r.hide=T.hide.every(k=>!uxP[k]||uxP[k].b.hasAttribute('data-uxj'))&&!uxP.dut.b.hasAttribute('data-uxj')&&uxP.dut.b.classList.contains('dutw')&&q('#mtl').dataset.t==='r-eng'&&q('#shn').dataset.t==='r-brg';
    r.kw=/старпом/.test(window.uxKW?uxKW('dut'):'')&&!!(window.gdDesc&&gdDesc('dut'));
@@ -1007,6 +1007,33 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    const lk=d2.querySelector('[data-rppl]');if(lk)lk.click();r.lock=!!lk&&wl==='rpp'&&!d2.querySelector('svg');window.fmPro=fp;d2.remove();d.remove();
    st.otr=JSON.parse(so);if(!st.otr)delete st.otr;save();return r});
   ok(Object.entries(rpp).every(([k,v])=>k==='lo'||v===true),'Тренажёр радиолокационной прокладки — CPA/TCPA, курс и скорость цели, правило МППСС, манёвр, разбор W-O-A по шагам, 200 задач без вырожденных, лучший счёт, 🔒 ('+JSON.stringify(rpp)+')');
+  /* 🎓 Тренажёры машинной вахты (#etr, etr-js, реестр ETRX, ETRTEST): данные (у каждой неисправности и каждого аларма ровно один верный ответ — первый, варианты разные; места нажатия внутри картинки и не пересекаются; рисунки без NaN),
+     «🔦 Обход» (нажатие мимо считается, нажатие на неисправность → «что делать?» → верно +1), «🚨 Алармы» (причина и действие), лучший счёт st.etr.b, теория (урок K.step, живая схема), звук, «Моя должность» (e4, e3, e2 — через .some), плитка спрятана. */
+  const etr=await p.evaluate(async()=>{const T=ETRTEST,q=s=>document.querySelector(s),w=t=>new Promise(r=>setTimeout(r,t)),sv=JSON.stringify(st.etr||null),r={},ck=e=>e.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:1,clientY:1}));
+   r.data=T.check().length===0&&T.SC.length>=12&&T.AL.length>=25&&T.SC.every(s=>s.f.length>=1&&s.f.length<=3);
+   r.keys=T.keys().slice(0,2).join()==='erd,eal'&&['erd','eal'].every(k=>ETRX[k].n.length===3&&ETRX[k].s.length===3&&typeof ETRX[k].r==='function'&&ETRX[k].k===k);
+   r.reg=['etr','erd','eal','etb','orb','epc','een'].every(k=>fmPro.pkg(k)==='tools')&&!!uxP.etr&&uxP.etr.b.hasAttribute('data-uxj')&&q('#etr').dataset.t==='r-eng'&&DUTTEST.hide.includes('etr');
+   const D=DUTDTL;r.dut=D.e4.some(g=>g[1].join()==='erd,eal,etb,orb,epc,een')&&['e3','e2'].every(k=>D[k].some(g=>g[1].join()==='eal,etb,een'))&&DUTTL.erd[2]==='etr'&&DUTTL.eal[3]==='eal'&&DUTTEST.mine('e4').includes('erd')&&DUTTEST.mine('e3').includes('eal')&&(!!ETRX.orb===DUTTEST.mine('e4').includes('orb'))&&/Обход/.test(DUTTL.erd[1][0]);
+   st.etr={t:'erd',b:{}};uxP.etr.b.click();await w(300);r.inbox=q('#etr').parentNode===q('#fmc');r.btn=[...document.querySelectorAll('#etr [data-etk]')].map(b=>b.dataset.etk).slice(0,2).join()==='erd,eal';
+   T.mode('erd','g');q('#etr [data-erx=re]').click();await w(30);r.round=T.e().o.length===5;
+   ck(q('#etr .erdv svg'));await w(30);r.miss=T.e().mi===1&&T.e().sc===0;
+   let first=1;for(let i=0;i<5;i++){const f=T.SC[T.e().o[i]].f;for(let j=0;j<f.length;j++){const h=q('#etr [data-erh="'+j+'"]');if(!h){r['h'+i]=false;break}ck(h);await w(10);const ok=T.e().ok,cnt=document.querySelectorAll('#etr [data-era]').length;if(cnt<3)r['o'+i]=false;q('#etr [data-era="'+(first?ok:(ok+1)%cnt)+'"]').click();first=0;await w(10)}
+    if(i===0)r.why=!!q('#etr .etrw.ok')||!!q('#etr .etrw.no');q('#etr [data-erx=next]').click();await w(20)}
+   const E=T.e();r.fin=E.fin===1&&E.sc===1&&E.n===E.tot&&!!q('#etr .etrst');r.best=!!st.etr.b.erd&&st.etr.b.erd.s===1&&st.etr.b.erd.n===E.tot;etrR();await w(30);r.besttx=/🏆/.test(q('#etr [data-etk=erd]').textContent);
+   T.mode('erd','t');await w(200);r.th=document.querySelectorAll('#etr details.etrt').length>=4&&!!q('#etr .mtst')&&document.querySelectorAll('#etr figure.mtf').length>=2;
+   q('#etr .mtst [data-mts=n]').click();await w(30);r.step=q('#etr .mtst').getAttribute('data-mtsi')==='1';T.mode('erd','n');await w(30);r.norms=document.querySelectorAll('#etr .etrcd').length===T.SC.length;T.mode('erd','g');
+   etrGo('eal');await w(50);r.go=st.etr.t==='eal'&&!!q('#etr [data-etk=eal].cur');
+   q('#etr [data-eas]').click();await w(20);r.snd=st.etr.snd===0&&/🔇/.test(q('#etr [data-eas]').textContent);
+   q('#etr [data-eax=re]').click();await w(30);const G=T.a();r.panel=/ALARM MONITOR/.test(q('#etr .ealv').innerHTML);
+   q('#etr [data-eaa="'+G.ok+'"]').click();await w(20);r.c1=T.a().st===1&&T.a().sc===1;const m=document.querySelectorAll('#etr [data-eaa]').length;q('#etr [data-eaa="'+((T.a().ok+1)%m)+'"]').click();await w(20);r.c2=T.a().st===2&&T.a().sc===1&&T.a().n===2&&!!q('#etr .etrw.no');
+   for(let i=1;i<10;i++){q('#etr [data-eax=next]').click();await w(10);q('#etr [data-eaa="'+T.a().ok+'"]').click();await w(5);q('#etr [data-eaa="'+T.a().ok+'"]').click();await w(5)}
+   q('#etr [data-eax=next]').click();await w(20);r.afin=T.a().fin===1&&T.a().sc===19&&!!st.etr.b.eal&&st.etr.b.eal.s===19&&st.etr.b.eal.n===20;
+   T.mode('eal','t');await w(200);r.ath=!!q('#etr .mtst')&&document.querySelectorAll('#etr details.etrt').length>=4;T.mode('eal','g');q('#etr [data-eas]').click();await w(10);
+   r.big=[...document.querySelectorAll('#etr button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().height>=40);r.hs=document.documentElement.scrollWidth<=innerWidth+1;
+   const kw=window.uxKW?uxKW('etr'):'';r.srch=/аларм/.test(kw)&&/обход/i.test(kw);
+   r.shape=(()=>{const o=st.etr;st.etr=[];fmHeal(st);const ok=!('etr' in st);st.etr=o;return ok})();
+   if(window.fmClose)try{fmClose()}catch(e){}if(sv==='null')delete st.etr;else st.etr=JSON.parse(sv);save();return r});
+  ok(Object.values(etr).every(v=>v===true),'Тренажёры машинной вахты: «🔦 Обход машинного» и «🚨 Алармы» — данные, нажатия по картинке, ответы, лучший счёт, теория, «Моя должность» ('+JSON.stringify(etr)+')');
   /* Теория, примеры и цветной итог 8 старых инструментов #shn (sno-js). Примеры посчитаны shn-js и сверены вручную:
      компас КК 120.0 + δ −1.5 + d +3.5 = ИК 122.0; крюйс-пеленг 30°→60°, 12 уз, 15 мин: S = 3.00, D = 3.00, траверз 3·sin60 = 2.60;
      прилив МВ 06:10 0.6, ПВ 12:25 4.2, в 09:00 h = 0.6 + 3.6·(1 − cos(180·170/375))/2 = 2.14, запас 8.0 + 2.14 − 9.0 = 1.14 м;
@@ -1233,6 +1260,15 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     otrGo('vhf');r.go=W.classList.contains('on');W.classList.remove('on');
     const y=document.createElement('div');OTX.vhf.r(y);r.r=!!y.querySelector('[data-otrl]')&&!y.querySelector('[data-ov]');return r});
    ok(ot.pkg&&ot.has===''&&ot.wall&&ot.inbox&&ot.n&&ot.card&&ot.wall2&&ot.go&&ot.r,'Play-сборка: «🎓 Тренажёры вахтенного помощника» — 🔒 и окно покупки ('+JSON.stringify(ot)+')');
+   const etw=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),K=['etr','erd','eal','etb','orb','epc','een'],r={};W.classList.remove('on');
+    r.pkg=K.every(k=>fmPro.pkg(k)==='tools');r.has=K.filter(k=>fmPro.has(k)).join(',');
+    uxP.etr.b.click();r.wall=W.classList.contains('on');r.inbox=g('etr').parentNode===g('mn');W.classList.remove('on');
+    etrR();r.n=['erd','eal'].every(k=>{const b=document.querySelector('#etr [data-etk="'+k+'"]');return!!b&&/🔒/.test(b.textContent)});
+    r.card=!!document.querySelector('#etr [data-etrl]')&&!document.querySelector('#etr [data-erh]');
+    document.querySelector('#etr [data-etk=eal]').click();r.wall2=W.classList.contains('on')&&st.etr.t==='eal'&&!document.querySelector('#etr [data-eaa]');W.classList.remove('on');
+    etrGo('erd');r.go=W.classList.contains('on');W.classList.remove('on');
+    const y=document.createElement('div');ETRX.erd.r(y);const z=document.createElement('div');ETRX.eal.r(z);r.r=!!y.querySelector('[data-etrl]')&&!y.querySelector('[data-erh]')&&!!z.querySelector('[data-etrl]')&&!z.querySelector('[data-eaa]');return r});
+   ok(etw.pkg&&etw.has===''&&etw.wall&&etw.inbox&&etw.n&&etw.card&&etw.wall2&&etw.go&&etw.r,'Play-сборка: «🎓 Тренажёры машинной вахты» — 🔒 и окно покупки ('+JSON.stringify(etw)+')');
    const du=await q.evaluate(()=>{const W=document.getElementById('fpw'),g=id=>document.getElementById(id),r={};W.classList.remove('on');
     r.pkg=fmPro.pkg('dut')==='tools'&&!fmPro.has('dut');uxP.dut.b.click();r.wall=W.classList.contains('on');r.inbox=g('dut').parentNode===g('mn');W.classList.remove('on');
     const sv=JSON.stringify(st.dut||null);st.dut={r:'co'};dutR();const b=[...document.querySelectorAll('#dut .dtb [data-dtk]')];
