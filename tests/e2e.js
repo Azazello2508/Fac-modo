@@ -1665,7 +1665,7 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    /* смешивание топлив в #mtl */
    const sm=JSON.stringify({mtl:st.mtl||null,mix:st.mix||null});if(window.uxP&&uxP.mtl)uxP.mtl.b.click();await w(300);mtlGo('mix');const c=q('#mtl [data-mtp=c]');if(c)c.click();q('#mtl [data-mtex]').click();await w(60);
    d=q('#mtl #mto details.fmhow');r.mix=!!d&&!d.open;r.mixHint=document.querySelectorAll('#mtl small.mth.mthr').length>=3;
-   if(d){d.querySelector('summary').click();await w(50);const tx=d.textContent;r.mixOpen=d.open&&d.querySelectorAll('.fmhs>li').length>=8&&/303\.3/.test(tx)&&/976\.3/.test(tx)&&/297\.8/.test(tx)&&/VBI/.test(tx)&&!bad(d.innerHTML);
+   if(d){d.querySelector('summary').click();await w(50);const tx=d.textContent;r.mixOpen=d.open&&d.querySelectorAll('.fmhs>li').length>=8&&/303[.,]3/.test(tx)&&/976[.,]3/.test(tx)&&/297[.,]8/.test(tx)&&/VBI/.test(tx)&&!bad(d.innerHTML);
     r.mixW=[...d.querySelectorAll('.fmhf,.fmhp,.fmhl')].every(e=>e.getBoundingClientRect().right<=innerWidth+1)&&document.documentElement.scrollWidth<=innerWidth+1&&d.querySelector('summary').getBoundingClientRect().height>=40}
    if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sm);['mtl','mix'].forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();
    return r});
@@ -1757,13 +1757,13 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
     T[k]=h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');T[k+'#h']=String(a.h||'')}
    Object.keys(sv).forEach(k=>{if(sv[k]==null)delete st[k];else st[k]=JSON.parse(sv[k])});
    r.err=E.join('; ');r.nb=NB.join('; ');
-   r.wov=/22\.9/.test(T.wov)&&/0\.39 мили/.test(T.wov)&&/52 с/.test(T.wov);
-   r.lrg=/18\.46/.test(T.lrg);
-   r.dlc=/−43200/.test(T.dlc)&&/−5800/.test(T.dlc)&&/-?9\.4/.test(T.dlc)&&/ΔTк/.test(T.dlc)&&/момент относительно F w·\(LCG − LCF\)/.test(T['dlc#h'])&&!/момент\s*<[^>]*>\s*[−+]?\d/.test(T['dlc#h']);
-   r.hvn=/19\.3/.test(T.hvn)&&/ln\(75 \/ 100\)/.test(T.hvn);
-   r.mor=/735\.0/.test(T.mor)&&/WLL/.test(T.mor)&&/MBL/.test(T.mor)&&/Cw/.test(T.mor)&&/Cc/.test(T.mor);
-   r.tkb=/258\.00/.test(T.tkb)&&/c = −t · x \/ LBP/.test(T.tkb);
-   r.ecd=/11\.25/.test(T.ecd);r.tzn=/UTC\+4/.test(T.tzn);r.lrt=/12 ч 40 мин/.test(T.lrt);
+   r.wov=/22[.,]9/.test(T.wov)&&/0[.,]39 мили/.test(T.wov)&&/52 с/.test(T.wov);
+   r.lrg=/18[.,]46/.test(T.lrg);
+   r.dlc=/−43200/.test(T.dlc)&&/−5800/.test(T.dlc)&&/-?9[.,]4/.test(T.dlc)&&/ΔTк/.test(T.dlc)&&/момент относительно F w·\(LCG − LCF\)/.test(T['dlc#h'])&&!/момент\s*<[^>]*>\s*[−+]?\d/.test(T['dlc#h']);
+   r.hvn=/19[.,]3/.test(T.hvn)&&/ln\(75 \/ 100\)/.test(T.hvn);
+   r.mor=/735[.,]0/.test(T.mor)&&/WLL/.test(T.mor)&&/MBL/.test(T.mor)&&/Cw/.test(T.mor)&&/Cc/.test(T.mor);
+   r.tkb=/258[.,]00/.test(T.tkb)&&/c = −t · x \/ LBP/.test(T.tkb);
+   r.ecd=/11[.,]25/.test(T.ecd);r.tzn=/UTC\+4/.test(T.tzn);r.lrt=/12 ч 40 мин/.test(T.lrt);
    r.wsl=/Fn =/.test(T.wsl)&&/Cβ/.test(T.wsl)&&/C ?Form/.test(T.wsl);
    r.eta=/CTS/.test(T.eta)&&/SOG/.test(T.eta)&&/x = C · sin/.test(T.eta);
    r.lsh=/MSL/.test(T.lsh)&&/1,5/.test(T.lsh);
@@ -1855,9 +1855,9 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    uxP.cvm.b.click();await W(250);const c=document.getElementById('cvm');
    S.cvU=/1 · 1852 \/ 1/.test(tx(c.querySelector('.fmhow')))&&/1852 м/.test(tx(c.querySelector('.fmhow')));
    c.querySelector('[data-cvt="v"]').click();await W(80);set('cvd','240');set('cvs','12');set('cvq','20');await W(120);
-   S.cvV=/240 \/ 12/.test(tx(c.querySelector('.fmhow')))&&/16\.66667 т/.test(tx(c.querySelector('.fmhow')))&&/20 ч 0 мин/.test(tx(c.querySelector('.fmhow')));
+   S.cvV=/240 \/ 12/.test(tx(c.querySelector('.fmhow')))&&/16[.,]66667 т/.test(tx(c.querySelector('.fmhow')))&&/20 ч 0 мин/.test(tx(c.querySelector('.fmhow')));
    c.querySelector('[data-cvt="e"]').click();await W(80);set('cvi','100');set('cvou','220');set('cvor','10');await W(120);const ce=tx(c.querySelector('.fmhow'));
-   S.cvE=/60\.96819 кВт/.test(ce)&&/76\.21024 кВА/.test(ce)&&/220 \/ 10/.test(ce)&&/22 A/.test(ce)&&!/широта/.test(ce);
+   S.cvE=/60[.,]96819 кВт/.test(ce)&&/76[.,]21024 кВА/.test(ce)&&/220 \/ 10/.test(ce)&&/22 A/.test(ce)&&!/широта/.test(ce);
    c.querySelector('[data-cvt="u"]').click();await W(80);const cs=document.getElementById('cvc');cs.value='Температура';cs.dispatchEvent(new Event('change',{bubbles:true}));await W(80);set('cvx','100');await W(120);
    S.cvT=/212 °F/.test(tx(c.querySelector('.fmhow')));if(window.fmClose)fmClose();await W(150);
    /* «🕐 Часы отдыха»: «Как решено» и раскрытый блок остаётся раскрытым после перерисовки */
@@ -1879,6 +1879,59 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return r});
   const okS=Object.values(ha.sec).every(v=>v===true);
   ok(ha.tools>=45&&!ha.noHow.length&&!ha.bad.length&&!ha.noDom.length&&!ha.err.length&&okS&&errs.length===0,'Как посчитано у всех: '+ha.tools+' инструментов реестров и разделы вне реестров ('+JSON.stringify(ha)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
+ /* 🧮 «Поправка компаса»: «Как посчитано» у амплитуды, Полярной и девиационных работ (hws-js X.cpc). Пример — «📋 Заполнить примером», склонение d = +1° (пример сам пишет его в «🧭 Компас», если там пусто).
+    Ручной счёт (node, без кода приложения):
+    Амплитуда (φ 40° N, δ⊙ 15° N, восход, КП 68°): sin A = sin 15° / cos 40° = 0,3379 → A = E 19,75° N, ИП = 90° − 19,75° = 70,3°, ΔК = 70,25 − 68,0 = +2,25 ≈ +2,3°, δ = 2,25 − 1,0 = +1,25 ≈ +1,3°.
+    Полярная 20.11.2026 18:00 UTC, 40° N 30° E, КП 359°: звёздное время Гринвича 329,76°, α 46,80° (прецессия J2000 → дата), Dec 89,375°, t<sub>гр</sub> = 329,76 − 46,80 = 282,96°, t = 282,96 + 30 = 312,96°;
+    h = arcsin(sin 40°·sin 89,375° + cos 40°·cos 89,375°·cos 312,96°) = 40,4°, A = atan2(−cos Dec·sin t; sin Dec·cos φ − cos Dec·sin φ·cos t) = 0,6°, ΔК = 0,60 − 359,0 = +1,60°, δ = 1,60 − 1,0 = +0,6°.
+    Девиационные работы, δ на КК 0…315° через 45°: −0,2 1,7 2,2 2,1 1,8 0,3 −1,8 −2,1 → A = 4,0 / 8 = +0,50°, B = 7,96 / 4 = +1,99°, C = −3,98 / 4 = −0,99°, D = 2,0 / 4 = +0,50°, E = 1,2 / 4 = +0,30°;
+    δ(30°) = 0,50 + 1,99·0,5 − 0,99·0,866 + 0,50·0,866 + 0,30·0,5 = +1,2°. */
+ {const {ctx,p,errs}=await open();
+  const hc=await p.evaluate(async()=>{const r={},q=s=>document.querySelector(s),w=ms=>new Promise(z=>setTimeout(z,ms||40)),sv=st.cpc===undefined?null:JSON.stringify(st.cpc),sh=JSON.stringify(st.shn||{});
+   if(window.uxP&&uxP.shn)uxP.shn.b.click();await w(200);shnGo('cpc');const b=q('#shn [data-snt=cpc]');if(b)b.click();(st.cpc=st.cpc||{}).p='c';
+   const C={amp:[/0,3379/,/A = E 19,75° N/,/ИП = 90° − A/,/= 70,3°/,/70,3° − 68,0°/,/\+2,3°/,/δ = ΔК − d/,/\+2,3° − 1,0°/,/= \+1,3°/],
+    str:[/t = tгр \+ λ/,/= 313,0°/,/Dec = 89,37°/,/= 40,4°/,/atan2/,/= 0,6°/,/0,6° − 359,0°/,/\+1,6° − 1,0°/,/= \+0,6°/],
+    dev:[/A = Σδ \/ 8/,/\+0,50°/,/\+1,99°/,/−0,99°/,/\+0,30°/,/sin 2K/,/КК 30°/,/= \+1,2°/]};
+   for(const m in C){st.cpc.m=m;shnR();await w();const e=q('#shn [data-cpex]');if(e)e.click();await w();const a=document.querySelectorAll('#shn #cpo details.fmhow[data-hws]');
+    const t=a.length===1&&!HOWTEST.bad(a[0].innerHTML)?a[0].textContent:'×'+a.length;r[m]=C[m].every(x=>x.test(t))||t.slice(0,200)}
+   /* обозначения: в амплитуде φ — широта, а не «коэффициент мощности» */
+   st.cpc.m='amp';shnR();await w();const ta=(q('#shn #cpo details.fmhow')||{}).textContent||'';r.sym=/φ — широта/.test(ta)&&!/мощност/.test(ta);
+   if(sv==null)delete st.cpc;else st.cpc=JSON.parse(sv);st.shn=JSON.parse(sh);save();if(window.fmClose)try{fmClose()}catch(e){}
+   return r});
+  ok(Object.values(hc).every(v=>v===true)&&errs.length===0,'Как посчитано: «Поправка компаса» — амплитуда, Полярная и девиационные работы с подстановкой ('+JSON.stringify(hc)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
+ /* 🧮 «Как посчитано» на en и uk без русских букв. Все инструменты с примером: реестры MTX ETX PLX SFX CGX (и режимы F.sel("m")), «⚡/⚙️ Расчёты» (CALTEST.full),
+    старые инструменты штурмана, переход, ветер, поправка компаса (все режимы), остойчивость и драфт-сюрвей. Русские индексы (Iн, Vлаг, ИП…) заменяются через sym._tr и FMSYMTR (how-js),
+    в en не должно остаться кириллицы, в uk — букв ы, э, ъ, ё; дробные числа — en с точкой, uk с запятой (кроме номеров правил вроде 19.3.6). */
+ for(const LG of ['en','uk']){const ctx=await b.newContext({viewport:{width:390,height:844}});await ctx.addInitScript(l=>{window.FM_LANG0=l},LG);const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL+'index.html');await p.waitForTimeout(2500);
+  const hl=await p.evaluate(async()=>{const out=[];let tag='?';const W=ms=>new Promise(r=>setTimeout(r,ms||40)),q=s=>document.querySelector(s);
+   const f0=window.fmHow,rec=function(){const h=f0.apply(this,arguments);if(h){const d=document.createElement('div');d.innerHTML=h;out.push([tag,d.textContent.replace(/\s+/g,' ')])}return h};Object.assign(rec,f0);window.fmHow=rec;
+   for(const R of ['MTX','ETX','PLX','SFX','CGX']){const X=window[R]||{};for(const k of Object.keys(X)){const x=X[k];if(!x||!x.D||!x.D.ex||typeof x.run!=='function')continue;
+    const ex=JSON.parse(JSON.stringify(x.D.ex)),modes=[undefined],mm=(String(x.D.form||'')+String(x.D.calc||'')).match(/F\.sel\("m",[\s\S]{0,400}?\]\]/);
+    if(mm)(mm[0].match(/\["([a-z0-9]+)",/g)||[]).forEach(s=>{const v=s.slice(2,-2);if(v!==(ex.v||{}).m)modes.push(v)});
+    for(const m of modes){st[k]={p:'c',v:Object.assign({},ex.v||{},m?{m}:{}),r:ex.r||[],qa:{}};tag=R+'.'+k+(m?'/'+m:'');try{const a=x.run();if(a&&a.how)fmHow(a.how,a.sym,a.howT)}catch(e){out.push([tag,'ERR '+e.message])}}}}
+   const V={ecl:{om:{u:230,r:10},rr:{r1:10,r2:20,r3:30},rw:{l:100,a:2.5,t:20,i:10},vd:{u:24,a:1000,b:2000},ci:{c1:10,c2:20},ti:{r:100,t:30,u:440},pi:{a:500,b:800,c:2400},mt:{p:8,n:1750,u:440,i:15,c:0.85},sl:{f:60,n:1764},st:{i:50,k:6},tr:{s:100,a:6600,b:440},ts:{p:80,q:60},cc:{p:100,a:0.7,b:0.95,u:440,f:60},gp:{p:300,g1:200,g2:400},ab:{c:100,u:24,w:500,d:80,e:90,h:4}},
+    mcl:{fc:{p:5000,s:180,h:24},vy:{a:1000,v:12,c:25,r:15,f:200},mv:{v:100,d:991,t:40},vs:{a:380,ta:50,b:35,tb:100,tx:80,vx:13},vk:{mu:300,r:900},pm:{q:100,h:30,r:1000,e:70},ht:{q:100,t:8,c:4.19,r:1000},cy:{d:500,s:2000,n:100,z:6,p:18,c:10},co:{p:8000,f:0.8,h:24,r:920}}};
+   const K=CALTEST.keys();for(const sec of ['ecl','mcl'])for(const k of K[sec]){tag=sec+'.'+k;try{const a=CALTEST.full(sec,k,V[sec][k]||{});if(a&&a.how)fmHow(a.how,a.sym)}catch(e){out.push([tag,'ERR '+e.message])}}
+   try{if(window.uxP&&uxP.shn)uxP.shn.b.click();await W(200);
+    for(const [k,m] of [['cpa',''],['cur',''],['dr','np'],['dr','cd'],['tide',''],['lmk','kp'],['lmk','bb'],['lmk','bd'],['lmk','va'],['lmk','vis'],['cmp','conv'],['cmp','brg'],['cmp','sun'],['sxt','ho'],['sxt','noon'],['str','fix'],['str','pol']]){
+     tag='shn.'+k+'/'+m;st.shn.t=k;st.shn.m=st.shn.m||{};st.shn.m[k]=m;(st.sno=st.sno||{}).p=st.sno.p||{};st.sno.p[k]='c';shnGo(k);await W();const e=q('#shn [data-snoex]');if(e)e.click();await W()}
+    for(const k of ['psg','twd','ukc']){tag='shn.'+k;shnGo(k);const bb=q('#shn [data-snt='+k+']');if(bb)bb.click();(st[k]=st[k]||{}).p='c';shnR();await W();const e=q('#shn #snxw [data-nxex]');if(e)e.click();await W();
+     if(k=='psg'){st.psg.m='g';shnR();await W()}if(k=='twd'){st.twd.m='i';shnR();await W()}}
+    shnGo('cpc');const cb=q('#shn [data-snt=cpc]');if(cb)cb.click();(st.cpc=st.cpc||{}).p='c';
+    for(const m of ['rng','amp','str','gyr','dgk','dev']){tag='cpc/'+m;st.cpc.m=m;shnR();await W();const e=q('#shn [data-cpex]');if(e)e.click();await W()}
+    if(window.fmClose)fmClose();await W(100);
+    if(window.uxP&&uxP.cgo)uxP.cgo.b.click();await W(200);(st.cgo=st.cgo||{}).t='stb';(st.stb=st.stb||{}).p='c';st.stb.m='ld';cgoR();await W();q('#cgo [data-sbex]').click();await W();
+    for(const m of ['ld','fs','hl','rp','gz']){tag='stb/'+m;st.stb.m=m;cgoR();await W()}
+    st.cgo.t='dsv';(st.dsv=st.dsv||{}).p='c';cgoR();await W();q('#cgo [data-dvex]').click();await W();for(const m of ['i','f']){tag='dsv/'+m;st.dsv.m=m;cgoR();await W()}
+    if(window.fmClose)fmClose()}catch(e){out.push([tag,'ERR '+e.message])}
+   return out});
+  const RX=LG=='en'?/[А-Яа-яЁёІіЇїЄєҐґ]+/g:/[A-Za-zА-Яа-яЁёІіЇїЄєҐґ]*[ыэъёЫЭЪЁ][A-Za-zА-Яа-яЁёІіЇїЄєҐґ]*/g,
+   DX=LG=='en'?/(^|[^\d.,\/])\d+,\d+(?![.,]?\d)/g:/(^|[^\d.,\/])\d+\.\d+(?![.,]?\d)/g,bad={},dec={},er=hl.filter(x=>/^ERR /.test(x[1])).map(x=>x[0]+': '+x[1]);
+  for(const [t,x] of hl){const m=x.match(RX);if(m)m.forEach(w=>{(bad[w]=bad[w]||[]).push(t)});const d=x.match(DX);if(d)dec[t]=d.slice(0,4).join(' ')}
+  ok(hl.length>=120&&!Object.keys(bad).length&&!Object.keys(dec).length&&!er.length&&errs.length===0,'Как посчитано на '+LG+': '+hl.length+' блоков'+(LG=='en'?' без кириллицы':' без ы/э/ъ/ё')+', дроби '+(LG=='en'?'с точкой':'с запятой')+' ('+JSON.stringify({bad,dec,er}).slice(0,600)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
   await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
