@@ -1569,6 +1569,29 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
   await p.evaluate(()=>document.getElementById('tkx').click());F=await og();
   ok(await F.evaluate(()=>LVL===2)&&await p.evaluate(()=>localStorage.getItem('quest-v2')!=='x'),'Песочница игр: сохранение живёт после выхода, чужой ключ не записан');
   ok(errs.length===0,'Песочница игр: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
+ // 3b2. Графика (gfx-js): нет :has() на html/body (только осознанное исключение у ссылок 📶), классы окон на <html>, кнопки схем не серые системные, морской фон на паузе под окном раздела, GFX.fps30 не чаще 30 кадров/с
+ {const {ctx,p,errs}=await open({viewport:{width:390,height:844}});await p.evaluate(()=>{st.theme='sea';save()});await p.reload();await p.waitForTimeout(1500);
+  const g=await p.evaluate(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),H=document.documentElement,q=s=>document.querySelector(s),r={};
+   const hs=[];const walk=L=>{for(const x of L){if(x.selectorText){x.selectorText.split(',').forEach(s=>{if(/:has\(/.test(s))hs.push(s.trim())})}else if(x.cssRules)walk(x.cssRules)}};
+   for(const s of document.styleSheets){try{walk(s.cssRules)}catch(e){}}
+   const okh=s=>/^a\[href\^="http"\]:has\(\s*>\s*b\s*\)/.test(s);r.has=hs.length>0&&hs.every(okh);r.hl=hs.filter(s=>!okh(s)).slice(0,3).join(' | ');
+   const cv=q('#seacv');r.sea=!!cv;const px=()=>cv?cv.toDataURL('image/jpeg',.5):'';
+   uxP.mtl.b.click();await w(250);r.cls=H.classList.contains('fmM')&&H.classList.contains('fmOv')&&getComputedStyle(q('#qab')).display==='none';
+   const a1=px();await w(500);const a2=px();r.pause=!cv||a1===a2;
+   mtlGo('cyl');await w(100);const th=[...document.querySelectorAll('#mtl button')].find(b=>/📖/.test(b.textContent)&&b.offsetParent);th&&th.click();await w(150);
+   document.querySelectorAll('#mtl details').forEach(d=>{d.open=true;d.dispatchEvent(new Event('toggle'))});await w(250);
+   const bs=[...document.querySelectorAll('#mtl .mtsb button,#mtl .mtqq button')].filter(b=>b.offsetParent);
+   r.nb=bs.length;r.btn=bs.length>4&&bs.every(b=>{const c=getComputedStyle(b);return c.backgroundColor!=='rgb(239, 239, 239)'&&c.borderTopLeftRadius==='10px'});
+   const dis=bs.find(b=>b.disabled);r.dis=!dis||getComputedStyle(dis).opacity==='0.45';
+   const inp=q('#fmc input');if(inp){inp.focus();await w(30);r.in=H.classList.contains('fmIn');inp.blur();await w(30);r.in=r.in&&!H.classList.contains('fmIn')}else r.in=true;
+   fmClose();await w(300);r.cls=r.cls&&!H.classList.contains('fmM')&&!H.classList.contains('fmOv');
+   const b1=px();await w(700);r.run=!cv||px()!==b1;
+   fmGame('cs-src','Шахматы');await w(600);r.game=H.classList.contains('fmFull')&&getComputedStyle(q('#lgb')).display==='none'&&getComputedStyle(q('#nvb')).display==='none';q('#tkx').click();await w(200);r.game=r.game&&!H.classList.contains('fmFull');
+   let n=0;const t0=performance.now();await new Promise(res=>{const f=GFX.fps30(t=>{n++;if(performance.now()-t0<1000)requestAnimationFrame(f);else res()});requestAnimationFrame(f)});
+   r.fps=n;r.g=typeof GFX.ease==='function'&&GFX.ease(0)===0&&GFX.ease(1)===1&&Math.abs(GFX.ease(.5)-.5)<1e-9&&GFX.tw(2,4,.5)===3&&GFX.easeOut(1)===1&&!!q('#gfxGlow')&&!!q('#gfxSh')&&!!q('#gfxArr');
+   return r});
+  ok(g.has&&g.cls&&g.pause&&g.run&&g.btn&&g.dis&&g.in&&g.game&&g.g&&g.fps>=8&&g.fps<=34,'Графика: нет :has() на html/body, классы окон на <html>, кнопки схем в цветах темы, морской фон на паузе под окном, GFX.fps30 ('+JSON.stringify(g)+')');
+  ok(errs.length===0,'Графика: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
  // 3c. Самообновление не перезапускает приложение, пока человек печатает (fmOtaBusy/fmOtaGo)
  {const {ctx,p,errs}=await open();
   await p.evaluate(()=>{const t=document.createElement('textarea');t.id='e2eota';document.body.prepend(t)});
