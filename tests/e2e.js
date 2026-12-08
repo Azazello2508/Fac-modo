@@ -1469,6 +1469,38 @@ const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]
    return o});
   ok(Object.values(r).every(v=>v===true),'Новичок: мастер, Сегодня, берег, резюме, ремонты ('+JSON.stringify(r)+')');
   ok(errs.length===0,'Новичок: нет ошибок'+(errs.length?' — '+errs.slice(0,3).join(' | '):''));await ctx.close()}
+ /* 🧮 «Как посчитано» (how-js: fmHow, FMSYM). Ручной счёт примеров:
+    закон Ома U = 230 В, R = 10 Ом: I = 230 / 10 = 23 А, P = 230² / 10 = 5290 Вт.
+    смешивание (пример mix): V1 = 300 / 989.0 · 1000 = 303.3 м³, V2 = 100 / 940.0 · 1000 = 106.4 м³; ρ = 400 / 409.7 · 1000 = 976.3 кг/м³; ν = 297.8 сСт.
+    Все инструменты с примером (MTX/ETX/PLX/SFX/CGX): «Заполнить примером» → ответ есть; если есть how — без NaN/undefined. Экран 320 px — ничего не вылезает. */
+ {const {ctx,p,errs}=await open({viewport:{width:320,height:640},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+  const hw=await p.evaluate(async()=>{const r={},q=s=>document.querySelector(s),w=ms=>new Promise(z=>setTimeout(z,ms)),bad=h=>HOWTEST.bad(h);
+   const t=HOWTEST.run();r.unit=t.steps===2&&t.sub===1&&t.sym.join(',')==='X,GM,KM,KG,ρ15,VCF'&&!t.bad&&!t.xss&&t.open&&HOWTEST.find('ΔU + UKC + Pmax').join(',')==='ΔU,UKC,Pmax'&&HOWTEST.find('Ucc, KGs, ρ1').length===0;
+   r.dict=Object.keys(FMSYM).length>=60&&Object.values(FMSYM).every(x=>Array.isArray(x)&&x.length>=3&&x.slice(0,3).every(s=>typeof s==='string'&&s));
+   /* все инструменты на обвязке MTK с примером */
+   const sv={},all=[],withHow=[],badHow=[],errT=[];
+   for(const R of ['MTX','ETX','PLX','SFX','CGX']){const X=window[R]||{};for(const k of Object.keys(X)){const x=X[k];if(!x||!x.D||!x.D.ex||typeof x.run!=='function')continue;
+    if(!(k in sv))sv[k]=st[k]===undefined?null:JSON.stringify(st[k]);const ex=JSON.parse(JSON.stringify(x.D.ex));st[k]={p:'c',v:ex.v||{},r:ex.r||[],qa:{}};all.push(k);
+    let a=null;try{a=x.run()}catch(e){errT.push(k+': '+String(e&&e.message||e).slice(0,60))}
+    if(!a)errT.push(k+': нет ответа');else if(a.how){withHow.push(k);const h=fmHow(a.how,a.sym);if(!h||bad(h))badHow.push(k)}}}
+   Object.keys(sv).forEach(k=>{if(sv[k]==null)delete st[k];else st[k]=JSON.parse(sv[k])});
+   r.tools=all.length>=40;r.err=errT.join('; ');r.badHow=badHow.join(',');r.withHow=withHow.join(',');r.n=all.length;
+   /* закон Ома в #ecl: подсказки под полями, блок есть, раскрывается, остаётся открытым после ввода */
+   const so=localStorage.getItem('fm_ecl');if(window.uxP&&uxP.ecl)uxP.ecl.b.click();await w(300);const cb=q('#ecl [data-cal="ecl:om"]');if(cb)cb.click();await w(50);
+   const set=(id,v)=>{const e=q('#'+id);if(e){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}};set('ec_om_u','230');set('ec_om_i','');set('ec_om_p','');set('ec_om_r','10');await w(50);
+   let d=q('#eco_ecl details.fmhow');r.omHint=document.querySelectorAll('#ecl .mth').length>=4;r.om=!!d&&!d.open;
+   if(d){d.querySelector('summary').click();await w(50);const tx=d.textContent;r.omOpen=d.open&&d.querySelectorAll('.fmhs>li').length===2&&/I = U \/ R/.test(tx)&&/= 23 А/.test(tx)&&/5290 Вт/.test(tx)&&!bad(d.innerHTML)&&/Обозначения/.test(tx);
+    r.omW=d.getBoundingClientRect().right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1;set('ec_om_r','20');await w(50);const d2=q('#eco_ecl details.fmhow');r.omKeep=!!d2&&d2.open&&/11,5 А/.test(d2.textContent)}
+   if(window.fmClose)try{fmClose()}catch(e){}if(so==null)localStorage.removeItem('fm_ecl');else localStorage.setItem('fm_ecl',so);
+   /* смешивание топлив в #mtl */
+   const sm=JSON.stringify({mtl:st.mtl||null,mix:st.mix||null});if(window.uxP&&uxP.mtl)uxP.mtl.b.click();await w(300);mtlGo('mix');const c=q('#mtl [data-mtp=c]');if(c)c.click();q('#mtl [data-mtex]').click();await w(60);
+   d=q('#mtl #mto details.fmhow');r.mix=!!d&&!d.open;r.mixHint=document.querySelectorAll('#mtl small.mth.mthr').length>=3;
+   if(d){d.querySelector('summary').click();await w(50);const tx=d.textContent;r.mixOpen=d.open&&d.querySelectorAll('.fmhs>li').length>=8&&/303\.3/.test(tx)&&/976\.3/.test(tx)&&/297\.8/.test(tx)&&/VBI/.test(tx)&&!bad(d.innerHTML);
+    r.mixW=[...d.querySelectorAll('.fmhf,.fmhp,.fmhl')].every(e=>e.getBoundingClientRect().right<=innerWidth+1)&&document.documentElement.scrollWidth<=innerWidth+1&&d.querySelector('summary').getBoundingClientRect().height>=40}
+   if(window.fmClose)try{fmClose()}catch(e){}const o=JSON.parse(sm);['mtl','mix'].forEach(k=>{if(o[k])st[k]=o[k];else delete st[k]});save();
+   return r});
+  ok(Object.entries(hw).every(([k,v])=>k==='err'||k==='badHow'||k==='withHow'||k==='n'?(k==='err'||k==='badHow'?v==='':true):v===true)&&/mix/.test(hw.withHow)&&errs.length===0,'Как посчитано: fmHow и словарь обозначений, все инструменты с примером дают ответ, how без NaN/undefined, закон Ома и смешивание топлив раскрываются, 320 px ('+JSON.stringify(hw)+(errs.length?' ошибки: '+errs.slice(0,3).join(' | '):'')+')');
+  await ctx.close()}
  // 4. Доступность
  let axe=null;try{axe=require.resolve('axe-core/axe.min.js')}catch(e){}
  if(!axe)console.log('ℹ axe-core не установлен — проверка доступности пропущена (npm i axe-core)');

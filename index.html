@@ -2650,8 +2650,8 @@ function TX(l,t){return[l,t,NaN]}
 function pos(x){return FIN(x)&&x>0}
 var ERR=function(){return{err:L("Проверь значения: деление на ноль, отрицательное число или не хватает данных.","Check the values: division by zero, a negative number or missing data.","Перевір значення: ділення на нуль, від’ємне число або бракує даних.")}};
 var HINT=function(){return{hint:1}};
-function n(i,l,d){return{i:i,l:l,d:d}}
-function s(i,l,o,d){return{i:i,l:l,o:o,d:d}}
+function n(i,l,d,h){return{i:i,l:l,d:d,h:h}}
+function s(i,l,o,d,h){return{i:i,l:l,o:o,d:d,h:h}}
 function si(x){var a=Math.abs(x);return a>=1e9?[x/1e9,L("ГОм","GΩ","ГОм")]:a>=1e6?[x/1e6,L("МОм","MΩ","МОм")]:a>=1e3?[x/1e3,L("кОм","kΩ","кОм")]:[x,L("Ом","Ω","Ом")]}
 function ohm(x){var p=si(x);return g(p[0],3)+" "+p[1]}
 
@@ -2665,11 +2665,22 @@ function tolOpt(){return TOLN.map(function(t){return[t[0],t[2]]})}
 
 var ECL=[
 {k:"om",t:["Закон Ома","Ohm’s law","Закон Ома"],n:["Впиши любые две величины: остальные посчитаются.","Enter any two values; the rest are calculated.","Впиши будь-які дві величини: решта порахуються."],
- f:[n("u",["Напряжение U, В","Voltage U, V","Напруга U, В"]),n("i",["Ток I, А","Current I, A","Струм I, А"]),n("r",["Сопротивление R, Ом","Resistance R, Ω","Опір R, Ом"]),n("p",["Мощность P, Вт","Power P, W","Потужність P, Вт"])],
- run:function(v){var U=v.u,I=v.i,Z=v.r,P=v.p,c=[U,I,Z,P].filter(FIN).length;if(c<2)return HINT();
-  if(FIN(U)&&FIN(I)){Z=U/I;P=U*I}else if(FIN(U)&&FIN(Z)){I=U/Z;P=U*U/Z}else if(FIN(I)&&FIN(Z)){U=I*Z;P=I*I*Z}else if(FIN(U)&&FIN(P)){I=P/U;Z=U*U/P}else if(FIN(I)&&FIN(P)){U=P/I;Z=P/(I*I)}else{U=Math.sqrt(P*Z);I=Math.sqrt(P/Z)}
+ f:[n("u",["Напряжение U, В","Voltage U, V","Напруга U, В"],null,["Вольтметр или мультиметр; номинал — на табличке (шильдике) прибора","A voltmeter or multimeter; the rated value is on the nameplate","Вольтметр або мультиметр; номінал — на табличці (шильдику) приладу"]),
+  n("i",["Ток I, А","Current I, A","Струм I, А"],null,["Токовые клещи или амперметр на щите","A clamp meter or the switchboard ammeter","Струмові кліщі або амперметр на щиті"]),
+  n("r",["Сопротивление R, Ом","Resistance R, Ω","Опір R, Ом"],null,["Мультиметр на обесточенной цепи или по схеме","A multimeter on a dead circuit, or from the drawing","Мультиметр на знеструмленому колі або за схемою"]),
+  n("p",["Мощность P, Вт","Power P, W","Потужність P, Вт"],null,["С таблички (шильдика) потребителя","From the consumer’s nameplate","З таблички (шильдика) споживача"])],
+ run:function(v){var U=v.u,I=v.i,Z=v.r,P=v.p,c=[U,I,Z,P].filter(FIN).length,hw;if(c<2)return HINT();
+  /* ход расчёта для «🧮 Как посчитано»: [подпись, формула, подстановка, результат] */
+  var uV=L("В","V","В"),uA=L("А","A","А"),uO=L("Ом","Ω","Ом"),uW=L("Вт","W","Вт"),st=function(lb,fo,su,x,u){return[lb,fo,su,g(x)+" "+u]},
+   lU=["Напряжение","Voltage","Напруга"],lI=["Ток","Current","Струм"],lR=["Сопротивление","Resistance","Опір"],lP=["Мощность","Power","Потужність"];
+  if(FIN(U)&&FIN(I)){Z=U/I;P=U*I;hw=[st(lR,"R = U / I",g(U)+" / "+g(I),Z,uO),st(lP,"P = U · I",g(U)+" · "+g(I),P,uW)]}
+  else if(FIN(U)&&FIN(Z)){I=U/Z;P=U*U/Z;hw=[st(lI,"I = U / R",g(U)+" / "+g(Z),I,uA),st(lP,"P = U<sup>2</sup> / R",g(U)+"<sup>2</sup> / "+g(Z),P,uW)]}
+  else if(FIN(I)&&FIN(Z)){U=I*Z;P=I*I*Z;hw=[st(lU,"U = I · R",g(I)+" · "+g(Z),U,uV),st(lP,"P = I<sup>2</sup> · R",g(I)+"<sup>2</sup> · "+g(Z),P,uW)]}
+  else if(FIN(U)&&FIN(P)){I=P/U;Z=U*U/P;hw=[st(lI,"I = P / U",g(P)+" / "+g(U),I,uA),st(lR,"R = U<sup>2</sup> / P",g(U)+"<sup>2</sup> / "+g(P),Z,uO)]}
+  else if(FIN(I)&&FIN(P)){U=P/I;Z=P/(I*I);hw=[st(lU,"U = P / I",g(P)+" / "+g(I),U,uV),st(lR,"R = P / I<sup>2</sup>",g(P)+" / "+g(I)+"<sup>2</sup>",Z,uO)]}
+  else{U=Math.sqrt(P*Z);I=Math.sqrt(P/Z);hw=[st(lU,"U = √(P · R)","√("+g(P)+" · "+g(Z)+")",U,uV),st(lI,"I = √(P / R)","√("+g(P)+" / "+g(Z)+")",I,uA)]}
   if(![U,I,Z,P].every(FIN))return ERR();
-  return{rows:[R(L("Напряжение U","Voltage U","Напруга U"),U,L("В","V","В")),R(L("Ток I","Current I","Струм I"),I,L("А","A","А")),R(L("Сопротивление R","Resistance R","Опір R"),Z,L("Ом","Ω","Ом")),R(L("Мощность P","Power P","Потужність P"),P,L("Вт","W","Вт"))],warn:c>2?L("Заполнено больше двух величин: расчёт по первым двум в порядке U, I, R, P.","More than two values entered: calculated from the first two in the order U, I, R, P.","Заповнено більше двох величин: розрахунок за першими двома в порядку U, I, R, P."):""}}},
+  return{how:hw,sym:{U:["напряжение","voltage","напруга",["В","V","В"]],I:["ток","current","струм",["А","A","А"]],R:["сопротивление","resistance","опір",["Ом","Ω","Ом"]],P:["мощность","power","потужність",["Вт","W","Вт"]]},rows:[R(L("Напряжение U","Voltage U","Напруга U"),U,L("В","V","В")),R(L("Ток I","Current I","Струм I"),I,L("А","A","А")),R(L("Сопротивление R","Resistance R","Опір R"),Z,L("Ом","Ω","Ом")),R(L("Мощность P","Power P","Потужність P"),P,L("Вт","W","Вт"))],warn:c>2?L("Заполнено больше двух величин: расчёт по первым двум в порядке U, I, R, P.","More than two values entered: calculated from the first two in the order U, I, R, P.","Заповнено більше двох величин: розрахунок за першими двома в порядку U, I, R, P."):""}}},
 {k:"rr",t:["Резисторы","Resistors","Резистори"],n:["Сопротивление нескольких резисторов (от 2 до 6). Пустые поля не учитываются.","Combined resistance of 2 to 6 resistors. Empty fields are ignored.","Опір кількох резисторів (від 2 до 6). Порожні поля не враховуються."],
  f:[1,2,3,4,5,6].map(function(i){return n("r"+i,["R"+i+", Ом","R"+i+", Ω","R"+i+", Ом"])}),
  run:function(v){var a=[v.r1,v.r2,v.r3,v.r4,v.r5,v.r6].filter(FIN);if(a.length<2)return HINT();if(a.some(function(x){return x<0}))return ERR();
@@ -2782,13 +2793,14 @@ function cur(k){var S=SEC[k];return S.calcs.filter(function(c){return c.k==S.st.
 function fid(k,c,i){return SEC[k].pre+"_"+c.k+"_"+i}
 function form(k){var S=SEC[k],c=cur(k),sv0=S.st.v[c.k]||{};
  return'<p class="note" style="margin:0 0 6px">'+ex(LX(c.n))+'</p><div class="clg">'+c.f.map(function(f){var id=fid(k,c,f.i),val=sv0[id]!=null?sv0[id]:(f.d==null?"":f.d);
-  if(f.o)return'<label>'+ex(LX(f.l))+'<select id="'+id+'">'+f.o.map(function(o){return'<option value="'+ex(o[0])+'"'+(String(val)==o[0]?" selected":"")+'>'+ex(LX(o[1]))+'</option>'}).join("")+'</select></label>';
-  return'<label>'+ex(LX(f.l))+'<input id="'+id+'" inputmode="decimal" value="'+ex(val)+'"></label>'}).join("")+'</div>'}
+  var hh=f.h?'<small class="mth">'+ex(LX(f.h))+'</small>':'';/* подсказка «откуда взять число» — необязательный последний аргумент n()/s() */
+  if(f.o)return'<label>'+ex(LX(f.l))+'<select id="'+id+'">'+f.o.map(function(o){return'<option value="'+ex(o[0])+'"'+(String(val)==o[0]?" selected":"")+'>'+ex(LX(o[1]))+'</option>'}).join("")+'</select>'+hh+'</label>';
+  return'<label>'+ex(LX(f.l))+'<input id="'+id+'" inputmode="decimal" value="'+ex(val)+'">'+hh+'</label>'}).join("")+'</div>'}
 function vals(k,c){var v={};c.f.forEach(function(f){var e=document.getElementById(fid(k,c,f.i));if(!e){v[f.i]=NaN;return}if(f.o){v[f.i]=e.value;return}var t=String(e.value).replace(",",".").trim();v[f.i]=t===""?NaN:+t});return v}
 function out(k,c,v){var r;try{r=c.run(v)||{hint:1}}catch(e){r=ERR()}return r}
 function show(k){var S=SEC[k],c=cur(k),el=document.getElementById("eco_"+k);if(!el)return;var sv0=S.st.v[c.k]=S.st.v[c.k]||{};c.f.forEach(function(f){var e=document.getElementById(fid(k,c,f.i));if(e)sv0[fid(k,c,f.i)]=e.value});sv(k);
- var r=out(k,c,vals(k,c));el.className="ecr"+(r.err?" bad":"");
- el.innerHTML=r.err?ex(r.err):r.hint?ex(L("Заполни поля выше.","Fill in the fields above.","Заповни поля вище.")):r.rows.map(function(x){return'<div><span>'+ex(x[0])+'</span><b>'+ex(x[1])+'</b></div>'}).join("")+(r.warn?'<p class="note" style="margin:6px 0 0">'+ex(r.warn)+'</p>':"")}
+ var r=out(k,c,vals(k,c)),hw=window.fmHowOpen&&fmHowOpen(el);el.className="ecr"+(r.err?" bad":"");
+ el.innerHTML=r.err?ex(r.err):r.hint?ex(L("Заполни поля выше.","Fill in the fields above.","Заповни поля вище.")):r.rows.map(function(x){return'<div><span>'+ex(x[0])+'</span><b>'+ex(x[1])+'</b></div>'}).join("")+(r.warn?'<p class="note" style="margin:6px 0 0">'+ex(r.warn)+'</p>':"")+(r.rows&&r.how&&window.fmHow?fmHow(r.how,r.sym):"");if(hw)fmHowKeep(el,hw)}
 function rd(k){var S=SEC[k],el=document.getElementById(S.id);if(!el)return;if(document.activeElement&&el.contains(document.activeElement)&&el.innerHTML)return;
  /* платный раздел (решение Кости 07.11.2026): когда включат покупку (fmPro, блок pro-js), раздел закроется до покупки; пока fmPro нет или переключатель выключен — открыто */
  if(window.fmPro&&!fmPro.has(S.id)){el.innerHTML='<h3>'+ex(LX(S.ttl))+'</h3><p class="note">'+ex(L("🔒 Этот раздел входит в полный доступ (разовая покупка).","🔒 This section is part of the full access (one-time purchase).","🔒 Цей розділ входить у повний доступ (разова покупка)."))+'</p>';return}
@@ -6933,6 +6945,153 @@ window.SNFTEST={keys:function(){return Object.keys(F)}};
 /* shn-js и nvt-js уже нарисовали результат до этого блока — перерисовать раздел один раз, чтобы схема появилась сразу */
 if(window.shnR&&(document.getElementById("sno")||document.getElementById("nxo")))try{shnR()}catch(e){}
 })();</script>
+<style id="how-css">
+.fmhow{margin:8px 0 2px;border:1px solid var(--line);border-radius:8px;background:var(--card,var(--bg));max-width:100%;box-sizing:border-box;min-width:0;text-align:left}
+.fmhow>summary{min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3;list-style:none;color:var(--ink)}
+.fmhow>summary::-webkit-details-marker{display:none}
+.fmhow>summary::after{content:"▾";flex:0 0 auto;color:var(--mute);transition:transform .2s}.fmhow[open]>summary::after{transform:rotate(180deg)}
+.fmhow .fmhs{margin:0;padding:0 10px 4px 28px}
+.fmhow .fmhs>li{margin:8px 0;font-size:13.5px;line-height:1.45;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+.fmhow .fmhl{display:block;font-weight:700;color:var(--ink)}
+.fmhow .fmhf,.fmhow .fmhp{display:block;margin:3px 0 0;padding:3px 6px;border-radius:6px;background:var(--bg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;color:var(--ink)}
+.fmhow .fmhp{color:var(--mute)}
+.fmhow .fmhr{display:block;margin:3px 0 0;font-size:14px}.fmhow .fmhr b{font-size:15px;color:var(--ink)}
+.fmhow sub,.fmhow sup{font-size:.72em;line-height:0}
+.fmhow .fmhy{margin:0 10px 10px;padding:6px 0 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.45;color:var(--mute);overflow-wrap:anywhere}
+.fmhow .fmhy b{color:var(--ink)}.fmhow .fmhy ul{margin:4px 0 0;padding:0 0 0 16px}.fmhow .fmhy li{margin:2px 0}
+.fmhow .fmhy code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;color:var(--ink)}
+label small.mth.mthr{font-size:10.5px!important;opacity:.85}
+#ecl .mth,#mcl .mth{display:block;font-size:11.5px;line-height:1.3;color:var(--mute);font-weight:400;margin:1px 0 0}
+</style>
+<script id="how-js">/* 🧮 «Как посчитано» — общий показ хода расчёта для всех инструментов (MTK.tool: #mtl #etl #pln #sft #cgo; «Расчёты» #ecl/#mcl).
+ window.fmHow(how, sym) → html: <details class="fmhow" translate="no"> свёрнут, внутри шаги и «Обозначения».
+ how = [[подпись, формула, подстановка, результат], …] — каждое поле строка/число или массив [ru, en, uk] (тогда fmL); пустое поле пропускается.
+ Текст экранируется; разрешены только <sub>…</sub> и <sup>…</sup> (возвращаются после экранирования).
+ sym = {обозначение: [ru, en, uk] или [ru, en, uk, единица]} — свои обозначения: показываются всегда и главнее общего словаря.
+ window.FMSYM — общий словарь (расширять: Object.assign(window.FMSYM, {…})); его обозначения ищутся только в поле «формула», целыми словами (буквы/цифры по краям — не совпадение).
+ window.fmHow.f(x, знаков) — число для подстановки (не число → «—»). Проверка: HOWTEST. */
+(function(){
+function L(r,e,u){return window.fmL?fmL(r,e,u):r}
+function T(x){if(x==null)return"";if(Array.isArray(x))return String(L(x[0],x[1]==null?x[0]:x[1],x[2]==null?x[0]:x[2]));return String(x)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+/* безопасно: всё экранируется, назад возвращаются только теги sub/sup без атрибутов */
+function H(x){return esc(T(x)).replace(/&lt;(\/?)(sub|sup)&gt;/g,"<$1$2>")}
+function plain(x){return T(x).replace(/<\/?(sub|sup)>/g,"")}
+var S=window.FMSYM=window.FMSYM||{};
+var A=function(ru,en,uk,u){return u==null?[ru,en,uk]:[ru,en,uk,u]};
+var D={
+ "Δ":A("водоизмещение","displacement","водотоннажність",["т","t","т"]),
+ "KG":A("высота центра тяжести над килем","height of the centre of gravity above the keel","висота центру ваги над кілем",["м","m","м"]),
+ "KM":A("высота поперечного метацентра над килем","height of the transverse metacentre above the keel","висота поперечного метацентру над кілем",["м","m","м"]),
+ "KB":A("высота центра величины над килем","height of the centre of buoyancy above the keel","висота центру величини над кілем",["м","m","м"]),
+ "GM":A("метацентрическая высота (начальная остойчивость)","metacentric height (initial stability)","метацентрична висота (початкова остійність)",["м","m","м"]),
+ "GG′":A("подъём центра тяжести от свободной поверхности","virtual rise of G due to free surface","підйом центру ваги від вільної поверхні",["м","m","м"]),
+ "FSM":A("момент свободной поверхности жидкости в танке","free surface moment of the liquid in a tank","момент вільної поверхні рідини в танку",["т·м","t·m","т·м"]),
+ "GZ":A("плечо статической остойчивости","righting lever","плече статичної остійності",["м","m","м"]),
+ "KN":A("плечо формы (из кросс-кривых)","KN lever (from the cross curves)","плече форми (з крос-кривих)",["м","m","м"]),
+ "LCF":A("центр плавания (центр площади ватерлинии) от миделя, + в корму","centre of flotation from midships, + aft","центр плавання від мідель-шпангоута, + у корму",["м","m","м"]),
+ "LCG":A("центр тяжести груза по длине от миделя, + в корму","longitudinal centre of gravity from midships, + aft","центр ваги вантажу по довжині від мідель-шпангоута, + у корму",["м","m","м"]),
+ "TPC":A("тонн на 1 см осадки","tonnes per centimetre immersion","тонн на 1 см осадки",["т/см","t/cm","т/см"]),
+ "MTC":A("момент, дифферентующий на 1 см","moment to change trim by 1 cm","момент, що змінює диферент на 1 см",["т·м/см","t·m/cm","т·м/см"]),
+ "LBP":A("длина между перпендикулярами","length between perpendiculars","довжина між перпендикулярами",["м","m","м"]),
+ "LBM":A("расстояние между носовыми и кормовыми марками","length between the draught marks","відстань між носовими й кормовими марками",["м","m","м"]),
+ "MMM":A("средняя из средних осадка (mean of means)","mean of means draught","середня із середніх осадка",["м","m","м"]),
+ "Tн":A("осадка носом","forward draught","осадка носом",["м","m","м"]),
+ "Tк":A("осадка кормой","aft draught","осадка кормою",["м","m","м"]),
+ "DWT":A("дедвейт — сколько судно может принять груза, топлива и запасов","deadweight — what the ship can take of cargo, fuel and stores","дедвейт — скільки судно може прийняти вантажу, палива й запасів",["т","t","т"]),
+ "ρ":A("плотность","density","густина",["кг/м³ (или т/м³)","kg/m³ (or t/m³)","кг/м³ (або т/м³)"]),
+ "ρ15":A("плотность при 15 °C (из BDN или анализа)","density at 15 °C (from the BDN or the lab)","густина при 15 °C (з BDN або аналізу)",["кг/м³","kg/m³","кг/м³"]),
+ "VCF":A("коэффициент приведения объёма к 15 °C (ASTM D1250, табл. 54B)","volume correction factor to 15 °C (ASTM D1250, table 54B)","коефіцієнт приведення об’єму до 15 °C (ASTM D1250, табл. 54B)"),
+ "V15":A("объём при 15 °C","volume at 15 °C","об’єм при 15 °C",["м³","m³","м³"]),
+ "BDN":A("Bunker Delivery Note — накладная на бункер","Bunker Delivery Note","Bunker Delivery Note — накладна на бункер"),
+ "ν":A("кинематическая вязкость","kinematic viscosity","кінематична в’язкість",["сСт","cSt","сСт"]),
+ "μ":A("динамическая вязкость","dynamic viscosity","динамічна в’язкість",["мПа·с","mPa·s","мПа·с"]),
+ "VBI":A("индекс смешения вязкости (Рефутас)","viscosity blending index (Refutas)","індекс змішування в’язкості (Рефутас)"),
+ "LCV":A("низшая теплота сгорания топлива","lower calorific value of the fuel","нижча теплота згоряння палива",["кДж/кг","kJ/kg","кДж/кг"]),
+ "SFOC":A("удельный расход топлива","specific fuel oil consumption","питома витрата палива",["г/(кВт·ч)","g/kWh","г/(кВт·год)"]),
+ "Pcomp":A("давление конца сжатия","compression pressure","тиск кінця стиснення",["бар","bar","бар"]),
+ "Pmax":A("наибольшее давление сгорания","maximum combustion pressure","найбільший тиск згоряння",["бар","bar","бар"]),
+ "Pi":A("среднее индикаторное давление","mean indicated pressure","середній індикаторний тиск",["бар","bar","бар"]),
+ "NPSH":A("кавитационный запас на всасывании","net positive suction head","кавітаційний запас на всмоктуванні",["м","m","м"]),
+ "NPSHa":A("кавитационный запас, который есть в системе","NPSH available in the system","кавітаційний запас, який є в системі",["м","m","м"]),
+ "NPSHr":A("кавитационный запас, который нужен насосу (из паспорта)","NPSH required by the pump (from the datasheet)","кавітаційний запас, потрібний насосу (з паспорта)",["м","m","м"]),
+ "LMTD":A("среднелогарифмический температурный напор","log mean temperature difference","середньологарифмічний температурний напір",["°C","°C","°C"]),
+ "Rf":A("термическое сопротивление загрязнения","fouling resistance","термічний опір забруднення",["м²·К/Вт","m²·K/W","м²·К/Вт"]),
+ "η":A("КПД (коэффициент полезного действия)","efficiency","ККД (коефіцієнт корисної дії)"),
+ "cos φ":A("коэффициент мощности","power factor","коефіцієнт потужності"),
+ "U":A("напряжение (в теплообменнике — коэффициент теплопередачи, его задаёт сам расчёт)","voltage (in a heat exchanger — the heat transfer coefficient, set by the tool)","напруга (у теплообміннику — коефіцієнт теплопередачі, його задає сам розрахунок)",["В","V","В"]),
+ "s":A("скольжение","slip","ковзання",["%","%","%"]),
+ "x″d":A("сверхпереходное сопротивление генератора","generator subtransient reactance","надперехідний опір генератора",["о. е.","p.u.","в. о."]),
+ "ΔU":A("просадка (изменение) напряжения","voltage dip (change)","просідання (зміна) напруги",["%","%","%"]),
+ "Δf":A("разница частот","frequency difference","різниця частот",["Гц","Hz","Гц"]),
+ "DoD":A("глубина разряда аккумулятора","depth of discharge","глибина розряду акумулятора",["%","%","%"]),
+ "In":A("номинальный ток автомата","rated current of the breaker","номінальний струм автомата",["А","A","А"]),
+ "Ir":A("уставка длительной защиты (перегрузка)","long-time protection setting (overload)","уставка тривалого захисту (перевантаження)",["А","A","А"]),
+ "Isd":A("уставка отсечки с короткой задержкой","short-time protection setting","уставка відсічки з короткою затримкою",["А","A","А"]),
+ "tsd":A("время короткой задержки","short-time delay","час короткої затримки",["с","s","с"]),
+ "Ii":A("уставка мгновенной отсечки","instantaneous trip setting","уставка миттєвої відсічки",["А","A","А"]),
+ "Icu":A("предельная отключающая способность автомата","ultimate breaking capacity","гранична вимикальна здатність автомата",["кА","kA","кА"]),
+ "Iкз":A("ток короткого замыкания","short-circuit current","струм короткого замикання",["кА","kA","кА"]),
+ "Iн":A("номинальный ток","rated current","номінальний струм",["А","A","А"]),
+ "Iп":A("пусковой ток","starting current","пусковий струм",["А","A","А"]),
+ "MSL":A("максимальная рабочая нагрузка найтова","maximum securing load","максимальне робоче навантаження найтова",["кН","kN","кН"]),
+ "CS":A("расчётная прочность найтова (MSL / 1,5)","calculated strength of a lashing (MSL / 1.5)","розрахункова міцність найтова (MSL / 1,5)",["кН","kN","кН"]),
+ "WLL":A("допустимая рабочая нагрузка","working load limit","допустиме робоче навантаження",["т или кН","t or kN","т або кН"]),
+ "MBL":A("разрывная нагрузка (минимальная)","minimum breaking load","розривне навантаження (мінімальне)",["т или кН","t or kN","т або кН"]),
+ "Td":A("точка росы","dew point","точка роси",["°C","°C","°C"]),
+ "Cb":A("коэффициент общей полноты корпуса","block coefficient","коефіцієнт загальної повноти корпусу"),
+ "Fn":A("число Фруда (скорость относительно длины)","Froude number (speed relative to length)","число Фруда (швидкість відносно довжини)"),
+ "UKC":A("запас воды под килем","under keel clearance","запас води під кілем",["м","m","м"]),
+ "CPA":A("дистанция кратчайшего сближения","closest point of approach","дистанція найкоротшого зближення",["мили","nm","милі"]),
+ "TCPA":A("время до кратчайшего сближения","time to CPA","час до найкоротшого зближення",["мин","min","хв"]),
+ "SOG":A("скорость над грунтом","speed over ground","швидкість над ґрунтом",["уз","kn","вуз"]),
+ "COG":A("курс над грунтом","course over ground","курс над ґрунтом",["°","°","°"]),
+ "CTS":A("курс, которым надо править","course to steer","курс, яким треба правити",["°","°","°"]),
+ "ROT":A("угловая скорость поворота","rate of turn","кутова швидкість повороту",["°/мин","°/min","°/хв"]),
+ "WO":A("дистанция начала поворота (wheel over)","wheel-over distance","дистанція початку повороту (wheel over)",["мили","nm","милі"]),
+ "XTL":A("допустимое боковое отклонение от линии пути","cross-track limit","допустиме бічне відхилення від лінії шляху",["кбт","cables","кбт"]),
+ "ИК":A("истинный курс","true course","істинний курс",["°","°","°"]),
+ "КК":A("компасный курс","compass course","компасний курс",["°","°","°"]),
+ "МК":A("магнитный курс","magnetic course","магнітний курс",["°","°","°"]),
+ "ГКК":A("гирокомпасный курс","gyro course","гірокомпасний курс",["°","°","°"]),
+ "ΔК":A("поправка компаса","compass error","поправка компаса",["°","°","°"]),
+ "ΔГК":A("поправка гирокомпаса","gyro error","поправка гірокомпаса",["°","°","°"]),
+ "Hs":A("высота светила по секстану","sextant altitude","висота світила за секстаном",["°","°","°"]),
+ "Ho":A("исправленная (наблюдённая) высота","observed altitude","виправлена (спостережена) висота",["°","°","°"]),
+ "θ":A("угол крена","angle of heel","кут крену",["°","°","°"]),
+ "g":A("ускорение свободного падения ≈ 9,81","gravity ≈ 9.81","прискорення вільного падіння ≈ 9,81",["м/с²","m/s²","м/с²"]),
+ "π":A("число пи ≈ 3,1416","pi ≈ 3.1416","число пі ≈ 3,1416")};
+Object.keys(D).forEach(function(k){if(!(k in S))S[k]=D[k]});
+/* поиск обозначений: целыми словами — по краям не буква и не цифра (″ ′ входят в слово) */
+var W="\\p{L}\\p{N}″′";
+function rx(k){return new RegExp("(^|[^"+W+"])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=[^"+W+"]|$)","u")}
+var RC={};
+function find(txt){var hit=[];Object.keys(S).forEach(function(k){var r=RC[k]||(RC[k]=rx(k)),m=r.exec(txt);if(m)hit.push([m.index+m[1].length,k])});
+ /* совпадение внутри более длинного найденного обозначения (ρ в ρ15 не бывает, а «Δ» в «Δ U»?) — оставляем; сортировка по месту */
+ hit.sort(function(a,b){return a[0]-b[0]||b[1].length-a[1].length});return hit.map(function(x){return x[1]})}
+function unit(u){var t=T(u);return t?", "+esc(t):""}
+function fnum(x,d){if(typeof x!="number"||!isFinite(x))return"—";d=d==null?2:d;var p=Math.pow(10,d),r=Math.round(x*p)/p;if(r===0)r=0;return(r<0?"−":"")+Math.abs(r).toFixed(d).replace(".",L(",",".",","))}
+window.fmHow=function(how,sym){if(!Array.isArray(how)||!how.length)return"";sym=sym&&typeof sym=="object"?sym:{};var ft=[];
+ var li=how.filter(Array.isArray).map(function(s){var lb=T(s[0]),fo=T(s[1]),su=T(s[2]),re=T(s[3]);if(fo)ft.push(plain(s[1]));
+  return'<li>'+(lb?'<span class="fmhl">'+H(s[0])+'</span>':'')+(fo?'<code class="fmhf">'+H(s[1])+'</code>':'')+(su?'<code class="fmhp">'+(/^\s*[=≈]/.test(su)?'':'= ')+H(s[2])+'</code>':'')+(re?'<span class="fmhr">'+(/^\s*[=≈→]/.test(re)?'':'= ')+'<b>'+H(s[3])+'</b></span>':'')+'</li>'}).join("");
+ var keys=Object.keys(sym),seen={};keys.forEach(function(k){seen[k]=1});
+ find(ft.join(" \n ")).forEach(function(k){if(!seen[k]){seen[k]=1;keys.push(k)}});
+ var sy=keys.map(function(k){var d=sym[k]||S[k];if(!Array.isArray(d))return"";return'<li><code>'+H(k)+'</code> — '+esc(T(d.slice(0,3)))+unit(d[3])+'</li>'}).filter(String).join("");
+ return'<details class="fmhow" translate="no"><summary><span>🧮 '+esc(L("Как посчитано","How it is calculated","Як пораховано"))+'</span></summary><ol class="fmhs">'+li+'</ol>'
+  +(sy?'<div class="fmhy"><b>'+esc(L("Обозначения","Symbols","Позначення"))+'</b><ul>'+sy+'</ul></div>':'')+'</details>'};
+window.fmHow.f=fnum;
+/* после перерисовки ответа вернуть открытым «Как посчитано», если он был открыт (o — контейнер ответа, был — результат fmHowOpen(o) до перерисовки) */
+window.fmHowOpen=function(o){return!!(o&&o.querySelector&&o.querySelector("details.fmhow[open]"))};
+window.fmHowKeep=function(o,was){if(was&&o&&o.querySelector){var d=o.querySelector("details.fmhow");if(d)d.open=true}};
+window.HOWTEST={find:function(t){return find(String(t))},esc:H,
+ html:function(how,sym){return window.fmHow(how,sym)},
+ bad:function(h){return/NaN|undefined|\[object/.test(String(h).replace(/<[^>]*>/g,""))},
+ run:function(){var h=window.fmHow([["Шаг",["GM = KM − KG","GM = KM − KG","GM = KM − KG"],"8,20 − 7,45","0,75 м"],["ρ","ρ<sub>15</sub> · VCF","991,0 · 0,9873",["978,4 кг/м³","978.4 kg/m³","978,4 кг/м³"]]],{"X":["икс","x","ікс","м"]}),
+  b=document.createElement("div");b.innerHTML=h;
+  return{steps:b.querySelectorAll(".fmhs>li").length,sub:b.querySelectorAll(".fmhf sub").length,sym:[].map.call(b.querySelectorAll(".fmhy code"),function(c){return c.textContent}),
+   bad:this.bad(h),xss:!!window.fmHow([["<img src=x onerror=alert(1)>","<b>x</b>","",""]]).match(/<img|<b>/),
+   inword:find("UKC = MAX(U)").join(","),open:b.querySelector("details.fmhow")&&!b.querySelector("details.fmhow").open}}};
+})();</script>
 <style id="mtl-css">
 #mtl .mtwarn{margin:0 0 10px;padding:8px 10px;border-left:4px solid var(--gym);background:var(--bg);border-radius:8px}
 #mtl .mtgr{display:grid;gap:6px;margin:0 0 8px}
@@ -7094,16 +7253,18 @@ var K={L:L,n:n,f:f,fs:fs,q:q,ok:ok,O:O,live:live,step:step,ease:ease,fig:fig,tx:
 function tool(k,D,SE){SE=SE||MS;var box=null,tm=0,IP=SE.ip;D.r0=D.r0==null?1:D.r0;
  function St(){var s=st[k];if(!O(s))s=st[k]={};if(!O(s.v))s.v={};if(!O(s.qa))s.qa={};if(D.rows){if(!Array.isArray(s.r))s.r=[];s.r=s.r.filter(O).slice(0,D.rows);while(s.r.length<D.r0)s.r.push({})}return s}
  var F={grid:function(h){return'<div class="mtg">'+h+'</div>'},
-  _l:function(lab,ctl,hint,full){return'<label'+(full?' class="mtfull"':'')+'>'+lab+ctl+(hint?'<small class="mth">'+hint+'</small>':'')+'</label>'},
+  _l:function(lab,ctl,hint,full){return'<label'+(full?' class="mtfull"':'')+'>'+lab+ctl+(hint?'<small class="mth'+(hint.r?' mthr':'')+'">'+hint+'</small>':'')+'</label>'},
   _in:function(a,v,o){o=o||{};var i='<input '+a+' inputmode="'+(o.t?"text":"decimal")+'" autocomplete="off" value="'+q(v)+'" placeholder="'+q(o.ph||"")+'">';return o.neg?'<span class="mtr">'+i+'<button type="button" class="alt" data-mtneg="1" aria-label="±">±</button></span>':i},
   _sel:function(a,v,op,rr){v=v==null||v===""?op[0][0]:v;return'<select '+a+(rr?' data-mtrr="1"':'')+'>'+op.map(function(x){return'<option value="'+q(x[0])+'"'+(String(v)==String(x[0])?" selected":"")+'>'+x[1]+'</option>'}).join("")+'</select>'},
   _ta:function(a,v,o){return o&&o.area?'<textarea '+a+' rows="4" autocomplete="off" spellcheck="false" placeholder="'+q(o.ph||"")+'">'+q(v)+'</textarea>':F._in(a,v,{t:1,ph:o&&o.ph})},
   num:function(id,lab,hint,o){return F._l(lab,F._in('data-mtv="'+id+'"',St().v[id],o),hint,o&&o.full)},
   sel:function(id,lab,op,hint,rr){return F._l(lab,F._sel('data-mtv="'+id+'"',St().v[id],op,rr),hint)},
   txt:function(id,lab,hint,o){return F._l(lab,F._ta('data-mtv="'+id+'"',St().v[id],o),hint,o&&o.full)},
-  rnum:function(i,id,lab,hint,o){return F._l(lab,F._in('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],o),hint,o&&o.full)},
-  rsel:function(i,id,lab,op,hint,rr){return F._l(lab,F._sel('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],op,rr),hint)},
-  rtxt:function(i,id,lab,hint,o){return F._l(lab,F._ta('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],o),hint,o&&o.full)},
+  /* подсказка под полем строки — во всех строках: вызовы передают её только в первой (i?"":…), F._rh запоминает её по id и показывает мельче (.mthr) */
+  _hc:{},_rh:function(i,id,h){if(h){F._hc[id]=h;return h}return i>0&&F._hc[id]?{toString:function(){return F._hc[id]},r:1}:h},
+  rnum:function(i,id,lab,hint,o){return F._l(lab,F._in('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],o),F._rh(i,id,hint),o&&o.full)},
+  rsel:function(i,id,lab,op,hint,rr){return F._l(lab,F._sel('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],op,rr),F._rh(i,id,hint))},
+  rtxt:function(i,id,lab,hint,o){return F._l(lab,F._ta('data-mtr="'+i+':'+id+'"',(St().r[i]||{})[id],o),F._rh(i,id,hint),o&&o.full)},
   add:function(t){return St().r.length<D.rows?'<div class="mtadd"><button type="button" class="alt" data-mtadd="1">'+t+'</button></div>':''},
   del:function(i){return St().r.length>D.r0?'<button type="button" class="alt" data-mtdel="'+i+'" aria-label="'+L("Удалить","Delete","Видалити")+' '+(i+1)+'">✕</button>':''}};
  function qh(i,Q){var x=Q[i],c=St().qa[i];return'<b>'+(i+1)+'. '+x[0]+'</b>'+x[1].map(function(o,j){return'<button type="button" class="alt'+(c==null?"":j==x[2]?" ok":j==c?" no":"")+'" data-mtq="'+i+':'+j+'">'+o+'</button>'}).join("")+(c==null?"":'<p class="mtqe">'+(c==x[2]?"✅ ":"❌ ")+x[3]+'</p>')}
@@ -7120,7 +7281,7 @@ function tool(k,D,SE){SE=SE||MS;var box=null,tm=0,IP=SE.ip;D.r0=D.r0==null?1:D.r
   b.innerHTML='<div class="mtbx">'+PG+WH+D.form(F,s)+(D.ex?'<button type="button" class="alt mtex" data-mtex="1">📋 '+L("Заполнить примером","Fill in the example","Заповнити прикладом")+'</button>':'')+'<div id="'+IP+'o" aria-live="polite"></div>'+NT()+'</div>';upd(1)}
  function upd(ns){if(!box||!box.isConnected)return;var o=box.querySelector("#"+IP+"o");if(o){var r=null;
    try{r=D.calc(St(),K)}catch(e){r={h:'<span class="mtw">'+L("Не получилось посчитать — проверь числа.","Could not calculate — check the numbers.","Не вдалося порахувати — перевір числа.")+'</span>',lv:""}}
-   if(!r)o.innerHTML='';else{o.innerHTML='<div class="mto'+(r.lv?" mto"+r.lv:"")+'">'+banner(r.lv,r.why)+r.h+'</div>'+(r.fig||'');if(r.an){var fg=o.querySelector("figure.mtf");if(fg)try{r.an(fg)}catch(e){}}}}
+   var hw=window.fmHowOpen&&fmHowOpen(o);if(!r)o.innerHTML='';else{o.innerHTML='<div class="mto'+(r.lv?" mto"+r.lv:"")+'">'+banner(r.lv,r.why)+r.h+(r.how&&window.fmHow?fmHow(r.how,r.sym):'')+'</div>'+(r.fig||'');if(hw)fmHowKeep(o,hw);if(r.an){var fg=o.querySelector("figure.mtf");if(fg)try{r.an(fg)}catch(e){}}}}
   if(!ns){clearTimeout(tm);tm=setTimeout(sv,400)}}
  function readIn(t){var s=St(),a,i,x,lim=function(f){return(D.big||{})[f]?4000:40};
   if((x=t.dataset.mtv)!=null){if(!/^[a-z0-9_]{1,8}$/.test(x))return 0;s.v[x]=String(t.value).slice(0,lim(x));return 1}
@@ -7465,7 +7626,18 @@ function mixCalc(s){var R=mixRun(s);if(!R)return null;var u=R.u,C=R.C,h='';
  if(C.length>=2){h+=rw(L("Плотность смеси при 15 °C","Blend density at 15 °C","Густина суміші при 15 °C"),f(R.ro,1)+' '+L("кг/м³","kg/m³","кг/м³"),L("масса / объём","mass / volume","маса / об’єм"));
   h+=ok(R.nu)?rw(L("Вязкость смеси при 50 °C","Blend viscosity at 50 °C","В’язкість суміші при 50 °C"),f(R.nu,1)+' '+L("сСт","cSt","сСт"),L("по индексу смешения Рефутаса","by the Refutas blending index","за індексом змішування Рефутаса")):'<span class="mtsm">'+L("Впиши вязкость всех компонентов — посчитаю вязкость смеси.","Enter the viscosity of every component to get the blend viscosity.","Впиши в’язкість усіх компонентів — порахую в’язкість суміші.")+'</span>'}
  h+=nt(R.W);var lv=lvs(R.W.filter(function(w){return w[0]!="G"})),F=C.length>=2?figM(R):{h:""};
- mixCalc.last=R;return{h:h,lv:C.length>=2?lv:"",why:lv=="G"?L("смесь в пределах","blend within limits","суміш у межах"):L("есть риски — читай ниже","there are risks — read below","є ризики — читай нижче"),fig:F.h,an:F.an}}
+ mixCalc.last=R;return{how:C.length>=2?mixHow(R):null,sym:MSY,h:h,lv:C.length>=2?lv:"",why:lv=="G"?L("смесь в пределах","blend within limits","суміш у межах"):L("есть риски — читай ниже","there are risks — read below","є ризики — читай нижче"),fig:F.h,an:F.an}}
+/* «🧮 Как посчитано» (fmHow в how-js): шаги с числами пользователя */
+var MSY={m:["масса компонента","component mass","маса компонента",["т","t","т"]],V:["объём при 15 °C","volume at 15 °C","об’єм при 15 °C",["м³","m³","м³"]],M:["масса смеси","blend mass","маса суміші",["т","t","т"]],w:["доля компонента по массе","mass share of the component","частка компонента за масою"]};
+function mixHow(R){var C=R.C,t=L("т","t","т"),m3=L("м³","m³","м³"),kg=L("кг/м³","kg/m³","кг/м³"),cs=L("сСт","cSt","сСт"),sb=function(x,i){return x+"<sub>"+(i+1)+"</sub>"},hw=[];
+ C.forEach(function(c,i){hw.push(R.u=="m"?[L("Объём: ","Volume: ","Об’єм: ")+c.nm,sb("V",i)+" = "+sb("m",i)+" / ρ<sub>15</sub> · 1000",f(c.m,1)+" / "+f(c.ro,1)+" · 1000",f(c.V,1)+" "+m3]
+  :[L("Масса: ","Mass: ","Маса: ")+c.nm,sb("m",i)+" = "+sb("V",i)+" · ρ<sub>15</sub> / 1000",f(c.V,1)+" · "+f(c.ro,1)+" / 1000",f(c.m,1)+" "+t])});
+ hw.push([L("Масса и объём смеси","Blend mass and volume","Маса й об’єм суміші"),"M = Σm, V = ΣV",C.map(function(c){return f(c.m,1)}).join(" + ")+" ; "+C.map(function(c){return f(c.V,1)}).join(" + "),"M = "+f(R.M,1)+" "+t+", V = "+f(R.V,1)+" "+m3]);
+ hw.push([L("Плотность смеси при 15 °C","Blend density at 15 °C","Густина суміші при 15 °C"),"ρ<sub>15</sub> = M / V · 1000",f(R.M,1)+" / "+f(R.V,1)+" · 1000",f(R.ro,1)+" "+kg]);
+ if(ok(R.nu)){C.forEach(function(c,i){hw.push([L("Доля и индекс: ","Share and index: ","Частка та індекс: ")+c.nm,sb("w",i)+" = "+sb("m",i)+" / M ;  "+sb("VBI",i)+" = 14,534 · ln(ln(ν + 0,8)) + 10,975",f(c.m,1)+" / "+f(R.M,1)+" ;  14,534 · ln(ln("+f(c.vi,1)+" + 0,8)) + 10,975",sb("w",i)+" = "+f(c.w,3)+", "+sb("VBI",i)+" = "+f(c.vb,2)])});
+  hw.push([L("Индекс смеси","Blend index","Індекс суміші"),"VBI = Σ(w · VBI)",C.map(function(c){return f(c.w,3)+" · "+f(c.vb,2)}).join(" + "),f(R.B,2)]);
+  hw.push([L("Вязкость смеси при 50 °C (обратно из индекса)","Blend viscosity at 50 °C (back from the index)","В’язкість суміші при 50 °C (назад з індексу)"),"ν = exp(exp((VBI − 10,975) / 14,534)) − 0,8","exp(exp(("+f(R.B,2)+" − 10,975) / 14,534)) − 0,8",f(R.nu,1)+" "+cs])}
+ return hw}
 var MEX={v:{u:"m",vl:"380"},r:[{nm:"HFO 500",kd:"hfo",q:"300",ro:"989.0",vi:"500"},{nm:"VLSFO",kd:"vls",q:"100",ro:"940.0",vi:"80"}]};
 /* теория: живой тест на пятно (spot test) */
 function spot(m){var mode="g",fg;m.innerHTML='<figure class="mtf" translate="no"><svg viewBox="0 0 320 170" role="img" aria-label="'+q(L("Тест на пятно","Spot test","Тест на пляму"))+'"><g data-m3="1"></g></svg><figcaption></figcaption></figure>';
