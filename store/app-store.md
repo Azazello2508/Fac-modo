@@ -1,7 +1,7 @@
 # Fac Modo — всё для App Store
 
 Готовые тексты и ответы для App Store Connect. Копировать в соответствующие поля.
-Скриншоты 1320×2868 (iPhone 6.9″) лежат в папке пользователя `Клод\Костя\AppStore-для-товарища\скриншоты\` по языкам: `ru\`, `en\`, `uk\` (по 8 штук, сняты 03.12.2026; там же `ПРОЧТИ.txt`). Там же — полный набор для владельца аккаунта: инструкция, тексты, товары, анкеты, заметки для проверяющего.
+Скриншоты 1320×2868 (iPhone 6.9″) лежат в папке пользователя `Клод\Костя\AppStore-для-товарища\скриншоты\` по языкам: `ru\`, `en\`, `uk\` (по 10 штук, сняты 16.12.2026: должность, радар, обход машинного, «Как посчитано», огни МППСС, остойчивость, алармы, циклон, «Найди причину», день в рейсе; прежние — в `скриншоты-старые-03.12\`). Там же — полный набор для владельца аккаунта: инструкция, тексты, товары, анкеты, заметки для проверяющего.
 
 ## Основное
 | Поле | Значение |
@@ -20,153 +20,153 @@
 
 ## Русский
 **Название (≤30):** Fac Modo
-**Подзаголовок (≤30):** Помощник моряка в рейсе
-**Ключевые слова (≤100):** моряк,судно,вахта,штурман,электромеханик,морской,рейс,квесты,флот,экипаж,навигация,механик
-**Рекламный текст (≤170):** Квесты на день, вахта и сон, документы и сроки, знания и инструменты штурмана — всё в одном приложении и без интернета.
+**Подзаголовок (≤30):** Наставник моряка в рейсе
+**Ключевые слова (≤100):** судно,вахта,штурман,механик,электромеханик,МППСС,радар,тренажёр,остойчивость,флот,навигация,ПДНВ
+**Рекламный текст (≤170):** Тренажёры радара, МППСС и машинной вахты, инструменты штурмана, механика и старпома с разбором «Как посчитано» — под вашу должность и без интернета.
 
 **Описание:**
-Fac Modo — помощник для моряков всех судовых профессий: палуба, машина, электрики, сервис. Приложение подстраивается под вашу специальность. Оно помогает держать форму в длинном рейсе, расти в профессии и готовиться к жизни на берегу. Почти всё работает без интернета, а данные хранятся только на вашем телефоне.
+Fac Modo — карманный наставник и помощник моряка. Для палубы, машины и электриков: от кадета и 3-го помощника до старпома, стармеха и ЭТО. Выберите должность, и приложение соберёт ваши инструменты, обязанности, чек-листы и тренажёры в одном месте. Работает в море без интернета, данные остаются только на вашем телефоне.
 
-МИССИИ НА ДЕНЬ
-• Квесты дня по расписанию, опыт и уровни, серия дней и награды
-• Вахта и сон: график 4/8, 6/6 или свой, окна для сна, перевод судовых часов
-• Часы отдыха по нормам МОТ и ПДНВ
-• Документы и сроки: напоминания до окончания сертификатов
-• Дом и семья, «До дома», когда удобно позвонить близким
+🎖️ МОЯ ДОЛЖНОСТЬ
+• 8 должностей: 3-й и 2-й помощник, старпом, 4-й, 3-й и 2-й механик, стармех, электромеханик
+• Обязанности, чек-листы на вахту, неделю, месяц и рейс, «Шаг вверх» к следующему чину
+• Уроки «▶ По шагам» с живыми схемами: приём вахты, лоцман, погрузка, PSC, ввод ДГ в параллель, LOTO
 
-МОЯ ДОЛЖНОСТЬ
-• «🎖️ Моя должность»: все инструменты вашего чина в одном месте, обязанности, чек-листы на вахту, неделю и рейс
-• Шаг вверх: что нужно для следующего чина. Для 3-го и 2-го помощника, старпома, 4-го, 3-го и 2-го механика, стармеха и электромеханика
-• Уроки «▶ По шагам» с живыми схемами: приём вахты, приём лоцмана, подготовка к погрузке и к PSC, ввод ДГ в параллель, замер изоляции, вывод фидера в ремонт; кнопка «❓ как» у пунктов чек-листа
+🎓 ТРЕНАЖЁРЫ — УЧИСЬ НА ОШИБКАХ, А НЕ В РЕЙСЕ
+• Радиолокационная прокладка: CPA/TCPA, курс цели, правило МППСС, манёвр и разбор по шагам
+• Радиообмен по УКВ (SMCP), судовой журнал — найди ошибку в записи
+• МППСС: кто уступает, огни ночью, буи, звуковые сигналы, знаки днём, знаки на карте
+• Машинная вахта: обход машинного, алармы, «найди причину» неисправности, машинный журнал и ORB, цвета труб и знаки схем, английский в машинном и телеграф
+• 25 симуляторов: электростанция и блэкаут, пуск ГД, котёл, синхронизация генераторов; «Порядок действий» при пожаре, лоцмане, якоре
 
-ЗНАНИЯ И РАБОТА НА СУДНЕ
-• Инструменты штурмана с живыми схемами и теорией: поправка компаса, секстан, место по звёздам, широта по Полярной, счисление, течение и дрейф, расхождение (CPA/TCPA), прилив, запас под килем, переход
-• Прокладка и погода: точка начала поворота, дальность видимости огня, параллельный индекс, корректура карт, тропический циклон, манёвр расхождения, время и пояса, дальность радара, безопасная глубина ЭКНИС, потеря скорости, поправка лага, ETA с течением
-• Безопасность: сроки спасательного и пожарного снабжения, журнал учений, сигнал бедствия (MAYDAY), человек за бортом и схемы поиска, места в шлюпках и плотах
-• Инструменты механика: замер танков и бункеровка, баланс цилиндров, скольжение винта, теплообменник, насос, сепаратор, анализ масла, котловая вода и др.
-• Инструменты электромеханика: генераторы в параллель, поиск замыкания на корпус, пуск двигателя, аккумуляторы, селективность автоматов и др.
-• Остойчивость: загрузка и GM, свободная поверхность, крен, диаграмма GZ с проверкой критериев IMO; драфт-сюрвей от осадок до веса груза; осадка после погрузки, опасные грузы (IMDG), крепление груза, замена балласта, вентиляция трюмов, темп погрузки, обледенение, швартовы; теория со схемами
-• Расчёты электромеханика и механика: ток, сопротивление, расход топлива, вязкость
-• Тренажёры МППСС и МАМС: кто уступает, огни судов ночью, какой это буй
-• 25 тренажёров: электростанция, пуск двигателя, котёл, синхронизация генераторов, питание навигации; «Порядок действий» — пожар, лоцман, якорь, параллель ДГ и др.
-• Журнал ремонтов с фото
-• Библиотека знаний, глоссарии, чек-листы, английский для моряков, подготовка к собеседованию
+🧮 ИНСТРУМЕНТЫ, КОТОРЫЕ ОБЪЯСНЯЮТ
+У каждого расчёта — «Как посчитано»: формула, ваши числа и результат по шагам, подсказка, откуда взять каждое число, и цветной итог 🟢🟡🔴.
+• Штурман: поправка компаса, секстан, место по звёздам, счисление, течение, расхождение, прилив, запас под килем, переход, якорь, истинный ветер
+• Прокладка и погода: точка поворота, дальность огня и радара, параллельный индекс, ЭКНИС, циклон, манёвр расхождения, пояса, ETA с течением
+• Груз: остойчивость и диаграмма GZ по IMO, драфт-сюрвей, танки и балласт, осадка после погрузки, IMDG, крепление, замена балласта, вентиляция трюмов, обледенение, швартовы
+• Механик: замер танков и бункеровка, баланс цилиндров, SFOC, сепаратор, насос, теплообменник, масло, котловая вода; MARPOL — откачка льял, пожар в подпоршневом
+• Электромеханик: генераторы в параллель, замыкание на корпус, пуск и просадка, аккумуляторы, селективность
 
-ДОСУГ
-• Игры: танчики, самолётики, шахматы, шашки, нарды, дурак, деберц, морской бой, судоку
-• Книги и фильмы без авторских прав, звуки для сна, дыхательные упражнения, звёздное небо
-• Зал: программы тренировок и питание
+🛟 БЕЗОПАСНОСТЬ
+Сроки снабжения, журнал учений, MAYDAY, человек за бортом, дыхательный аппарат, чем тушить, CO₂, вход в закрытое помещение, подготовка к PSC, расписание по тревогам, спуск шлюпки, выживание в воде.
 
-БЕРЕГ
-• Курс на берег, дерево навыков, трекер откликов
-• Генератор резюме с PDF прямо в телефоне
+⚓ ДЕНЬ В РЕЙСЕ
+• Квесты, опыт и уровни, серия дней
+• Вахта и сон, часы отдыха по МОТ и ПДНВ
+• Документы и сроки, «До дома», звонок близким
+• Справочник моряка: флаги, огни, ГМССБ, буи, конвенции
+• Библиотека знаний, английский для моряков
+
+🍿 ОТДЫХ И 🏝️ БЕРЕГ
+• Игры, в том числе вдвоём по Wi-Fi без интернета, книги и фильмы, звуки для сна, звёздное небо, зал
+• Курс на берег, резюме в PDF прямо в телефоне, трекер откликов
 
 ПОЛНЫЙ ДОСТУП
-Скачивание бесплатное, покупка внутри. Бесплатно остаются: квесты, вахта и сон, часы отдыха, документы, дом, игры, справочник моряка. Попробовать всё можно бесплатно 3 дня использования — через бесплатную покупку «Пробный доступ на 3 дня». Одна покупка «Полный доступ» (один раз навсегда, не подписка) открывает: «Моя должность» с уроками по шагам, все инструменты штурмана, механика и электромеханика, тренажёры МППСС, остойчивость и драфт-сюрвей, расчёты и тренажёры, «Берег и карьера», «Дипломы и экзамены».
+Скачивание бесплатное. Бесплатно навсегда: квесты, вахта и сон, часы отдыха, документы, дом, игры, справочник моряка. Попробовать всё — 3 дня использования через бесплатную покупку «Пробный доступ на 3 дня». Одна покупка «Полный доступ» (один раз навсегда, не подписка) открывает должности, все инструменты, тренажёры, «Берег и карьера» и «Дипломы и экзамены».
 
-Без регистрации, рекламы и слежки. Три языка: русский, английский, украинский.
+Без регистрации, рекламы и слежки. Русский, английский, украинский.
 
-Навигационные расчёты — учебный помощник: всегда сверяйте их с картой, альманахом и судовыми приборами. Советы по сну, питанию и тренировкам — общие, не медицинские.
+Расчёты — учебный помощник: сверяйтесь с картой, судовыми документами и правилами компании. Советы по сну и питанию — общие, не медицинские.
 
 ## English
 **Name:** Fac Modo
-**Subtitle:** Seafarer's companion at sea
-**Keywords:** seafarer,sailor,ship,watch,navigation,ETO,marine,engineer,crew,maritime,offshore,deck,officer
-**Promotional text:** Daily quests, watch and sleep, documents and expiry dates, knowledge and navigator's tools — all in one app that works offline.
+**Subtitle:** Seafarer's mentor at sea
+**Keywords:** ship,sailor,mariner,officer,engineer,ETO,COLREG,radar,stability,watch,navigation,STCW,maritime
+**Promotional text:** Radar, COLREG and engine-room trainers, plus navigator, engineer and cargo tools that show how every number is worked out. Built for your rank, works offline.
 
 **Description:**
-Fac Modo is a companion app for seafarers of all ship professions: deck, engine, electrical and hotel crew. It adapts to your specialty. It helps you stay in shape on a long voyage, grow in your profession and prepare for life ashore. Almost everything works offline, and your data stays only on your phone.
+Fac Modo is a pocket mentor and assistant for seafarers. For deck, engine and electrical crew: from cadet and 3rd officer to chief officer, chief engineer and ETO. Pick your rank and the app gathers your tools, duties, checklists and trainers in one place. It works at sea without internet, and your data stays only on your phone.
 
-DAILY MISSIONS
-• Daily quests on a schedule, XP and levels, streaks and rewards
-• Watch and sleep: 4/8, 6/6 or your own rota, sleep windows, ship clock changes
-• Rest hours under ILO and STCW rules
-• Documents and expiry dates with reminders
-• Home and family, countdown to home, best time to call your loved ones
+🎖️ MY RANK
+• 8 ranks: 3rd and 2nd officer, chief officer, 4th, 3rd and 2nd engineer, chief engineer, ETO
+• Duties, checklists for the watch, week, month and voyage, plus a "Step up" plan for the next rank
+• "▶ Step by step" lessons with live diagrams: taking over the watch, pilot boarding, loading, PSC, paralleling generators, LOTO
 
-MY RANK
-• "🎖️ My rank": every tool for your rank in one place, duties, checklists for the watch, the week and the voyage
-• Step up: what you need for the next rank. For 3rd and 2nd officer, chief officer, 4th, 3rd and 2nd engineer, chief engineer and ETO
-• "▶ Step by step" lessons with live diagrams: taking over the watch, embarking the pilot, preparing to load and for PSC, paralleling generators, insulation testing, isolating a feeder; a "❓ how" button next to checklist items
+🎓 TRAINERS — LEARN FROM MISTAKES HERE, NOT ON BOARD
+• Radar plotting: CPA/TCPA, target course and speed, COLREG rule, manoeuvre and a step-by-step debrief
+• VHF radio (SMCP) and logbook — spot the error in the entry
+• COLREG: who gives way, lights at night, buoys, sound signals, day shapes, chart symbols
+• Engine-room watch: machinery rounds, alarms, find the fault, engine log and Oil Record Book, pipe colours and P&ID symbols, engine-room English and the telegraph
+• 25 simulators: power plant and blackout, main engine start, boiler, generator synchronising; "Order of actions" for fire, pilot, anchoring
 
-KNOWLEDGE AND WORK ON BOARD
-• Navigator's tools with live diagrams and theory: compass error, sextant, star fix, latitude by Polaris, dead reckoning, current and leeway, collision risk (CPA/TCPA), tides, under-keel clearance, passage planning
-• Passage plan and weather: wheel-over point, light range, parallel indexing, chart corrections, tropical cyclones, collision avoidance manoeuvre, time zones, radar detection range, ECDIS safety depth, speed loss in waves, log calibration, ETA with currents
-• Safety: LSA and fire-fighting equipment due dates, drill log, distress message (MAYDAY), man overboard and search patterns, lifeboat and liferaft capacity
-• Engineer's tools: tank sounding and bunkering, cylinder balance, propeller slip, heat exchanger, pump, purifier, oil analysis, boiler water and more
-• ETO's tools: generators in parallel, earth fault finding, motor starting, batteries, breaker discrimination and more
-• Stability: loading and GM, free surface, heel, GZ curve with IMO criteria check; draught survey from draughts to cargo weight; draughts after loading, dangerous goods (IMDG), cargo securing, ballast water exchange, hold ventilation, loading rate, icing, mooring line loads; theory with diagrams
-• Electrician's and engineer's calculations: current, resistance, fuel consumption, viscosity
-• COLREG and IALA trainers: who gives way, vessel lights at night, which buoy
-• 25 trainers: power plant, motor starting, boiler, generator synchronisation, navigation power; "Order of actions" — fire, pilot, anchoring, paralleling generators and more
-• Repair log with photos
-• Knowledge library, glossaries, checklists, maritime English, job interview practice
+🧮 TOOLS THAT EXPLAIN THEMSELVES
+Every calculation shows "How it is calculated": the formula, your numbers and the result step by step, a hint for where to find each number, and a colour verdict 🟢🟡🔴.
+• Navigator: compass error, sextant, star fix, dead reckoning, current, CPA, tides, under-keel clearance, passage, anchoring, true wind
+• Passage and weather: wheel-over point, light and radar range, parallel index, ECDIS safety contour, tropical cyclone, collision avoidance, time zones, ETA with current
+• Cargo: stability and GZ curve with IMO criteria, draft survey, tanks and ballast, draft after loading, IMDG segregation, lashing, ballast exchange, hold ventilation, icing, mooring loads
+• Engineer: tank sounding and bunkering, cylinder balance, SFOC, separator, pump, heat exchanger, oil analysis, boiler water; MARPOL — bilge discharge, scavenge fire
+• ETO: generators in parallel, earth fault, motor start and voltage dip, batteries, breaker selectivity
 
-LEISURE
-• Games: tanks, planes, chess, checkers, backgammon, card games, battleship, sudoku
-• Public-domain books and films, sleep sounds, breathing exercises, star sky
-• Gym: workout programmes and nutrition
+🛟 SAFETY
+LSA/FFE due dates, drill log, MAYDAY, man overboard, breathing apparatus, which extinguisher, CO₂, enclosed space entry, PSC preparation, muster list, lifeboat launching, survival in water.
 
-ASHORE
-• Path to a shore job, skill tree, application tracker
-• CV generator with a PDF made right on the phone
+⚓ YOUR DAY ON BOARD
+• Quests, XP and levels, streaks
+• Watch and sleep, hours of rest under MLC and STCW
+• Documents and expiry dates, "Days to home", calling home
+• Seafarer's handbook: flags, lights, GMDSS, buoys, conventions
+• Knowledge library, maritime English
+
+🍿 LEISURE AND 🏝️ SHORE
+• Games, including two-player over Wi-Fi without internet, books and films, sleep sounds, star sky, gym
+• Path ashore, CV builder with PDF right on the phone, job application tracker
 
 FULL ACCESS
-The download is free, the purchase is inside the app. These stay free: quests, watch and sleep, rest hours, documents, home, games, the seafarer's reference. You can try everything free for 3 days of use with the free “3-day Trial” purchase. One purchase, Full access (once, for good, no subscription), unlocks: My rank with step-by-step lessons, all navigator's, engineer's and ETO tools, COLREG trainers, stability and draught survey, calculations and trainers, Shore and career, Certificates and exams.
+Free to download. Free forever: quests, watch and sleep, hours of rest, documents, home, games, seafarer's handbook. Try everything for 3 days of use with the free "3-day Trial" purchase. One purchase, Full access (once, for good, no subscription), unlocks ranks, all tools, trainers, "Shore and career" and "Certificates and exams".
 
-No sign-up, no ads, no tracking. Three languages: Russian, English, Ukrainian.
+No sign-up, no ads, no tracking. English, Russian, Ukrainian.
 
-Navigation calculations are a study aid: always check them against the chart, the almanac and the ship's instruments. Sleep, nutrition and workout tips are general, not medical advice.
+Calculations are a training aid: always check them against the chart, ship's documents and company rules. Sleep and nutrition tips are general, not medical advice.
 
 ## Українська
 **Назва:** Fac Modo
-**Підзаголовок:** Помічник моряка в рейсі
-**Ключові слова:** моряк,судно,вахта,штурман,електромеханік,морський,рейс,квести,флот,екіпаж,навігація,механік
-**Рекламний текст:** Квести на день, вахта й сон, документи й терміни, знання та інструменти штурмана — усе в одному застосунку й без інтернету.
+**Підзаголовок:** Наставник моряка в рейсі
+**Ключові слова:** судно,вахта,штурман,механік,електромеханік,МППЗС,радар,тренажер,остійність,флот,навігація,ПДНВ
+**Рекламний текст:** Тренажери радара, МППЗС і машинної вахти, інструменти штурмана, механіка й старпома з розбором «Як пораховано» — під вашу посаду й без інтернету.
 
 **Опис:**
-Fac Modo — помічник для моряків усіх суднових професій: палуба, машина, електрики, сервіс. Застосунок підлаштовується під вашу спеціальність. Він допомагає тримати форму в довгому рейсі, зростати в професії й готуватися до життя на березі. Майже все працює без інтернету, а дані зберігаються лише на вашому телефоні.
+Fac Modo — кишеньковий наставник і помічник моряка. Для палуби, машини й електриків: від кадета і 3-го помічника до старпома, стармеха й ЕТО. Оберіть посаду, і застосунок збере ваші інструменти, обов'язки, чек-листи й тренажери в одному місці. Працює в морі без інтернету, дані залишаються тільки на вашому телефоні.
 
-МІСІЇ НА ДЕНЬ
-• Квести дня за розкладом, досвід і рівні, серія днів і нагороди
-• Вахта й сон: графік 4/8, 6/6 або свій, вікна для сну, переведення суднового годинника
-• Години відпочинку за нормами МОП і ПДНВ
-• Документи й терміни: нагадування до закінчення сертифікатів
-• Дім і сім’я, «До дому», коли зручно подзвонити рідним
+🎖️ МОЯ ПОСАДА
+• 8 посад: 3-й і 2-й помічник, старпом, 4-й, 3-й і 2-й механік, стармех, електромеханік
+• Обов'язки, чек-листи на вахту, тиждень, місяць і рейс, «Крок угору» до наступного чину
+• Уроки «▶ Крок за кроком» із живими схемами: прийом вахти, лоцман, навантаження, PSC, ввімкнення ДГ на паралель, LOTO
 
-МОЯ ПОСАДА
-• «🎖️ Моя посада»: усі інструменти вашого чину в одному місці, обов’язки, чек-листи на вахту, тиждень і рейс
-• Крок угору: що потрібно для наступного чину. Для 3-го і 2-го помічника, старпома, 4-го, 3-го і 2-го механіка, стармеха й електромеханіка
-• Уроки «▶ Крок за кроком» з живими схемами: приймання вахти, приймання лоцмана, підготовка до навантаження і до PSC, паралель ДГ, вимірювання ізоляції, виведення фідера в ремонт; кнопка «❓ як» біля пунктів чек-листа
+🎓 ТРЕНАЖЕРИ — ВЧИСЯ НА ПОМИЛКАХ ТУТ, А НЕ В РЕЙСІ
+• Радіолокаційна прокладка: CPA/TCPA, курс і швидкість цілі, правило МППЗС, маневр і розбір крок за кроком
+• Радіообмін УКХ (SMCP), судновий журнал — знайди помилку в записі
+• МППЗС: хто поступається, вогні вночі, буї, звукові сигнали, знаки вдень, знаки на карті
+• Машинна вахта: обхід машинного, аларми, «знайди причину» несправності, машинний журнал і ORB, кольори труб і знаки схем, англійська в машинному й телеграф
+• 25 симуляторів: електростанція і блекаут, пуск ГД, котел, синхронізація генераторів; «Порядок дій» при пожежі, лоцмані, якорі
 
-ЗНАННЯ Й РОБОТА НА СУДНІ
-• Інструменти штурмана з живими схемами й теорією: поправка компаса, секстан, місце за зірками, широта за Полярною, числення, течія й дрейф, розходження (CPA/TCPA), приплив, запас під кілем, перехід
-• Прокладка й погода: точка початку повороту, дальність видимості вогню, паралельний індекс, коректура карт, тропічний циклон, маневр розходження, часові пояси, дальність радара, безпечна глибина ЕКНІС, втрата швидкості, поправка лага, ETA з течією
-• Безпека: терміни рятувального й протипожежного постачання, журнал навчань, сигнал лиха (MAYDAY), людина за бортом і схеми пошуку, місця в шлюпках і плотах
-• Інструменти механіка: заміри танків і бункерування, баланс циліндрів, ковзання гвинта, теплообмінник, насос, сепаратор, аналіз оливи, котлова вода та ін.
-• Інструменти електромеханіка: генератори паралельно, пошук замикання на корпус, пуск двигуна, акумулятори, селективність автоматів та ін.
-• Остійність: завантаження і GM, вільна поверхня, крен, діаграма GZ з перевіркою критеріїв IMO; драфт-сюрвей від осадок до ваги вантажу; осадка після навантаження, небезпечні вантажі (IMDG), кріплення вантажу, заміна баласту, вентиляція трюмів, темп навантаження, обледеніння, швартови; теорія зі схемами
-• Розрахунки електромеханіка та механіка: струм, опір, витрата палива, в’язкість
-• Тренажери МППЗС і МАМС: хто поступається, вогні суден уночі, який це буй
-• 25 тренажерів: електростанція, пуск двигуна, котел, синхронізація генераторів, живлення навігації; «Порядок дій» — пожежа, лоцман, якір, паралель ДГ та ін.
-• Журнал ремонтів із фото
-• Бібліотека знань, глосарії, чек-листи, англійська для моряків, підготовка до співбесіди
+🧮 ІНСТРУМЕНТИ, ЯКІ ПОЯСНЮЮТЬ
+У кожного розрахунку — «Як пораховано»: формула, ваші числа й результат крок за кроком, підказка, звідки взяти кожне число, і кольоровий підсумок 🟢🟡🔴.
+• Штурман: поправка компаса, секстант, місце за зірками, числення, течія, розходження, приплив, запас під кілем, перехід, якір, справжній вітер
+• Прокладка й погода: точка повороту, дальність вогню й радара, паралельний індекс, ЕКНІС, циклон, маневр розходження, пояси, ETA з течією
+• Вантаж: остійність і діаграма GZ за IMO, драфт-сюрвей, танки й баласт, осадка після навантаження, IMDG, кріплення, заміна баласту, вентиляція трюмів, обмерзання, швартови
+• Механік: замір танків і бункерування, баланс циліндрів, SFOC, сепаратор, насос, теплообмінник, масло, котлова вода; MARPOL — відкачування льял, пожежа в підпоршневому
+• Електромеханік: генератори на паралель, замикання на корпус, пуск і просідання, акумулятори, селективність
 
-ДОЗВІЛЛЯ
-• Ігри: танчики, літачки, шахи, шашки, нарди, дурень, деберц, морський бій, судоку
-• Книжки й фільми без авторських прав, звуки для сну, дихальні вправи, зоряне небо
-• Зал: програми тренувань і харчування
+🛟 БЕЗПЕКА
+Терміни постачання, журнал навчань, MAYDAY, людина за бортом, дихальний апарат, чим гасити, CO₂, вхід у закрите приміщення, підготовка до PSC, розклад за тривогами, спуск шлюпки, виживання у воді.
 
-БЕРЕГ
-• Курс на берег, дерево навичок, трекер відгуків
-• Генератор резюме з PDF просто в телефоні
+⚓ ДЕНЬ У РЕЙСІ
+• Квести, досвід і рівні, серія днів
+• Вахта й сон, години відпочинку за МОП і ПДНВ
+• Документи й терміни, «До дому», дзвінок рідним
+• Довідник моряка: прапори, вогні, ГМЗЛБ, буї, конвенції
+• Бібліотека знань, англійська для моряків
+
+🍿 ВІДПОЧИНОК І 🏝️ БЕРЕГ
+• Ігри, зокрема удвох через Wi-Fi без інтернету, книжки й фільми, звуки для сну, зоряне небо, зал
+• Курс на берег, резюме в PDF просто в телефоні, трекер відгуків
 
 ПОВНИЙ ДОСТУП
-Завантаження безкоштовне, покупка всередині. Безкоштовними лишаються: квести, вахта й сон, години відпочинку, документи, дім, ігри, довідник моряка. Спробувати все можна безкоштовно 3 дні користування — через безкоштовну покупку «Пробний доступ на 3 дні». Одна покупка «Повний доступ» (один раз назавжди, не підписка) відкриває: «Моя посада» з уроками крок за кроком, усі інструменти штурмана, механіка й електромеханіка, тренажери МППЗС, остійність і драфт-сюрвей, розрахунки й тренажери, «Берег і кар’єра», «Дипломи та іспити».
+Завантаження безкоштовне. Безкоштовно назавжди: квести, вахта й сон, години відпочинку, документи, дім, ігри, довідник моряка. Спробувати все — 3 дні використання через безкоштовну покупку «Пробний доступ на 3 дні». Одна покупка «Повний доступ» (один раз назавжди, не підписка) відкриває посади, усі інструменти, тренажери, «Берег і кар’єра» та «Дипломи та іспити».
 
-Без реєстрації, реклами й стеження. Три мови: російська, англійська, українська.
+Без реєстрації, реклами й стеження. Українська, англійська, російська.
 
-Навігаційні розрахунки — навчальний помічник: завжди звіряйте їх із картою, альманахом і судновими приладами. Поради щодо сну, харчування й тренувань — загальні, не медичні.
+Розрахунки — навчальний помічник: звіряйтеся з картою, судновими документами й правилами компанії. Поради щодо сну й харчування — загальні, не медичні.
 
 ## Конфиденциальность в App Store Connect (App Privacy)
 - «Do you or your third-party partners collect data from this app?» → **No, we do not collect data from this app.**
