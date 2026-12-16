@@ -1,0 +1,80 @@
+# Пробная сборка для App Store: собирает приложение так же, как «Отправка в App Store» (ios-store.yml) —
+# магазинный режим FM_STORE=1 и плагин оплаты cordova-plugin-purchase, — но БЕЗ подписи и БЕЗ отправки.
+# Секреты Apple не нужны. Нужна, чтобы ошибка в магазинной сборке нашлась заранее, а не в день отправки.
+# Ничего не публикует: ни в Releases, ни в App Store.
+name: Проверка сборки для App Store
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"   # раз в неделю, в понедельник
+  push:
+    branches: [main]
+    paths:
+      - tools/ios_prepare.sh
+      - package.json
+      - .github/workflows/ios-store.yml
+      - .github/workflows/ios-store-check.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Номер сборки (как в ios-store.yml)
+        run: echo "FM_B=$(bash tools/build_no.sh)" >> "$GITHUB_ENV"
+
+      - name: Установить Capacitor и плагин оплаты — те же версии, что в ios-store.yml
+        # Список пакетов берётся прямо из ios-store.yml, чтобы проверка не разошлась с настоящей отправкой
+        run: |
+          PKGS=$(grep -o '@capacitor/core@[^"]*cordova-plugin-purchase@[0-9.]*' .github/workflows/ios-store.yml | head -n 1)
+          if [ -z "$PKGS" ]; then echo "::error::не нашёл список пакетов в ios-store.yml"; exit 1; fi
+          echo "Пакеты: $PKGS"
+          npm install --no-audit --no-fund $PKGS
+
+      - name: Подготовить проект iOS (магазинный режим)
+        env:
+          FM_STORE: "1"
+        run: bash tools/ios_prepare.sh
+
+      - name: Собрать приложение без подписи
+        run: |
+          cd ios/App
+          if [ -d App.xcworkspace ]; then TARGET="-workspace App.xcworkspace"; else TARGET="-project App.xcodeproj"; fi
+          set -o pipefail
+          xcodebuild $TARGET -scheme App -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            TARGETED_DEVICE_FAMILY=1 \
+            MARKETING_VERSION=$(node -p "require('../../package.json').version") CURRENT_PROJECT_VERSION=$FM_B \
+            build | tail -n 60
+
+      - name: Проверить, что в приложении всё для App Store
+        run: |
+          A=ios/App/build/Build/Products/Release-iphoneos/App.app
+          test -d "$A"
+          # магазинный режим включён (самообновления нет), заглушка подставлена
+          if grep -q '__FM_STORE__' "$A/public/index.html"; then echo "::error::FM_STORE не подставлен"; exit 1; fi
+          grep -q '"1"=="1")?1:0' "$A/public/index.html" || { echo "::error::магазинный режим не включён"; exit 1; }
+          # плагин оплаты попал в приложение (без него «Полный доступ» не купить)
+          grep -q 'cordova-plugin-purchase' "$A/public/cordova_plugins.js" || { echo "::error::нет плагина оплаты cordova-plugin-purchase"; exit 1; }
+          # конфиденциальность, тексты разрешений, только iPhone, версия
+          test -f "$A/PrivacyInfo.xcprivacy"
+          test -f "$A/ru.lproj/InfoPlist.strings"
+          test -f "$A/uk.lproj/InfoPlist.strings"
+          /usr/libexec/PlistBuddy -c "Print :NSCameraUsageDescription" "$A/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :ITSAppUsesNonExemptEncryption" "$A/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :UIDeviceFamily" "$A/Info.plist"
+          echo "Версия для магазина: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$A/Info.plist"), сборка $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$A/Info.plist")"
+          echo "Bundle ID: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$A/Info.plist")"
+          echo "Готово: магазинная сборка собирается. Подпись и отправку делает «Отправка в App Store» (нужны секреты Apple)."
