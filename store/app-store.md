@@ -205,6 +205,8 @@ Content notes:
 Контакт для проверяющего: имя, телефон, e-mail — заполнить при отправке (почта приложения — facmodo111@gmail.com).
 
 ## Что сделать, когда появится аккаунт Apple Developer
+Перед отправкой можно убедиться, что магазинная сборка собирается: GitHub → Actions → «Проверка сборки для App Store» (она и так идёт раз в неделю, без секретов и без отправки). Первый раз прошла 16.12.2026.
+
 1. Оплатить Apple Developer Program (99 $ в год) на developer.apple.com.
 2. App Store Connect → Apps → «+» → New App: платформа iOS, имя Fac Modo, основной язык русский, Bundle ID `io.github.azazello2508.facmodo`, SKU `facmodo-ios`.
    (Если Bundle ID нет в списке — developer.apple.com → Identifiers → «+» → App IDs → тот же ID.)
